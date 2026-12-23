@@ -51,14 +51,39 @@
 
     /* Header */
     .masthead {
+      position: relative;
       border-bottom: 1.5px solid var(--ink);
-      padding-bottom: 18px;
+      padding: 20px 0 18px;
       margin-bottom: 22px;
+      min-height: 270px;
       display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 16px;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: flex-end;
+      gap: 8px;
+      overflow: hidden;
+    }
+
+    .masthead-sketch {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      height: 100%;
+      width: auto;
+      max-width: none;
+      z-index: 1;
+      pointer-events: none;
+      mix-blend-mode: multiply;
+      opacity: 0.90;
+      filter: saturate(0.88);
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.5) 8%, #000 18%, #000 96%, transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.5) 8%, #000 18%, #000 96%, transparent 100%);
+    }
+
+    .masthead-title-block {
+      position: relative;
+      z-index: 2;
+      max-width: 68%;
     }
 
     .masthead-kicker {
@@ -67,22 +92,29 @@
       text-transform: uppercase;
       color: var(--ink-muted);
       margin-bottom: 4px;
+      text-shadow: 0 0 12px var(--bg), 0 0 6px var(--bg);
     }
 
     .masthead h1 {
       font-family: var(--serif);
       font-weight: 500;
-      font-size: clamp(28px, 4.5vw, 40px);
-      line-height: 1.08;
+      font-size: clamp(32px, 5.2vw, 56px);
+      line-height: 1.04;
       margin: 0;
-      letter-spacing: -0.01em;
+      letter-spacing: -0.015em;
+      text-shadow: 0 0 18px var(--bg), 0 0 10px var(--bg), 0 1px 0 var(--bg);
     }
 
     .masthead-meta {
-      text-align: right;
+      position: relative;
+      z-index: 2;
+      text-align: left;
       font-size: 12px;
       color: var(--ink-secondary);
       font-variant-numeric: tabular-nums;
+      background: rgba(248, 246, 241, 0.80);
+      padding: 2px 8px 2px 0;
+      border-radius: 2px;
     }
 
     .masthead-meta strong {
@@ -1755,6 +1787,23 @@
         flex-direction: column;
         gap: 12px;
       }
+      .masthead {
+        min-height: 162px;
+        padding-top: 14px;
+      }
+      .masthead-sketch {
+        right: -12px;
+        bottom: 0;
+        height: 158px;
+        width: auto;
+        max-width: none;
+        opacity: 0.62;
+        -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.42) 18%, #000 38%, #000 95%, transparent 100%);
+        mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.42) 18%, #000 38%, #000 95%, transparent 100%);
+      }
+      .masthead-title-block {
+        max-width: 82%;
+      }
       .masthead-meta {
         text-align: left;
       }
@@ -1771,7 +1820,7 @@
       .nav-bar, .filter-strip, .shopping-toolbar, .add-item-form, .row-controls, .remove-custom-btn, .mise-toolbar, .mise-filters, .gallery-toolbar, .word-bank, .toast, .modal-backdrop, .lightbox-backdrop {
         display: none !important;
       }
-      .oven-temp, .mise-tag {
+      .oven-temp, .mise-tag, .masthead-sketch {
         print-color-adjust: exact;
         -webkit-print-color-adjust: exact;
       }
@@ -1795,7 +1844,8 @@
 <body>
   <div class="container">
     <header class="masthead">
-      <div>
+      <img class="masthead-sketch" src="assets/header-sketch.jpg?v=1" alt="" aria-hidden="true" />
+      <div class="masthead-title-block">
         <div class="masthead-kicker">Mise en Place &amp; Market Ledger</div>
         <h1>Holiday Menu</h1>
       </div>
