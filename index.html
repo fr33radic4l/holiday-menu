@@ -337,14 +337,118 @@
       padding-right: 36px;
     }
 
+    .modal-thumb-btn {
+      position: relative;
+      padding: 0;
+      margin: 0;
+      border: none;
+      background: none;
+      cursor: zoom-in;
+      flex-shrink: 0;
+      border-radius: 2px;
+      display: block;
+    }
+
+    .modal-thumb-btn:hover .modal-thumb,
+    .modal-thumb-btn:focus-visible .modal-thumb {
+      border-color: var(--pine);
+    }
+
+    .modal-thumb-zoom {
+      position: absolute;
+      right: 4px;
+      bottom: 4px;
+      width: 20px;
+      height: 20px;
+      border-radius: 2px;
+      background: rgba(28, 27, 25, 0.72);
+      color: #ffffff;
+      font-size: 11px;
+      line-height: 20px;
+      text-align: center;
+      pointer-events: none;
+    }
+
     .modal-thumb {
       width: 84px;
       height: 84px;
       object-fit: cover;
       border: 1px solid var(--border);
       border-radius: 2px;
-      flex-shrink: 0;
+      display: block;
       background: var(--surface-subtle);
+      transition: border-color 0.15s ease;
+    }
+
+    /* Fullscreen button & Image Lightbox */
+    .btn-fullscreen {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .lightbox-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 19, 17, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 150;
+      cursor: zoom-out;
+    }
+
+    .lightbox-backdrop.open {
+      display: flex;
+    }
+
+    .lightbox-frame {
+      position: relative;
+      max-width: min(92vw, 560px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      cursor: default;
+    }
+
+    .lightbox-img {
+      width: min(88vw, 520px);
+      max-height: 76vh;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border: 2px solid rgba(255, 255, 255, 0.16);
+      border-radius: 2px;
+      background: #1c1b19;
+      display: block;
+    }
+
+    .lightbox-caption {
+      font-family: var(--serif);
+      font-size: 17px;
+      color: #f8f6f1;
+      text-align: center;
+      margin: 0;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: -14px;
+      right: -14px;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: #1c1b19;
+      color: #ffffff;
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .lightbox-close:hover {
+      background: #33312d;
     }
 
     .recipe-row:hover {
@@ -1664,7 +1768,7 @@
         padding: 0;
         max-width: 100%;
       }
-      .nav-bar, .filter-strip, .shopping-toolbar, .add-item-form, .row-controls, .remove-custom-btn, .mise-toolbar, .mise-filters, .gallery-toolbar, .word-bank, .toast, .modal-backdrop {
+      .nav-bar, .filter-strip, .shopping-toolbar, .add-item-form, .row-controls, .remove-custom-btn, .mise-toolbar, .mise-filters, .gallery-toolbar, .word-bank, .toast, .modal-backdrop, .lightbox-backdrop {
         display: none !important;
       }
       .oven-temp, .mise-tag {
@@ -1716,6 +1820,10 @@
           <button class="lang-btn active" id="langEnBtn" type="button" data-lang="en" aria-pressed="true">EN</button>
           <button class="lang-btn" id="langEsBtn" type="button" data-lang="es" aria-pressed="false">ES</button>
         </div>
+        <button class="btn-outline btn-fullscreen" id="fullscreenBtn" type="button" aria-pressed="false" title="Toggle full screen">
+          <span id="fullscreenIcon" aria-hidden="true">⛶</span>
+          <span id="fullscreenLabel">Full Screen</span>
+        </button>
         <button class="btn-outline" id="printBtn" type="button">Print View</button>
       </div>
     </nav>
@@ -1820,6 +1928,15 @@
     <div class="modal-sheet">
       <button class="modal-close" id="modalCloseBtn" type="button" aria-label="Close recipe">&times;</button>
       <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- IMAGE LIGHTBOX -->
+  <div class="lightbox-backdrop" id="imageLightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxCaption">
+    <div class="lightbox-frame">
+      <button class="lightbox-close" id="lightboxCloseBtn" type="button" aria-label="Close image">&times;</button>
+      <img class="lightbox-img" id="lightboxImg" src="" alt="" />
+      <p class="lightbox-caption" id="lightboxCaption"></p>
     </div>
   </div>
 
@@ -1957,6 +2074,10 @@
         toastCopiedMise: "Mise en place plan copied.",
         toastNoDishesIn: "No dishes marked In yet.",
         toastNoCopy: "Unable to copy automatically.",
+        fullScreen: "Full Screen",
+        exitFullScreen: "Exit Full Screen",
+        zoomPhotoAria: "View larger photo of",
+        closeImageAria: "Close image",
         headerSummary: (inC, total, outC, scale) => `<strong>${inC}</strong> of ${total} dishes in` + (outC > 0 ? ` · ${outC} out` : "") + scale,
         shopSummary: (c, t, d) => `${c} of ${t} checked · compiled from ${d} ${d === 1 ? "dish" : "dishes"} marked In`,
         miseSummary: (dt, tt, de, te, d) => `${dt}/${tt} tasks · ${de}/${te} gear · ${d} selected ${d === 1 ? "dish" : "dishes"} (ingredients assumed on hand)`,
@@ -2106,6 +2227,10 @@
         toastCopiedMise: "Plan de mise en place copiado.",
         toastNoDishesIn: "Aún no hay platos marcados como Sí.",
         toastNoCopy: "No se pudo copiar automáticamente.",
+        fullScreen: "Pantalla completa",
+        exitFullScreen: "Salir",
+        zoomPhotoAria: "Ver foto más grande de",
+        closeImageAria: "Cerrar imagen",
         headerSummary: (inC, total, outC, scale) => `<strong>${inC}</strong> de ${total} platos incluidos` + (outC > 0 ? ` · ${outC} fuera` : "") + scale,
         shopSummary: (c, t, d) => `${c} de ${t} marcados · calculado de ${d} ${d === 1 ? "plato" : "platos"} incluidos`,
         miseSummary: (dt, tt, de, te, d) => `${dt}/${tt} tareas · ${de}/${te} equipo · ${d} ${d === 1 ? "plato seleccionado" : "platos seleccionados"} (ingredientes listos)`,
@@ -3125,6 +3250,9 @@
     let activeModalId = null;
     let lastFocusedEl = null;
     let modalHistoryPushed = false;
+    let activeLightboxId = null;
+    let lastLightboxFocusEl = null;
+    let lightboxHistoryPushed = false;
 
     // Formatting helpers
     function formatQty(val) {
@@ -3471,6 +3599,48 @@
       finalizeCloseModal();
     }
 
+    function openLightbox(id) {
+      const r = RECIPES.find(x => x.id === id);
+      if (!r) return;
+      const dr = tRecipe(r);
+      lastLightboxFocusEl = document.activeElement;
+      activeLightboxId = id;
+      const img = document.getElementById("lightboxImg");
+      img.src = thumbSrc(r.id);
+      img.alt = dr.title;
+      document.getElementById("lightboxCaption").textContent = dr.title;
+      document.getElementById("imageLightbox").classList.add("open");
+      if (window.history && window.history.pushState) {
+        try {
+          window.history.pushState({ recipeModal: activeModalId, lightbox: id }, "", `#photo-${encodeURIComponent(id)}`);
+          lightboxHistoryPushed = true;
+        } catch (e) {
+          lightboxHistoryPushed = false;
+        }
+      }
+      document.getElementById("lightboxCloseBtn").focus();
+    }
+
+    function finalizeCloseLightbox() {
+      activeLightboxId = null;
+      document.getElementById("imageLightbox").classList.remove("open");
+      if (lastLightboxFocusEl && typeof lastLightboxFocusEl.focus === "function") {
+        lastLightboxFocusEl.focus();
+      }
+      lastLightboxFocusEl = null;
+    }
+
+    function closeLightbox(fromPopState = false) {
+      if (!activeLightboxId) return;
+      if (!fromPopState && lightboxHistoryPushed && window.history && window.history.state && window.history.state.lightbox) {
+        lightboxHistoryPushed = false;
+        window.history.back();
+        return;
+      }
+      lightboxHistoryPushed = false;
+      finalizeCloseLightbox();
+    }
+
     function renderModalContent(r) {
       const st = state.status[r.id];
       const srv = state.servings[r.id] || r.baseServings;
@@ -3509,7 +3679,10 @@
 
       document.getElementById("modalBody").innerHTML = `
         <div class="modal-header-flex">
-          <img class="modal-thumb" src="${thumbSrc(r.id)}" alt="${escapeHtml(dr.title)}" />
+          <button class="modal-thumb-btn" type="button" data-lightbox="${r.id}" aria-label="${escapeHtml(s.zoomPhotoAria + " " + dr.title)}" title="${escapeHtml(s.zoomPhotoAria + " " + dr.title)}">
+            <img class="modal-thumb" src="${thumbSrc(r.id)}" alt="${escapeHtml(dr.title)}" />
+            <span class="modal-thumb-zoom" aria-hidden="true">⤢</span>
+          </button>
           <div>
             <div class="modal-kicker">${escapeHtml(tCourse(r.course))} · ${escapeHtml(r.author)}${LITTLE_CHEFS.has(r.id) ? ` <span class="badge-little-chef">${escapeHtml(s.littleChefs)}</span>` : ""}</div>
             <h2 class="modal-title" id="modalTitle" style="margin-right:0;">${escapeHtml(dr.title)}</h2>
@@ -4941,6 +5114,11 @@
         openModal(openBtn.dataset.open);
         return;
       }
+      const lightboxBtn = e.target.closest("[data-lightbox]");
+      if (lightboxBtn) {
+        openLightbox(lightboxBtn.dataset.lightbox);
+        return;
+      }
       const scaleBtn = e.target.closest("[data-scale]");
       if (scaleBtn) {
         const id = scaleBtn.dataset.scale;
@@ -5104,15 +5282,72 @@
     document.getElementById("recipeModal").addEventListener("click", (e) => {
       if (e.target.id === "recipeModal") closeModal(false);
     });
+    document.getElementById("lightboxCloseBtn").addEventListener("click", () => closeLightbox(false));
+    document.getElementById("imageLightbox").addEventListener("click", (e) => {
+      if (e.target.id === "imageLightbox") closeLightbox(false);
+    });
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && activeModalId) closeModal(false);
+      if (e.key === "Escape") {
+        if (activeLightboxId) closeLightbox(false);
+        else if (activeModalId) closeModal(false);
+      }
     });
     window.addEventListener("popstate", () => {
-      if (activeModalId) {
+      if (activeLightboxId) {
+        lightboxHistoryPushed = false;
+        finalizeCloseLightbox();
+      } else if (activeModalId) {
         modalHistoryPushed = false;
         finalizeCloseModal();
       }
     });
+
+    // Fullscreen toggle (Android Chrome & desktop browsers)
+    function isFullscreen() {
+      return Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+    }
+
+    function updateFullscreenButton() {
+      const btn = document.getElementById("fullscreenBtn");
+      if (!btn) return;
+      const supported = Boolean(
+        document.fullscreenEnabled ||
+        document.webkitFullscreenEnabled ||
+        document.documentElement.requestFullscreen ||
+        document.documentElement.webkitRequestFullscreen
+      );
+      if (!supported) {
+        btn.classList.add("hidden");
+        return;
+      }
+      const active = isFullscreen();
+      const s = ui();
+      btn.setAttribute("aria-pressed", String(active));
+      const labelEl = document.getElementById("fullscreenLabel");
+      const iconEl = document.getElementById("fullscreenIcon");
+      if (labelEl) labelEl.textContent = active ? s.exitFullScreen : s.fullScreen;
+      if (iconEl) iconEl.textContent = active ? "✕" : "⛶";
+      btn.title = active ? s.exitFullScreen : s.fullScreen;
+    }
+
+    document.getElementById("fullscreenBtn").addEventListener("click", () => {
+      if (isFullscreen()) {
+        const exit = document.exitFullscreen || document.webkitExitFullscreen;
+        if (exit) {
+          Promise.resolve(exit.call(document)).catch(() => {});
+        }
+      } else {
+        const el = document.documentElement;
+        if (el.requestFullscreen) {
+          Promise.resolve(el.requestFullscreen({ navigationUI: "hide" }))
+            .catch(() => Promise.resolve(el.requestFullscreen()).catch(() => {}));
+        } else if (el.webkitRequestFullscreen) {
+          el.webkitRequestFullscreen();
+        }
+      }
+    });
+    document.addEventListener("fullscreenchange", updateFullscreenButton);
+    document.addEventListener("webkitfullscreenchange", updateFullscreenButton);
 
     // Init
     function applyStaticTranslations() {
@@ -5178,6 +5413,9 @@
       });
       const closeBtn = document.getElementById("modalCloseBtn");
       if (closeBtn) closeBtn.setAttribute("aria-label", s.closeRecipe);
+      const lbClose = document.getElementById("lightboxCloseBtn");
+      if (lbClose) lbClose.setAttribute("aria-label", s.closeImageAria);
+      updateFullscreenButton();
     }
 
     function setLanguage(lang) {
