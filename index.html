@@ -1,0 +1,4176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Holiday Menu — Mise en Place & Market List</title>
+  <style>
+    :root {
+      --bg: #f8f6f1;
+      --surface: #ffffff;
+      --surface-subtle: #f1eee7;
+      --border: #ddd8ce;
+      --border-strong: #c2bbb0;
+      --ink: #1c1b19;
+      --ink-secondary: #5a564f;
+      --ink-muted: #6b665e;
+      --pine: #1f3a2f;
+      --pine-soft: #eaf0ec;
+      --oxblood: #7a2e2e;
+      --oxblood-soft: #f5ecec;
+      --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    /* Header */
+    .masthead {
+      border-bottom: 1.5px solid var(--ink);
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .masthead-kicker {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+
+    .masthead h1 {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: clamp(28px, 4.5vw, 40px);
+      line-height: 1.08;
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+
+    .masthead-meta {
+      text-align: right;
+      font-size: 12px;
+      color: var(--ink-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .masthead-meta strong {
+      color: var(--pine);
+      font-weight: 600;
+    }
+
+    /* Top Nav */
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 24px;
+    }
+
+    .tab-btn {
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 10px 2px 12px;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--ink);
+    }
+
+    .tab-btn.active {
+      color: var(--ink);
+      border-bottom-color: var(--pine);
+    }
+
+    .tab-count {
+      display: inline-block;
+      margin-left: 6px;
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+      color: var(--pine);
+      background: var(--pine-soft);
+      padding: 1px 6px;
+      border-radius: 2px;
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 8px;
+      padding-bottom: 8px;
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 2px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-outline:hover {
+      background: var(--surface-subtle);
+      border-color: var(--ink);
+    }
+
+    /* Filter strip */
+    .filter-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .pill-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 4px 10px;
+      font-size: 12px;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--ink);
+    }
+
+    .pill-btn.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #ffffff;
+    }
+
+    .search-input {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 5px 10px;
+      font-size: 12px;
+      width: 210px;
+      max-width: 100%;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--pine);
+    }
+
+    /* Course sections */
+    .course-section {
+      margin-bottom: 34px;
+    }
+
+    .course-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-strong);
+      padding-bottom: 6px;
+      margin: 0 0 4px;
+    }
+
+    .course-heading h2 {
+      font-family: var(--serif);
+      font-size: 21px;
+      font-weight: 500;
+      margin: 0;
+      letter-spacing: 0.01em;
+    }
+
+    .course-heading span {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .recipe-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .recipe-row {
+      display: grid;
+      grid-template-columns: 68px 1fr auto;
+      gap: 16px;
+      align-items: start;
+      padding: 14px 4px;
+      border-bottom: 1px solid var(--border);
+      transition: opacity 0.2s ease, background 0.15s ease;
+    }
+
+    .recipe-thumb-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      display: block;
+      width: 68px;
+      height: 68px;
+      flex-shrink: 0;
+    }
+
+    .recipe-thumb {
+      width: 68px;
+      height: 68px;
+      object-fit: cover;
+      display: block;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      background: var(--surface-subtle);
+      transition: filter 0.2s ease, border-color 0.15s ease;
+    }
+
+    .recipe-thumb-btn:hover .recipe-thumb {
+      border-color: var(--ink-secondary);
+    }
+
+    .recipe-row.is-out .recipe-thumb {
+      filter: grayscale(100%) opacity(0.65);
+    }
+
+    .modal-header-flex {
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+      margin-bottom: 12px;
+      padding-right: 36px;
+    }
+
+    .modal-thumb {
+      width: 84px;
+      height: 84px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      flex-shrink: 0;
+      background: var(--surface-subtle);
+    }
+
+    .recipe-row:hover {
+      background: rgba(255, 255, 255, 0.55);
+    }
+
+    .recipe-row.is-out {
+      opacity: 0.52;
+    }
+
+    .recipe-title-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      text-align: left;
+      cursor: pointer;
+      display: block;
+      width: 100%;
+    }
+
+    .recipe-title {
+      font-family: var(--serif);
+      font-size: 19px;
+      font-weight: 500;
+      line-height: 1.25;
+      color: var(--ink);
+      display: inline;
+    }
+
+    .recipe-title-btn:hover .recipe-title {
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+
+    .recipe-row.is-out .recipe-title {
+      text-decoration: line-through;
+      text-decoration-color: var(--ink-muted);
+    }
+
+    .badge-note {
+      display: inline-block;
+      margin-left: 8px;
+      font-family: var(--sans);
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--oxblood);
+      background: var(--oxblood-soft);
+      padding: 2px 6px;
+      border-radius: 2px;
+      vertical-align: middle;
+    }
+
+    .badge-little-chef {
+      display: inline-block;
+      margin-left: 8px;
+      font-family: var(--sans);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: lowercase;
+      color: #8c4f1c;
+      background: #f9ebd2;
+      border: 1px solid #e6cb99;
+      padding: 1px 7px;
+      border-radius: 999px;
+      vertical-align: middle;
+    }
+
+    .recipe-desc {
+      margin: 4px 0 6px;
+      font-size: 13px;
+      color: var(--ink-secondary);
+      max-width: 620px;
+    }
+
+    .recipe-meta {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .recipe-meta span::after {
+      content: "·";
+      margin-left: 10px;
+      color: var(--border-strong);
+    }
+
+    .recipe-meta span:last-child::after {
+      content: "";
+      margin-left: 0;
+    }
+
+    .row-controls {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .segmented {
+      display: inline-flex;
+      border: 1px solid var(--border-strong);
+      border-radius: 2px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+
+    .seg-btn {
+      background: transparent;
+      border: none;
+      padding: 4px 11px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      color: var(--ink-muted);
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .seg-btn + .seg-btn {
+      border-left: 1px solid var(--border);
+    }
+
+    .seg-btn.active-in {
+      background: var(--pine);
+      color: #ffffff;
+    }
+
+    .seg-btn.active-out {
+      background: var(--ink-secondary);
+      color: #ffffff;
+    }
+
+    .view-link-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      cursor: pointer;
+    }
+
+    .view-link-btn:hover {
+      color: var(--ink);
+    }
+
+    /* Intro Gallery & Kids Puzzle */
+    .gallery-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding: 12px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .gallery-mode-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 18px 16px;
+    }
+
+    .gallery-tile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 0.15s ease, opacity 0.2s ease;
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+    }
+
+    .gallery-tile:hover {
+      border-color: var(--ink-secondary);
+    }
+
+    .gallery-tile.is-out {
+      opacity: 0.55;
+    }
+
+    .gallery-tile.is-out .gallery-img {
+      filter: grayscale(100%);
+    }
+
+    .gallery-tile.is-matched {
+      border-color: var(--pine);
+      background: var(--pine-soft);
+    }
+
+    .gallery-tile.is-selected {
+      border-color: #8c4f1c;
+      box-shadow: 0 0 0 2px #f9ebd2;
+    }
+
+    .gallery-tile.is-wrong {
+      border-color: var(--oxblood);
+      background: var(--oxblood-soft);
+    }
+
+    .gallery-img-wrap {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      width: 100%;
+      overflow: hidden;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+    }
+
+    .gallery-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-status-dot {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 2px 6px;
+      border-radius: 2px;
+      background: rgba(31, 58, 47, 0.9);
+      color: #ffffff;
+    }
+
+    .gallery-status-dot.out {
+      background: rgba(90, 86, 79, 0.85);
+    }
+
+    .gallery-title {
+      font-family: var(--serif);
+      font-size: 14.5px;
+      line-height: 1.25;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .gallery-sub {
+      font-size: 10.5px;
+      color: var(--ink-muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: auto;
+    }
+
+    /* Match-Up Word Bank */
+    .word-bank {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      padding: 14px;
+      margin-bottom: 20px;
+    }
+
+    .word-bank-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .word-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .word-chip {
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: 2px;
+      padding: 5px 10px;
+      font-family: var(--serif);
+      font-size: 13.5px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .word-chip:hover {
+      border-color: var(--ink);
+      background: var(--surface);
+    }
+
+    .word-chip.active {
+      background: #f9ebd2;
+      border-color: #8c4f1c;
+      color: #6e3b10;
+      font-weight: 600;
+    }
+
+    .word-chip.used {
+      display: none;
+    }
+
+    .puzzle-slot-label {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      font-style: italic;
+      padding: 4px 0;
+    }
+
+    /* Memory Pairs Grid */
+    .memory-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .mem-card {
+      aspect-ratio: 1 / 1;
+      background: var(--pine);
+      border: 1px solid var(--pine);
+      border-radius: 2px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      text-align: center;
+      color: #f8f6f1;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mem-card:hover {
+      opacity: 0.94;
+    }
+
+    .mem-card-back {
+      font-family: var(--serif);
+      font-size: 20px;
+      letter-spacing: 0.08em;
+      color: rgba(248, 246, 241, 0.78);
+    }
+
+    .mem-card.revealed,
+    .mem-card.matched {
+      background: var(--surface);
+      border-color: var(--border-strong);
+      color: var(--ink);
+      padding: 4px;
+    }
+
+    .mem-card.matched {
+      border-color: var(--pine);
+      background: var(--pine-soft);
+    }
+
+    .mem-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      border-radius: 1px;
+    }
+
+    .mem-card-text {
+      font-family: var(--serif);
+      font-size: clamp(12px, 2vw, 15px);
+      line-height: 1.25;
+      padding: 6px;
+    }
+
+    .puzzle-banner {
+      margin-bottom: 18px;
+      padding: 12px 16px;
+      background: #f9ebd2;
+      border: 1px solid #e6cb99;
+      color: #6e3b10;
+      font-size: 13.5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    @media (max-width: 600px) {
+      .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .memory-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 8px;
+      }
+    }
+
+    /* Shopping List */
+    .shopping-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      margin-bottom: 20px;
+    }
+
+    .add-item-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .add-item-form input[type="text"] {
+      flex: 1 1 220px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 2px;
+      padding: 7px 10px;
+      font-size: 13px;
+    }
+
+    .add-item-form select {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 2px;
+      padding: 7px 10px;
+      font-size: 13px;
+    }
+
+    .btn-primary {
+      background: var(--pine);
+      color: #ffffff;
+      border: 1px solid var(--pine);
+      border-radius: 2px;
+      padding: 7px 14px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+    }
+
+    .aisle-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px 32px;
+    }
+
+    .aisle-block {
+      break-inside: avoid;
+    }
+
+    .aisle-title {
+      font-family: var(--serif);
+      font-size: 18px;
+      font-weight: 500;
+      border-bottom: 1px solid var(--ink);
+      padding-bottom: 4px;
+      margin: 0 0 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .aisle-title span {
+      font-family: var(--sans);
+      font-size: 11px;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .shop-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .shop-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 7px 2px;
+      border-bottom: 1px dotted var(--border-strong);
+    }
+
+    .shop-item input[type="checkbox"] {
+      margin-top: 3px;
+      width: 15px;
+      height: 15px;
+      accent-color: var(--pine);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .shop-item-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .shop-item-label {
+      cursor: pointer;
+      display: block;
+      font-size: 13.5px;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+
+    .shop-qty {
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .shop-item.checked .shop-item-label {
+      text-decoration: line-through;
+      color: var(--ink-muted);
+    }
+
+    .shop-sources {
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .remove-custom-btn {
+      background: none;
+      border: none;
+      color: var(--ink-muted);
+      font-size: 14px;
+      cursor: pointer;
+      padding: 0 4px;
+      line-height: 1;
+    }
+
+    .remove-custom-btn:hover {
+      color: var(--oxblood);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      border: 1px dashed var(--border-strong);
+      color: var(--ink-secondary);
+      font-size: 13.5px;
+    }
+
+    /* Recipe Drawer / Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 27, 25, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      width: 100%;
+      max-width: 720px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 28px 32px;
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 20px;
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      width: 30px;
+      height: 30px;
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      color: var(--ink-secondary);
+    }
+
+    .modal-close:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    .modal-kicker {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+
+    .modal-title {
+      font-family: var(--serif);
+      font-size: clamp(24px, 3.5vw, 32px);
+      font-weight: 500;
+      line-height: 1.15;
+      margin: 0 36px 8px 0;
+    }
+
+    .modal-desc {
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      margin: 0 0 16px;
+    }
+
+    .modal-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 0;
+      margin-bottom: 20px;
+      font-size: 12.5px;
+    }
+
+    .scale-ctrl {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .scale-btn {
+      width: 24px;
+      height: 24px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      border-radius: 2px;
+      cursor: pointer;
+      font-weight: 600;
+      line-height: 1;
+    }
+
+    .scale-btn:hover {
+      border-color: var(--ink);
+    }
+
+    .modal-cols {
+      display: grid;
+      grid-template-columns: 230px 1fr;
+      gap: 28px;
+    }
+
+    .modal-section-title {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      border-bottom: 1px solid var(--border-strong);
+      padding-bottom: 4px;
+      margin: 0 0 10px;
+    }
+
+    .modal-subhead {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--pine);
+      margin: 12px 0 6px;
+    }
+
+    .modal-ingredients {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-size: 13px;
+    }
+
+    .modal-ingredients li {
+      padding: 4px 0;
+      border-bottom: 1px dotted var(--border);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .modal-steps {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13.5px;
+    }
+
+    .modal-steps li {
+      margin-bottom: 12px;
+      padding-left: 4px;
+    }
+
+    .modal-note {
+      margin-top: 18px;
+      padding: 10px 14px;
+      background: var(--surface);
+      border-left: 2px solid var(--oxblood);
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+    }
+
+    .modal-source-link {
+      color: var(--pine);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--ink);
+      color: #ffffff;
+      padding: 8px 16px;
+      font-size: 12.5px;
+      border-radius: 2px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 200;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Mise en Place View */
+    .mise-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+
+    .mise-filters {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 22px;
+    }
+
+    .mise-summary-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+
+    .mise-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 16px 18px;
+      break-inside: avoid;
+    }
+
+    .mise-panel-title {
+      font-family: var(--serif);
+      font-size: 17px;
+      font-weight: 500;
+      margin: 0 0 10px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--border-strong);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .mise-panel-title span {
+      font-family: var(--sans);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+    }
+
+    .oven-band {
+      padding: 8px 0;
+      border-bottom: 1px dotted var(--border-strong);
+      display: grid;
+      grid-template-columns: 64px 1fr;
+      gap: 10px;
+      align-items: start;
+      font-size: 12.5px;
+    }
+
+    .oven-band:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .oven-temp {
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--oxblood);
+      background: var(--oxblood-soft);
+      padding: 2px 6px;
+      border-radius: 2px;
+      text-align: center;
+      font-size: 12px;
+    }
+
+    .oven-temp.stovetop {
+      color: var(--pine);
+      background: var(--pine-soft);
+    }
+
+    .oven-dishes {
+      color: var(--ink-secondary);
+      line-height: 1.45;
+    }
+
+    .mise-link-inline {
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--ink);
+      text-decoration: underline;
+      text-decoration-color: var(--border-strong);
+      text-underline-offset: 2px;
+      cursor: pointer;
+      font: inherit;
+      text-align: left;
+    }
+
+    .mise-link-inline:hover {
+      color: var(--pine);
+      text-decoration-color: var(--pine);
+    }
+
+    .mise-batch-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-size: 12.5px;
+    }
+
+    .mise-batch-item {
+      padding: 6px 0;
+      border-bottom: 1px dotted var(--border-strong);
+    }
+
+    .mise-batch-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .mise-batch-item strong {
+      color: var(--pine);
+      font-weight: 600;
+    }
+
+    .mise-phase {
+      margin-bottom: 30px;
+    }
+
+    .mise-phase-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1.5px solid var(--ink);
+      padding-bottom: 5px;
+      margin-bottom: 8px;
+      break-after: avoid;
+    }
+
+    .mise-phase-head h2 {
+      font-family: var(--serif);
+      font-size: 21px;
+      font-weight: 500;
+      margin: 0;
+    }
+
+    .mise-phase-sub {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mise-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .mise-task {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 4px;
+      border-bottom: 1px dotted var(--border-strong);
+      transition: opacity 0.15s ease;
+      break-inside: avoid;
+    }
+
+    .mise-task input[type="checkbox"] {
+      margin-top: 3px;
+      width: 15px;
+      height: 15px;
+      accent-color: var(--pine);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .mise-task-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .mise-task-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 2px;
+    }
+
+    .mise-task-label {
+      cursor: pointer;
+      font-size: 13.5px;
+      font-weight: 500;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+
+    .mise-task-detail {
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      line-height: 1.4;
+      margin: 2px 0 3px;
+    }
+
+    .mise-task-meta {
+      font-size: 11px;
+      color: var(--ink-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .mise-tag {
+      font-size: 10px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 1px 6px;
+      border-radius: 2px;
+      background: var(--surface-subtle);
+      color: var(--ink-secondary);
+      border: 1px solid var(--border);
+    }
+
+    .mise-tag.temp {
+      color: var(--oxblood);
+      background: var(--oxblood-soft);
+      border-color: #e6caca;
+    }
+
+    .mise-tag.makeahead {
+      color: var(--pine);
+      background: var(--pine-soft);
+      border-color: #c5d6cc;
+    }
+
+    .mise-task.checked {
+      opacity: 0.55;
+    }
+
+    .mise-task.checked .mise-task-label {
+      text-decoration: line-through;
+      color: var(--ink-muted);
+    }
+
+    .mise-equip-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 10px 20px;
+    }
+
+    .mise-equip-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 6px 0;
+      border-bottom: 1px dotted var(--border);
+      font-size: 12.5px;
+    }
+
+    .mise-equip-item input[type="checkbox"] {
+      margin-top: 2px;
+      width: 14px;
+      height: 14px;
+      accent-color: var(--pine);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .mise-equip-item.checked label {
+      text-decoration: line-through;
+      color: var(--ink-muted);
+    }
+
+    .mise-equip-uses {
+      display: block;
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-top: 1px;
+    }
+
+    .mise-oven-note {
+      margin: 10px 0 0;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: var(--ink-secondary);
+    }
+
+    .mise-legend {
+      margin: 0 0 18px;
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+
+    @media (max-width: 720px) {
+      .mise-summary-grid {
+        grid-template-columns: 1fr;
+      }
+      .tabs {
+        gap: 16px;
+        max-width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+      .tab-btn {
+        white-space: nowrap;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .modal-cols {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      .modal-sheet {
+        padding: 20px;
+      }
+      .recipe-row {
+        grid-template-columns: 60px 1fr;
+        gap: 12px;
+      }
+      .recipe-thumb-btn, .recipe-thumb {
+        width: 60px;
+        height: 60px;
+      }
+      .row-controls {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        align-items: center;
+        justify-content: flex-start;
+        padding-left: 72px;
+      }
+      .modal-header-flex {
+        flex-direction: column;
+        gap: 12px;
+      }
+      .masthead-meta {
+        text-align: left;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+      .container {
+        padding: 0;
+        max-width: 100%;
+      }
+      .nav-bar, .filter-strip, .shopping-toolbar, .add-item-form, .row-controls, .remove-custom-btn, .mise-toolbar, .mise-filters, .gallery-toolbar, .word-bank, .toast, .modal-backdrop {
+        display: none !important;
+      }
+      .oven-temp, .mise-tag {
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+      }
+      .recipe-row.is-out {
+        display: none !important;
+      }
+      .aisle-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 16px 24px;
+      }
+      .mise-summary-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+      .mise-task.checked, .mise-equip-item.checked {
+        opacity: 0.7;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="masthead">
+      <div>
+        <div class="masthead-kicker">Mise en Place &amp; Market Ledger</div>
+        <h1>Holiday Menu</h1>
+      </div>
+      <div class="masthead-meta" id="headerSummary">
+        Loading menu…
+      </div>
+    </header>
+
+    <nav class="nav-bar" aria-label="Primary navigation">
+      <div class="tabs" role="tablist" aria-label="Menu views">
+        <button class="tab-btn active" id="tabGallery" type="button" role="tab" aria-selected="true" aria-controls="viewGallery" data-view="gallery">Gallery &amp; Puzzle</button>
+        <button class="tab-btn" id="tabMenu" type="button" role="tab" aria-selected="false" aria-controls="viewMenu" data-view="menu">Menu &amp; Recipes</button>
+        <button class="tab-btn" id="tabShopping" type="button" role="tab" aria-selected="false" aria-controls="viewShopping" data-view="shopping">
+          Shopping List <span class="tab-count" id="shoppingCount">0</span>
+        </button>
+        <button class="tab-btn" id="tabMise" type="button" role="tab" aria-selected="false" aria-controls="viewMise" data-view="mise">
+          Mise en Place <span class="tab-count" id="miseCount">0</span>
+        </button>
+      </div>
+      <div class="nav-actions">
+        <button class="btn-outline" id="printBtn" type="button">Print View</button>
+      </div>
+    </nav>
+
+    <!-- GALLERY / KIDS PUZZLE INTRO VIEW -->
+    <section id="viewGallery" role="tabpanel" aria-labelledby="tabGallery">
+      <div class="gallery-toolbar">
+        <div class="gallery-mode-group" id="galleryModes">
+          <button class="pill-btn active" data-gmode="board" type="button" aria-pressed="true">Menu Board (25)</button>
+          <button class="pill-btn" data-gmode="match" type="button" aria-pressed="false">Match-Up Puzzle</button>
+          <button class="pill-btn" data-gmode="memory" type="button" aria-pressed="false">Memory Pairs</button>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+          <button class="btn-outline hidden" id="puzzleNewRoundBtn" type="button">New Round</button>
+          <button class="btn-outline" id="galleryChefOnlyBtn" type="button" aria-pressed="false" style="border-color:#e6cb99; color:#8c4f1c;">little chefs</button>
+        </div>
+      </div>
+      <div id="galleryContainer"></div>
+    </section>
+
+    <!-- MENU VIEW -->
+    <main id="viewMenu" class="hidden" role="tabpanel" aria-labelledby="tabMenu">
+      <div class="filter-strip">
+        <div class="filter-group" id="courseFilters">
+          <button class="pill-btn active" data-course="All" type="button" aria-pressed="true">All</button>
+          <button class="pill-btn" data-course="Starters" type="button" aria-pressed="false">Starters</button>
+          <button class="pill-btn" data-course="Mains" type="button" aria-pressed="false">Mains</button>
+          <button class="pill-btn" data-course="Sauces" type="button" aria-pressed="false">Sauces</button>
+          <button class="pill-btn" data-course="Sides" type="button" aria-pressed="false">Sides</button>
+          <button class="pill-btn" data-course="Desserts" type="button" aria-pressed="false">Desserts</button>
+          <button class="pill-btn" data-course="Drinks" type="button" aria-pressed="false">Drinks</button>
+        </div>
+        <div class="filter-group">
+          <button class="pill-btn active" data-status="all" type="button" aria-pressed="true">All</button>
+          <button class="pill-btn" data-status="in" type="button" aria-pressed="false">In</button>
+          <button class="pill-btn" data-status="out" type="button" aria-pressed="false">Out</button>
+          <button class="pill-btn" id="littleChefFilterBtn" type="button" aria-pressed="false" style="border-color:#e6cb99; color:#8c4f1c;">little chefs</button>
+          <input type="text" class="search-input" id="searchInput" placeholder="Search recipe or ingredient…" aria-label="Search recipes or ingredients" />
+        </div>
+      </div>
+
+      <div id="menuContainer"></div>
+    </main>
+
+    <!-- SHOPPING VIEW -->
+    <section id="viewShopping" class="hidden" role="tabpanel" aria-labelledby="tabShopping">
+      <div class="shopping-toolbar">
+        <div id="shoppingSummary" style="font-size: 13px; color: var(--ink-secondary); font-variant-numeric: tabular-nums;"></div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+          <button class="btn-outline" id="toggleCheckedBtn" type="button" aria-pressed="false">Hide Checked</button>
+          <button class="btn-outline" id="clearChecksBtn" type="button">Clear Checks</button>
+          <button class="btn-outline" id="copyUntickedBtn" type="button">Copy Unticked</button>
+          <button class="btn-primary" id="copyListBtn" type="button">Copy List</button>
+        </div>
+      </div>
+
+      <form class="add-item-form" id="addCustomForm">
+        <input type="text" id="customItemInput" placeholder="Add extra item (e.g. Heavy foil, extra butter, ice)…" aria-label="Custom grocery item" />
+        <select id="customAisleSelect" aria-label="Grocery section">
+          <option value="Produce & Fresh Herbs">Produce &amp; Fresh Herbs</option>
+          <option value="Meat & Seafood">Meat &amp; Seafood</option>
+          <option value="Dairy & Cheese">Dairy &amp; Cheese</option>
+          <option value="Pantry & Dry Goods" selected>Pantry &amp; Dry Goods</option>
+          <option value="Oils, Vinegars & Condiments">Oils, Vinegars &amp; Condiments</option>
+          <option value="Spices, Baking & Garnishes">Spices, Baking &amp; Garnishes</option>
+          <option value="Beverages & Bar">Beverages &amp; Bar</option>
+        </select>
+        <button class="btn-outline" type="submit">Add Item</button>
+      </form>
+
+      <div id="shoppingContainer"></div>
+    </section>
+
+    <!-- MISE EN PLACE VIEW -->
+    <section id="viewMise" class="hidden" role="tabpanel" aria-labelledby="tabMise">
+      <div class="mise-toolbar">
+        <div id="miseSummary" style="font-size: 13px; color: var(--ink-secondary); font-variant-numeric: tabular-nums;"></div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+          <button class="btn-outline" id="toggleMiseDoneBtn" type="button" aria-pressed="false">Hide Done</button>
+          <button class="btn-outline" id="clearMiseChecksBtn" type="button">Clear Checks</button>
+          <button class="btn-primary" id="copyMiseBtn" type="button">Copy Plan</button>
+        </div>
+      </div>
+
+      <div class="mise-filters" id="misePhaseFilters">
+        <button class="pill-btn active" data-mphase="All" type="button" aria-pressed="true">All Phases</button>
+        <button class="pill-btn" data-mphase="ahead" type="button" aria-pressed="false">24–48h Ahead</button>
+        <button class="pill-btn" data-mphase="daybefore" type="button" aria-pressed="false">Day Before</button>
+        <button class="pill-btn" data-mphase="morning" type="button" aria-pressed="false">Morning Prep</button>
+        <button class="pill-btn" data-mphase="roast" type="button" aria-pressed="false">2–3½h Before</button>
+        <button class="pill-btn" data-mphase="finish" type="button" aria-pressed="false">Final Hour &amp; Service</button>
+      </div>
+
+      <div id="miseContainer"></div>
+    </section>
+  </div>
+
+  <!-- RECIPE MODAL -->
+  <div class="modal-backdrop" id="recipeModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-sheet">
+      <button class="modal-close" id="modalCloseBtn" type="button" aria-label="Close recipe">&times;</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const COURSE_ORDER = ["Starters", "Mains", "Sauces", "Sides", "Desserts", "Drinks"];
+    const LITTLE_CHEFS = new Set([
+      "baked-brie",
+      "charcuterie-board",
+      "sausage-rolls",
+      "pigs-in-blankets",
+      "spinach-salad-maple",
+      "classic-mac-and-cheese",
+      "classic-apple-pie",
+      "black-and-white-macaroons",
+      "cranberry-punch-sumac",
+      "apple-puree",
+      "cranberry-sauce"
+    ]);
+    const AISLE_ORDER = [
+      "Produce & Fresh Herbs",
+      "Meat & Seafood",
+      "Dairy & Cheese",
+      "Pantry & Dry Goods",
+      "Oils, Vinegars & Condiments",
+      "Spices, Baking & Garnishes",
+      "Beverages & Bar"
+    ];
+
+    const thumbSrc = (id) => `assets/${id}.jpg`;
+
+    const RECIPES = [
+      {
+        id: "crab-stuffed-mushrooms",
+        title: "Crab-Stuffed Mushrooms",
+        course: "Starters",
+        author: "Craig Ruff",
+        sourceLabel: "Magazine clipping",
+        sourceUrl: "",
+        baseServings: 8,
+        prepTime: "50 min active",
+        totalTime: "1 hr 20 min",
+        description: "Cremini mushroom caps filled with an herbed crab, cream cheese, and shallot mixture, finished with buttery toasted cracker crumbs.",
+        partialNote: "The right edge of the magazine clipping was slightly cropped on steps 3–6 and the Make Ahead note. Ingredients are complete; double-check exact finishing bake time on the original page.",
+        ingredients: [
+          { item: "cremini mushrooms", qty: 1.75, unit: "lb", aisle: "Produce & Fresh Herbs", note: "about 24, 2-inch caps, stems removed" },
+          { item: "extra-virgin olive oil", qty: 0.44, unit: "cup", aisle: "Oils, Vinegars & Condiments", note: "1/4 cup + 3 Tbsp., divided" },
+          { item: "kosher salt", qty: 1.25, unit: "tsp", aisle: "Spices, Baking & Garnishes", note: "divided" },
+          { item: "black pepper", qty: 0.75, unit: "tsp", aisle: "Spices, Baking & Garnishes", note: "divided" },
+          { item: "large shallot", qty: 1, unit: "whole", aisle: "Produce & Fresh Herbs", note: "finely chopped" },
+          { item: "garlic cloves", qty: 3, unit: "cloves", aisle: "Produce & Fresh Herbs", note: "grated (about 1 1/2 tsp.), divided" },
+          { item: "dry white wine", qty: 0.33, unit: "cup", aisle: "Beverages & Bar", note: "2 2/3 oz." },
+          { item: "cream cheese", qty: 4, unit: "oz", aisle: "Dairy & Cheese", note: "softened" },
+          { item: "lemon zest", qty: 1, unit: "tsp", aisle: "Produce & Fresh Herbs", note: "grated" },
+          { item: "fresh lemon juice", qty: 1, unit: "tbsp", aisle: "Produce & Fresh Herbs", note: "" },
+          { item: "fish sauce", qty: 2, unit: "tsp", aisle: "Oils, Vinegars & Condiments", note: "" },
+          { item: "Parmigiano-Reggiano cheese", qty: 1.5, unit: "oz", aisle: "Dairy & Cheese", note: "grated (about 1 cup), divided" },
+          { item: "round butter crackers", qty: 18, unit: "crackers", aisle: "Pantry & Dry Goods", note: "crushed (about 2/3 cup), divided" },
+          { item: "mixed tender fresh herbs", qty: 0.25, unit: "cup", aisle: "Produce & Fresh Herbs", note: "parsley, chives, tarragon, chopped, divided + garnish" },
+          { item: "jumbo lump crabmeat", qty: 8, unit: "oz", aisle: "Meat & Seafood", note: "picked over" }
+        ],
+        steps: [
+          "Preheat oven to 425°F with rack in lower third position. Line a large rimmed baking sheet with aluminum foil. Toss mushrooms, 1/4 cup oil, 3/4 tsp. salt, and 1/4 tsp. pepper on sheet. Arrange gill sides down, spaced at least 1/2 inch apart.",
+          "Bake until tender when pierced with a paring knife, about 20 minutes. Cool 5 minutes on pan. Transfer gill sides down to paper towels. Reduce oven to 375°F and wipe excess moisture from foil.",
+          "[Right edge cropped] Heat 2 Tbsp. oil in a small saucepan over medium; cook shallot ~2 min, add garlic ~30 sec, add white wine and simmer until reduced to about 1/4 cup, 4 to 5 min. Transfer to a large bowl.",
+          "[Right edge cropped] Mix cream cheese, lemon juice, fish sauce, 1/2 cup Parmigiano, 1/3 cup crushed crackers, herbs, remaining salt and pepper, and crabmeat into the shallot bowl. Spoon about 1 Tbsp. into each mushroom cap, gill side up, on the baking sheet.",
+          "[Right edge cropped] Combine remaining 1 Tbsp. oil, remaining 1/3 cup crushed crackers, remaining herbs (and lemon zest/garlic as indicated), and sprinkle mushrooms with remaining 1/2 cup cheese and cracker topping.",
+          "[Right edge cropped] Bake at 375°F until mushrooms are heated through and browned on top. Garnish with additional fresh herbs."
+        ]
+      },
+      {
+        id: "baked-brie",
+        title: "Baked Brie with Honey & Walnuts",
+        course: "Starters",
+        author: "Celebrating Sweets",
+        sourceLabel: "Celebrating Sweets",
+        sourceUrl: "https://celebratingsweets.com/honey-rosemary-walnut-baked-brie/",
+        baseServings: 6,
+        prepTime: "5 min prep",
+        totalTime: "15–20 min",
+        description: "Warm wheel of Brie topped with floral honey, toasted walnuts, dried cranberries, fresh rosemary, and flaky sea salt.",
+        partialNote: "",
+        ingredients: [
+          { item: "wheel of Brie cheese", qty: 1, unit: "whole", aisle: "Dairy & Cheese", note: "about 8 oz." },
+          { item: "honey", qty: 0.25, unit: "cup", aisle: "Oils, Vinegars & Condiments", note: "" },
+          { item: "walnuts", qty: 0.5, unit: "cup", aisle: "Spices, Baking & Garnishes", note: "toasted, halved or chopped" },
+          { item: "dried cranberries", qty: 3, unit: "tbsp", aisle: "Pantry & Dry Goods", note: "or dried cherries, optional" },
+          { item: "fresh rosemary", qty: 1, unit: "sprig", aisle: "Produce & Fresh Herbs", note: "finely minced (about 1/2 tsp.)" },
+          { item: "sea salt", qty: null, unit: "to taste", aisle: "Spices, Baking & Garnishes", note: "" },
+          { item: "crackers or baguette slices", qty: null, unit: "for serving", aisle: "Pantry & Dry Goods", note: "" }
+        ],
+        steps: [
+          "Preheat oven to 350°F (175°C). Place Brie wheel in a small ovenproof baking dish or cast-iron skillet.",
+          "Bake 5–15 minutes until softened inside but not completely melted.",
+          "Meanwhile, combine honey, toasted walnuts, dried cranberries, and minced rosemary in a small bowl.",
+          "Remove Brie from oven, sprinkle lightly with sea salt, spoon the honey-nut topping over top, and serve immediately with crusty bread or crackers."
+        ]
+      },
+      {
+        id: "charcuterie-board",
+        title: "Holiday Charcuterie Board",
+        course: "Starters",
+        author: "House Staple",
+        sourceLabel: "Assembly guide",
+        sourceUrl: "",
+        baseServings: 8,
+        prepTime: "20 min assembly",
+        totalTime: "20 min",
+        description: "Balanced platter of cured meats, soft and aged cheeses, fig jam, olives, red grapes, seeded crackers, and fresh rosemary.",
+        partialNote: "Tip: Take cheeses out of the fridge 30–45 minutes before serving for best flavor and texture.",
+        ingredients: [
+          { item: "prosciutto", qty: 4, unit: "oz", aisle: "Meat & Seafood", note: "thinly sliced" },
+          { item: "salami", qty: 4, unit: "oz", aisle: "Meat & Seafood", note: "sliced" },
+          { item: "aged cheddar cheese", qty: 6, unit: "oz", aisle: "Dairy & Cheese", note: "block or wedge" },
+          { item: "Brie wedge", qty: 6, unit: "oz", aisle: "Dairy & Cheese", note: "" },
+          { item: "fig jam", qty: 0.5, unit: "cup", aisle: "Oils, Vinegars & Condiments", note: "" },
+          { item: "green olives", qty: 1, unit: "cup", aisle: "Pantry & Dry Goods", note: "pitted or Castelvetrano" },
+          { item: "red grapes", qty: 1, unit: "bunch", aisle: "Produce & Fresh Herbs", note: "about 1 lb." },
+          { item: "seeded crackers", qty: 1, unit: "box", aisle: "Pantry & Dry Goods", note: "" },
+          { item: "fresh rosemary", qty: 2, unit: "sprigs", aisle: "Produce & Fresh Herbs", note: "for garnish" }
+        ],
+        steps: [
+          "Place small bowls of fig jam and green olives on opposite corners of a large wooden board to anchor the layout.",
+          "Arrange cheeses (aged cheddar and Brie wedge) near the bowls, spacing them across the board.",
+          "Fold prosciutto ribbons and fan salami slices into the gaps between cheeses and bowls.",
+          "Fill remaining spaces with red grape clusters and seeded crackers, then tuck sprigs of fresh rosemary around the board for a holiday finish."
+        ]
+      },
+      {
+        id: "sausage-rolls",
+        title: "Classic Sausage Rolls",
+        course: "Starters",
+        author: "BBC Good Food",
+        sourceLabel: "BBC Good Food",
+        sourceUrl: "https://www.bbcgoodfood.com/recipes/super-sausage-rolls",
+        baseServings: 8,
+        prepTime: "25 min prep",
+        totalTime: "1 hr",
+        description: "Crisp all-butter puff pastry wrapped around seasoned sausage meat with a thin swipe of chutney or apple sauce and sesame seeds.",
+        partialNote: "Make ahead: Assemble and chill a day ahead, or freeze unbaked up to 1 month (add 10 minutes to bake time from frozen).",
+        ingredients: [
+          { item: "all-butter puff pastry", qty: 375, unit: "g", aisle: "Dairy & Cheese", note: "1 ready-rolled sheet (chilled)" },
+          { item: "sausage meat (or skinned sausages)", qty: 400, unit: "g", aisle: "Meat & Seafood", note: "" },
+          { item: "apple sauce or chutney", qty: 2, unit: "tbsp", aisle: "Oils, Vinegars & Condiments", note: "" },
+          { item: "large egg", qty: 1, unit: "whole", aisle: "Dairy & Cheese", note: "beaten for glazing" },
+          { item: "sesame seeds", qty: 2, unit: "tsp", aisle: "Spices, Baking & Garnishes", note: "optional" },
+          { item: "all-purpose flour", qty: 1, unit: "tbsp", aisle: "Spices, Baking & Garnishes", note: "for dusting" }
+        ],
+        steps: [
+          "Roll puff pastry on a lightly floured surface into a 35 × 30 cm rectangle; cut in half lengthways into two strips. Spread a thin layer of apple sauce or chutney down each strip, leaving a border.",
+          "Mix sausage meat with 3 Tbsp. cold water in a bowl. Divide in two, shape each into a cylinder, and lay along the center of each pastry strip.",
+          "Brush pastry borders with beaten egg, fold over to encase the meat, and crimp edges closed with a fork. Cut into 5 cm lengths, arrange on a lined baking tray, and chill 20 minutes.",
+          "Preheat oven to 400°F (200°C / 180°C fan). Brush rolls with remaining beaten egg and sprinkle with sesame seeds. Bake 30–35 minutes until deeply golden. Cool 10 minutes on a wire rack before serving."
+        ]
+      },
+      {
+        id: "glazed-ham",
+        title: "Brown Sugar–Orange Glazed Ham",
+        course: "Mains",
+        author: "Kardea Brown",
+        sourceLabel: "Magazine clipping",
+        sourceUrl: "",
+        baseServings: 12,
+        prepTime: "30 min active",
+        totalTime: "3 hr 55 min",
+        description: "Bone-in holiday ham studded with whole cloves and basted in a glossy honey, dark brown sugar, orange juice, and butter glaze.",
+        partialNote: "",
+        ingredients: [
+          { item: "bone-in fully cooked ham", qty: 1, unit: "whole", aisle: "Meat & Seafood", note: "8 to 10 lb." },
+          { item: "whole cloves", qty: 0.25, unit: "cup", aisle: "Spices, Baking & Garnishes", note: "" },
+          { item: "honey", qty: 1, unit: "cup", aisle: "Oils, Vinegars & Condiments", note: "" },
+          { item: "dark brown sugar", qty: 1, unit: "cup", aisle: "Spices, Baking & Garnishes", note: "packed" },
+          { item: "fresh orange juice", qty: 0.75, unit: "cup", aisle: "Produce & Fresh Herbs", note: "" },
+          { item: "unsalted butter", qty: 4, unit: "tbsp", aisle: "Dairy & Cheese", note: "" }
+        ],
+        steps: [
+          "Preheat oven to 325°F. Place the ham in a roasting pan, fat-side up. Score the ham in diamond shapes with a sharp knife. Insert cloves in the center of each diamond. Bake until a meat thermometer inserted into the thickest portion (avoiding the bone) registers 140°F, 18 to 20 minutes per pound.",
+          "Meanwhile, make the glaze: Combine honey, dark brown sugar, orange juice, and butter in a medium saucepan over medium heat. Bring to a simmer and cook until the sugar dissolves, about 2 minutes.",
+          "Remove the ham from the oven. Increase oven temperature to 375°F.",
+          "Remove about 2 tablespoons pan drippings from the roasting pan and add to the glaze; whisk to combine. Pour glaze over ham. Return to oven and continue baking, basting frequently with pan juices, until browned, about 20 more minutes. Slice and serve with pan juices, if desired."
+        ]
+      },
+      {
+        id: "rack-of-pork",
+        title: "Rack of Pork with Cider-Pepper Glaze",
+        course: "Mains",
+        author: "Patrick Clark",
+        sourceLabel: "Magazine clipping",
+        sourceUrl: "",
+        baseServings: 8,
+        prepTime: "1 hr 10 min active",
+        totalTime: "3 hr 50 min + 8 hr marinating",
+        description: "Centerpiece bone-in 8-rib pork loin roast marinated in garlicky herbs and served with a rich pan gravy and glossy apple cider-pepper glaze.",
+        partialNote: "Partial photo: steps 1–3 and the separate Cider-Pepper Glaze sub-recipe on the right edge were cropped off (note mentions unfiltered apple cider from the refrigerated juice section). Suggested wine pairings from the clipping: 2018 La Rioja Alta Viña Alberdi or 2017 Domaine Carneros Late-Disgorged Brut.",
+        ingredients: [
+          { item: "olive oil", qty: 1, unit: "cup", aisle: "Oils, Vinegars & Condiments", note: "" },
+          { item: "fresh rosemary", qty: 1, unit: "tbsp", aisle: "Produce & Fresh Herbs", note: "minced, plus sprigs for garnish" },
+          { item: "fresh sage", qty: 1, unit: "tbsp", aisle: "Produce & Fresh Herbs", note: "minced, plus sprigs for garnish" },
+          { item: "dried savory", qty: 1.5, unit: "tsp", aisle: "Spices, Baking & Garnishes", note: "optional" },
+          { item: "fresh thyme", qty: 1, unit: "tbsp", aisle: "Produce & Fresh Herbs", note: "minced, plus sprigs for garnish" },
+          { item: "garlic cloves", qty: 2, unit: "cloves", aisle: "Produce & Fresh Herbs", note: "large, minced (about 1 Tbsp.)" },
+          { item: "bone-in 8-rib pork loin roast", qty: 1, unit: "whole", aisle: "Meat & Seafood", note: "about 7 lb., frenched" },
+          { item: "kosher salt", qty: 2, unit: "tbsp", aisle: "Spices, Baking & Garnishes", note: "plus more to taste" },
+          { item: "medium yellow onions", qty: 2, unit: "whole", aisle: "Produce & Fresh Herbs", note: "coarsely chopped" },
+          { item: "medium shallots", qty: 4, unit: "whole", aisle: "Produce & Fresh Herbs", note: "coarsely chopped" },
+          { item: "chicken stock", qty: 4, unit: "cup", aisle: "Pantry & Dry Goods", note: "" },
+          { item: "unsalted butter", qty: 2, unit: "tbsp", aisle: "Dairy & Cheese", note: "softened" },
+          { item: "all-purpose flour", qty: 2, unit: "tbsp", aisle: "Spices, Baking & Garnishes", note: "" },
+          { item: "unfiltered apple cider", qty: null, unit: "for glaze", aisle: "Beverages & Bar", note: "glaze sub-recipe cropped" },
+          { item: "black pepper", qty: null, unit: "to taste", aisle: "Spices, Baking & Garnishes", note: "" },
+          { item: "roasted apples, shallots & sweet potatoes", qty: null, unit: "optional", aisle: "Produce & Fresh Herbs", note: "for serving" }
+        ],
+        steps: [
+          "[Bottom of column 1 cropped] Place olive oil, rosemary, sage, savory (if using), thyme, and garlic in a large non-reactive baking dish. Add pork and rub mixture evenly over all sides. Cover and marinate 8 hours.",
+          "[Steps 2–3 cropped] Season with kosher salt, sear, and roast with yellow onions and shallots while brushing with Cider-Pepper Glaze until roast approaches target temp.",
+          "Meanwhile, add chicken stock to reserved skillet. Cook over high, stirring occasionally to scrape up any browned bits, until reduced by half, about 20 minutes. Skim off any fat; discard. Set aside.",
+          "Transfer pork to a carving board, reserving drippings in roasting pan. Cover pork with aluminum foil; let rest 30 minutes. (Temperature will continue to rise to 145°F.) Pour drippings through a fine wire-mesh strainer into a heatproof bowl; discard shallot and onion. Skim off fat; discard. Do not wipe roasting pan clean.",
+          "Place roasting pan over 2 burners over high; add reduced chicken stock and strained drippings. Bring to a boil, stirring often to scrape up any browned bits. Strain into a small saucepan; bring to a boil over medium-high. Stir softened butter and flour into a smooth paste, whisk into stock, and boil whisking constantly until thickened and reduced to about 2 cups, 3–4 minutes. Season with salt and pepper to taste.",
+          "Carve pork; arrange chops on a large platter. Garnish with herb sprigs. Serve with gravy and roasted apples, shallots, and sweet potatoes, if desired."
+        ]
+      },
+      {
+        id: "beef-wellington",
+        title: "Classic Beef Wellington",
+        course: "Mains",
+        author: "Gordon Ramsay / BBC Good Food",
+        sourceLabel: "BBC Good Food",
+        sourceUrl: "https://www.bbcgoodfood.com/recipes/beef-wellington",
+        baseServings: 6,
+        prepTime: "45 min active",
+        totalTime: "1 hr 40 min + chilling",
+        description: "Showstopping center-cut beef fillet wrapped in white wine mushroom duxelles, prosciutto, and crisp golden puff pastry.",
+        partialNote: "Make ahead: Assemble the wrapped Wellington and chill in the fridge up to 24 hours before baking.",
+        ingredients: [
+          { item: "beef fillet (tenderloin)", qty: 1, unit: "kg", aisle: "Meat & Seafood", note: "about 2 lb. 4 oz., center-cut" },
+          { item: "olive oil", qty: 3, unit: "tbsp", aisle: "Oils, Vinegars & Condiments", note: "divided" },
+          { item: "chestnut mushrooms", qty: 250, unit: "g", aisle: "Produce & Fresh Herbs", note: "about 9 oz. (add wild mushrooms if desired)" },
+          { item: "unsalted butter", qty: 50, unit: "g", aisle: "Dairy & Cheese", note: "about 2 oz. / 3.5 Tbsp." },
+          { item: "fresh thyme", qty: 1, unit: "sprig", aisle: "Produce & Fresh Herbs", note: "large sprig" },
+          { item: "dry white wine", qty: 100, unit: "ml", aisle: "Beverages & Bar", note: "about 3.5 fl. oz." },
+          { item: "prosciutto", qty: 12, unit: "slices", aisle: "Meat & Seafood", note: "thinly sliced" },
+          { item: "all-butter puff pastry", qty: 500, unit: "g", aisle: "Dairy & Cheese", note: "thawed if frozen" },
+          { item: "all-purpose flour", qty: 2, unit: "tbsp", aisle: "Spices, Baking & Garnishes", note: "for dusting" },
+          { item: "large egg yolks", qty: 2, unit: "yolks", aisle: "Dairy & Cheese", note: "beaten with 1 tsp. water" },
+          { item: "black pepper", qty: null, unit: "to taste", aisle: "Spices, Baking & Garnishes", note: "" }
+        ],
+        steps: [
+          "Heat oven to 425°F (220°C / 200°C fan). Set beef fillet on a roasting tray, brush with 1 Tbsp. olive oil, season with pepper, and roast 15 min for medium-rare (or 20 min for medium). Cool, then chill in the fridge 20 min.",
+          "Finely chop mushrooms (or pulse briefly in a food processor to coarse breadcrumbs—not a slurry). Heat remaining 2 Tbsp. oil and 50 g butter in a large pan over medium heat with thyme; cook mushrooms ~10 min until softened.",
+          "Season mushrooms, pour in 100 ml dry white wine, and cook ~10 min until all wine evaporates and the duxelles holds its shape. Discard thyme and cool completely.",
+          "Overlap two sheets of plastic wrap on a board. Lay prosciutto in a slightly overlapping double row, spread half the duxelles over it, place beef fillet on top, and spread remaining duxelles over the beef.",
+          "Use plastic wrap to roll prosciutto tightly around the beef like a sausage, twisting the ends to tighten. Chill while rolling out pastry.",
+          "Lightly flour surface. Roll 1/3 of pastry to an 18 × 30 cm strip on a lined baking sheet, and roll remaining 2/3 to 28 × 36 cm. Unwrap beef onto the smaller strip; brush edges and wrapped fillet with beaten egg yolk. Drape larger pastry sheet over top, press firmly around sides, trim to a 4 cm rim, and seal with a fork or spoon handle.",
+          "Glaze all over with egg yolk and lightly score diagonal lines with the back of a knife. Chill at least 30 min (or up to 24 hrs).",
+          "Heat oven to 400°F (200°C / 180°C fan). Brush once more with egg yolk and bake 20–25 min for medium-rare (30 min for medium) until crisp and deep golden. Rest 10 min before slicing thickly."
+        ]
+      },
+      {
+        id: "christmas-roasted-salmon",
+        title: "Christmas Roasted Salmon with Citrus & Herbs",
+        course: "Mains",
+        author: "BBC Good Food",
+        sourceLabel: "BBC Good Food",
+        sourceUrl: "https://www.bbcgoodfood.com/recipes/roasted-salmon",
+        baseServings: 8,
+        prepTime: "20 min prep",
+        totalTime: "1 hr 20 min",
+        description: "Whole skin-on salmon sides roasted gently in foil with sliced lemon, shallots, dill, parsley, bay leaves, and a splash of white wine.",
+        partialNote: "Tip: Can be prepped and wrapped up to 3 hours ahead and chilled before baking. Serving warm or at room temperature both work beautifully.",
+        ingredients: [
+          { item: "whole salmon (2 skin-on sides)", qty: 2, unit: "kg", aisle: "Meat & Seafood", note: "about 4 lb. 8 oz., filleted into two sides" },
+          { item: "lemon", qty: 1, unit: "whole", aisle: "Produce & Fresh Herbs", note: "thinly sliced (plus optional orange slices for serving)" },
+          { item: "mixed fresh herbs (parsley, dill, tarragon)", qty: 1, unit: "bunch", aisle: "Produce & Fresh Herbs", note: "generous handful" },
+          { item: "bay leaves", qty: 2, unit: "whole", aisle: "Spices, Baking & Garnishes", note: "" },
+          { item: "shallots", qty: 2, unit: "whole", aisle: "Produce & Fresh Herbs", note: "thinly sliced" },
+          { item: "dry white wine", qty: 0.25, unit: "cup", aisle: "Beverages & Bar", note: "splash, about 2 fl. oz." },
+          { item: "sea salt flakes", qty: null, unit: "to taste", aisle: "Spices, Baking & Garnishes", note: "" },
+          { item: "black pepper", qty: null, unit: "to taste", aisle: "Spices, Baking & Garnishes", note: "" }
+        ],
+        steps: [
+          "Heat oven to 400°F (200°C / 180°C fan). Lay one salmon fillet skin-side down on a large double layer of foil or baking parchment.",
+          "Scatter with lemon slices, mixed fresh herbs, bay leaves, thinly sliced shallots, sea salt, and black pepper.",
+          "Place the second salmon fillet on top, skin-side up. Tie in 2–3 places with kitchen string to hold together, splash with dry white wine, and fold the foil or parchment up to seal tightly.",
+          "Set on a baking sheet and bake 50 minutes to 1 hour until the flesh flakes easily when tested with a knife. Transfer carefully to a platter and serve in thick slices with extra lemon and fresh herbs."
+        ]
+      },
+      {
+        id: "apple-puree",
+        title: "Warm Spiced Apple Purée",
+        course: "Sauces",
+        author: "House Staple",
+        sourceLabel: "Classic accompaniment",
+        sourceUrl: "",
+        baseServings: 8,
+        prepTime: "10 min prep",
+        totalTime: "30 min",
+        description: "Smooth, gently sweet-tart apple sauce cooked down with butter, a splash of cider or water, and a pinch of cinnamon—classic alongside roast pork and ham.",
+        partialNote: "Make ahead: Keeps covered in the fridge up to 4 days; reheat gently before serving.",
+        ingredients: [
+          { item: "tart cooking apples (e.g. Granny Smith or Bramley)", qty: 1, unit: "kg", aisle: "Produce & Fresh Herbs", note: "peeled, cored, and roughly chopped" },
+          { item: "unsalted butter", qty: 2, unit: "tbsp", aisle: "Dairy & Cheese", note: "" },
+          { item: "dry apple cider or water", qty: 0.5, unit: "cup", aisle: "Beverages & Bar", note: "" },
+          { item: "dark brown sugar", qty: 2, unit: "tbsp", aisle: "Spices, Baking & Garnishes", note: "to taste" },
+          { item: "fresh lemon juice", qty: 1, unit: "tbsp", aisle: "Produce & Fresh Herbs", note: "" },
+          { item: "ground cinnamon", qty: 0.25, unit: "tsp", aisle: "Spices, Baking & Garnishes", note: "optional" }
+        ],
+        steps: [
+          "Place chopped apples, butter, cider (or water), brown sugar, lemon juice, and optional cinnamon in a medium saucepan over medium-low heat.",
+          "Cover and cook 15–20 minutes, stirring occasionally, until the apples have completely softened and begun to collapse.",
+          "Remove from heat and mash thoroughly with a potato masher or blend with an immersion blender until velvety smooth. Taste and adjust sugar or lemon juice; serve warm."
+        ]
+      },
+      {
+        id: "classic-gravy",
+        title: "Red Wine Onion Gravy",
+        course: "Sauces",
+        author: "BBC Good Food",
+        sourceLabel: "BBC Good Food",
+        sourceUrl: "https://www.bbcgoodfood.com/recipes/onion-gravy",
+        baseServings: 8,
+        prepTime: "10 min prep",
+        totalTime: "1 hr 15 min",
+        description: "Rich, make-ahead holiday gravy built on slowly caramelized onions, red wine, thyme, bay leaf, and beef stock.",
+        partialNote: "Tip: Scales easily and can be made 2–3 days ahead, chilled, and reheated (loosen with a splash of hot water if thick).",
+        ingredients: [
+          { item: "unsalted butter", qty: 2, unit: "tbsp", aisle: "Dairy & Cheese", note: "" },
+          { item: "olive oil", qty: 1.5, unit: "tbsp", aisle: "Oils, Vinegars & Condiments", note: "" },
+          { item: "large yellow or red onions", qty: 6, unit: "whole", aisle: "Produce & Fresh Herbs", note: "thinly sliced" },
+          { item: "bay leaf", qty: 1, unit: "whole", aisle: "Spices, Baking & Garnishes", note: "" },
+          { item: "fresh thyme", qty: 3, unit: "sprigs", aisle: "Produce & Fresh Herbs", note: "" },
+          { item: "granulated sugar", qty: 1.5, unit: "tsp", aisle: "Spices, Baking & Garnishes", note: "" },
+          { item: "all-purpose flour", qty: 1.5, unit: "tbsp", aisle: "Spices, Baking & Garnishes", note: "" },
+          { item: "red wine", qty: 300, unit: "ml", aisle: "Beverages & Bar", note: "about 1 1/4 cups" },
+          { item: "red wine vinegar", qty: 3, unit: "tsp", aisle: "Oils, Vinegars & Condiments", note: "" },
+          { item: "beef stock", qty: 750, unit: "ml", aisle: "Pantry & Dry Goods", note: "about 3 cups (or roast drippings + stock)" }
+        ],
+        steps: [
+          "Melt butter with olive oil in a large pan over medium heat. Add bay leaf and thyme and cook 1 minute to infuse.",
+          "Add sliced onions, sugar, and a generous pinch of salt. Cook slowly 45–50 minutes, stirring occasionally, until deeply golden, sticky, and caramelized.",
+          "Stir in flour and cook 1 minute. Pour in red wine and red wine vinegar, raise heat, and reduce by half (~2 minutes), whisking so no lumps form.",
+          "Pour in beef stock, bring to a boil, and simmer 6–8 minutes until glossy and thick enough to coat the back of a spoon. Season to taste and discard bay leaf and thyme sprigs before serving."
+        ]
+      },
+      {
+        id: "cranberry-sauce",
+        title: "Simple Whole-Berry Cranberry Sauce",
+        course: "Sauces",
+        author: "BBC Good Food",
+        sourceLabel: "BBC Good Food",
+        sourceUrl: "https://www.bbcgoodfood.com/recipes/really-simple-cranberry-sauce",
+        baseServings: 8,
+        prepTime: "5 min prep",
+        totalTime: "15 min",
+        description: "Jewel-ruby sweet-tart holiday cranberry sauce made from just cranberries, muscovado or brown sugar, and orange juice.",
+        partialNote: "Make ahead: Keeps in the fridge up to 1 week (or freezes up to 2 months). Bring to room temperature before serving.",
+        ingredients: [
+          { item: "fresh or frozen cranberries", qty: 400, unit: "g", aisle: "Produce & Fresh Herbs", note: "about 4 cups" },
+          { item: "dark brown sugar (or muscovado)", qty: 160, unit: "g", aisle: "Spices, Baking & Garnishes", note: "about 3/4 cup packed" },
+          { item: "fresh orange juice", qty: 160, unit: "ml", aisle: "Produce & Fresh Herbs", note: "about 2/3 cup" }
+        ],
+        steps: [
+          "Place brown sugar and orange juice in a medium saucepan and bring to a boil over medium-high heat.",
+          "Stir in cranberries and simmer gently until tender and glossy yet still holding their shape—about 5 minutes for frozen berries or 8–10 minutes for fresh.",
+          "Remove from heat and let cool completely (the sauce thickens nicely as it cools). Serve at room temperature."
+        ]
+      },
+      {
+        id: "arroz-arabe",
+        title: "Arroz Árabe Navideño a la Peruana (sin Coca Cola)",
+        course: "Sides",
+        author: "Lorena Salinas",
+        sourceLabel: "Cravings Journal",
+        sourceUrl: "https://es.cravingsjournal.com/arroz-arabe/",
+        baseServings: 6,
+        prepTime: "10 min prep",
+        totalTime: "30 min",
+        description: "Classic Peruvian Christmas rice made without soda—tinted and sweetened with soy sauce and brown sugar, studded with toasted angel hair pasta, raisins, and crunchy almonds.",
+        partialNote: "Tip from author: Basmati rice works great too, and raisins can be omitted or swapped for dried cranberries.",
+        ingredients: [
+          { item: "olive oil", qty: 2, unit: "tbsp", aisle: "Oils, Vinegars & Condiments", note: "" },
+          { item: "capellini or angel hair pasta", qty: 100, unit: "g", aisle: "Pantry & Dry Goods", note: "broken into 5 cm pieces" },
+          { item: "garlic cloves", qty: 1, unit: "cloves", aisle: "Produce & Fresh Herbs", note: "crushed, grated, or minced" },
+          { item: "white rice", qty: 2, unit: "cup", aisle: "Pantry & Dry Goods", note: "pre-fluffed / basmati works" },
+          { item: "soy sauce (sillao)", qty: 1, unit: "tbsp", aisle: "Oils, Vinegars & Condiments", note: "" },
+          { item: "brown sugar (azúcar rubia)", qty: 1, unit: "tbsp", aisle: "Spices, Baking & Garnishes", note: "dissolved in 2.5 cups boiling water" },
+          { item: "dark raisins", qty: 100, unit: "g", aisle: "Pantry & Dry Goods", note: "hydrated 10 min in boiling water" },
+          { item: "salt", qty: null, unit: "to taste", aisle: "Spices, Baking & Garnishes", note: "" },
+          { item: "toasted chopped almonds", qty: null, unit: "for garnish", aisle: "Spices, Baking & Garnishes", note: "" }
+        ],
+        steps: [
+          "Dissolve the brown sugar in 2.5 cups of boiling water in a bowl.",
+          "Toast the broken pasta pieces in olive oil until deeply golden, then remove from the pot.",
+          "Add a little more olive oil if needed and sauté the garlic for 1 minute. Add the rice and stir for 2 minutes to warm through.",
+          "Add the hydrated raisins, toasted pasta, soy sauce, salt, and sweetened water. Mix well and taste the water for seasoning.",
+          "Bring to a boil, reduce heat to the lowest setting, cover, and cook for about 20 minutes (place a skillet underneath if your burner runs hot).",
+          "Uncover and check the side with a fork to confirm the water has evaporated. Fluff gently with a fork so the grains stay light and separate.",
+          "Serve warm, finished with toasted chopped almonds."
+        ]
+      },
+      {
+        id: "warm-broccoli-salad",
+        title: "Warm Broccoli Salad with Bacon Dressing",
+        course: "Sides",
+        author: "Andee Gosnell",
+        sourceLabel: "Magazine clipping",
+        sourceUrl: "",
+        baseServings: 6,
+        prepTime: "15 min active",
+        totalTime: "30 min",
+        description: "Roasted broccoli and shallots tossed in a savory lemon-Dijon vinaigrette flavored with rendered bacon fat, topped with garlicky panko, Parmesan, and pomegranate arils.",
+        partialNote: "",
+        ingredients: [
+          { item: "thick-cut bacon", qty: 6, unit: "slices", aisle: "Meat & Seafood", note: "about 6 oz., chopped into 1-inch pieces" },
+          { item: "broccoli", qty: 2, unit: "heads", aisle: "Produce & Fresh Herbs", note: "2-inch florets, peeled half-moon stems (about 10 cups)" },
+          { item: "small shallots", qty: 3, unit: "whole", aisle: "Produce & Fresh Herbs", note: "sliced into rings (about 3/4 cup)" },
+          { item: "granulated garlic", qty: 1, unit: "tsp", aisle: "Spices, Baking & Garnishes", note: "" },
+          { item: "crushed red pepper", qty: 0.5, unit: "tsp", aisle: "Spices, Baking & Garnishes", note: "" },
+          { item: "kosher salt", qty: 1.5, unit: "tsp", aisle: "Spices, Baking & Garnishes", note: "divided" },
+          { item: "black pepper", qty: 1, unit: "tsp", aisle: "Spices, Baking & Garnishes", note: "divided" },
+          { item: "lemon zest", qty: 0.5, unit: "tsp", aisle: "Produce & Fresh Herbs", note: "grated" },
+          { item: "fresh lemon juice", qty: 2, unit: "tbsp", aisle: "Produce & Fresh Herbs", note: "" },
+          { item: "whole-grain Dijon mustard", qty: 2, unit: "tsp", aisle: "Oils, Vinegars & Condiments", note: "" },
+          { item: "honey", qty: 0.5, unit: "tsp", aisle: "Oils, Vinegars & Condiments", note: "" },
+          { item: "garlic cloves", qty: 2, unit: "cloves", aisle: "Produce & Fresh Herbs", note: "grated, divided" },
+          { item: "Italian-seasoned panko", qty: 0.25, unit: "cup", aisle: "Pantry & Dry Goods", note: "" },
+          { item: "Parmesan cheese", qty: 2, unit: "tbsp", aisle: "Dairy & Cheese", note: "finely grated" },
+          { item: "flat-leaf parsley", qty: 1, unit: "tbsp", aisle: "Produce & Fresh Herbs", note: "finely chopped" },
+          { item: "pomegranate arils", qty: 0.25, unit: "cup", aisle: "Produce & Fresh Herbs", note: "" },
+          { item: "lemon wedges", qty: null, unit: "for serving", aisle: "Produce & Fresh Herbs", note: "" }
+        ],
+        steps: [
+          "Preheat oven to 450°F. Arrange bacon pieces in a single layer on a large rimmed baking sheet. Roast until rendered and starting to brown, but not yet crispy, 8 to 10 minutes.",
+          "Meanwhile, toss broccoli, shallots, granulated garlic, crushed red pepper, 1 tsp. salt, and 1/2 tsp. pepper in a large bowl.",
+          "Remove sheet pan, add broccoli mixture and toss to coat in bacon drippings, spreading in an even layer. Roast until bacon is crisped and broccoli is tender, about 15 minutes. Cool slightly on pan, about 5 minutes.",
+          "While roasting, whisk together lemon juice, mustard, honey, 1 grated garlic clove, 1/4 tsp. salt, and 1/4 tsp. pepper in a large bowl. In a small bowl, rub together panko, lemon zest, remaining 1 grated garlic clove, remaining 1/4 tsp. salt, and remaining 1/4 tsp. pepper.",
+          "Stir bacon, broccoli, and any drippings into the lemon mixture in the large bowl; toss to coat.",
+          "Spread panko mixture in a thin layer on the sheet pan and toast in the oven until golden, about 2 minutes. Return to small bowl and stir in Parmesan and parsley.",
+          "Transfer broccoli mixture to a serving platter. Sprinkle panko mixture over top and garnish with pomegranate arils. Serve warm with lemon wedges."
+        ]
+      },
+      {
+        id: "spinach-salad-maple",
+        title: "Spinach Salad with Warm Maple Dressing",
+        course: "Sides",
+        author: "Magazine clipping",
+        sourceLabel: "Magazine clipping",
+        sourceUrl: "",
+        baseServings: 4,
+        prepTime: "10 min active",
+        totalTime: "20 min",
+        description: "Winter spinach salad dressed in a warm maple-balsamic vinaigrette and scattered with Honeycrisp apple, blueberries, feta, and toasted sliced almonds.",
+        partialNote: "The bottom of the clipping was cropped after step 2. All dressing and salad ingredients are complete.",
+        ingredients: [
+          { group: "Warm Maple Dressing", item: "avocado oil", qty: 0.33, unit: "cup", aisle: "Oils, Vinegars & Condiments", note: "" },
+          { group: "Warm Maple Dressing", item: "balsamic vinegar", qty: 3, unit: "tbsp", aisle: "Oils, Vinegars & Condiments", note: "" },
+          { group: "Warm Maple Dressing", item: "pure maple syrup", qty: 1.5, unit: "tbsp", aisle: "Oils, Vinegars & Condiments", note: "" },
+          { group: "Warm Maple Dressing", item: "Dijon mustard", qty: 0.75, unit: "tsp", aisle: "Oils, Vinegars & Condiments", note: "" },
+          { group: "Warm Maple Dressing", item: "honey", qty: 0.5, unit: "tsp", aisle: "Oils, Vinegars & Condiments", note: "" },
+          { group: "Warm Maple Dressing", item: "smoked paprika", qty: 0.25, unit: "tsp", aisle: "Spices, Baking & Garnishes", note: "" },
+          { group: "Warm Maple Dressing", item: "kosher salt", qty: 0.25, unit: "tsp", aisle: "Spices, Baking & Garnishes", note: "" },
+          { group: "Warm Maple Dressing", item: "black pepper", qty: 0.25, unit: "tsp", aisle: "Spices, Baking & Garnishes", note: "" },
+          { group: "Salad", item: "sliced almonds", qty: 0.25, unit: "cup", aisle: "Spices, Baking & Garnishes", note: "" },
+          { group: "Salad", item: "baby spinach (or stemmed bunch)", qty: 5, unit: "oz", aisle: "Produce & Fresh Herbs", note: "about 8 cups" },
+          { group: "Salad", item: "Honeycrisp apple", qty: 0.5, unit: "cup", aisle: "Produce & Fresh Herbs", note: "thinly sliced, unpeeled" },
+          { group: "Salad", item: "fresh blueberries", qty: 0.25, unit: "cup", aisle: "Produce & Fresh Herbs", note: "" },
+          { group: "Salad", item: "feta cheese", qty: 1, unit: "oz", aisle: "Dairy & Cheese", note: "crumbled (about 1/4 cup)" }
+        ],
+        steps: [
+          "Make the warm maple dressing: Combine oil, vinegar, maple syrup, mustard, honey, paprika, salt, and pepper in a lidded glass jar. Process with an immersion blender about 30 seconds, or seal and shake vigorously.",
+          "Make the salad: Heat a small skillet over medium-high. Add almonds and cook, stirring often, until toasted and golden brown, 1 to 2 minutes. Transfer to a plate and set aside.",
+          "[Bottom cropped] Warm the dressing gently, toss with spinach in a large bowl, top with Honeycrisp apple slices, blueberries, crumbled feta, and toasted almonds, and season with kosher salt and black pepper to taste."
+        ]
+      },
+      {
+        id: "classic-roast-potatoes",
+        title: "Classic Roast Potatoes",
+        course: "Sides",
+        author: "BBC Good Food",
+        sourceLabel: "BBC Good Food",
+        sourceUrl: "https://www.bbcgoodfood.com/recipes/ultimate-roast-potatoes",
+        baseServings: 4,
+        prepTime: "15–20 min prep",
+        totalTime: "1 hr 10 min",
+        description: "Parboiled floury potatoes roughened in the colander and roasted in screaming-hot fat for a crisp shell and fluffy center.",
+        partialNote: "Make ahead: Parboil, drain, and roughen the day before; chill uncovered in the fridge and roast straight from cold.",
+        ingredients: [
+          { item: "floury potatoes (Maris Piper or Yukon Gold)", qty: 1, unit: "kg", aisle: "Produce & Fresh Herbs", note: "peeled and cut into 5 cm chunks" },
+          { item: "duck/goose fat or olive oil", qty: 100, unit: "ml", aisle: "Oils, Vinegars & Condiments", note: "about 100 g fat or 100 ml oil" },
+          { item: "all-purpose flour", qty: 2, unit: "tsp", aisle: "Spices, Baking & Garnishes", note: "" },
+          { item: "sea salt flakes", qty: null, unit: "to serve", aisle: "Spices, Baking & Garnishes", note: "plus salt for boiling water" }
+        ],
+        steps: [
+          "Place a large roasting tin in the oven and heat oven to 400°F (200°C / 180°C fan).",
+          "Peel potatoes and cut into even 5 cm pieces. Cover with cold salted water in a large pot, bring to a full rolling boil, lower slightly, and simmer uncovered for 2 minutes.",
+          "Meanwhile, add duck fat, goose fat, or olive oil to the hot roasting tin and return to the oven for a few minutes until very hot.",
+          "Drain potatoes in a colander, steam dry briefly, shake back and forth to fluff up the edges, then sprinkle with flour and shake again to coat thinly.",
+          "Carefully transfer potatoes into the hot fat, turning to coat evenly in a single layer with room around each piece.",
+          "Roast 15 minutes, turn, roast 15 minutes more, turn again, and finish 10–20 minutes until deeply golden and crisp. Scatter with sea salt flakes and serve immediately."
+        ]
+      },
+      {
+        id: "honey-roasted-parsnips",
+        title: "Honey-Roasted Parsnips",
+        course: "Sides",
+        author: "BBC Good Food",
+        sourceLabel: "BBC Good Food",
+        sourceUrl: "https://www.bbcgoodfood.com/recipes/honey-roasted-parsnips",
+        baseServings: 4,
+        prepTime: "10 min prep",
+        totalTime: "50 min",
+        description: "Parboiled parsnips lightly dusted with flour and roasted in butter, oil, and honey until golden and caramelized.",
+        partialNote: "",
+        ingredients: [
+          { item: "parsnips", qty: 500, unit: "g", aisle: "Produce & Fresh Herbs", note: "peeled, trimmed, halved lengthways if large" },
+          { item: "all-purpose flour", qty: 1, unit: "tbsp", aisle: "Spices, Baking & Garnishes", note: "" },
+          { item: "honey", qty: 1, unit: "tbsp", aisle: "Oils, Vinegars & Condiments", note: "" },
+          { item: "sunflower or vegetable oil", qty: 2, unit: "tbsp", aisle: "Oils, Vinegars & Condiments", note: "" },
+          { item: "unsalted butter", qty: 2, unit: "tbsp", aisle: "Dairy & Cheese", note: "" },
+          { item: "salt and black pepper", qty: null, unit: "to taste", aisle: "Spices, Baking & Garnishes", note: "" }
+        ],
+        steps: [
+          "Top, tail, and peel parsnips, halving larger ones lengthways. Place in a large saucepan of salted water, bring to a boil, and cook for 5 minutes.",
+          "Drain in a colander and let steam-dry for a few minutes. Preheat oven to 375°F (190°C / 170°C fan).",
+          "Sprinkle flour and honey over the parsnips and toss gently to coat.",
+          "Transfer to a roasting tin with oil, butter, and seasoning. Roast for 40 minutes, turning halfway through, until golden and tender."
+        ]
+      },
+      {
+        id: "honey-roasted-carrots",
+        title: "Honey-Roasted Carrots",
+        course: "Sides",
+        author: "BBC Good Food",
+        sourceLabel: "BBC Good Food (adapted)",
+        sourceUrl: "https://www.bbcgoodfood.com/recipes/honey-roasted-carrots-parsnips",
+        baseServings: 4,
+        prepTime: "10 min prep",
+        totalTime: "45 min",
+        description: "Sweet carrots tossed with olive oil, honey, mustard, vinegar, and rosemary, roasted until caramelized and tender.",
+        partialNote: "Adapted from BBC Good Food's combined carrots & parsnips traybake so carrots can be toggled separately.",
+        ingredients: [
+          { item: "medium carrots", qty: 500, unit: "g", aisle: "Produce & Fresh Herbs", note: "peeled and quartered lengthways" },
+          { item: "extra-virgin olive oil", qty: 1.5, unit: "tbsp", aisle: "Oils, Vinegars & Condiments", note: "" },
+          { item: "honey", qty: 0.5, unit: "tbsp", aisle: "Oils, Vinegars & Condiments", note: "or maple syrup" },
+          { item: "Dijon mustard", qty: 0.5, unit: "tsp", aisle: "Oils, Vinegars & Condiments", note: "or wholegrain" },
+          { item: "balsamic or red wine vinegar", qty: 0.5, unit: "tsp", aisle: "Oils, Vinegars & Condiments", note: "" },
+          { item: "fresh rosemary or thyme", qty: 1, unit: "sprig", aisle: "Produce & Fresh Herbs", note: "leaves picked and chopped" }
+        ],
+        steps: [
+          "Heat oven to 425°F (220°C / 200°C fan). Arrange quartered carrots on a parchment-lined baking tray.",
+          "Whisk olive oil, honey, mustard, vinegar, rosemary, salt, and pepper together. Toss carrots thoroughly in the glaze and spread in a single layer.",
+          "Roast for 30–35 minutes, turning halfway through, until caramelized and fork-tender."
+        ]
+      },
+      {
+        id: "roasted-brussels-sprouts",
+        title: "Classic Roasted Brussels Sprouts",
+        course: "Sides",
+        author: "Gimme Some Oven",
+        sourceLabel: "Gimme Some Oven",
+        sourceUrl: "https://www.gimmesomeoven.com/perfect-roasted-brussels-sprouts/",
+        baseServings: 6,
+        prepTime: "5 min prep",
+        totalTime: "25 min",
+        description: "Crisp, lightly charred halved Brussels sprouts roasted cut-side down with olive oil, sea salt, and cracked black pepper.",
+        partialNote: "",
+        ingredients: [
+          { item: "Brussels sprouts", qty: 2, unit: "lb", aisle: "Produce & Fresh Herbs", note: "trimmed and halved lengthwise" },
+          { item: "olive oil", qty: 2, unit: "tbsp", aisle: "Oils, Vinegars & Condiments", note: "" },
+          { item: "sea salt", qty: null, unit: "to taste", aisle: "Spices, Baking & Garnishes", note: "" },
+          { item: "black pepper", qty: null, unit: "to taste", aisle: "Spices, Baking & Garnishes", note: "freshly cracked" }
+        ],
+        steps: [
+          "Preheat oven to 400°F (200°C). Trim tough ends off the Brussels sprouts and halve lengthwise, keeping any loose outer leaves.",
+          "Toss sprouts and loose leaves with olive oil, sea salt, and black pepper. Spread in a single layer on a baking sheet, flipping halves cut-side down.",
+          "Roast 20–30 minutes until tender inside, deeply browned on the bottom, and crispy on the edges and loose leaves. Taste and adjust seasoning before serving."
+        ]
+      },
+      {
+        id: "pigs-in-blankets",
+        title: "Classic Pigs in Blankets",
+        course: "Sides",
+        author: "BBC Good Food",
+        sourceLabel: "BBC Good Food",
+        sourceUrl: "https://www.bbcgoodfood.com/recipes/classic-pigs-blankets",
+        baseServings: 8,
+        prepTime: "10 min prep",
+        totalTime: "45 min",
+        description: "Traditional British-style Christmas chipolatas wrapped in smoked streaky bacon and roasted until golden and crisp.",
+        partialNote: "Tip: Start checking around 20 minutes and turn once so the bacon crisps evenly without burning.",
+        ingredients: [
+          { item: "smoked streaky bacon", qty: 8, unit: "slices", aisle: "Meat & Seafood", note: "halved crosswise into 16 pieces" },
+          { item: "chipolata sausages", qty: 16, unit: "whole", aisle: "Meat & Seafood", note: "small cocktail/breakfast sausages" }
+        ],
+        steps: [
+          "Preheat oven to 375°F (190°C / 170°C fan). Cut each bacon slice in half.",
+          "Wrap one piece of bacon around each chipolata sausage and arrange seam-side down on a baking tray.",
+          "Roast 25–35 minutes (checking after 20 minutes) until sausages are cooked through and bacon is golden and crisp."
+        ]
+      },
+      {
+        id: "classic-mac-and-cheese",
+        title: "Classic Baked Mac and Cheese",
+        course: "Sides",
+        author: "Sugar Spun Run",
+        sourceLabel: "Sugar Spun Run",
+        sourceUrl: "https://sugarspunrun.com/baked-mac-and-cheese/",
+        baseServings: 6,
+        prepTime: "15 min prep",
+        totalTime: "30 min",
+        description: "Creamy elbow macaroni in a sharp cheddar and mozzarella béchamel topped with buttery toasted panko crumbs.",
+        partialNote: "",
+        ingredients: [
+          { group: "Mac & Sauce", item: "elbow macaroni", qty: 8, unit: "oz", aisle: "Pantry & Dry Goods", note: "226 g dry" },
+          { group: "Mac & Sauce", item: "salted butter", qty: 4, unit: "tbsp", aisle: "Dairy & Cheese", note: "plus 2 Tbsp. for panko topping" },
+          { group: "Mac & Sauce", item: "all-purpose flour", qty: 0.25, unit: "cup", aisle: "Spices, Baking & Garnishes", note: "" },
+          { group: "Mac & Sauce", item: "whole milk", qty: 3, unit: "cup", aisle: "Dairy & Cheese", note: "or half-and-half" },
+          { group: "Mac & Sauce", item: "kosher salt", qty: 0.5, unit: "tsp", aisle: "Spices, Baking & Garnishes", note: "" },
+          { group: "Mac & Sauce", item: "black pepper", qty: 0.5, unit: "tsp", aisle: "Spices, Baking & Garnishes", note: "" },
+          { group: "Mac & Sauce", item: "garlic powder", qty: 1, unit: "tsp", aisle: "Spices, Baking & Garnishes", note: "" },
+          { group: "Mac & Sauce", item: "onion powder", qty: 0.5, unit: "tsp", aisle: "Spices, Baking & Garnishes", note: "" },
+          { group: "Mac & Sauce", item: "ground mustard", qty: 0.5, unit: "tsp", aisle: "Spices, Baking & Garnishes", note: "" },
+          { group: "Mac & Sauce", item: "sharp cheddar cheese", qty: 2, unit: "cup", aisle: "Dairy & Cheese", note: "shredded (about 8 oz.)" },
+          { group: "Mac & Sauce", item: "mozzarella cheese", qty: 1, unit: "cup", aisle: "Dairy & Cheese", note: "shredded (about 4 oz.)" },
+          { group: "Panko Topping", item: "salted butter", qty: 2, unit: "tbsp", aisle: "Dairy & Cheese", note: "" },
+          { group: "Panko Topping", item: "olive oil", qty: 1, unit: "tbsp", aisle: "Oils, Vinegars & Condiments", note: "" },
+          { group: "Panko Topping", item: "seasoned panko breadcrumbs", qty: 1, unit: "cup", aisle: "Pantry & Dry Goods", note: "" }
+        ],
+        steps: [
+          "Preheat oven to 350°F (175°C). Cook macaroni in well-salted boiling water for 1 minute less than package directions; drain.",
+          "In a large oven-safe skillet or saucepan over medium heat, melt 4 Tbsp. butter. Whisk in flour until smooth and no lumps remain.",
+          "Gradually whisk in milk; bring to a boil, reduce to a simmer, and stir frequently until thickened. Stir in salt, pepper, garlic powder, onion powder, and ground mustard.",
+          "Reduce heat to low and stir in shredded cheddar and mozzarella until smooth. Fold in drained macaroni until thoroughly coated; transfer to a baking dish if not using an oven-safe skillet.",
+          "For topping: Melt remaining 2 Tbsp. butter with 1 Tbsp. olive oil over medium heat, add panko, and stir constantly until lightly golden. Scatter evenly over mac and cheese.",
+          "Bake uncovered for 15 minutes until bubbly. Serve warm."
+        ]
+      },
+      {
+        id: "classic-apple-pie",
+        title: "Classic Double-Crust Apple Pie",
+        course: "Desserts",
+        author: "Valerie's Kitchen",
+        sourceLabel: "Valerie's Kitchen",
+        sourceUrl: "https://www.fromvalerieskitchen.com/classic-apple-pie-double-crust/",
+        baseServings: 8,
+        prepTime: "20 min prep",
+        totalTime: "1 hr 15 min + 3 hr cooling",
+        description: "Timeless double-crust pie filled with thinly sliced sweet-tart apples spiced with cinnamon, nutmeg, and cloves.",
+        partialNote: "Tip: Allow the pie to cool uncovered for 3 full hours at room temperature so the juices thicken cleanly before slicing.",
+        ingredients: [
+          { group: "Pie & Filling", item: "refrigerated pie crusts", qty: 2, unit: "crusts", aisle: "Dairy & Cheese", note: "for 9-inch double-crust pie (or homemade)" },
+          { group: "Pie & Filling", item: "apples (mix of crisp-sweet & Granny Smith)", qty: 2.5, unit: "lb", aisle: "Produce & Fresh Herbs", note: "5–6 apples, peeled, cored, thinly sliced" },
+          { group: "Pie & Filling", item: "fresh lemon juice", qty: 2, unit: "tbsp", aisle: "Produce & Fresh Herbs", note: "about 1 lemon" },
+          { group: "Pie & Filling", item: "all-purpose flour", qty: 0.25, unit: "cup", aisle: "Spices, Baking & Garnishes", note: "" },
+          { group: "Pie & Filling", item: "granulated sugar", qty: 0.5, unit: "cup", aisle: "Spices, Baking & Garnishes", note: "" },
+          { group: "Pie & Filling", item: "dark brown sugar", qty: 0.5, unit: "cup", aisle: "Spices, Baking & Garnishes", note: "light or dark" },
+          { group: "Pie & Filling", item: "ground cinnamon", qty: 2, unit: "tsp", aisle: "Spices, Baking & Garnishes", note: "" },
+          { group: "Pie & Filling", item: "ground cloves", qty: 0.25, unit: "tsp", aisle: "Spices, Baking & Garnishes", note: "" },
+          { group: "Pie & Filling", item: "ground nutmeg", qty: 0.25, unit: "tsp", aisle: "Spices, Baking & Garnishes", note: "" },
+          { group: "Egg Wash (Optional)", item: "large egg", qty: 1, unit: "whole", aisle: "Dairy & Cheese", note: "whisked with 1 Tbsp. water" },
+          { group: "Egg Wash (Optional)", item: "coarse or granulated sugar", qty: 1, unit: "tbsp", aisle: "Spices, Baking & Garnishes", note: "for topping crust" }
+        ],
+        steps: [
+          "Set one oven rack to the 2nd lowest position and place a foil-lined sheet on the lowest rack to catch spills. Preheat oven to 400°F (200°C).",
+          "Toss sliced apples with lemon juice in a large bowl. Whisk together flour, both sugars, cinnamon, cloves, and nutmeg in a small bowl, then toss with the apples.",
+          "Line a 9-inch deep-dish pie plate with the first crust and fill with the spiced apple mixture.",
+          "Lay the second crust over the filling, trim edges to about 1/2 inch, and crimp or flute to seal. Cut 5–6 vents in the top crust.",
+          "Optional: Brush top crust with egg whisked with 1 Tbsp. water and sprinkle with coarse sugar.",
+          "Bake about 55 minutes until the crust is golden brown and filling is bubbling. Cool uncovered on a wire rack for 3 hours before slicing."
+        ]
+      },
+      {
+        id: "black-and-white-macaroons",
+        title: "Black-and-White Coconut Macaroons",
+        course: "Desserts",
+        author: "Magazine clipping",
+        sourceLabel: "Magazine clipping",
+        sourceUrl: "",
+        baseServings: 8,
+        prepTime: "45 min active",
+        totalTime: "3 hr 15 min",
+        description: "Chewy coconut mounds bound with sweetened condensed milk and melted white chocolate, dipped in crisp dark and white chocolate shells.",
+        partialNote: "The right edge of steps 5–7 was slightly cropped in the photo. All ingredients are complete (recipe yields 18 cookies; serves counter adjusts cookies).",
+        ingredients: [
+          { item: "white chocolate chips", qty: 2.5, unit: "cup", aisle: "Spices, Baking & Garnishes", note: "about 15 oz., divided (e.g. Ghirardelli)" },
+          { item: "sweetened condensed milk", qty: 14, unit: "oz", aisle: "Pantry & Dry Goods", note: "1 can" },
+          { item: "sweetened shredded coconut", qty: 5, unit: "cup", aisle: "Spices, Baking & Garnishes", note: "about 21 oz." },
+          { item: "vanilla extract", qty: 1, unit: "tsp", aisle: "Spices, Baking & Garnishes", note: "" },
+          { item: "kosher salt", qty: 0.5, unit: "tsp", aisle: "Spices, Baking & Garnishes", note: "" },
+          { item: "vegetable oil", qty: 1.5, unit: "tsp", aisle: "Oils, Vinegars & Condiments", note: "" },
+          { item: "72% cacao dark chocolate chips", qty: 2, unit: "cup", aisle: "Spices, Baking & Garnishes", note: "about 12 oz. (e.g. Ghirardelli)" }
+        ],
+        steps: [
+          "Microwave 1/2 cup white chocolate chips in a large microwave-safe bowl on HIGH in 15-second increments until melted, 45 seconds to 1 minute, stirring well after each. Add sweetened condensed milk, coconut, vanilla, and salt; stir until well combined. Cover and refrigerate 1 hour.",
+          "Preheat oven to 325°F with racks in upper and lower third positions. Line 2 large rimmed baking sheets with parchment paper; set aside.",
+          "Portion coconut mixture into 18 (2-ounce) mounds using a 3-tablespoon (#20) cookie scoop or slightly damp hands; place on prepared baking sheets about 1 1/2 inches apart (dome-shaped, flat bottoms). Bake until fragrant and just beginning to toast, about 20 minutes, rotating sheets top to bottom halfway through.",
+          "Cool macaroons completely on baking sheets on a wire rack, about 30 minutes.",
+          "[Right edge cropped] Microwave remaining 2 cups white chocolate chips (with oil) in short increments, stirring well until melted.",
+          "[Right edge cropped] Dip half of each cooled macaroon into melted white chocolate; return to baking sheet and let set.",
+          "[Right edge cropped] Microwave dark chocolate chips in a medium bowl in 30-second increments until melted, 2 to 3 minutes, stirring well; dip the opposite half of each macaroon and let set on baking sheet."
+        ]
+      },
+      {
+        id: "champagne-cocktail",
+        title: "Champagne Cocktail",
+        course: "Drinks",
+        author: "Dylan Garret",
+        sourceLabel: "Food & Wine Best Holiday Recipes, p. 13",
+        sourceUrl: "",
+        baseServings: 1,
+        prepTime: "5 min",
+        totalTime: "5 min",
+        description: "Sweet, dry, and aromatic—an Angostura bitters-soaked sugar cube topped with chilled brut Champagne and a lemon twist.",
+        partialNote: "No sugar cubes? Use 1 tsp. granulated sugar instead.",
+        ingredients: [
+          { item: "sugar cube", qty: 1, unit: "whole", aisle: "Spices, Baking & Garnishes", note: "or 1 tsp. granulated sugar" },
+          { item: "Angostura bitters", qty: 4, unit: "dashes", aisle: "Beverages & Bar", note: "" },
+          { item: "chilled brut Champagne", qty: 4, unit: "oz", aisle: "Beverages & Bar", note: "1/2 cup" },
+          { item: "lemon peel twist", qty: null, unit: "for garnish", aisle: "Produce & Fresh Herbs", note: "" }
+        ],
+        steps: [
+          "Place the sugar cube in the bottom of a Champagne flute. Douse the sugar cube with Angostura bitters.",
+          "Top with chilled brut Champagne and garnish with a lemon peel twist. Serve immediately."
+        ]
+      },
+      {
+        id: "chai-hot-toddy",
+        title: "Chai Hot Toddy",
+        course: "Drinks",
+        author: "Magazine clipping",
+        sourceLabel: "Magazine clipping",
+        sourceUrl: "",
+        baseServings: 1,
+        prepTime: "5 min",
+        totalTime: "5 min",
+        description: "Warming holiday mug combining bourbon, honey, and hot chai tea, finished with a cinnamon stick and star anise.",
+        partialNote: "",
+        ingredients: [
+          { item: "bourbon", qty: 1.5, unit: "oz", aisle: "Beverages & Bar", note: "" },
+          { item: "honey", qty: 1, unit: "tbsp", aisle: "Oils, Vinegars & Condiments", note: "" },
+          { item: "hot chai tea", qty: 6, unit: "oz", aisle: "Beverages & Bar", note: "" },
+          { item: "cinnamon stick", qty: 1, unit: "whole", aisle: "Spices, Baking & Garnishes", note: "for garnish" },
+          { item: "star anise pod", qty: 1, unit: "whole", aisle: "Spices, Baking & Garnishes", note: "for garnish" }
+        ],
+        steps: [
+          "Combine bourbon, honey, and hot chai tea in a mug.",
+          "Garnish with a cinnamon stick and star anise pod."
+        ]
+      },
+      {
+        id: "cranberry-punch-sumac",
+        title: "Cranberry Punch with Sumac",
+        course: "Drinks",
+        author: "Mashama Bailey",
+        sourceLabel: "Magazine clipping",
+        sourceUrl: "",
+        baseServings: 8,
+        prepTime: "10 min active",
+        totalTime: "10 min + 12 hr standing",
+        description: "Big-batch holiday punch built on a sweet-tart no-cook cranberry and sumac oleo saccharum syrup topped with chilled sparkling water.",
+        partialNote: "Make ahead: Oleo saccharum keeps in an airtight container in the fridge up to 2 weeks. Gin or vodka make good optional additions. (Alternative note at bottom of page was cropped.)",
+        ingredients: [
+          { item: "fresh or frozen cranberries", qty: 2, unit: "lb", aisle: "Produce & Fresh Herbs", note: "about 8 cups" },
+          { item: "granulated sugar", qty: 3, unit: "cup", aisle: "Spices, Baking & Garnishes", note: "" },
+          { item: "ground sumac", qty: 2, unit: "tbsp", aisle: "Spices, Baking & Garnishes", note: "" },
+          { item: "sparkling water", qty: 6, unit: "cup", aisle: "Beverages & Bar", note: "chilled" },
+          { item: "lemon peel strips", qty: null, unit: "for garnish", aisle: "Produce & Fresh Herbs", note: "" },
+          { item: "fresh rosemary", qty: null, unit: "for garnish", aisle: "Produce & Fresh Herbs", note: "" }
+        ],
+        steps: [
+          "Working in batches, pulse cranberries in a food processor until coarsely chopped, 8 to 10 pulses. Transfer to a large bowl; stir in sugar and sumac. Cover and let stand at room temperature, stirring occasionally, until sugar is dissolved, at least 12 hours or up to 24 hours.",
+          "Pour mixture through a fine wire-mesh strainer set over a medium bowl; discard solids (yields about 1 cup cranberry oleo saccharum).",
+          "Fill a punch bowl with ice; stir in oleo saccharum and sparkling water. Garnish drinks with lemon peel strips and fresh rosemary."
+        ]
+      }
+    ];
+
+    const STORAGE_KEY = "holiday_menu_ledger_v2";
+    const BASELINE_VERSION = 3;
+
+    // Baseline ticks synced from updated shopping list export (106 checked / 44 unticked of 150 items with glazed-ham out)
+    const BASELINE_CHECKED = {
+      "auto::apples (mix of crisp-sweet & granny smith)||lb": true,
+      "auto::brussels sprouts||lb": true,
+      "auto::flat-leaf parsley||VOL": true,
+      "auto::floury potatoes (maris piper or yukon gold)||kg": true,
+      "auto::fresh lemon juice||VOL": true,
+      "auto::fresh rosemary||sprig": true,
+      "auto::fresh rosemary||sprigs": true,
+      "auto::fresh rosemary||VOL": true,
+      "auto::fresh rosemary||for garnish": true,
+      "auto::fresh rosemary or thyme||sprig": true,
+      "auto::fresh sage||VOL": true,
+      "auto::fresh thyme||VOL": true,
+      "auto::fresh thyme||sprig": true,
+      "auto::fresh thyme||sprigs": true,
+      "auto::garlic cloves||cloves": true,
+      "auto::honeycrisp apple||VOL": true,
+      "auto::large shallot||whole": true,
+      "auto::large yellow or red onions||whole": true,
+      "auto::lemon||whole": true,
+      "auto::lemon peel strips||for garnish": true,
+      "auto::lemon peel twist||for garnish": true,
+      "auto::lemon wedges||for serving": true,
+      "auto::lemon zest||VOL": true,
+      "auto::medium shallots||whole": true,
+      "auto::medium yellow onions||whole": true,
+      "auto::mixed fresh herbs (parsley, dill, tarragon)||bunch": true,
+      "auto::mixed tender fresh herbs||VOL": true,
+      "auto::red grapes||bunch": true,
+      "auto::shallots||whole": true,
+      "auto::small shallots||whole": true,
+      "auto::tart cooking apples (e.g. granny smith or bramley)||kg": true,
+      "auto::beef fillet (tenderloin)||kg": true,
+      "auto::bone-in 8-rib pork loin roast||whole": true,
+      "auto::chipolata sausages||whole": true,
+      "auto::jumbo lump crabmeat||oz": true,
+      "auto::prosciutto||oz": true,
+      "auto::prosciutto||slices": true,
+      "auto::salami||oz": true,
+      "auto::sausage meat (or skinned sausages)||g": true,
+      "auto::smoked streaky bacon||slices": true,
+      "auto::thick-cut bacon||slices": true,
+      "auto::whole salmon (2 skin-on sides)||kg": true,
+      "auto::aged cheddar cheese||oz": true,
+      "auto::feta cheese||oz": true,
+      "auto::parmesan cheese||VOL": true,
+      "auto::parmigiano-reggiano cheese||oz": true,
+      "auto::salted butter||VOL": true,
+      "auto::beef stock||ml": true,
+      "auto::chicken stock||VOL": true,
+      "auto::crackers or baguette slices||for serving": true,
+      "auto::dark raisins||g": true,
+      "auto::green olives||VOL": true,
+      "auto::round butter crackers||crackers": true,
+      "auto::seeded crackers||box": true,
+      "auto::sweetened condensed milk||oz": true,
+      "auto::white rice||VOL": true,
+      "auto::apple sauce or chutney||VOL": true,
+      "auto::avocado oil||VOL": true,
+      "auto::balsamic or red wine vinegar||VOL": true,
+      "auto::balsamic vinegar||VOL": true,
+      "auto::dijon mustard||VOL": true,
+      "auto::duck/goose fat or olive oil||ml": true,
+      "auto::extra-virgin olive oil||VOL": true,
+      "auto::fig jam||VOL": true,
+      "auto::fish sauce||VOL": true,
+      "auto::honey||VOL": true,
+      "auto::pure maple syrup||VOL": true,
+      "auto::red wine vinegar||VOL": true,
+      "auto::soy sauce (sillao)||VOL": true,
+      "auto::sunflower or vegetable oil||VOL": true,
+      "auto::vegetable oil||VOL": true,
+      "auto::whole-grain dijon mustard||VOL": true,
+      "auto::72% cacao dark chocolate chips||VOL": true,
+      "auto::all-purpose flour||VOL": true,
+      "auto::black pepper||VOL": true,
+      "auto::black pepper||to taste": true,
+      "auto::brown sugar (azúcar rubia)||VOL": true,
+      "auto::cinnamon stick||whole": true,
+      "auto::crushed red pepper||VOL": true,
+      "auto::dark brown sugar||VOL": true,
+      "auto::dark brown sugar (or muscovado)||g": true,
+      "auto::garlic powder||VOL": true,
+      "auto::granulated garlic||VOL": true,
+      "auto::ground cinnamon||VOL": true,
+      "auto::ground nutmeg||VOL": true,
+      "auto::ground sumac||VOL": true,
+      "auto::kosher salt||VOL": true,
+      "auto::onion powder||VOL": true,
+      "auto::salt||to taste": true,
+      "auto::salt and black pepper||to taste": true,
+      "auto::sea salt||to taste": true,
+      "auto::sea salt flakes||to serve": true,
+      "auto::sesame seeds||VOL": true,
+      "auto::sliced almonds||VOL": true,
+      "auto::smoked paprika||VOL": true,
+      "auto::star anise pod||whole": true,
+      "auto::toasted chopped almonds||for garnish": true,
+      "auto::vanilla extract||VOL": true,
+      "auto::walnuts||VOL": true,
+      "auto::bourbon||oz": true,
+      "auto::dry apple cider or water||VOL": true,
+      "auto::dry white wine||VOL": true,
+      "auto::dry white wine||ml": true,
+      "auto::red wine||ml": true,
+      "auto::sparkling water||VOL": true,
+      "auto::unfiltered apple cider||for glaze": true
+    };
+
+    function defaultState() {
+      const status = {};
+      const servings = {};
+      const DEFAULT_OUT = new Set(["glazed-ham"]);
+      RECIPES.forEach(r => {
+        status[r.id] = DEFAULT_OUT.has(r.id) ? "out" : "in";
+        servings[r.id] = 8;
+      });
+      return {
+        baselineVersion: BASELINE_VERSION,
+        status,
+        servings,
+        checked: { ...BASELINE_CHECKED },
+        miseChecked: {},
+        hideMiseDone: false,
+        customItems: [],
+        hideChecked: false
+      };
+    }
+
+    function loadState() {
+      const base = defaultState();
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return base;
+        const parsed = JSON.parse(raw);
+        const sameBaseline = parsed.baselineVersion === BASELINE_VERSION;
+        return {
+          baselineVersion: BASELINE_VERSION,
+          status: { ...base.status, ...(parsed.status || {}) },
+          servings: { ...base.servings, ...(parsed.servings || {}) },
+          // On v2 -> v3 migration, adopt the synced 106-item baseline once.
+          // Afterwards trust saved checks verbatim so unchecking or Clear Checks persists.
+          checked: sameBaseline ? { ...(parsed.checked || {}) } : { ...base.checked },
+          miseChecked: { ...(parsed.miseChecked || {}) },
+          hideMiseDone: Boolean(parsed.hideMiseDone),
+          customItems: Array.isArray(parsed.customItems) ? parsed.customItems : [],
+          hideChecked: Boolean(parsed.hideChecked)
+        };
+      } catch (e) {
+        return base;
+      }
+    }
+
+    function saveState() {
+      try {
+        state.baselineVersion = BASELINE_VERSION;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // Ignore storage errors inside restricted sandboxes
+      }
+    }
+
+    let state = loadState();
+    let activeView = "gallery";
+    let courseFilter = "All";
+    let statusFilter = "all";
+    let littleChefOnly = false;
+    let misePhaseFilter = "All";
+    let searchQuery = "";
+    let activeModalId = null;
+    let lastFocusedEl = null;
+
+    // Formatting helpers
+    function formatQty(val) {
+      if (val === null || val === undefined || isNaN(val)) return "";
+      const rounded = Math.round(val * 100) / 100;
+      const whole = Math.floor(rounded);
+      const frac = rounded - whole;
+      const fracMap = [
+        [0.125, "⅛"], [0.25, "¼"], [0.33, "⅓"], [0.5, "½"],
+        [0.67, "⅔"], [0.75, "¾"], [0.875, "⅞"]
+      ];
+      let fracStr = "";
+      for (const [f, sym] of fracMap) {
+        if (Math.abs(frac - f) < 0.04) {
+          fracStr = sym;
+          break;
+        }
+      }
+      if (fracStr) {
+        return whole > 0 ? `${whole} ${fracStr}` : fracStr;
+      }
+      if (Math.abs(frac) < 0.02) return String(whole);
+      return String(Math.round(rounded * 10) / 10);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => el.classList.remove("show"), 2100);
+    }
+
+    // Aggregate shopping list from "in" recipes
+    function buildAggregatedList() {
+      const map = new Map();
+      const inRecipes = RECIPES.filter(r => state.status[r.id] === "in");
+
+      // Conversion to tsp for volume combining when same item shares tsp/tbsp/cup
+      const volToTsp = { tsp: 1, tbsp: 3, cup: 48 };
+      const tspToDisplay = (tsp) => {
+        if (tsp >= 48) {
+          const cups = tsp / 48;
+          return { qty: cups, unit: cups > 1.01 ? "cups" : "cup" };
+        }
+        if (tsp >= 3) {
+          const tb = tsp / 3;
+          return { qty: tb, unit: "tbsp" };
+        }
+        return { qty: tsp, unit: "tsp" };
+      };
+
+      inRecipes.forEach(recipe => {
+        const mult = (state.servings[recipe.id] || recipe.baseServings) / recipe.baseServings;
+        recipe.ingredients.forEach(ing => {
+          const normItem = ing.item.trim().toLowerCase();
+          const normUnit = (ing.unit || "").trim().toLowerCase();
+          const isVol = normUnit in volToTsp && ing.qty !== null;
+          const key = isVol ? `${normItem}||VOL` : `${normItem}||${normUnit}`;
+          const scaledQty = ing.qty !== null ? ing.qty * mult : null;
+
+          if (!map.has(key)) {
+            map.set(key, {
+              key,
+              item: ing.item,
+              aisle: ing.aisle,
+              isVol,
+              tspSum: isVol ? scaledQty * volToTsp[normUnit] : 0,
+              qtySum: !isVol && scaledQty !== null ? scaledQty : null,
+              unit: ing.unit,
+              sources: new Set([recipe.title]),
+              notes: ing.note ? [ing.note] : []
+            });
+          } else {
+            const entry = map.get(key);
+            if (isVol) {
+              entry.tspSum += scaledQty * volToTsp[normUnit];
+            } else if (scaledQty !== null && entry.qtySum !== null) {
+              entry.qtySum += scaledQty;
+            }
+            entry.sources.add(recipe.title);
+            if (ing.note && !entry.notes.includes(ing.note)) {
+              entry.notes.push(ing.note);
+            }
+          }
+        });
+      });
+
+      const items = Array.from(map.values()).map(entry => {
+        let qtyLabel = "";
+        if (entry.isVol) {
+          const disp = tspToDisplay(entry.tspSum);
+          qtyLabel = `${formatQty(disp.qty)} ${disp.unit}`;
+        } else if (entry.qtySum !== null) {
+          const u = entry.unit || "";
+          qtyLabel = u ? `${formatQty(entry.qtySum)} ${u}` : `${formatQty(entry.qtySum)}`;
+        } else {
+          qtyLabel = entry.unit || "";
+        }
+        return {
+          id: `auto::${entry.key}`,
+          item: entry.item,
+          aisle: entry.aisle,
+          qtyLabel,
+          sources: Array.from(entry.sources),
+          notes: entry.notes,
+          isCustom: false
+        };
+      });
+
+      // Append custom items
+      state.customItems.forEach(c => {
+        items.push({
+          id: `custom::${c.id}`,
+          item: c.text,
+          aisle: c.aisle,
+          qtyLabel: "",
+          sources: ["Custom note"],
+          notes: [],
+          isCustom: true,
+          customId: c.id
+        });
+      });
+
+      return items;
+    }
+
+    function updateSummaryCounts() {
+      const inRecipes = RECIPES.filter(r => state.status[r.id] === "in");
+      const inCount = inRecipes.length;
+      const outCount = RECIPES.length - inCount;
+      const allEight = inRecipes.length > 0 && inRecipes.every(r => (state.servings[r.id] || r.baseServings) === 8);
+      const scaleText = inRecipes.length === 0 ? "" : (allEight ? " · Scaled for 8" : " · Custom scaling");
+      document.getElementById("headerSummary").innerHTML =
+        `<strong>${inCount}</strong> of ${RECIPES.length} dishes in` +
+        (outCount > 0 ? ` · ${outCount} out` : "") + scaleText;
+      const list = buildAggregatedList();
+      document.getElementById("shoppingCount").textContent = String(list.length);
+      const miseEl = document.getElementById("miseCount");
+      if (miseEl) {
+        const tasks = getActiveMiseTasks();
+        miseEl.textContent = String(tasks.length);
+      }
+    }
+
+    function renderMenu() {
+      const container = document.getElementById("menuContainer");
+      const q = searchQuery.trim().toLowerCase();
+
+      const filtered = RECIPES.filter(r => {
+        if (courseFilter !== "All" && r.course !== courseFilter) return false;
+        if (statusFilter !== "all" && state.status[r.id] !== statusFilter) return false;
+        if (littleChefOnly && !LITTLE_CHEFS.has(r.id)) return false;
+        if (q) {
+          const inTitle = r.title.toLowerCase().includes(q);
+          const inDesc = r.description.toLowerCase().includes(q);
+          const inIng = r.ingredients.some(i => i.item.toLowerCase().includes(q));
+          if (!inTitle && !inDesc && !inIng) return false;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="empty-state">No recipes match the current filters.</div>`;
+        return;
+      }
+
+      let html = "";
+      COURSE_ORDER.forEach(course => {
+        const rows = filtered.filter(r => r.course === course);
+        if (rows.length === 0) return;
+
+        html += `
+          <section class="course-section">
+            <div class="course-heading">
+              <h2>${escapeHtml(course)}</h2>
+              <span>${rows.length} ${rows.length === 1 ? "dish" : "dishes"}</span>
+            </div>
+            <ul class="recipe-list">
+        `;
+
+        rows.forEach(r => {
+          const st = state.status[r.id];
+          const isOut = st === "out";
+          const srv = state.servings[r.id] || r.baseServings;
+          const isCropped = r.partialNote && r.partialNote.toLowerCase().includes("cropped");
+          html += `
+            <li class="recipe-row ${isOut ? "is-out" : ""}">
+              <button class="recipe-thumb-btn" type="button" data-open="${r.id}" aria-label="View ${escapeHtml(r.title)}">
+                <img class="recipe-thumb" src="${thumbSrc(r.id)}" alt="${escapeHtml(r.title)}" loading="lazy" />
+              </button>
+              <div>
+                <button class="recipe-title-btn" type="button" data-open="${r.id}">
+                  <span class="recipe-title">${escapeHtml(r.title)}</span>
+                  ${LITTLE_CHEFS.has(r.id) ? `<span class="badge-little-chef">little chefs</span>` : ""}${isCropped ? `<span class="badge-note">Partial photo</span>` : ""}
+                </button>
+                <p class="recipe-desc">${escapeHtml(r.description)}</p>
+                <div class="recipe-meta">
+                  <span>Serves ${srv}${r.id === "black-and-white-macaroons" ? " (~" + Math.round(srv * 18 / 8) + " cookies)" : (srv !== r.baseServings ? ` (from ${r.baseServings})` : "")}</span>
+                  <span>${escapeHtml(r.totalTime)}</span>
+                  <span>${escapeHtml(r.sourceLabel)}</span>
+                  <span>${r.ingredients.length} ingredients</span>
+                </div>
+              </div>
+              <div class="row-controls">
+                <div class="segmented" role="group" aria-label="Include ${escapeHtml(r.title)}">
+                  <button class="seg-btn ${st === "in" ? "active-in" : ""}" type="button" data-toggle="${r.id}" data-val="in" aria-pressed="${st === "in"}">In</button>
+                  <button class="seg-btn ${st === "out" ? "active-out" : ""}" type="button" data-toggle="${r.id}" data-val="out" aria-pressed="${st === "out"}">Out</button>
+                </div>
+                <button class="view-link-btn" type="button" data-open="${r.id}">View recipe</button>
+              </div>
+            </li>
+          `;
+        });
+
+        html += `</ul></section>`;
+      });
+
+      container.innerHTML = html;
+    }
+
+    function renderShopping() {
+      const container = document.getElementById("shoppingContainer");
+      const items = buildAggregatedList();
+      const totalCount = items.length;
+      const checkedCount = items.filter(i => state.checked[i.id]).length;
+      const inDishes = RECIPES.filter(r => state.status[r.id] === "in").length;
+
+      document.getElementById("shoppingSummary").textContent =
+        `${checkedCount} of ${totalCount} checked · compiled from ${inDishes} ${inDishes === 1 ? "dish" : "dishes"} marked In`;
+
+      const toggleCheckedBtn = document.getElementById("toggleCheckedBtn");
+      toggleCheckedBtn.textContent = state.hideChecked ? "Show Checked" : "Hide Checked";
+      toggleCheckedBtn.setAttribute("aria-pressed", String(state.hideChecked));
+
+      if (totalCount === 0) {
+        container.innerHTML = `<div class="empty-state">No recipes are marked <strong>In</strong> yet. Toggle dishes on the Menu tab to generate your shopping list.</div>`;
+        return;
+      }
+
+      const visible = state.hideChecked ? items.filter(i => !state.checked[i.id]) : items;
+      if (visible.length === 0) {
+        container.innerHTML = `<div class="empty-state">Everything on your market list is checked off.</div>`;
+        return;
+      }
+
+      let html = `<div class="aisle-grid">`;
+      AISLE_ORDER.forEach(aisle => {
+        const group = visible.filter(i => i.aisle === aisle)
+          .sort((a, b) => a.item.localeCompare(b.item));
+        if (group.length === 0) return;
+
+        html += `
+          <div class="aisle-block">
+            <h3 class="aisle-title">${escapeHtml(aisle)} <span>${group.length}</span></h3>
+            <ul class="shop-list">
+        `;
+
+        let shopIdx = 0;
+        group.forEach(it => {
+          const isChecked = Boolean(state.checked[it.id]);
+          const safeKey = escapeHtml(it.id);
+          const slug = it.id.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+          const domId = `chk-shop-${shopIdx++}-${slug || "item"}-${aisle.toLowerCase().replace(/[^a-z0-9]+/g, "")}`;
+          html += `
+            <li class="shop-item ${isChecked ? "checked" : ""}">
+              <input type="checkbox" id="${domId}" data-check="${safeKey}" ${isChecked ? "checked" : ""} />
+              <div class="shop-item-body">
+                <label class="shop-item-label" for="${domId}">
+                  ${it.qtyLabel ? `<span class="shop-qty">${escapeHtml(it.qtyLabel)}</span> ` : ""}${escapeHtml(it.item)}
+                </label>
+                <div class="shop-sources">${escapeHtml(it.sources.join(", "))}</div>
+              </div>
+              ${it.isCustom ? `<button class="remove-custom-btn" type="button" data-remove-custom="${escapeHtml(it.customId)}" title="Remove item">&times;</button>` : ""}
+            </li>
+          `;
+        });
+
+        html += `</ul></div>`;
+      });
+      html += `</div>`;
+      container.innerHTML = html;
+    }
+
+    function openModal(id) {
+      const r = RECIPES.find(x => x.id === id);
+      if (!r) return;
+      lastFocusedEl = document.activeElement;
+      activeModalId = id;
+      renderModalContent(r);
+      document.getElementById("recipeModal").classList.add("open");
+      document.body.style.overflow = "hidden";
+      document.getElementById("modalCloseBtn").focus();
+    }
+
+    function closeModal() {
+      activeModalId = null;
+      document.getElementById("recipeModal").classList.remove("open");
+      document.body.style.overflow = "";
+      if (lastFocusedEl && typeof lastFocusedEl.focus === "function") {
+        lastFocusedEl.focus();
+      }
+      lastFocusedEl = null;
+    }
+
+    function renderModalContent(r) {
+      const st = state.status[r.id];
+      const srv = state.servings[r.id] || r.baseServings;
+      const mult = srv / r.baseServings;
+
+      // Group ingredients if they have a group field
+      const groups = [];
+      r.ingredients.forEach(ing => {
+        const g = ing.group || "";
+        let found = groups.find(x => x.name === g);
+        if (!found) {
+          found = { name: g, list: [] };
+          groups.push(found);
+        }
+        found.list.push(ing);
+      });
+
+      let ingHtml = "";
+      groups.forEach(g => {
+        if (g.name) ingHtml += `<div class="modal-subhead">${escapeHtml(g.name)}</div>`;
+        ingHtml += `<ul class="modal-ingredients">`;
+        g.list.forEach(ing => {
+          const qtyStr = ing.qty !== null ? `${formatQty(ing.qty * mult)} ${ing.unit || ""}`.trim() : (ing.unit || "");
+          ingHtml += `<li><strong>${escapeHtml(qtyStr)}</strong> ${escapeHtml(ing.item)}${ing.note ? ` <span style="color:var(--ink-muted)">(${escapeHtml(ing.note)})</span>` : ""}</li>`;
+        });
+        ingHtml += `</ul>`;
+      });
+
+      const sourceHtml = r.sourceUrl
+        ? `<a class="modal-source-link" href="${escapeHtml(r.sourceUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(r.sourceLabel)}</a>`
+        : escapeHtml(r.sourceLabel);
+
+      document.getElementById("modalBody").innerHTML = `
+        <div class="modal-header-flex">
+          <img class="modal-thumb" src="${thumbSrc(r.id)}" alt="${escapeHtml(r.title)}" />
+          <div>
+            <div class="modal-kicker">${escapeHtml(r.course)} · ${escapeHtml(r.author)}${LITTLE_CHEFS.has(r.id) ? ` <span class="badge-little-chef">little chefs</span>` : ""}</div>
+            <h2 class="modal-title" id="modalTitle" style="margin-right:0;">${escapeHtml(r.title)}</h2>
+            <p class="modal-desc" style="margin-bottom:0;">${escapeHtml(r.description)}</p>
+          </div>
+        </div>
+        <div class="modal-meta-bar">
+          <div style="display:flex; flex-wrap:wrap; gap:14px; color:var(--ink-secondary);">
+            <span><strong>Time:</strong> ${escapeHtml(r.totalTime)}</span>
+            <span><strong>Source:</strong> ${sourceHtml}</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:14px;">
+            <div class="scale-ctrl">
+              <span style="font-size:11px; text-transform:uppercase; letter-spacing:0.06em; color:var(--ink-muted);">Serves</span>
+              <button class="scale-btn" type="button" data-scale="${r.id}" data-delta="-1" aria-label="Decrease servings">−</button>
+              <strong style="min-width:22px; text-align:center; font-variant-numeric:tabular-nums;">${srv}</strong>
+              <button class="scale-btn" type="button" data-scale="${r.id}" data-delta="1" aria-label="Increase servings">+</button>
+            </div>
+            <div class="segmented">
+              <button class="seg-btn ${st === "in" ? "active-in" : ""}" type="button" data-toggle="${r.id}" data-val="in" aria-pressed="${st === "in"}">In</button>
+              <button class="seg-btn ${st === "out" ? "active-out" : ""}" type="button" data-toggle="${r.id}" data-val="out" aria-pressed="${st === "out"}">Out</button>
+            </div>
+          </div>
+        </div>
+        <div class="modal-cols">
+          <div>
+            <h3 class="modal-section-title">Ingredients</h3>
+            ${ingHtml}
+          </div>
+          <div>
+            <h3 class="modal-section-title">Method</h3>
+            <ol class="modal-steps">
+              ${r.steps.map(s => `<li>${escapeHtml(s)}</li>`).join("")}
+            </ol>
+            ${r.partialNote ? `<div class="modal-note">${escapeHtml(r.partialNote)}</div>` : ""}
+          </div>
+        </div>
+      `;
+    }
+
+    let galleryMode = "board";
+    let galleryChefOnly = false;
+    let matchItems = [];
+    let matchWordOrder = [];
+    let matchMatched = new Set();
+    let selectedPhotoId = null;
+    let selectedWordId = null;
+    let wrongPair = null;
+    let matchLock = false;
+
+    let memCards = [];
+    let memFlipped = [];
+    let memMatched = new Set();
+    let memMoves = 0;
+    let memLock = false;
+
+    function shuffleArr(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function initMatchRound() {
+      const pool = galleryChefOnly ? RECIPES.filter(r => LITTLE_CHEFS.has(r.id)) : RECIPES;
+      const roundSize = Math.min(pool.length, 8);
+      matchItems = shuffleArr(pool).slice(0, roundSize);
+      matchWordOrder = shuffleArr(matchItems);
+      matchMatched = new Set();
+      selectedPhotoId = null;
+      selectedWordId = null;
+      wrongPair = null;
+      matchLock = false;
+    }
+
+    function initMemoryRound() {
+      const pool = galleryChefOnly ? RECIPES.filter(r => LITTLE_CHEFS.has(r.id)) : RECIPES;
+      const chosen = shuffleArr(pool).slice(0, Math.min(8, pool.length));
+      const deck = [];
+      chosen.forEach(r => {
+        deck.push({ uid: r.id + "_img", pairId: r.id, kind: "img", title: r.title });
+        deck.push({ uid: r.id + "_txt", pairId: r.id, kind: "txt", title: r.title });
+      });
+      memCards = shuffleArr(deck);
+      memFlipped = [];
+      memMatched = new Set();
+      memMoves = 0;
+      memLock = false;
+    }
+
+    function renderGallery() {
+      const container = document.getElementById("galleryContainer");
+      const newRoundBtn = document.getElementById("puzzleNewRoundBtn");
+      newRoundBtn.classList.toggle("hidden", galleryMode === "board");
+
+      if (galleryMode === "board") {
+        const items = galleryChefOnly ? RECIPES.filter(r => LITTLE_CHEFS.has(r.id)) : RECIPES;
+        let html = `<div class="gallery-grid">`;
+        items.forEach(r => {
+          const isOut = state.status[r.id] === "out";
+          html += `
+            <button class="gallery-tile ${isOut ? "is-out" : ""}" type="button" data-open="${r.id}">
+              <div class="gallery-img-wrap">
+                <img class="gallery-img" src="${thumbSrc(r.id)}" alt="${escapeHtml(r.title)}" loading="lazy" />
+                <span class="gallery-status-dot ${isOut ? "out" : ""}">${isOut ? "Out" : "In"}</span>
+              </div>
+              <div class="gallery-title">${escapeHtml(r.title)}</div>
+              <div class="gallery-sub">
+                <span>${escapeHtml(r.course)}</span>
+                ${LITTLE_CHEFS.has(r.id) ? `<span class="badge-little-chef" style="margin-left:0;">little chefs</span>` : ""}
+              </div>
+            </button>
+          `;
+        });
+        html += `</div>`;
+        container.innerHTML = html;
+        return;
+      }
+
+      if (galleryMode === "match") {
+        if (matchItems.length === 0) initMatchRound();
+        const done = matchMatched.size === matchItems.length;
+        let html = "";
+        if (done) {
+          html += `
+            <div class="puzzle-banner">
+              <strong>All ${matchItems.length} dishes matched!</strong>
+              <button class="btn-primary" type="button" data-action="new-match">Play Another Round</button>
+            </div>
+          `;
+        }
+        html += `
+          <div class="word-bank">
+            <div class="word-bank-label">
+              <span>Tap a dish name, then tap its matching photograph (or photo first)</span>
+              <strong style="color:var(--pine);">${matchMatched.size} / ${matchItems.length} matched</strong>
+            </div>
+            <div class="word-chips">
+              ${matchWordOrder.map(r => `
+                <button class="word-chip ${selectedWordId === r.id ? "active" : ""} ${matchMatched.has(r.id) ? "used" : ""}" type="button" data-pick-word="${r.id}">
+                  ${escapeHtml(r.title)}
+                </button>
+              `).join("")}
+            </div>
+          </div>
+          <div class="gallery-grid">
+            ${matchItems.map(r => {
+              const matched = matchMatched.has(r.id);
+              const selected = selectedPhotoId === r.id;
+              const isWrong = wrongPair === r.id;
+              return `
+                <button class="gallery-tile ${matched ? "is-matched" : ""} ${selected ? "is-selected" : ""} ${isWrong ? "is-wrong" : ""}" type="button" data-pick-photo="${r.id}">
+                  <div class="gallery-img-wrap">
+                    <img class="gallery-img" src="${thumbSrc(r.id)}" alt="Holiday dish mystery photo" />
+                    ${matched ? `<span class="gallery-status-dot">Matched</span>` : ""}
+                  </div>
+                  ${matched
+                    ? `<div class="gallery-title">${escapeHtml(r.title)}</div>`
+                    : `<div class="puzzle-slot-label">${selected ? "Now tap its name above…" : "Which dish is this?"}</div>`}
+                  <div class="gallery-sub">
+                    <span>${escapeHtml(r.course)}</span>
+                    ${LITTLE_CHEFS.has(r.id) ? `<span class="badge-little-chef" style="margin-left:0;">little chefs</span>` : ""}
+                  </div>
+                </button>
+              `;
+            }).join("")}
+          </div>
+        `;
+        container.innerHTML = html;
+        return;
+      }
+
+      if (galleryMode === "memory") {
+        if (memCards.length === 0) initMemoryRound();
+        const totalPairs = memCards.length / 2;
+        const done = memMatched.size === totalPairs;
+        let html = "";
+        if (done) {
+          html += `
+            <div class="puzzle-banner">
+              <strong>Every pair found in ${memMoves} moves!</strong>
+              <button class="btn-primary" type="button" data-action="new-memory">Shuffle Again</button>
+            </div>
+          `;
+        } else {
+          html += `
+            <div class="word-bank" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+              <span style="font-size:12.5px; color:var(--ink-secondary);">Flip two cards to pair each holiday dish photograph with its name.</span>
+              <span style="font-size:12px; font-variant-numeric:tabular-nums;"><strong style="color:var(--pine);">${memMatched.size} / ${totalPairs}</strong> pairs · ${memMoves} moves</span>
+            </div>
+          `;
+        }
+        html += `<div class="memory-grid">`;
+        memCards.forEach((c, idx) => {
+          const isMatched = memMatched.has(c.pairId);
+          const isRevealed = memFlipped.includes(idx) || isMatched;
+          html += `
+            <button class="mem-card ${isMatched ? "matched" : ""} ${isRevealed ? "revealed" : ""}" type="button" data-mem-idx="${idx}" aria-label="Memory card ${idx + 1}">
+              ${isRevealed
+                ? (c.kind === "img"
+                  ? `<img src="${thumbSrc(c.pairId)}" alt="${escapeHtml(c.title)}" />`
+                  : `<span class="mem-card-text">${escapeHtml(c.title)}</span>`)
+                : `<span class="mem-card-back">✦</span>`}
+            </button>
+          `;
+        });
+        html += `</div>`;
+        container.innerHTML = html;
+      }
+    }
+
+    function attemptMatchCheck() {
+      if (!selectedPhotoId || !selectedWordId) return;
+      if (selectedPhotoId === selectedWordId) {
+        matchMatched.add(selectedPhotoId);
+        selectedPhotoId = null;
+        selectedWordId = null;
+        wrongPair = null;
+        renderGallery();
+        if (matchMatched.size === matchItems.length) {
+          showToast("Bravo! Every dish matched.");
+        } else {
+          showToast("Correct match!");
+        }
+      } else {
+        wrongPair = selectedPhotoId;
+        matchLock = true;
+        renderGallery();
+        setTimeout(() => {
+          wrongPair = null;
+          selectedPhotoId = null;
+          selectedWordId = null;
+          matchLock = false;
+          renderGallery();
+        }, 550);
+      }
+    }
+
+    const MISE_PHASES = [
+      { id: "ahead", title: "24–48 Hours Ahead", subtitle: "Long leads, infusions & make-ahead sauces" },
+      { id: "daybefore", title: "Day / Evening Before", subtitle: "Marinades, chilling & overnight staging" },
+      { id: "morning", title: "Morning Counter Prep", subtitle: "Knife work, par-cooking, dressings & trays" },
+      { id: "roast", title: "2 to 3½ Hours Before Service", subtitle: "Cooling-time bakes, centerpieces & pan sauces" },
+      { id: "finish", title: "Final Hour & Service", subtitle: "Hot sides, starters, salads, reheats & bar" }
+    ];
+
+    const MISE_TASKS = [
+      // 24-48h Ahead
+      {
+        id: "m_punch_syrup", phase: "ahead", recipeIds: ["cranberry-punch-sumac"],
+        title: "Make cranberry–sumac oleo saccharum",
+        detail: "Pulse cranberries coarsely in batches; toss with sugar and sumac. Cover and stand 12–24 hr at room temperature until syrupy, then strain out solids and chill syrup.",
+        tag: "12–24 hr stand", tagClass: "makeahead"
+      },
+      {
+        id: "m_cranberry_sauce", phase: "ahead", recipeIds: ["cranberry-sauce"],
+        title: "Cook & chill cranberry sauce",
+        detail: "Boil brown sugar and orange juice, simmer cranberries 5–10 min until glossy and intact, cool completely, and refrigerate (keeps up to 1 week).",
+        tag: "15 min · Make ahead", tagClass: "makeahead"
+      },
+      {
+        id: "m_gravy", phase: "ahead", recipeIds: ["classic-gravy"],
+        title: "Slow-caramelize & build onion gravy",
+        detail: "Cook sliced onions with butter, oil, bay leaf, thyme, and sugar 45–50 min. Finish with flour, red wine, vinegar, and beef stock; simmer 6–8 min, discard bay leaf and thyme sprigs (keep the caramelized onions), and chill (keeps 2–3 days).",
+        tag: "1 hr 15 min · Make ahead", tagClass: "makeahead"
+      },
+      {
+        id: "m_apple_puree", phase: "ahead", recipeIds: ["apple-puree"],
+        title: "Cook & blend spiced apple purée",
+        detail: "Soften peeled tart apples with butter, cider/water, brown sugar, lemon juice, and optional cinnamon (15–20 min); mash or blend smooth and chill (keeps 4 days).",
+        tag: "30 min · Make ahead", tagClass: "makeahead"
+      },
+      {
+        id: "m_macaroons_ahead", phase: "ahead", recipeIds: ["black-and-white-macaroons"],
+        title: "Mix, chill, bake & dip coconut macaroons",
+        detail: "Melt the first ½ cup white chocolate (per 8 servings) alone first in 15-sec bursts, then stir in condensed milk, coconut, vanilla, and salt; chill 1 hr. Scoop 18 mounds, bake 20 min at 325°F, cool 30 min. Melt remaining 2 cups white chocolate with 1 ½ tsp vegetable oil, dip half and let set; melt dark chocolate, dip opposite half and let set. Store airtight.",
+        tag: "325°F · Make ahead", tagClass: "temp"
+      },
+
+      // Day / Evening Before
+      {
+        id: "m_sausage_rolls_ahead", phase: "daybefore", recipeIds: ["sausage-rolls"],
+        title: "Assemble & chill sausage rolls (or freeze unbaked)",
+        detail: "Roll pastry (35 × 30 cm), halve lengthways, and swipe chutney/apple sauce leaving a border. Mix sausage meat with 3 Tbsp cold water (per 8 servings), shape cylinders, egg-wash borders to seal, crimp with fork, slice into 5 cm rolls, and chill covered up to 24 hr. (For 48 hr+ ahead, freeze unbaked up to 1 month and add 10 min to bake time from frozen.)",
+        tag: "Chill ≤24h / Freeze", tagClass: "makeahead"
+      },
+      {
+        id: "m_pork_marinade", phase: "daybefore", recipeIds: ["rack-of-pork"],
+        title: "Marinate rack of pork (8 hr)",
+        detail: "Combine olive oil, minced rosemary, sage, optional savory, thyme, and garlic in a large non-reactive dish. Rub evenly over frenched 8-rib loin, cover, and refrigerate overnight.",
+        tag: "8 hr marinade", tagClass: "makeahead"
+      },
+      {
+        id: "m_wellington_prep", phase: "daybefore", recipeIds: ["beef-wellington"],
+        title: "Assemble & chill Beef Wellington",
+        detail: "Roast beef fillet 15–20 min at 425°F (no stovetop sear), cool, then chill 20 min. Cook mushroom duxelles dry with white wine and thyme; cool completely. Wrap fillet tightly in duxelles + prosciutto using plastic wrap, then puff pastry, glaze with egg yolk, score, and chill 30 min up to 24 hr.",
+        tag: "425°F · Chill ≤24h", tagClass: "temp"
+      },
+      {
+        id: "m_potatoes_parboil", phase: "daybefore", recipeIds: ["classic-roast-potatoes"],
+        title: "Parboil & roughen roast potatoes",
+        detail: "Peel and cut into even 5 cm chunks. Simmer 2 min in salted water, drain, steam-dry, shake to fluff edges, dust with flour, and chill uncovered in the fridge so surfaces dry crisply.",
+        tag: "Make ahead", tagClass: "makeahead"
+      },
+      {
+        id: "m_pie_prep", phase: "daybefore", recipeIds: ["classic-apple-pie"],
+        title: "Stage apple pie crusts (or bake full pie ahead)",
+        detail: "Verify 9-inch deep-dish pie plate and foil drip tray. Bake either a day early (cool 3 hr uncovered) or first thing in the morning so it cools cleanly before dessert.",
+        tag: "400°F · 3 hr cool", tagClass: "makeahead"
+      },
+      {
+        id: "m_chill_drinks", phase: "daybefore", recipeIds: ["champagne-cocktail", "cranberry-punch-sumac"],
+        title: "Chill sparkling drinks & freeze ice",
+        detailsByRecipe: {
+          "champagne-cocktail": "Move brut Champagne to the fridge overnight.",
+          "cranberry-punch-sumac": "Chill sparkling water overnight and freeze plenty of ice cubes for the punch bowl."
+        },
+        tag: "Overnight chill", tagClass: "makeahead"
+      },
+
+      // Morning Counter Prep
+      {
+        id: "m_pie_bake", phase: "morning", recipeIds: ["classic-apple-pie"],
+        title: "Bake apple pie & start 3-hour uncovered cool",
+        detail: "Peel, core, and thinly slice apples; toss with lemon juice, flour, both sugars, cinnamon, cloves, and nutmeg. Fill 9-inch deep-dish crust, top, crimp, vent, brush egg wash + coarse sugar. Bake ~55 min at 400°F over a foil-lined drip tray. Cool uncovered on a wire rack 3 full hours so juices thicken before slicing.",
+        tag: "400°F · 55 min + 3h cool", tagClass: "temp"
+      },
+      {
+        id: "m_temper_dairy", phase: "morning", recipeIds: ["crab-stuffed-mushrooms", "rack-of-pork"],
+        title: "Soften cream cheese & gravy butter",
+        detailsByRecipe: {
+          "crab-stuffed-mushrooms": "Set cream cheese out to soften before mixing the crab filling.",
+          "rack-of-pork": "Set gravy butter (2 Tbsp per 8 servings) out to soften before whisking into flour paste."
+        },
+        tag: "Room temp", tagClass: ""
+      },
+      {
+        id: "m_mushrooms_stage", phase: "morning", recipeIds: ["crab-stuffed-mushrooms"],
+        title: "Roast caps & stuff crab mushrooms",
+        detail: "Line rimmed sheet with foil. Toss caps with oil, salt, and pepper; roast gill-side down 20 min at 425°F and blot dry on paper towels. Cook shallot, garlic, and white wine until reduced to ~¼ cup; mix with softened cream cheese, lemon juice, fish sauce, crab, Parmigiano, crackers, and herbs. Stuff caps, chill covered until baking, and stage cracker topping (with lemon zest, garlic & 1 Tbsp oil) separately.",
+        tag: "425°F → 375°F", tagClass: "temp"
+      },
+      {
+        id: "m_pigs_wrap", phase: "morning", recipeIds: ["pigs-in-blankets"],
+        title: "Wrap pigs in blankets",
+        detail: "Halve smoked streaky bacon crosswise, wrap each chipolata tightly, and arrange seam-side down on a baking tray. Cover and chill until oven window.",
+        tag: "10 min tray", tagClass: ""
+      },
+      {
+        id: "m_broccoli_prep", phase: "morning", recipeIds: ["warm-broccoli-salad"],
+        title: "Prep broccoli salad, bacon & panko topping",
+        detail: "Chop thick-cut bacon into 1-inch pieces. Cut broccoli into 2-inch florets (peel and slice stems) and shallots into rings; measure granulated garlic and crushed red pepper. Whisk lemon juice, Dijon, honey, garlic, salt, and pepper in a large bowl. Rub panko with lemon zest, garlic, salt, and pepper in a small bowl; measure Parmesan, parsley, pomegranate arils, and cut lemon wedges for serving.",
+        tag: "15 min prep", tagClass: ""
+      },
+      {
+        id: "m_spinach_prep", phase: "morning", recipeIds: ["spinach-salad-maple"],
+        title: "Blend warm maple dressing & prep salad toppings",
+        detail: "Shake or blend oil, balsamic, maple syrup, Dijon, honey, smoked paprika, salt, and pepper in a lidded jar. Toast sliced almonds in a dry skillet (1–2 min), wash blueberries, crumble feta, and hold apple slices for final toss.",
+        tag: "10 min prep", tagClass: ""
+      },
+      {
+        id: "m_mac_prep", phase: "morning", recipeIds: ["classic-mac-and-cheese"],
+        title: "Par-cook macaroni & stage béchamel + panko",
+        detail: "Cook elbow macaroni 1 min shy of al dente, drain, and toss with a tiny drizzle of oil. Grate sharp cheddar and mozzarella, measure flour, milk, spices, and salted butter (4 Tbsp for béchamel + 2 Tbsp for topping), and stage seasoned panko with 1 Tbsp olive oil.",
+        tag: "15 min prep", tagClass: ""
+      },
+      {
+        id: "m_parsnips_prep", phase: "morning", recipeIds: ["honey-roasted-parsnips"],
+        title: "Parboil & steam-dry parsnips",
+        detail: "Peel, trim, and halve large parsnips lengthways. Boil 5 min in salted water, drain, and steam-dry completely. Hold ready to toss with flour, honey, oil, and butter.",
+        tag: "10 min prep", tagClass: ""
+      },
+      {
+        id: "m_carrots_prep", phase: "morning", recipeIds: ["honey-roasted-carrots"],
+        title: "Quarter carrots & whisk glaze",
+        detail: "Peel and quarter carrots lengthways. Whisk olive oil, honey, Dijon, vinegar, chopped rosemary/thyme, salt, and pepper in a bowl; arrange parchment-lined sheet pan.",
+        tag: "10 min prep", tagClass: ""
+      },
+      {
+        id: "m_sprouts_prep", phase: "morning", recipeIds: ["roasted-brussels-sprouts"],
+        title: "Trim & halve Brussels sprouts",
+        detail: "Trim ends, halve lengthwise, and keep all crisp loose outer leaves in a bowl ready to toss with olive oil, sea salt, and cracked black pepper.",
+        tag: "5 min prep", tagClass: ""
+      },
+      {
+        id: "m_arroz_prep", phase: "morning", recipeIds: ["arroz-arabe"],
+        title: "Stage arroz árabe components",
+        detail: "Break capellini into 5 cm pieces, hydrate raisins 10 min in boiling water, measure white rice and soy sauce, and pre-measure brown sugar to dissolve in boiling water before cooking.",
+        tag: "10 min prep", tagClass: ""
+      },
+      {
+        id: "m_ham_prep", phase: "morning", recipeIds: ["glazed-ham"],
+        title: "Score & stud ham with cloves; make glaze",
+        detail: "Score fat in diamonds, insert whole cloves, and simmer honey, dark brown sugar, orange juice, and butter ~2 min until sugar dissolves.",
+        tag: "30 min prep", tagClass: ""
+      },
+      {
+        id: "m_brie_topping", phase: "morning", recipeIds: ["baked-brie"],
+        title: "Mix baked Brie honey–walnut topping",
+        detail: "Toast walnuts and stir together with honey, dried cranberries, and minced rosemary in a small bowl. Arrange crackers/baguette slices on serving plate.",
+        tag: "5 min prep", tagClass: ""
+      },
+      {
+        id: "m_charcuterie_stage", phase: "morning", recipeIds: ["charcuterie-board"],
+        title: "Prep charcuterie board anchors",
+        detail: "Spoon fig jam and olives into small bowls, wash/cluster red grapes, and lay out wooden board with cheese knives and rosemary garnish.",
+        tag: "20 min prep", tagClass: ""
+      },
+      {
+        id: "m_bar_station", phase: "morning", recipeIds: ["champagne-cocktail", "chai-hot-toddy", "cranberry-punch-sumac"],
+        title: "Set up holiday bar & citrus garnishes",
+        detailsByRecipe: {
+          "cranberry-punch-sumac": "Cut lemon peel strips, rinse rosemary sprigs, and stage punch bowl + ladle.",
+          "champagne-cocktail": "Cut lemon peel twists and stage sugar cubes, Angostura bitters, and flutes.",
+          "chai-hot-toddy": "Stage cinnamon sticks, star anise, honey, bourbon, mugs, and chai tea/kettle."
+        },
+        tag: "Bar ready", tagClass: ""
+      },
+
+      // 2 to 3½ Hours Before Service (Note: Rack of Pork & Ham run ~4 hr total)
+      {
+        id: "m_ham_roast", phase: "roast", recipeIds: ["glazed-ham"],
+        title: "Bake & glaze ham (~3 hr 55 min total)",
+        detail: "Start ~4 hr before dinner (8–10 lb ham). Bake at 325°F (18–20 min/lb) until 140°F internal. Whisk 2 Tbsp drippings into glaze, raise oven to 375°F, pour over ham, and baste 20 min until caramelized.",
+        tag: "325°F → 375°F · ~4h", tagClass: "temp"
+      },
+      {
+        id: "m_pork_roast", phase: "roast", recipeIds: ["rack-of-pork"],
+        title: "Roast rack of pork, rest & finish gravy (~3 hr 50 min total)",
+        detail: "Start ~4 hr before dinner. Season marinated pork with 2 tbsp kosher salt, sear, and roast with chopped onions/shallots while brushing Cider-Pepper Glaze (unfiltered apple cider) — note: steps 2–3 (exact oven temp/timing) & glaze sub-recipe were cropped on clipping, verify on original page. Reduce chicken stock by half (~20 min). Rest pork 30 min tented in foil (to 145°F internal), strain drippings, skim fat, and whisk butter–flour paste into boiling stock/drippings 3–4 min.",
+        tag: "Rest 30m → 145°F · ~4h", tagClass: "temp"
+      },
+      {
+        id: "m_salmon_parcel", phase: "roast", recipeIds: ["christmas-roasted-salmon"],
+        title: "Assemble & wrap salmon parcel (≤3 hr ahead)",
+        detail: "Layer skin-on salmon sides with sliced lemon, shallots, dill/parsley/tarragon, bay leaves, sea salt, black pepper, and white wine on double foil. Tie with kitchen string, seal tight, and chill until baking (do not wrap >3 hr early so lemon/salt don't cure the fish).",
+        tag: "Wrap ≤3 hr", tagClass: "makeahead"
+      },
+      {
+        id: "m_salmon_bake", phase: "roast", recipeIds: ["christmas-roasted-salmon"],
+        title: "Bake salmon parcel (50–60 min)",
+        detail: "Set wrapped parcel on a baking sheet and roast at 400°F until flesh flakes easily. Hold warm on platter or serve comfortably at room temperature to free oven space.",
+        tag: "400°F · 55 min", tagClass: "temp"
+      },
+
+      // Final Hour & Service
+      {
+        id: "m_wellington_bake", phase: "finish", recipeIds: ["beef-wellington"],
+        title: "Final egg-wash & bake Beef Wellington (~40 min incl. rest)",
+        detail: "Start 40–45 min before carving. Brush chilled Wellington with egg yolk and bake at 400°F for 20–25 min (medium-rare) or 30 min (medium) until deep golden — note: scaled 6→8 uses 1 ⅓ kg fillet, confirm internal temp with thermometer. Rest 10 min before slicing thickly.",
+        tag: "400°F · 25m + 10m rest", tagClass: "temp"
+      },
+      {
+        id: "m_hot_roast", phase: "finish", recipeIds: ["warm-broccoli-salad", "honey-roasted-carrots"],
+        title: "High-heat roast tray window (425–450°F)",
+        detailsByRecipe: {
+          "warm-broccoli-salad": "Broccoli salad: roast 1-inch bacon pieces 8–10 min at 450°F, toss in broccoli/shallots/garlic/red pepper and roast ~15 min, cool 5 min on pan, toss in lemon–Dijon dressing, toast panko 2 min, top with Parmesan, parsley & pomegranate, serve with lemon wedges.",
+          "honey-roasted-carrots": "Carrots: roast at 425°F for 30–35 min, turning once, until caramelized and fork-tender."
+        },
+        tag: "425–450°F", tagClass: "temp"
+      },
+      {
+        id: "m_400_sides", phase: "finish", recipeIds: ["classic-roast-potatoes", "sausage-rolls", "roasted-brussels-sprouts"],
+        title: "Crisp sides & pastry tray window (400°F)",
+        detailsByRecipe: {
+          "classic-roast-potatoes": "Roast potatoes: heat oil/fat in tin, roast 40–50 min turning twice, finish with flaky sea salt.",
+          "sausage-rolls": "Sausage rolls (if skipped Day Before, assemble + chill 20 min first): egg wash + sesame seeds, bake 30–35 min (+10 min if frozen), cool 10 min on wire rack.",
+          "roasted-brussels-sprouts": "Brussels sprouts: roast cut-side down 20–30 min until charred and crisp."
+        },
+        tag: "400°F", tagClass: "temp"
+      },
+      {
+        id: "m_375_trays", phase: "finish", recipeIds: ["crab-stuffed-mushrooms", "honey-roasted-parsnips", "pigs-in-blankets"],
+        title: "Medium-high bake window (375°F)",
+        detailsByRecipe: {
+          "honey-roasted-parsnips": "Parsnips: toss with flour/honey/oil/butter, roast 40 min turning once.",
+          "pigs-in-blankets": "Pigs in blankets: roast 25–35 min (check at 20 min).",
+          "crab-stuffed-mushrooms": "Stuffed mushrooms: top with cheese & cracker crumbs, bake until heated through and browned (exact bake time cropped on clipping)."
+        },
+        tag: "375°F", tagClass: "temp"
+      },
+      {
+        id: "m_350_finish", phase: "finish", recipeIds: ["baked-brie", "classic-mac-and-cheese"],
+        title: "Final bubbly bake window (350°F)",
+        detailsByRecipe: {
+          "classic-mac-and-cheese": "Mac & cheese (~15 min stovetop + 15 min bake): melt 4 Tbsp butter, whisk flour/milk/spices into béchamel, melt cheddar + mozzarella, fold in macaroni; toast panko in 2 Tbsp butter + 1 Tbsp olive oil, scatter on top, bake uncovered 15 min.",
+          "baked-brie": "Baked Brie: bake 5–15 min until soft inside, sprinkle sea salt, spoon honey–walnut topping on top."
+        },
+        tag: "350°F", tagClass: "temp"
+      },
+      {
+        id: "m_arroz_cook", phase: "finish", recipeIds: ["arroz-arabe"],
+        title: "Cook arroz árabe on stovetop (30 min)",
+        detail: "Dissolve brown sugar in boiling water. Toast broken pasta in olive oil, sauté garlic + rice, add raisins, pasta, soy sauce, salt & sugar water. Boil, cover lowest heat 20 min, fluff with fork, top with toasted almonds.",
+        tag: "Stovetop · 20 min", tagClass: ""
+      },
+      {
+        id: "m_reheat_sauces", phase: "finish", recipeIds: ["classic-gravy", "apple-puree", "cranberry-sauce"],
+        title: "Reheat hot sauces & temper cranberry sauce",
+        detailsByRecipe: {
+          "classic-gravy": "Warm gravy gently on stovetop (loosen with a splash of hot water if thick).",
+          "apple-puree": "Reheat apple purée on low heat.",
+          "cranberry-sauce": "Set cranberry sauce out to reach room temperature."
+        },
+        tag: "Stovetop hold", tagClass: ""
+      },
+      {
+        id: "m_toss_spinach", phase: "finish", recipeIds: ["spinach-salad-maple"],
+        title: "Warm maple dressing & toss spinach salad last",
+        detail: "Gently warm maple vinaigrette, toss lightly with baby spinach right before serving, and top with Honeycrisp apple slices, blueberries, feta, and toasted sliced almonds.",
+        tag: "Last-minute toss", tagClass: ""
+      },
+      {
+        id: "m_charcuterie_out", phase: "finish", recipeIds: ["charcuterie-board"],
+        title: "Temper cheeses, fold meats & assemble charcuterie board",
+        detail: "Pull aged cheddar and Brie wedge 30–45 min before serving. Place fig jam and green olive bowls on board, arrange cheeses, fold prosciutto ribbons, fan salami, add grapes & crisp crackers, and tuck rosemary sprigs.",
+        tag: "30–45m cheese temper", tagClass: ""
+      },
+      {
+        id: "m_drinks_pour", phase: "finish", recipeIds: ["cranberry-punch-sumac", "champagne-cocktail", "chai-hot-toddy"],
+        title: "Assemble punch & pour to-order cocktails",
+        detailsByRecipe: {
+          "cranberry-punch-sumac": "Punch: fill bowl with ice, stir in oleo saccharum + chilled sparkling water, garnish with lemon strips & rosemary.",
+          "champagne-cocktail": "Champagne Cocktail: bitters-soaked sugar cube + chilled brut + lemon twist.",
+          "chai-hot-toddy": "Chai Hot Toddy: pour hot tea + bourbon + honey, garnish cinnamon & star anise."
+        },
+        tag: "Service bar", tagClass: ""
+      }
+    ];
+
+    const OVEN_BANDS = [
+      { temp: "450°F", cls: "", ids: ["warm-broccoli-salad"] },
+      { temp: "425°F", cls: "", ids: ["honey-roasted-carrots", "crab-stuffed-mushrooms", "beef-wellington"] },
+      { temp: "400°F", cls: "", ids: ["classic-apple-pie", "christmas-roasted-salmon", "beef-wellington", "classic-roast-potatoes", "sausage-rolls", "roasted-brussels-sprouts"] },
+      { temp: "375°F", cls: "", ids: ["honey-roasted-parsnips", "pigs-in-blankets", "crab-stuffed-mushrooms", "glazed-ham"] },
+      { temp: "350°F", cls: "", ids: ["baked-brie", "classic-mac-and-cheese"] },
+      { temp: "325°F", cls: "", ids: ["black-and-white-macaroons", "glazed-ham"] },
+      { temp: "145°F*", cls: "", ids: ["rack-of-pork"] },
+      { temp: "Stove", cls: "stovetop", ids: ["arroz-arabe", "classic-gravy", "apple-puree", "cranberry-sauce", "chai-hot-toddy", "spinach-salad-maple"] },
+      { temp: "No Heat", cls: "stovetop", ids: ["charcuterie-board", "cranberry-punch-sumac", "champagne-cocktail"] }
+    ];
+
+    const EQUIPMENT_LIST = [
+      { id: "eq_sheets", label: "Large rimmed baking sheets (3–4)", ids: ["crab-stuffed-mushrooms", "sausage-rolls", "warm-broccoli-salad", "honey-roasted-carrots", "roasted-brussels-sprouts", "pigs-in-blankets", "black-and-white-macaroons", "beef-wellington", "christmas-roasted-salmon", "classic-apple-pie"] },
+      { id: "eq_roast", label: "Large roasting pan(s) / tin & marinating dish", ids: ["glazed-ham", "rack-of-pork", "beef-wellington", "classic-roast-potatoes", "honey-roasted-parsnips"] },
+      { id: "eq_foil", label: "Heavy aluminum foil & parchment paper", ids: ["crab-stuffed-mushrooms", "rack-of-pork", "christmas-roasted-salmon", "sausage-rolls", "honey-roasted-carrots", "classic-apple-pie", "black-and-white-macaroons", "beef-wellington"] },
+      { id: "eq_wrap", label: "Plastic wrap", ids: ["beef-wellington"] },
+      { id: "eq_therm", label: "Instant-read meat thermometer", ids: ["glazed-ham", "rack-of-pork", "beef-wellington"] },
+      { id: "eq_strainer", label: "Fine wire-mesh strainer", ids: ["rack-of-pork", "cranberry-punch-sumac"] },
+      { id: "eq_processor", label: "Food processor", ids: ["cranberry-punch-sumac", "beef-wellington"] },
+      { id: "eq_blender", label: "Immersion blender (or lidded jar)", ids: ["apple-puree", "spinach-salad-maple"] },
+      { id: "eq_pots", label: "Medium & large saucepans + large pot", ids: ["crab-stuffed-mushrooms", "rack-of-pork", "glazed-ham", "apple-puree", "classic-gravy", "cranberry-sauce", "arroz-arabe", "classic-roast-potatoes", "honey-roasted-parsnips", "classic-mac-and-cheese"] },
+      { id: "eq_skillet", label: "Skillets & oven-safe baking dish", ids: ["baked-brie", "classic-mac-and-cheese", "rack-of-pork", "beef-wellington", "spinach-salad-maple"] },
+      { id: "eq_pie", label: "9-inch deep-dish pie plate", ids: ["classic-apple-pie"] },
+      { id: "eq_rack", label: "Wire cooling rack", ids: ["classic-apple-pie", "sausage-rolls", "black-and-white-macaroons"] },
+      { id: "eq_rolling", label: "Rolling pin", ids: ["sausage-rolls", "beef-wellington"] },
+      { id: "eq_colander", label: "Colander", ids: ["classic-roast-potatoes", "honey-roasted-parsnips", "classic-mac-and-cheese"] },
+      { id: "eq_grater", label: "Microplane / box grater", ids: ["crab-stuffed-mushrooms", "warm-broccoli-salad", "classic-mac-and-cheese"] },
+      { id: "eq_string", label: "Kitchen twine / string", ids: ["christmas-roasted-salmon"] },
+      { id: "eq_brush", label: "Pastry brush", ids: ["sausage-rolls", "beef-wellington", "classic-apple-pie"] },
+      { id: "eq_board", label: "Wooden charcuterie board & small bowls", ids: ["charcuterie-board"] },
+      { id: "eq_barware", label: "Punch bowl, ladle, Champagne flutes & mugs", ids: ["cranberry-punch-sumac", "champagne-cocktail", "chai-hot-toddy"] }
+    ];
+
+    function formatTaskDetail(task, inMap) {
+      if (task.detailsByRecipe) {
+        return task.recipeIds
+          .filter(id => inMap.has(id) && task.detailsByRecipe[id])
+          .map(id => task.detailsByRecipe[id])
+          .join(" ");
+      }
+      return task.detail || "";
+    }
+
+    function getActiveMiseTasks() {
+      const inSet = new Set(RECIPES.filter(r => state.status[r.id] === "in").map(r => r.id));
+      return MISE_TASKS.filter(t => t.recipeIds.some(id => inSet.has(id)));
+    }
+
+    function buildBatchPrepSummary(inRecipes) {
+      const volToTsp = { tsp: 1, tbsp: 3, cup: 48 };
+      const fmtSum = (sums) => {
+        const parts = [];
+        Object.entries(sums).forEach(([u, v]) => {
+          if (u === "VOL") {
+            if (v >= 48) parts.push(`${formatQty(v / 48)} ${v / 48 > 1.01 ? "cups" : "cup"}`);
+            else if (v >= 3) parts.push(`${formatQty(v / 3)} tbsp`);
+            else parts.push(`${formatQty(v)} tsp`);
+          } else {
+            const label = (u === "sprig" && v > 1.01) ? "sprigs" : u;
+            parts.push(`${formatQty(v)} ${label}`);
+          }
+        });
+        return parts.join(" + ");
+      };
+
+      const normSprig = (u) => u === "sprigs" ? "sprig" : u;
+
+      const sumMatching = (testFn, unitNorm = (u) => u) => {
+        const dishes = new Set();
+        const sums = {};
+        inRecipes.forEach(r => {
+          const mult = (state.servings[r.id] || r.baseServings) / r.baseServings;
+          r.ingredients.forEach(ing => {
+            if (!testFn(ing.item)) return;
+            dishes.add(r.title);
+            const u = unitNorm((ing.unit || "").trim().toLowerCase());
+            if (ing.qty === null) return;
+            if (u in volToTsp) sums.VOL = (sums.VOL || 0) + ing.qty * mult * volToTsp[u];
+            else sums[u || "units"] = (sums[u || "units"] || 0) + ing.qty * mult;
+          });
+        });
+        return { dishes, qty: fmtSum(sums) };
+      };
+
+      const results = [];
+      const pushSimple = (label, verb, testFn, unitNorm) => {
+        const { dishes, qty } = sumMatching(testFn, unitNorm);
+        if (dishes.size === 0) return;
+        results.push({ label, verb, qty, dishCount: dishes.size, dishes: Array.from(dishes) });
+      };
+
+      pushSimple("Garlic cloves", "mince/grate & divide", i => i.toLowerCase() === "garlic cloves");
+      pushSimple("Shallots", "chop/slice & divide", i => i.toLowerCase().includes("shallot") && !i.toLowerCase().includes("roasted"));
+      pushSimple("Yellow/red onions", "slice & chop", i => i.toLowerCase().includes("yellow or red onions") || i.toLowerCase().includes("yellow onions"));
+
+      // Separate lemon zest and lemon juice (plus note whole/garnish lemons)
+      {
+        const juice = sumMatching(i => i.toLowerCase().startsWith("fresh lemon juice"));
+        const zest = sumMatching(i => i.toLowerCase() === "lemon zest");
+        const whole = sumMatching(i => i.toLowerCase() === "lemon");
+        const dishes = new Set([...juice.dishes, ...zest.dishes, ...whole.dishes]);
+        const extras = [];
+        inRecipes.forEach(r => {
+          r.ingredients.forEach(ing => {
+            const lo = ing.item.toLowerCase();
+            if (lo === "lemon wedges") { extras.push("wedges"); dishes.add(r.title); }
+            else if (lo === "lemon peel twist") { extras.push("twist"); dishes.add(r.title); }
+            else if (lo === "lemon peel strips") { extras.push("peel strips"); dishes.add(r.title); }
+          });
+        });
+        if (dishes.size > 0) {
+          const parts = [];
+          if (juice.qty) parts.push(`${juice.qty} juice`);
+          if (zest.qty) parts.push(`${zest.qty} zest`);
+          if (whole.qty) parts.push(`${whole.qty} (sliced)`);
+          if (extras.length) parts.push(`plus ${Array.from(new Set(extras)).join("/")}`);
+          results.push({
+            label: "Lemons (juice, zest & garnish)",
+            verb: "zest first, then juice",
+            qty: parts.join(" · "),
+            dishCount: dishes.size,
+            dishes: Array.from(dishes)
+          });
+        }
+      }
+
+      // Herbs: normalize sprig/sprigs and avoid double-counting "rosemary or thyme"
+      pushSimple("Fresh rosemary", "strip, mince & save sprigs", i => {
+        const lo = i.toLowerCase();
+        return lo.includes("rosemary") && !lo.includes("or thyme");
+      }, normSprig);
+      pushSimple("Fresh thyme", "pick/mince & save sprigs", i => {
+        const lo = i.toLowerCase();
+        return lo.includes("thyme") && !lo.includes("rosemary or");
+      }, normSprig);
+      pushSimple("Rosemary or thyme (either)", "pick & chop", i => i.toLowerCase().includes("rosemary or thyme"), normSprig);
+
+      // Butter: exclude crackers & puff pastry; separate unsalted vs salted
+      {
+        const unsalted = sumMatching(i => {
+          const lo = i.toLowerCase();
+          return lo.includes("unsalted butter") && !lo.includes("cracker") && !lo.includes("pastry");
+        });
+        const salted = sumMatching(i => {
+          const lo = i.toLowerCase();
+          return lo.includes("salted butter") && !lo.includes("unsalted") && !lo.includes("cracker") && !lo.includes("pastry");
+        });
+        const dishes = new Set([...unsalted.dishes, ...salted.dishes]);
+        if (dishes.size > 0) {
+          const parts = [];
+          if (unsalted.qty) parts.push(`${unsalted.qty} unsalted`);
+          if (salted.qty) parts.push(`${salted.qty} salted`);
+          const porkNote = inRecipes.some(r => r.id === "rack-of-pork") ? "soften 2 tbsp for Pork gravy" : "portion into bowls";
+          results.push({
+            label: "Butter (unsalted & salted)",
+            verb: porkNote,
+            qty: parts.join(" · "),
+            dishCount: dishes.size,
+            dishes: Array.from(dishes)
+          });
+        }
+      }
+
+      // Nuts: keep walnuts and almonds separate (different toast times)
+      {
+        const walnuts = sumMatching(i => i.toLowerCase().includes("walnut"));
+        const sliced = sumMatching(i => i.toLowerCase().includes("sliced almonds"));
+        const chopped = sumMatching(i => i.toLowerCase().includes("chopped almonds"));
+        const dishes = new Set([...walnuts.dishes, ...sliced.dishes, ...chopped.dishes]);
+        if (dishes.size > 0) {
+          const parts = [];
+          if (walnuts.qty) parts.push(`${walnuts.qty} walnuts`);
+          if (sliced.qty) parts.push(`${sliced.qty} sliced almonds`);
+          if (chopped.dishes.size > 0) parts.push("garnish chopped almonds");
+          results.push({
+            label: "Nuts (toast separately)",
+            verb: "dry skillet, watch almonds closely",
+            qty: parts.join(" · "),
+            dishCount: dishes.size,
+            dishes: Array.from(dishes)
+          });
+        }
+      }
+
+      return results;
+    }
+
+    function renderMise() {
+      const container = document.getElementById("miseContainer");
+      const inRecipes = RECIPES.filter(r => state.status[r.id] === "in");
+      const inMap = new Map(inRecipes.map(r => [r.id, r]));
+      const activeTasks = getActiveMiseTasks();
+      const activeEquip = EQUIPMENT_LIST.filter(eq => eq.ids.some(id => inMap.has(id)));
+      const doneTasks = activeTasks.filter(t => state.miseChecked[t.id]).length;
+      const doneEquip = activeEquip.filter(eq => state.miseChecked[eq.id]).length;
+
+      document.getElementById("miseSummary").textContent =
+        `${doneTasks}/${activeTasks.length} tasks · ${doneEquip}/${activeEquip.length} gear · ${inRecipes.length} selected ${inRecipes.length === 1 ? "dish" : "dishes"} (ingredients assumed on hand)`;
+      const toggleMiseBtn = document.getElementById("toggleMiseDoneBtn");
+      toggleMiseBtn.textContent = state.hideMiseDone ? "Show Done" : "Hide Done";
+      toggleMiseBtn.setAttribute("aria-pressed", String(state.hideMiseDone));
+
+      if (inRecipes.length === 0) {
+        container.innerHTML = `<div class="empty-state">No recipes are marked <strong>In</strong> yet. Toggle dishes on the Menu tab to generate your mise en place plan.</div>`;
+        return;
+      }
+
+      // Oven choreography panel
+      const ovenHtml = OVEN_BANDS.map(b => {
+        const matched = b.ids.filter(id => inMap.has(id)).map(id => inMap.get(id));
+        if (matched.length === 0) return "";
+        const links = matched.map(r => `<button class="mise-link-inline" type="button" data-open="${r.id}">${escapeHtml(r.title)}</button>`).join(" · ");
+        const suffix = b.temp === "145°F*" ? ` <span style="font-size:11px; color:var(--ink-muted);">(internal target; oven temp cropped on clipping)</span>` : "";
+        return `
+          <div class="oven-band">
+            <div class="oven-temp ${b.cls}">${escapeHtml(b.temp)}</div>
+            <div class="oven-dishes">${links}${suffix}</div>
+          </div>
+        `;
+      }).join("");
+
+      // Shared batch prep panel
+      const batch = buildBatchPrepSummary(inRecipes);
+      const batchHtml = batch.map(b => `
+        <li class="mise-batch-item">
+          <strong>${escapeHtml(b.label)}</strong>${b.qty ? ` — ${escapeHtml(b.qty)}` : ""}
+          <span style="color:var(--ink-muted);"> (${escapeHtml(b.verb)}; ${b.dishCount} ${b.dishCount === 1 ? "dish" : "dishes"})</span>
+        </li>
+      `).join("");
+
+      let html = "";
+      if (misePhaseFilter === "All") {
+        html += `
+          <div class="mise-summary-grid">
+            <div class="mise-panel">
+              <h3 class="mise-panel-title">Shared Station Batch Prep <span>Do once &amp; divide</span></h3>
+              <ul class="mise-batch-list">${batchHtml}</ul>
+            </div>
+            <div class="mise-panel">
+              <h3 class="mise-panel-title">Oven &amp; Heat Choreography <span>Batch by temp</span></h3>
+              ${ovenHtml}
+              <p class="mise-oven-note"><strong>Single-oven tip:</strong> Run morning bakes (Apple Pie, mushroom caps) and early centerpiece roasts first. For dinner, consolidate 375–425°F trays around 400°F with adjusted times (keep Wellington &amp; potatoes crisp on top/bottom racks), pull salmon to rest warm/room temp, and finish 350°F dishes (Mac &amp; Cheese, Baked Brie) last while centerpieces rest.</p>
+            </div>
+          </div>
+          <p class="mise-legend"><span aria-hidden="true">★</span> Little chefs friendly dish</p>
+        `;
+      }
+
+      // Phased checklists
+      const phasesToShow = misePhaseFilter === "All"
+        ? MISE_PHASES
+        : MISE_PHASES.filter(p => p.id === misePhaseFilter);
+
+      phasesToShow.forEach(phase => {
+        const tasks = activeTasks.filter(t => t.phase === phase.id);
+        if (tasks.length === 0) return;
+        const visibleTasks = state.hideMiseDone ? tasks.filter(t => !state.miseChecked[t.id]) : tasks;
+        const phaseDone = tasks.filter(t => state.miseChecked[t.id]).length;
+
+        html += `
+          <section class="mise-phase">
+            <div class="mise-phase-head">
+              <h2>${escapeHtml(phase.title)}</h2>
+              <span class="mise-phase-sub">${escapeHtml(phase.subtitle)} · ${phaseDone}/${tasks.length}</span>
+            </div>
+        `;
+
+        if (visibleTasks.length === 0) {
+          html += `<div class="empty-state" style="padding:18px;">All tasks in this phase are checked off.</div>`;
+        } else {
+          html += `<ul class="mise-list">`;
+          visibleTasks.forEach(t => {
+            const isChecked = Boolean(state.miseChecked[t.id]);
+            const linked = t.recipeIds.filter(id => inMap.has(id)).map(id => inMap.get(id));
+            const detailText = formatTaskDetail(t, inMap);
+            html += `
+              <li class="mise-task ${isChecked ? "checked" : ""}">
+                <input type="checkbox" id="chk-${t.id}" data-mise-check="${t.id}" ${isChecked ? "checked" : ""} />
+                <div class="mise-task-body">
+                  <div class="mise-task-head">
+                    <label class="mise-task-label" for="chk-${t.id}">${escapeHtml(t.title)}</label>
+                    ${t.tag ? `<span class="mise-tag ${t.tagClass || ""}">${escapeHtml(t.tag)}</span>` : ""}
+                  </div>
+                  <p class="mise-task-detail">${escapeHtml(detailText)}</p>
+                  <div class="mise-task-meta">
+                    ${linked.map(r => `<button class="mise-link-inline" type="button" data-open="${r.id}">${escapeHtml(r.title)}${LITTLE_CHEFS.has(r.id) ? ` <span title="Little chefs friendly" aria-label="Little chefs friendly">★</span>` : ""}</button>`).join(" · ")}
+                  </div>
+                </div>
+              </li>
+            `;
+          });
+          html += `</ul>`;
+        }
+
+        html += `</section>`;
+      });
+
+      // Equipment staging panel (shown in All or Morning)
+      if (misePhaseFilter === "All" || misePhaseFilter === "morning") {
+        const visibleEquip = state.hideMiseDone ? activeEquip.filter(e => !state.miseChecked[e.id]) : activeEquip;
+        html += `
+          <section class="mise-phase">
+            <div class="mise-phase-head">
+              <h2>Equipment &amp; Pan Staging</h2>
+              <span class="mise-phase-sub">Pull out before starting · ${doneEquip}/${activeEquip.length}</span>
+            </div>
+            <div class="mise-panel">
+              ${visibleEquip.length === 0
+                ? `<div class="empty-state" style="padding:14px; border:none;">All equipment staged.</div>`
+                : `<div class="mise-equip-grid">
+                    ${visibleEquip.map(eq => {
+                      const isChecked = Boolean(state.miseChecked[eq.id]);
+                      const uses = eq.ids.filter(id => inMap.has(id)).map(id => inMap.get(id).title);
+                      return `
+                        <div class="mise-equip-item ${isChecked ? "checked" : ""}">
+                          <input type="checkbox" id="chk-${eq.id}" data-mise-check="${eq.id}" ${isChecked ? "checked" : ""} />
+                          <label for="chk-${eq.id}" style="cursor:pointer;">
+                            <strong>${escapeHtml(eq.label)}</strong>
+                            <span class="mise-equip-uses">${escapeHtml(uses.join(", "))}</span>
+                          </label>
+                        </div>
+                      `;
+                    }).join("")}
+                  </div>`}
+            </div>
+          </section>
+        `;
+      }
+
+      container.innerHTML = html;
+    }
+
+    function copyMisePlan() {
+      const inRecipes = RECIPES.filter(r => state.status[r.id] === "in");
+      if (inRecipes.length === 0) {
+        showToast("No dishes marked In yet.");
+        return;
+      }
+      const inMap = new Map(inRecipes.map(r => [r.id, r]));
+      const activeTasks = getActiveMiseTasks();
+      const activeEquip = EQUIPMENT_LIST.filter(eq => eq.ids.some(id => inMap.has(id)));
+      const lines = [
+        `HOLIDAY MENU — MISE EN PLACE (${inRecipes.length} dishes in)`,
+        "Assuming all ingredients are in place.",
+        ""
+      ];
+
+      const batch = buildBatchPrepSummary(inRecipes);
+      if (batch.length) {
+        lines.push("SHARED STATION BATCH PREP");
+        batch.forEach(b => {
+          lines.push(`- ${b.label}${b.qty ? " — " + b.qty : ""} (${b.verb}; ${b.dishCount} ${b.dishCount === 1 ? "dish" : "dishes"})`);
+        });
+        lines.push("");
+      }
+
+      lines.push("OVEN & HEAT CHOREOGRAPHY");
+      OVEN_BANDS.forEach(b => {
+        const matched = b.ids.filter(id => inMap.has(id)).map(id => inMap.get(id).title);
+        if (!matched.length) return;
+        lines.push(`- ${b.temp}: ${matched.join(" · ")}`);
+      });
+      lines.push("Single-oven tip: Run morning bakes and early centerpiece roasts first. Consolidate 375–425°F trays around 400°F with adjusted times, pull salmon to rest, and finish 350°F dishes last.");
+      lines.push("");
+
+      MISE_PHASES.forEach(p => {
+        const tasks = activeTasks.filter(t => t.phase === p.id);
+        if (!tasks.length) return;
+        lines.push(p.title.toUpperCase());
+        tasks.forEach(t => {
+          const mark = state.miseChecked[t.id] ? "[x]" : "[ ]";
+          const tag = t.tag ? ` (${t.tag})` : "";
+          const detail = formatTaskDetail(t, inMap);
+          lines.push(`${mark} ${t.title}${tag} — ${detail}`);
+        });
+        lines.push("");
+      });
+
+      if (activeEquip.length) {
+        lines.push("EQUIPMENT & PAN STAGING");
+        activeEquip.forEach(eq => {
+          const mark = state.miseChecked[eq.id] ? "[x]" : "[ ]";
+          const uses = eq.ids.filter(id => inMap.has(id)).map(id => inMap.get(id).title);
+          lines.push(`${mark} ${eq.label} (${uses.join(", ")})`);
+        });
+      }
+
+      const text = lines.join("\n").trim();
+      const msg = "Mise en place plan copied.";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text)
+          .then(() => showToast(msg))
+          .catch(() => fallbackCopy(text, msg));
+      } else {
+        fallbackCopy(text, msg);
+      }
+    }
+
+    function setView(view) {
+      activeView = view;
+      const tabs = [
+        ["tabGallery", "viewGallery", "gallery"],
+        ["tabMenu", "viewMenu", "menu"],
+        ["tabShopping", "viewShopping", "shopping"],
+        ["tabMise", "viewMise", "mise"]
+      ];
+      tabs.forEach(([tabId, panelId, name]) => {
+        const isActive = view === name;
+        const tabEl = document.getElementById(tabId);
+        tabEl.classList.toggle("active", isActive);
+        tabEl.setAttribute("aria-selected", String(isActive));
+        document.getElementById(panelId).classList.toggle("hidden", !isActive);
+      });
+      if (view === "gallery") renderGallery();
+      else if (view === "shopping") renderShopping();
+      else if (view === "mise") renderMise();
+      else renderMenu();
+    }
+
+    function copyShoppingList(untickedOnly = false) {
+      const allItems = buildAggregatedList();
+      const items = untickedOnly ? allItems.filter(i => !state.checked[i.id]) : allItems;
+      if (items.length === 0) {
+        showToast(untickedOnly ? "All items are already ticked." : "No items to copy yet.");
+        return;
+      }
+      const heading = untickedOnly
+        ? "HOLIDAY MENU — REMAINING ITEMS"
+        : "HOLIDAY MENU — SHOPPING LIST";
+      const lines = [heading, ""];
+      AISLE_ORDER.forEach(aisle => {
+        const group = items.filter(i => i.aisle === aisle)
+          .sort((a, b) => a.item.localeCompare(b.item));
+        if (group.length === 0) return;
+        lines.push(aisle.toUpperCase());
+        group.forEach(it => {
+          const label = it.qtyLabel ? `${it.qtyLabel} ${it.item}` : it.item;
+          if (untickedOnly) {
+            lines.push(`- ${label}`);
+          } else {
+            const mark = state.checked[it.id] ? "[x]" : "[ ]";
+            lines.push(`${mark} ${label}`);
+          }
+        });
+        lines.push("");
+      });
+      const text = lines.join("\n").trim();
+      const msg = untickedOnly
+        ? `Copied ${items.length} unticked ${items.length === 1 ? "item" : "items"}.`
+        : "Shopping list copied.";
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text)
+          .then(() => showToast(msg))
+          .catch(() => fallbackCopy(text, msg));
+      } else {
+        fallbackCopy(text, msg);
+      }
+    }
+
+    function fallbackCopy(text, msg = "Shopping list copied.") {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(msg);
+      } catch (e) {
+        showToast("Unable to copy automatically.");
+      }
+      document.body.removeChild(ta);
+    }
+
+    function refreshAll() {
+      updateSummaryCounts();
+      renderGallery();
+      renderMenu();
+      renderShopping();
+      renderMise();
+      if (activeModalId) {
+        const r = RECIPES.find(x => x.id === activeModalId);
+        if (r) renderModalContent(r);
+      }
+    }
+
+    // Event bindings
+    document.getElementById("tabGallery").addEventListener("click", () => setView("gallery"));
+    document.getElementById("tabMenu").addEventListener("click", () => setView("menu"));
+
+    document.getElementById("galleryModes").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-gmode]");
+      if (!btn) return;
+      galleryMode = btn.dataset.gmode;
+      document.querySelectorAll("[data-gmode]").forEach(b => {
+        const active = b === btn;
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-pressed", String(active));
+      });
+      if (galleryMode === "match" && matchItems.length === 0) initMatchRound();
+      if (galleryMode === "memory" && memCards.length === 0) initMemoryRound();
+      renderGallery();
+    });
+
+    document.getElementById("puzzleNewRoundBtn").addEventListener("click", () => {
+      if (galleryMode === "match") initMatchRound();
+      else if (galleryMode === "memory") initMemoryRound();
+      renderGallery();
+    });
+
+    document.getElementById("galleryChefOnlyBtn").addEventListener("click", (e) => {
+      galleryChefOnly = !galleryChefOnly;
+      const btn = e.currentTarget;
+      btn.setAttribute("aria-pressed", String(galleryChefOnly));
+      btn.style.background = galleryChefOnly ? "#f9ebd2" : "";
+      btn.style.fontWeight = galleryChefOnly ? "600" : "";
+      matchItems = [];
+      memCards = [];
+      if (galleryMode === "match") initMatchRound();
+      if (galleryMode === "memory") initMemoryRound();
+      renderGallery();
+    });
+    document.getElementById("tabShopping").addEventListener("click", () => setView("shopping"));
+    document.getElementById("tabMise").addEventListener("click", () => setView("mise"));
+    document.getElementById("printBtn").addEventListener("click", () => window.print());
+
+    document.getElementById("misePhaseFilters").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-mphase]");
+      if (!btn) return;
+      misePhaseFilter = btn.dataset.mphase;
+      document.querySelectorAll("[data-mphase]").forEach(b => {
+        const active = b === btn;
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-pressed", String(active));
+      });
+      renderMise();
+    });
+
+    document.getElementById("miseContainer").addEventListener("change", (e) => {
+      const cb = e.target.closest("[data-mise-check]");
+      if (!cb) return;
+      const key = cb.dataset.miseCheck;
+      if (cb.checked) state.miseChecked[key] = true;
+      else delete state.miseChecked[key];
+      saveState();
+      renderMise();
+    });
+
+    document.getElementById("toggleMiseDoneBtn").addEventListener("click", () => {
+      state.hideMiseDone = !state.hideMiseDone;
+      saveState();
+      renderMise();
+    });
+
+    document.getElementById("clearMiseChecksBtn").addEventListener("click", () => {
+      state.miseChecked = {};
+      saveState();
+      renderMise();
+      showToast("Cleared mise en place checkmarks.");
+    });
+
+    document.getElementById("copyMiseBtn").addEventListener("click", () => copyMisePlan());
+
+    document.getElementById("courseFilters").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-course]");
+      if (!btn) return;
+      courseFilter = btn.dataset.course;
+      document.querySelectorAll("[data-course]").forEach(b => {
+        const active = b === btn;
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-pressed", String(active));
+      });
+      renderMenu();
+    });
+
+    document.querySelectorAll("[data-status]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        statusFilter = btn.dataset.status;
+        document.querySelectorAll("[data-status]").forEach(b => {
+          const active = b === btn;
+          b.classList.toggle("active", active);
+          b.setAttribute("aria-pressed", String(active));
+        });
+        renderMenu();
+      });
+    });
+
+    document.getElementById("littleChefFilterBtn").addEventListener("click", (e) => {
+      littleChefOnly = !littleChefOnly;
+      const btn = e.currentTarget;
+      btn.setAttribute("aria-pressed", String(littleChefOnly));
+      btn.style.background = littleChefOnly ? "#f9ebd2" : "";
+      btn.style.fontWeight = littleChefOnly ? "600" : "";
+      renderMenu();
+    });
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderMenu();
+    });
+
+    document.addEventListener("click", (e) => {
+      const toggleBtn = e.target.closest("[data-toggle]");
+      if (toggleBtn) {
+        const id = toggleBtn.dataset.toggle;
+        const val = toggleBtn.dataset.val;
+        state.status[id] = val;
+        saveState();
+        refreshAll();
+        return;
+      }
+      const openBtn = e.target.closest("[data-open]");
+      if (openBtn) {
+        openModal(openBtn.dataset.open);
+        return;
+      }
+      const scaleBtn = e.target.closest("[data-scale]");
+      if (scaleBtn) {
+        const id = scaleBtn.dataset.scale;
+        const delta = parseInt(scaleBtn.dataset.delta, 10);
+        const cur = state.servings[id] || 1;
+        state.servings[id] = Math.max(1, cur + delta);
+        saveState();
+        refreshAll();
+        return;
+      }
+      const actionBtn = e.target.closest("[data-action]");
+      if (actionBtn) {
+        if (actionBtn.dataset.action === "new-match") initMatchRound();
+        if (actionBtn.dataset.action === "new-memory") initMemoryRound();
+        renderGallery();
+        return;
+      }
+      const wordBtn = e.target.closest("[data-pick-word]");
+      if (wordBtn && !matchLock) {
+        const wid = wordBtn.dataset.pickWord;
+        if (matchMatched.has(wid)) return;
+        selectedWordId = (selectedWordId === wid) ? null : wid;
+        renderGallery();
+        attemptMatchCheck();
+        return;
+      }
+      const photoBtn = e.target.closest("[data-pick-photo]");
+      if (photoBtn && !matchLock) {
+        const pid = photoBtn.dataset.pickPhoto;
+        if (matchMatched.has(pid)) {
+          openModal(pid);
+          return;
+        }
+        selectedPhotoId = (selectedPhotoId === pid) ? null : pid;
+        renderGallery();
+        attemptMatchCheck();
+        return;
+      }
+      const memBtn = e.target.closest("[data-mem-idx]");
+      if (memBtn && !memLock) {
+        const idx = parseInt(memBtn.dataset.memIdx, 10);
+        const card = memCards[idx];
+        if (!card || memMatched.has(card.pairId) || memFlipped.includes(idx)) return;
+        memFlipped.push(idx);
+        renderGallery();
+        if (memFlipped.length === 2) {
+          memMoves += 1;
+          const [i1, i2] = memFlipped;
+          if (memCards[i1].pairId === memCards[i2].pairId) {
+            memMatched.add(memCards[i1].pairId);
+            memFlipped = [];
+            renderGallery();
+          } else {
+            memLock = true;
+            setTimeout(() => {
+              memFlipped = [];
+              memLock = false;
+              renderGallery();
+            }, 780);
+          }
+        }
+        return;
+      }
+      const removeBtn = e.target.closest("[data-remove-custom]");
+      if (removeBtn) {
+        const cid = removeBtn.dataset.removeCustom;
+        state.customItems = state.customItems.filter(x => x.id !== cid);
+        saveState();
+        refreshAll();
+      }
+    });
+
+    document.getElementById("shoppingContainer").addEventListener("change", (e) => {
+      const cb = e.target.closest("[data-check]");
+      if (!cb) return;
+      const key = cb.dataset.check;
+      if (cb.checked) state.checked[key] = true;
+      else delete state.checked[key];
+      saveState();
+      renderShopping();
+    });
+
+    document.getElementById("toggleCheckedBtn").addEventListener("click", () => {
+      state.hideChecked = !state.hideChecked;
+      saveState();
+      renderShopping();
+    });
+
+    document.getElementById("clearChecksBtn").addEventListener("click", () => {
+      state.checked = {};
+      saveState();
+      renderShopping();
+      showToast("Cleared all checkmarks.");
+    });
+
+    document.getElementById("copyUntickedBtn").addEventListener("click", () => copyShoppingList(true));
+    document.getElementById("copyListBtn").addEventListener("click", () => copyShoppingList(false));
+
+    document.getElementById("addCustomForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = document.getElementById("customItemInput");
+      const aisle = document.getElementById("customAisleSelect").value;
+      const text = input.value.trim();
+      if (!text) return;
+      state.customItems.push({
+        id: "c_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
+        text,
+        aisle
+      });
+      input.value = "";
+      saveState();
+      refreshAll();
+      showToast("Added to shopping list.");
+    });
+
+    document.getElementById("modalCloseBtn").addEventListener("click", closeModal);
+    document.getElementById("recipeModal").addEventListener("click", (e) => {
+      if (e.target.id === "recipeModal") closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && activeModalId) closeModal();
+    });
+
+    // Init
+    refreshAll();
+  </script>
+</body>
+</html>
