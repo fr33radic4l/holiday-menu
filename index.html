@@ -723,6 +723,179 @@
       gap: 10px;
     }
 
+    /* Ingredient Match */
+    .ing-clue-chips {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 8px;
+    }
+
+    .ing-clue-chip {
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: 2px;
+      padding: 9px 11px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-size: 12.5px;
+      line-height: 1.4;
+      color: var(--ink);
+    }
+
+    .ing-clue-chip:hover {
+      border-color: var(--ink);
+      background: var(--surface);
+    }
+
+    .ing-clue-chip.active {
+      background: #f9ebd2;
+      border-color: #8c4f1c;
+      color: #6e3b10;
+      font-weight: 600;
+    }
+
+    .ing-clue-chip.used {
+      display: none;
+    }
+
+    .ing-clue-tag {
+      display: block;
+      font-size: 9.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--ink-muted);
+      margin-bottom: 2px;
+    }
+
+    /* Chef's Quiz */
+    .quiz-shell {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .quiz-status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-secondary);
+    }
+
+    .quiz-card {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      padding: 20px;
+    }
+
+    .quiz-header {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .quiz-thumb {
+      width: 78px;
+      height: 78px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      flex-shrink: 0;
+      background: var(--surface-subtle);
+    }
+
+    .quiz-kicker {
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--pine);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .quiz-prompt {
+      font-family: var(--serif);
+      font-size: clamp(18px, 3vw, 22px);
+      font-weight: 500;
+      line-height: 1.3;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .quiz-opt {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: 2px;
+      padding: 10px 12px;
+      text-align: left;
+      font-size: 13.5px;
+      line-height: 1.3;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .quiz-opt:hover:not(:disabled) {
+      border-color: var(--ink);
+      background: var(--surface);
+    }
+
+    .quiz-opt:disabled {
+      cursor: default;
+    }
+
+    .quiz-opt.correct {
+      background: var(--pine-soft);
+      border-color: var(--pine);
+      color: var(--pine);
+      font-weight: 600;
+    }
+
+    .quiz-opt.wrong {
+      background: var(--oxblood-soft);
+      border-color: var(--oxblood);
+      color: var(--oxblood);
+    }
+
+    .quiz-opt-thumb {
+      width: 44px;
+      height: 44px;
+      object-fit: cover;
+      border-radius: 2px;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .quiz-feedback {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px dotted var(--border-strong);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
     @media (max-width: 600px) {
       .gallery-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -731,6 +904,16 @@
       .memory-grid {
         grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 8px;
+      }
+      .quiz-options {
+        grid-template-columns: 1fr;
+      }
+      .quiz-header {
+        align-items: flex-start;
+      }
+      .quiz-thumb {
+        width: 64px;
+        height: 64px;
       }
     }
 
@@ -1503,7 +1686,9 @@
         <div class="gallery-mode-group" id="galleryModes">
           <button class="pill-btn active" data-gmode="board" type="button" aria-pressed="true">Menu Board (25)</button>
           <button class="pill-btn" data-gmode="match" type="button" aria-pressed="false">Match-Up Puzzle</button>
+          <button class="pill-btn" data-gmode="ingredients" type="button" aria-pressed="false">Ingredient Match</button>
           <button class="pill-btn" data-gmode="memory" type="button" aria-pressed="false">Memory Pairs</button>
+          <button class="pill-btn" data-gmode="quiz" type="button" aria-pressed="false">Chef's Quiz</button>
         </div>
         <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
           <button class="btn-outline hidden" id="puzzleNewRoundBtn" type="button">New Round</button>
@@ -2547,6 +2732,7 @@
     let searchQuery = "";
     let activeModalId = null;
     let lastFocusedEl = null;
+    let modalHistoryPushed = false;
 
     // Formatting helpers
     function formatQty(val) {
@@ -2842,7 +3028,22 @@
     function openModal(id) {
       const r = RECIPES.find(x => x.id === id);
       if (!r) return;
-      lastFocusedEl = document.activeElement;
+      const wasOpen = Boolean(activeModalId);
+      if (!wasOpen) {
+        lastFocusedEl = document.activeElement;
+        if (window.history && window.history.pushState) {
+          try {
+            window.history.pushState({ recipeModal: id }, "", `#recipe-${encodeURIComponent(id)}`);
+            modalHistoryPushed = true;
+          } catch (e) {
+            modalHistoryPushed = false;
+          }
+        }
+      } else if (modalHistoryPushed && window.history && window.history.replaceState) {
+        try {
+          window.history.replaceState({ recipeModal: id }, "", `#recipe-${encodeURIComponent(id)}`);
+        } catch (e) {}
+      }
       activeModalId = id;
       renderModalContent(r);
       document.getElementById("recipeModal").classList.add("open");
@@ -2850,7 +3051,7 @@
       document.getElementById("modalCloseBtn").focus();
     }
 
-    function closeModal() {
+    function finalizeCloseModal() {
       activeModalId = null;
       document.getElementById("recipeModal").classList.remove("open");
       document.body.style.overflow = "";
@@ -2858,6 +3059,17 @@
         lastFocusedEl.focus();
       }
       lastFocusedEl = null;
+    }
+
+    function closeModal(fromPopState = false) {
+      if (!activeModalId) return;
+      if (!fromPopState && modalHistoryPushed && window.history && window.history.state && window.history.state.recipeModal) {
+        modalHistoryPushed = false;
+        window.history.back();
+        return;
+      }
+      modalHistoryPushed = false;
+      finalizeCloseModal();
     }
 
     function renderModalContent(r) {
@@ -2950,6 +3162,153 @@
     let memMatched = new Set();
     let memMoves = 0;
     let memLock = false;
+
+    let ingItems = [];
+    let ingClueOrder = [];
+    let ingMatched = new Set();
+    let selectedIngClueId = null;
+    let selectedIngPhotoId = null;
+    let ingWrongPair = null;
+    let ingLock = false;
+
+    let quizQuestions = [];
+    let quizIndex = 0;
+    let quizScore = 0;
+    let quizStreak = 0;
+    let quizBestStreak = 0;
+    let quizSelectedOpt = null;
+
+    const GENERIC_ING_RE = /^(salt|sea salt|sea salt flakes|kosher salt|black pepper|salt and black pepper|olive oil|extra-virgin olive oil|vegetable oil|sunflower or vegetable oil|avocado oil|all-purpose flour|water|unsalted butter|salted butter|granulated sugar|dark brown sugar|coarse or granulated sugar|large egg|large egg yolks|garlic cloves|medium yellow onions|large yellow or red onions|shallots|medium shallots|small shallots|large shallot)$/i;
+
+    function normalizeIngName(raw) {
+      return raw.trim().replace(/\s*\([^)]*\)\s*$/g, "").trim();
+    }
+
+    function getSignatureIngredients(recipe, maxCount = 3) {
+      const seen = new Set();
+      const picks = [];
+      for (const ing of recipe.ingredients) {
+        const clean = normalizeIngName(ing.item);
+        const low = clean.toLowerCase();
+        if (!clean || GENERIC_ING_RE.test(low) || seen.has(low)) continue;
+        seen.add(low);
+        picks.push(clean);
+        if (picks.length >= maxCount) break;
+      }
+      if (picks.length < maxCount) {
+        for (const ing of recipe.ingredients) {
+          const clean = normalizeIngName(ing.item);
+          const low = clean.toLowerCase();
+          if (!clean || seen.has(low)) continue;
+          seen.add(low);
+          picks.push(clean);
+          if (picks.length >= maxCount) break;
+        }
+      }
+      return picks;
+    }
+
+    function initIngredientRound() {
+      const pool = galleryChefOnly ? RECIPES.filter(r => LITTLE_CHEFS.has(r.id)) : RECIPES;
+      const roundSize = Math.min(pool.length, 6);
+      ingItems = shuffleArr(pool).slice(0, roundSize).map(r => ({
+        recipe: r,
+        clues: getSignatureIngredients(r, 3)
+      }));
+      ingClueOrder = shuffleArr(ingItems);
+      ingMatched = new Set();
+      selectedIngClueId = null;
+      selectedIngPhotoId = null;
+      ingWrongPair = null;
+      ingLock = false;
+    }
+
+    function initQuizRound() {
+      const pool = galleryChefOnly ? RECIPES.filter(r => LITTLE_CHEFS.has(r.id)) : RECIPES;
+      const chosen = shuffleArr(pool).slice(0, Math.min(8, pool.length));
+      const allSigMap = new Map();
+      RECIPES.forEach(r => allSigMap.set(r.id, getSignatureIngredients(r, 8)));
+
+      const pickDistractorIngs = (excludeRecipe, count) => {
+        const forbidden = new Set(excludeRecipe.ingredients.map(i => normalizeIngName(i.item).toLowerCase()));
+        const candidates = [];
+        const seen = new Set();
+        shuffleArr(RECIPES.filter(r => r.id !== excludeRecipe.id)).forEach(other => {
+          (allSigMap.get(other.id) || []).forEach(name => {
+            const low = name.toLowerCase();
+            if (!forbidden.has(low) && !seen.has(low)) {
+              seen.add(low);
+              candidates.push(name);
+            }
+          });
+        });
+        return candidates.slice(0, count);
+      };
+
+      quizQuestions = chosen.map((r, idx) => {
+        const rSigs = shuffleArr(allSigMap.get(r.id) || []);
+        const kind = idx % 3 === 0 ? "belongs" : (idx % 3 === 1 && rSigs.length >= 3 ? "imposter" : "reverse");
+        if (kind === "belongs") {
+          const correct = rSigs[0] || normalizeIngName(r.ingredients[0].item);
+          const wrongs = pickDistractorIngs(r, 3);
+          const opts = shuffleArr([correct, ...wrongs]).map((label, i) => ({
+            id: `o${i}`, label, correct: label === correct
+          }));
+          return {
+            kind,
+            kicker: "Match the Ingredient",
+            prompt: `Which ingredient belongs in ${r.title}?`,
+            recipe: r,
+            showPhoto: true,
+            options: opts,
+            explanation: `${r.title} uses ${correct}.`
+          };
+        }
+        if (kind === "imposter") {
+          const reals = rSigs.slice(0, 3);
+          const imposter = pickDistractorIngs(r, 1)[0] || "Marshmallows";
+          const opts = shuffleArr([imposter, ...reals]).map((label, i) => ({
+            id: `o${i}`, label, correct: label === imposter
+          }));
+          return {
+            kind,
+            kicker: "Spot the Imposter",
+            prompt: `Which ingredient does NOT belong in ${r.title}?`,
+            recipe: r,
+            showPhoto: true,
+            options: opts,
+            explanation: `${imposter} is not in ${r.title}.`
+          };
+        }
+        // Reverse clue: given an ingredient (preferably unique to this dish), pick the dish
+        const ingFreq = new Map();
+        RECIPES.forEach(x => {
+          new Set(x.ingredients.map(i => normalizeIngName(i.item).toLowerCase())).forEach(low => {
+            ingFreq.set(low, (ingFreq.get(low) || 0) + 1);
+          });
+        });
+        const rarePick = rSigs.find(s => ingFreq.get(s.toLowerCase()) === 1) || rSigs[0] || normalizeIngName(r.ingredients[0].item);
+        const clueLow = rarePick.toLowerCase();
+        const wrongDishes = shuffleArr(pool.filter(x => x.id !== r.id && !x.ingredients.some(i => normalizeIngName(i.item).toLowerCase() === clueLow))).slice(0, 3);
+        const opts = shuffleArr([r, ...wrongDishes]).map((dish, i) => ({
+          id: `o${i}`, label: dish.title, dishId: dish.id, correct: dish.id === r.id
+        }));
+        return {
+          kind: "reverse",
+          kicker: "Guess the Dish",
+          prompt: `Which holiday dish calls for ${rarePick}?`,
+          recipe: r,
+          showPhoto: false,
+          options: opts,
+          explanation: `${rarePick} is featured in ${r.title}.`
+        };
+      });
+      quizIndex = 0;
+      quizScore = 0;
+      quizStreak = 0;
+      quizBestStreak = 0;
+      quizSelectedOpt = null;
+    }
 
     function shuffleArr(arr) {
       const a = arr.slice();
@@ -3069,6 +3428,119 @@
         return;
       }
 
+      if (galleryMode === "ingredients") {
+        if (ingItems.length === 0) initIngredientRound();
+        const done = ingMatched.size === ingItems.length;
+        let html = "";
+        if (done) {
+          html += `
+            <div class="puzzle-banner">
+              <strong>All ${ingItems.length} ingredient sets matched!</strong>
+              <button class="btn-primary" type="button" data-action="new-ingredients">Play Another Round</button>
+            </div>
+          `;
+        }
+        html += `
+          <div class="word-bank">
+            <div class="word-bank-label">
+              <span>Tap a set of signature ingredients, then tap its matching dish</span>
+              <strong style="color:var(--pine);">${ingMatched.size} / ${ingItems.length} matched</strong>
+            </div>
+            <div class="ing-clue-chips">
+              ${ingClueOrder.map(it => `
+                <button class="ing-clue-chip ${selectedIngClueId === it.recipe.id ? "active" : ""} ${ingMatched.has(it.recipe.id) ? "used" : ""}" type="button" data-pick-ing-clue="${it.recipe.id}">
+                  <span class="ing-clue-tag">Signature Ingredients</span>
+                  ${escapeHtml(it.clues.join(" · "))}
+                </button>
+              `).join("")}
+            </div>
+          </div>
+          <div class="gallery-grid">
+            ${ingItems.map(({ recipe: r }) => {
+              const matched = ingMatched.has(r.id);
+              const selected = selectedIngPhotoId === r.id;
+              const isWrong = ingWrongPair === r.id;
+              return `
+                <button class="gallery-tile ${matched ? "is-matched" : ""} ${selected ? "is-selected" : ""} ${isWrong ? "is-wrong" : ""}" type="button" data-pick-ing-photo="${r.id}">
+                  <div class="gallery-img-wrap">
+                    <img class="gallery-img" src="${thumbSrc(r.id)}" alt="${escapeHtml(r.title)}" />
+                    ${matched ? `<span class="gallery-status-dot">Matched</span>` : ""}
+                  </div>
+                  <div class="gallery-title">${escapeHtml(r.title)}</div>
+                  <div class="gallery-sub">
+                    <span>${matched ? "Tap to open" : escapeHtml(r.course)}</span>
+                    ${LITTLE_CHEFS.has(r.id) ? `<span class="badge-little-chef" style="margin-left:0;">little chefs</span>` : ""}
+                  </div>
+                </button>
+              `;
+            }).join("")}
+          </div>
+        `;
+        container.innerHTML = html;
+        return;
+      }
+
+      if (galleryMode === "quiz") {
+        if (quizQuestions.length === 0) initQuizRound();
+        if (quizIndex >= quizQuestions.length) {
+          container.innerHTML = `
+            <div class="quiz-shell">
+              <div class="puzzle-banner" style="justify-content:center; flex-direction:column; text-align:center; padding:28px 20px;">
+                <strong style="font-family:var(--serif); font-size:24px; font-weight:500;">Quiz Complete — ${quizScore} / ${quizQuestions.length}</strong>
+                <span>Best streak: ${quizBestStreak} in a row${galleryChefOnly ? " · little chefs edition" : ""}</span>
+                <button class="btn-primary" type="button" data-action="new-quiz" style="margin-top:8px;">Play Another Round</button>
+              </div>
+            </div>
+          `;
+          return;
+        }
+        const q = quizQuestions[quizIndex];
+        const answered = quizSelectedOpt !== null;
+        const pickedObj = answered ? q.options.find(o => o.id === quizSelectedOpt) : null;
+        container.innerHTML = `
+          <div class="quiz-shell">
+            <div class="quiz-status-bar">
+              <span>Question <strong>${quizIndex + 1}</strong> of ${quizQuestions.length}</span>
+              <span>Score: <strong style="color:var(--pine);">${quizScore}</strong> · Streak: <strong>${quizStreak}</strong></span>
+            </div>
+            <div class="quiz-card">
+              <div class="quiz-header">
+                ${q.showPhoto ? `<img class="quiz-thumb" src="${thumbSrc(q.recipe.id)}" alt="${escapeHtml(q.recipe.title)}" />` : ""}
+                <div>
+                  <div class="quiz-kicker">${escapeHtml(q.kicker)}</div>
+                  <h3 class="quiz-prompt">${escapeHtml(q.prompt)}</h3>
+                </div>
+              </div>
+              <div class="quiz-options">
+                ${q.options.map(opt => {
+                  let cls = "quiz-opt";
+                  if (answered) {
+                    if (opt.correct) cls += " correct";
+                    else if (opt.id === quizSelectedOpt) cls += " wrong";
+                  }
+                  return `
+                    <button class="${cls}" type="button" data-quiz-opt="${opt.id}" ${answered ? "disabled" : ""}>
+                      ${opt.dishId ? `<img class="quiz-opt-thumb" src="${thumbSrc(opt.dishId)}" alt="${escapeHtml(opt.label)}" />` : ""}
+                      <span>${escapeHtml(opt.label)}</span>
+                    </button>
+                  `;
+                }).join("")}
+              </div>
+              ${answered ? `
+                <div class="quiz-feedback">
+                  <span><strong>${pickedObj && pickedObj.correct ? "Spot on!" : "Not quite."}</strong> ${escapeHtml(q.explanation)}</span>
+                  <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <button class="btn-outline" type="button" data-open="${q.recipe.id}">View Recipe</button>
+                    <button class="btn-primary" type="button" data-action="next-quiz">${quizIndex + 1 < quizQuestions.length ? "Next Question" : "See Score"}</button>
+                  </div>
+                </div>
+              ` : ""}
+            </div>
+          </div>
+        `;
+        return;
+      }
+
       if (galleryMode === "memory") {
         if (memCards.length === 0) initMemoryRound();
         const totalPairs = memCards.length / 2;
@@ -3130,6 +3602,33 @@
           selectedPhotoId = null;
           selectedWordId = null;
           matchLock = false;
+          renderGallery();
+        }, 550);
+      }
+    }
+
+    function attemptIngMatchCheck() {
+      if (!selectedIngPhotoId || !selectedIngClueId) return;
+      if (selectedIngPhotoId === selectedIngClueId) {
+        ingMatched.add(selectedIngPhotoId);
+        selectedIngPhotoId = null;
+        selectedIngClueId = null;
+        ingWrongPair = null;
+        renderGallery();
+        if (ingMatched.size === ingItems.length) {
+          showToast("Every ingredient set matched!");
+        } else {
+          showToast("Nice pairing!");
+        }
+      } else {
+        ingWrongPair = selectedIngPhotoId;
+        ingLock = true;
+        renderGallery();
+        setTimeout(() => {
+          ingWrongPair = null;
+          selectedIngPhotoId = null;
+          selectedIngClueId = null;
+          ingLock = false;
           renderGallery();
         }, 550);
       }
@@ -3930,13 +4429,17 @@
         b.setAttribute("aria-pressed", String(active));
       });
       if (galleryMode === "match" && matchItems.length === 0) initMatchRound();
+      if (galleryMode === "ingredients" && ingItems.length === 0) initIngredientRound();
       if (galleryMode === "memory" && memCards.length === 0) initMemoryRound();
+      if (galleryMode === "quiz" && quizQuestions.length === 0) initQuizRound();
       renderGallery();
     });
 
     document.getElementById("puzzleNewRoundBtn").addEventListener("click", () => {
       if (galleryMode === "match") initMatchRound();
+      else if (galleryMode === "ingredients") initIngredientRound();
       else if (galleryMode === "memory") initMemoryRound();
+      else if (galleryMode === "quiz") initQuizRound();
       renderGallery();
     });
 
@@ -3947,9 +4450,13 @@
       btn.style.background = galleryChefOnly ? "#f9ebd2" : "";
       btn.style.fontWeight = galleryChefOnly ? "600" : "";
       matchItems = [];
+      ingItems = [];
       memCards = [];
+      quizQuestions = [];
       if (galleryMode === "match") initMatchRound();
+      if (galleryMode === "ingredients") initIngredientRound();
       if (galleryMode === "memory") initMemoryRound();
+      if (galleryMode === "quiz") initQuizRound();
       renderGallery();
     });
     document.getElementById("tabShopping").addEventListener("click", () => setView("shopping"));
@@ -4059,7 +4566,51 @@
       const actionBtn = e.target.closest("[data-action]");
       if (actionBtn) {
         if (actionBtn.dataset.action === "new-match") initMatchRound();
+        if (actionBtn.dataset.action === "new-ingredients") initIngredientRound();
         if (actionBtn.dataset.action === "new-memory") initMemoryRound();
+        if (actionBtn.dataset.action === "new-quiz") initQuizRound();
+        if (actionBtn.dataset.action === "next-quiz") {
+          quizIndex += 1;
+          quizSelectedOpt = null;
+        }
+        renderGallery();
+        return;
+      }
+      const ingClueBtn = e.target.closest("[data-pick-ing-clue]");
+      if (ingClueBtn && !ingLock) {
+        const cid = ingClueBtn.dataset.pickIngClue;
+        if (ingMatched.has(cid)) return;
+        selectedIngClueId = (selectedIngClueId === cid) ? null : cid;
+        renderGallery();
+        attemptIngMatchCheck();
+        return;
+      }
+      const ingPhotoBtn = e.target.closest("[data-pick-ing-photo]");
+      if (ingPhotoBtn && !ingLock) {
+        const pid = ingPhotoBtn.dataset.pickIngPhoto;
+        if (ingMatched.has(pid)) {
+          openModal(pid);
+          return;
+        }
+        selectedIngPhotoId = (selectedIngPhotoId === pid) ? null : pid;
+        renderGallery();
+        attemptIngMatchCheck();
+        return;
+      }
+      const quizOptBtn = e.target.closest("[data-quiz-opt]");
+      if (quizOptBtn && quizSelectedOpt === null) {
+        const oid = quizOptBtn.dataset.quizOpt;
+        const q = quizQuestions[quizIndex];
+        const chosen = q && q.options.find(o => o.id === oid);
+        if (!chosen) return;
+        quizSelectedOpt = oid;
+        if (chosen.correct) {
+          quizScore += 1;
+          quizStreak += 1;
+          if (quizStreak > quizBestStreak) quizBestStreak = quizStreak;
+        } else {
+          quizStreak = 0;
+        }
         renderGallery();
         return;
       }
@@ -4161,12 +4712,18 @@
       showToast("Added to shopping list.");
     });
 
-    document.getElementById("modalCloseBtn").addEventListener("click", closeModal);
+    document.getElementById("modalCloseBtn").addEventListener("click", () => closeModal(false));
     document.getElementById("recipeModal").addEventListener("click", (e) => {
-      if (e.target.id === "recipeModal") closeModal();
+      if (e.target.id === "recipeModal") closeModal(false);
     });
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && activeModalId) closeModal();
+      if (e.key === "Escape" && activeModalId) closeModal(false);
+    });
+    window.addEventListener("popstate", () => {
+      if (activeModalId) {
+        modalHistoryPushed = false;
+        finalizeCloseModal();
+      }
     });
 
     // Init
