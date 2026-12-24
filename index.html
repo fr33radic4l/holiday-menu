@@ -5775,9 +5775,9 @@
       { id: "rack-of-pork", stepEn: "Marinate pork rack overnight", stepEs: "Marinar costillar toda la noche", dayEn: "Night before", dayEs: "Noche anterior", durEn: "8h+ marinade", durEs: "8h+ marinado", fixedMin: -960 },
       { id: "beef-wellington", stepEn: "Assemble & chill Wellington", stepEs: "Armar y enfriar Wellington", dayEn: "Night before", dayEs: "Noche anterior", durEn: "chill ≤24h", durEs: "frío ≤24h", fixedMin: -720 },
       { id: "classic-apple-pie", stepEn: "Bake pie & start 3h cool", stepEs: "Hornear tarta (enfriado 3h)", dayEn: "Morning bake", dayEs: "Mañana", durEn: "55m bake + 3h cool", durEs: "55m + 3h frío", fixedMin: -420 },
-      { id: "sausage-rolls", stepEn: "Bake afternoon sausage rolls", stepEs: "Hornear rollitos (pre-cena)", durEn: "30–35m bake + 10m cool", durEs: "30–35m + 10m reposo", rel: "afternoon", off: -50 },
-      { id: "charcuterie-board", stepEn: "Temper cheeses & build board", stepEs: "Atemperar quesos y tabla", durEn: "30–45m cheese temper", durEs: "30–45m atemperar", rel: "afternoon", off: -35 },
-      { id: "baked-brie", stepEn: "Bake Brie for afternoon bites", stepEs: "Hornear Brie (pre-cena)", durEn: "5–15m bake", durEs: "5–15m horno", rel: "afternoon", off: -15 },
+      { id: "sausage-rolls", stepEn: "Bake sausage rolls (400°F)", stepEs: "Hornear rollitos de salchicha (200°C)", durEn: "30–35m bake + 10m cool", durEs: "30–35m + 10m reposo", rel: "dinner", off: -50 },
+      { id: "charcuterie-board", stepEn: "Temper cheeses & build board", stepEs: "Atemperar quesos y tabla", durEn: "30–45m cheese temper", durEs: "30–45m atemperar", rel: "dinner", off: -35 },
+      { id: "baked-brie", stepEn: "Bake Brie & honey–walnuts (350°F)", stepEs: "Hornear Brie (175°C)", durEn: "5–15m bake", durEs: "5–15m horno", rel: "dinner", off: -15 },
       { id: "glazed-ham", stepEn: "Put ham in the oven (325°F)", stepEs: "Meter jamón al horno (165°C)", durEn: "~3h 55m total", durEs: "~3h 55m total", rel: "dinner", off: -235 },
       { id: "christmas-roasted-salmon", stepEn: "Wrap salmon parcel (≤3h)", stepEs: "Envolver paquete de salmón", durEn: "wrap ≤3h · 50–60m bake", durEs: "envolver ≤3h · 55m", rel: "dinner", off: -150 },
       { id: "classic-roast-potatoes", stepEn: "Roast potatoes (15+15+20m @ 400°F)", stepEs: "Asar papas (15+15+20m @ 200°C)", durEn: "40–50m roast + 5m hot oil", durEs: "40–50m + 5m aceite", rel: "dinner", off: -55 },
@@ -5809,24 +5809,14 @@
         return `${h24 % 12 || 12}:${mm} ${ap}`;
       };
       const dMin = parseHM(state.dinnerTime, "18:00");
-      const aMin = parseHM(state.afternoonTime, "14:30");
       if (item.fixedMin !== undefined) {
         return { sortKey: item.fixedMin, label: currentLang === "es" ? item.dayEs : item.dayEn, dur: currentLang === "es" ? item.durEs : item.durEn };
-      }
-      if (item.rel === "afternoon") {
-        const abs = aMin + item.off;
-        return {
-          sortKey: abs - dMin,
-          label: `${currentLang === "es" ? "Tarde" : "Afternoon"} · ${fmtM(abs)}`,
-          targetLabel: currentLang === "es" ? `para ${fmtM(aMin)}` : `for ${fmtM(aMin)}`,
-          dur: currentLang === "es" ? item.durEs : item.durEn
-        };
       }
       const abs = dMin + item.off;
       return {
         sortKey: item.off,
         label: fmtM(abs),
-        targetLabel: currentLang === "es" ? `para cena ${fmtM(dMin)}` : `for ${fmtM(dMin)} dinner`,
+        targetLabel: currentLang === "es" ? `para ${fmtM(dMin)}` : `for ${fmtM(dMin)}`,
         dur: currentLang === "es" ? item.durEs : item.durEn
       };
     }
@@ -6115,11 +6105,10 @@
             if (currentLang === "es" || (window.getUnitSystem && window.getUnitSystem() === "metric")) return `${String(h24).padStart(2, "0")}:${mm}`;
             return `${h24 % 12 || 12}:${mm} ${h24 >= 12 ? "PM" : "AM"}`;
           };
-          const aLbl = fmtM(parseHM(state.afternoonTime, "14:30"));
           const dLbl = fmtM(parseHM(state.dinnerTime, "18:00"));
           html += `
             <div class="word-bank" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-              <span style="font-size:12.5px; color:var(--ink-secondary);">${escapeHtml(es ? `Toca del 1.º (empezar primero) al 5.º (último) según tus horarios objetivo: Tarde (${aLbl}) y Cena (${dLbl}).` : `Tap from 1 (start FIRST) to 5 (start LAST) against your Afternoon (${aLbl}) & Dinner (${dLbl}) targets.`)}</span>
+              <span style="font-size:12.5px; color:var(--ink-secondary);">${escapeHtml(es ? `Toca del 1.º (empezar primero) al 5.º (último) suponiendo que todo sale a las ${dLbl}.` : `Tap from 1 (start FIRST) to 5 (start LAST) assuming everything finishes together at ${dLbl}.`)}</span>
               <span style="display:inline-flex; align-items:center; gap:12px; flex-wrap:wrap;">
                 ${window.renderPlayerSelect ? window.renderPlayerSelect("poPlayerSelect") : ""}
                 <strong style="color:var(--pine); font-size:12px;">${poPicks.length} / ${poItems.length}</strong>
@@ -6148,7 +6137,7 @@
               <span class="passoven-slot">${poChecked ? truePos : (slotNum || "·")}</span>
               <img class="passoven-thumb" src="${thumbSrc(rec.id)}" alt="${escapeHtml(dr.title)}" />
               <div>
-                <div class="passoven-title">${escapeHtml(dr.title)}${item.rel === "afternoon" ? `<span class="afternoon-badge">${escapeHtml(es ? "Tarde" : "Afternoon")}</span>` : ""}</div>
+                <div class="passoven-title">${escapeHtml(dr.title)}</div>
                 <div class="passoven-step">${escapeHtml(stepTxt)}</div>
               </div>
               ${poChecked ? `<div class="passoven-reveal">${escapeHtml(timeInfo.label)}<small>${escapeHtml(timeInfo.dur)}${timeInfo.targetLabel ? ` · ${escapeHtml(timeInfo.targetLabel)}` : ""}</small><small>${escapeHtml(isRight ? (es ? "✓ Acierto" : "✓ Exact") : (es ? `Pusiste #${slotNum}` : `You picked #${slotNum}`))}</small></div>` : `<div class="passoven-reveal" style="color:var(--ink-muted); font-weight:400;">${slotNum ? (es ? "Quitar" : "Tap to undo") : ""}</div>`}
