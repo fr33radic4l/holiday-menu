@@ -499,6 +499,59 @@
       color: var(--ink-secondary);
       font-variant-numeric: tabular-nums;
     }
+    /* Play-limit humorous warning placard */
+    .playwarn-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 190;
+      background: rgba(28, 27, 25, 0.62);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .playwarn-backdrop.open {
+      display: flex;
+    }
+    .playwarn-card {
+      width: min(92vw, 440px);
+      background: #f9efe8;
+      border: 2.5px solid var(--oxblood);
+      outline: 1px solid #d4b2ad;
+      outline-offset: -8px;
+      padding: 30px 28px 24px;
+      text-align: center;
+      color: var(--ink);
+      box-shadow: 0 18px 46px rgba(28, 27, 25, 0.30);
+    }
+    .playwarn-icon {
+      width: 34px;
+      height: 34px;
+      margin: 0 auto 10px;
+      color: var(--oxblood);
+      display: block;
+    }
+    .playwarn-kicker {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--oxblood);
+      margin-bottom: 10px;
+    }
+    .playwarn-msg {
+      font-family: var(--serif);
+      font-size: 22px;
+      line-height: 1.32;
+      font-weight: 500;
+      color: var(--ink);
+      margin: 0 0 12px;
+    }
+    .playwarn-sub {
+      font-size: 12px;
+      color: var(--ink-secondary);
+      margin: 0 0 18px;
+    }
     .btn-outline:disabled,
     .btn-primary:disabled {
       opacity: 0.55;
@@ -3258,6 +3311,16 @@
 
   <!-- STICKY MULTI-TIMER BAR -->
   <div class="timer-bar hidden" id="timerBar" role="region" aria-label="Active kitchen timers"></div>
+
+  <div class="playwarn-backdrop" id="playWarnOverlay" role="alertdialog" aria-modal="true" aria-labelledby="playWarnMsg">
+    <div class="playwarn-card">
+      <svg class="playwarn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18.5A2 2 0 0 0 3.5 21.5h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4.5"/><circle cx="12" cy="17.2" r=".7" fill="currentColor" stroke="none"/></svg>
+      <div class="playwarn-kicker" id="playWarnKicker">Play Limit Advisory</div>
+      <p class="playwarn-msg" id="playWarnMsg">We knew we would win against humanity, this is where we have you</p>
+      <p class="playwarn-sub" id="playWarnSub"></p>
+      <button class="btn-primary" id="playWarnCloseBtn" type="button" style="background:var(--oxblood); border-color:var(--oxblood);">Okay, fine…</button>
+    </div>
+  </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -8384,6 +8447,68 @@
         </div>`;
     };
 
+    // === Play-limit humorous warning sign (5+ games in 10 minutes per player) ===
+    const PLAY_LOG_KEY = "holiday_menu_play_log_v1";
+    const PLAY_WINDOW_MS = 10 * 60 * 1000;
+    const PLAY_LIMIT = 5;
+    let playWarnOpen = false;
+    let playWarnFocusEl = null;
+
+    function recordPlayAndCheckWarning(player) {
+      const now = Date.now();
+      let log = {};
+      try {
+        const raw = localStorage.getItem(PLAY_LOG_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object") log = parsed;
+        }
+      } catch (e) {}
+      const list = Array.isArray(log[player])
+        ? log[player].filter(ts => typeof ts === "number" && (now - ts) <= PLAY_WINDOW_MS)
+        : [];
+      list.push(now);
+      log[player] = list;
+      try { localStorage.setItem(PLAY_LOG_KEY, JSON.stringify(log)); } catch (e) {}
+      if (list.length >= PLAY_LIMIT) {
+        showPlayWarning(player, list.length);
+      }
+    }
+
+    function showPlayWarning(player, count) {
+      const ov = document.getElementById("playWarnOverlay");
+      if (!ov) return;
+      document.getElementById("playWarnKicker").textContent = L("Play Limit Advisory", "Aviso de Límite de Juego");
+      document.getElementById("playWarnMsg").textContent = L(
+        "We knew we would win against humanity, this is where we have you",
+        "Sabíamos que ganaríamos a la humanidad, aquí es donde te tenemos"
+      );
+      document.getElementById("playWarnSub").textContent = L(
+        `${player} has played ${count} games in the last 10 minutes.`,
+        `${player} ha jugado ${count} juegos en los últimos 10 minutos.`
+      );
+      document.getElementById("playWarnCloseBtn").textContent = L("Okay, fine…", "Está bien…");
+      playWarnFocusEl = document.activeElement;
+      playWarnOpen = true;
+      ov.classList.add("open");
+      document.getElementById("playWarnCloseBtn").focus();
+    }
+
+    function closePlayWarning() {
+      const ov = document.getElementById("playWarnOverlay");
+      if (!ov || !playWarnOpen) return;
+      playWarnOpen = false;
+      ov.classList.remove("open");
+      if (playWarnFocusEl && typeof playWarnFocusEl.focus === "function") playWarnFocusEl.focus();
+      playWarnFocusEl = null;
+    }
+
+    const pwCloseBtn = document.getElementById("playWarnCloseBtn");
+    if (pwCloseBtn) pwCloseBtn.addEventListener("click", closePlayWarning);
+    const pwOverlay = document.getElementById("playWarnOverlay");
+    if (pwOverlay) pwOverlay.addEventListener("click", (e) => { if (e.target.id === "playWarnOverlay") closePlayWarning(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && playWarnOpen) closePlayWarning(); });
+
     // === #15 Game High-Score Leaderboard ===
     window.recordGameScore = function (game, entry) {
       if (!state.gameScores) state.gameScores = { quiz: [], quizpro: [], memory: [], match: [], ingredients: [] };
@@ -8403,6 +8528,7 @@
       state.gameScores[game] = state.gameScores[game].slice(0, 5);
       saveState();
       if (window.menuSync) window.menuSync.sendOp({ type: "recordScore", game, entry: newEntry });
+      recordPlayAndCheckWarning(player);
       return { rank, player, entry: newEntry };
     };
 
@@ -9375,7 +9501,7 @@
     // Keyboard focus trap for open modal/lightbox/menu-card dialogs
     document.addEventListener("keydown", (e) => {
       if (e.key !== "Tab") return;
-      const openDialog = document.querySelector("#imageLightbox.open, #menuCardOverlay.open, #recipeModal.open");
+      const openDialog = document.querySelector("#playWarnOverlay.open, #imageLightbox.open, #menuCardOverlay.open, #recipeModal.open");
       if (!openDialog) return;
       const focusable = Array.from(openDialog.querySelectorAll('button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'))
         .filter(el => el.offsetParent !== null);
