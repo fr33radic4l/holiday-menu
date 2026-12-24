@@ -467,6 +467,38 @@
       }
     }
 
+    .lb-place-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      background: var(--pine-soft);
+      border: 1px solid #b6c7bc;
+      color: var(--pine);
+    }
+    .lb-place-badge.is-gold {
+      background: #f9efd8;
+      border-color: #d9bd7a;
+      color: #6b4c0b;
+    }
+    .lb-place-badge.is-miss {
+      background: var(--surface-subtle);
+      border-color: var(--border-strong);
+      color: var(--ink-secondary);
+      font-weight: 500;
+    }
+    .puzzle-result-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 12px;
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      font-variant-numeric: tabular-nums;
+    }
     .btn-outline:disabled,
     .btn-primary:disabled {
       opacity: 0.55;
@@ -3096,6 +3128,7 @@
           <button class="pill-btn is-game" data-gmode="ingredients" type="button" aria-pressed="false"><svg class="gmode-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3c-4 0-7.5 1.8-9 5.5C3.5 10 3.5 11.5 4.5 12.5S7 13 8.5 12.5C12.2 11 13 7 13 3Z"/><path d="M4.5 12.5 9 8"/></svg><span class="gmode-label">Ingredient Match</span></button>
           <button class="pill-btn is-game" data-gmode="memory" type="button" aria-pressed="false"><svg class="gmode-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="7.5" height="9.5" rx="1.2"/><path d="M6 4V2.8A1.2 1.2 0 0 1 7.2 1.6h5.1a1.2 1.2 0 0 1 1.2 1.2v7.7a1.2 1.2 0 0 1-1.2 1.2H10"/></svg><span class="gmode-label">Memory Pairs</span></button>
           <button class="pill-btn is-game" data-gmode="quiz" type="button" aria-pressed="false"><svg class="gmode-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M6.2 6.3a1.9 1.9 0 0 1 3.7.6c0 1.2-1.9 1.6-1.9 2.9"/><circle cx="8" cy="11.7" r=".5" fill="currentColor" stroke="none"/></svg><span class="gmode-label">Chef's Quiz</span></button>
+          <button class="pill-btn is-game" data-gmode="quizpro" type="button" aria-pressed="false"><svg class="gmode-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 1.8l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.6 4.2 13.6l.7-4.3-3.1-3 4.3-.6L8 1.8Z"/></svg><span class="gmode-label">Chef's Quiz Pro</span></button>
           <button class="pill-btn is-leaderboard" data-gmode="leaderboard" type="button" aria-pressed="false"><svg class="gmode-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2.5h6v4a3 3 0 0 1-6 0v-4Z"/><path d="M5 4H3a1.5 1.5 0 0 0 0 3h2M11 4h2a1.5 1.5 0 0 1 0 3h-2M8 9.5v3M5.5 13h5"/></svg><span class="gmode-label">Leaderboard</span></button>
         </div>
         <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
@@ -4508,7 +4541,7 @@
         afternoonTime: "14:30",
         recipeNotes: {},
         tastingVotes: [],
-        gameScores: { quiz: [], memory: [], match: [], ingredients: [] }
+        gameScores: { quiz: [], quizpro: [], memory: [], match: [], ingredients: [] }
       };
     }
 
@@ -4539,6 +4572,7 @@
           gameScores: (parsed.gameScores && typeof parsed.gameScores === "object")
             ? {
                 quiz: Array.isArray(parsed.gameScores.quiz) ? parsed.gameScores.quiz : [],
+                quizpro: Array.isArray(parsed.gameScores.quizpro) ? parsed.gameScores.quizpro : [],
                 memory: Array.isArray(parsed.gameScores.memory) ? parsed.gameScores.memory : [],
                 match: Array.isArray(parsed.gameScores.match) ? parsed.gameScores.match : [],
                 ingredients: Array.isArray(parsed.gameScores.ingredients) ? parsed.gameScores.ingredients : []
@@ -5188,6 +5222,7 @@
 
     function initIngredientRound() {
       roundStartedAt = 0;
+      lastGameResult.ingredients = null;
       const pool = galleryChefOnly ? RECIPES.filter(r => LITTLE_CHEFS.has(r.id)) : RECIPES;
       const roundSize = Math.min(pool.length, 6);
       ingItems = shuffleArr(pool).slice(0, roundSize).map(r => ({
@@ -5452,6 +5487,85 @@
       quizStreak = 0;
       quizBestStreak = 0;
       quizSelectedOpt = null;
+      quizStartedAt = Date.now();
+      lastGameResult.quiz = null;
+      activeQuizMode = "quiz";
+    }
+
+    let activeQuizMode = "quiz";
+
+    // === Chef's Quiz Pro (harder culinary craft, temps, timings, rest & pairings) ===
+    const QUIZ_PRO_BANK = [
+      { id: "rack-of-pork", kind: "temp", showPhoto: true, en: "What oven temperature starts the Rack of Pork?", es: "¿A qué temperatura de horno comienza el Costillar de Cerdo?", ans: "325°F", wrongs: ["300°F", "350°F", "375°F"], expEn: "It starts at 325°F (165°C) for 40 min, then steps up to 350°F (175°C).", expEs: "Comienza a 325°F (165°C) 40 min y luego sube a 350°F (175°C)." },
+      { id: "rack-of-pork", kind: "internal", showPhoto: true, en: "At what internal temperature do you pull the Rack of Pork before resting?", es: "¿A qué temperatura interna sacas el Costillar de Cerdo antes de reposar?", ans: "140°F", wrongs: ["130°F", "150°F", "160°F"], expEn: "Pull at 140°F (60°C); tented for 30 min, carryover lifts it to 145°F (63°C).", expEs: "Se saca a 140°F (60°C); tras 30 min tapado sube a 145°F (63°C)." },
+      { id: "rack-of-pork", kind: "timing", showPhoto: true, en: "How long should the roasted Rack of Pork rest tented in foil?", es: "¿Cuánto tiempo debe reposar tapado el Costillar de Cerdo asado?", ansEn: "30 minutes", ansEs: "30 minutos", wEn: ["10 minutes", "15 minutes", "45 minutes"], wEs: ["10 minutos", "15 minutos", "45 minutos"], expEn: "30 minutes under foil lets juices redistribute and temp rise to 145°F.", expEs: "30 minutos bajo aluminio asientan los jugos y suben la temp. a 145°F." },
+      { id: "rack-of-pork", kind: "makeahead", showPhoto: false, en: "How long can the Cider-Pepper Glaze be stored chilled ahead of time?", es: "¿Cuánto tiempo se conserva refrigerado el Glaseado de Sidra y Pimienta?", ansEn: "Up to 2 days", ansEs: "Hasta 2 días", wEn: ["Up to 1 week", "Up to 5 days", "Only 3 hours"], wEs: ["Hasta 1 semana", "Hasta 5 días", "Solo 3 horas"], expEn: "Keep it airtight in the fridge up to 2 days; stir before brushing.", expEs: "Guardar hermético hasta 2 días en frío y mezclar antes de usar." },
+      { id: "rack-of-pork", kind: "craft", showPhoto: true, en: "Which wine is suggested with the Rack of Pork?", es: "¿Qué vino se sugiere para maridar el Costillar de Cerdo?", ansEn: "2018 La Rioja Alta Viña Alberdi", ansEs: "2018 La Rioja Alta Viña Alberdi", wEn: ["Chilled brut Champagne", "Sweet Tawny Port", "New Zealand Sauvignon Blanc"], wEs: ["Champán brut frío", "Oporto dulce", "Sauvignon Blanc neozelandés"], expEn: "The clipping pairs a medium-bodied peppery Rioja (or 2017 Domaine Carneros Brut).", expEs: "El recorte sugiere un Rioja especiado (o Domaine Carneros Brut 2017)." },
+      { id: "glazed-ham", kind: "temp", showPhoto: true, en: "At what oven temperature do you bake the Glazed Ham before glazing?", es: "¿A qué temperatura se hornea el Jamón antes del glaseado final?", ans: "325°F", wrongs: ["300°F", "350°F", "375°F"], expEn: "Bake at 325°F (165°C) until 140°F internal, then raise to 375°F (190°C) for the glaze.", expEs: "Hornea a 325°F (165°C) hasta 140°F internos y sube a 375°F (190°C) para glasear." },
+      { id: "crab-stuffed-mushrooms", kind: "temp", showPhoto: true, en: "At what oven temperature do the Crab-Stuffed Mushrooms roast first (gill side down)?", es: "¿A qué temperatura se asan primero los Champiñones Rellenos (boca abajo)?", ans: "425°F", wrongs: ["350°F", "375°F", "400°F"], expEn: "Roast caps at 425°F (220°C) for 20 min to drive off moisture, then finish at 375°F.", expEs: "Se asan a 425°F (220°C) 20 min para soltar humedad y se terminan a 375°F." },
+      { id: "crab-stuffed-mushrooms", kind: "timing", showPhoto: true, en: "How long do the topped Crab-Stuffed Mushrooms bake at 375°F?", es: "¿Cuánto tiempo se hornean los Champiñones Rellenos ya cubiertos a 375°F?", ansEn: "12–15 minutes", ansEs: "12–15 minutos", wEn: ["5–8 minutes", "20–25 minutes", "30–35 minutes"], wEs: ["5–8 minutos", "20–25 minutos", "30–35 minutos"], expEn: "12–15 minutes on the lower third rack turns the cracker crumbs golden.", expEs: "12–15 minutos en el tercio inferior doran las migas de galleta." },
+      { id: "crab-stuffed-mushrooms", kind: "craft", showPhoto: false, en: "Which secret ingredient gives the Crab-Stuffed Mushrooms their umami boost?", es: "¿Qué ingrediente secreto potencia el umami de los Champiñones con Cangrejo?", ansEn: "Fish sauce", ansEs: "Salsa de pescado", wEn: ["Soy sauce", "Worcestershire sauce", "Miso paste"], wEs: ["Salsa de soya", "Salsa inglesa", "Pasta miso"], expEn: "2 tsp of anchovy-rich fish sauce amplifies the sweet crabmeat.", expEs: "2 cdtas de salsa de pescado realzan el dulzor del cangrejo." },
+      { id: "crab-stuffed-mushrooms", kind: "makeahead", showPhoto: false, en: "How far ahead can Crab-Stuffed Mushrooms be prepped through step 4?", es: "¿Con cuánta antelación pueden armarse los Champiñones hasta el paso 4?", ansEn: "Up to 2 days", ansEs: "Hasta 2 días", wEn: ["Up to 6 hours", "Up to 5 days", "Up to 1 week"], wEs: ["Hasta 6 horas", "Hasta 5 días", "Hasta 1 semana"], expEn: "Store stuffed caps airtight up to 2 days; add crumbs and bake right before serving.", expEs: "Guárdalos herméticos hasta 2 días; añade la cobertura y hornea al final." },
+      { id: "beef-wellington", kind: "temp", showPhoto: true, en: "At what oven temperature do you bake the wrapped Beef Wellington?", es: "¿A qué temperatura se hornea el Beef Wellington ya envuelto?", ans: "400°F", wrongs: ["350°F", "375°F", "425°F"], expEn: "The tenderloin initially roasts at 425°F, then the pastry-wrapped log bakes at 400°F.", expEs: "El solomillo se asa primero a 425°F y ya envuelto se hornea a 400°F." },
+      { id: "beef-wellington", kind: "timing", showPhoto: true, en: "How long does Beef Wellington rest before slicing?", es: "¿Cuánto reposa el Beef Wellington antes de rebanar?", ansEn: "10 minutes", ansEs: "10 minutos", wEn: ["2 minutes", "25 minutes", "45 minutes"], wEs: ["2 minutos", "25 minutos", "45 minutos"], expEn: "Rest 10 minutes so the pastry stays crisp and the juices settle.", expEs: "Reposa 10 minutos para mantener el hojaldre crujiente y asentar los jugos." },
+      { id: "christmas-roasted-salmon", kind: "craft", showPhoto: true, en: "Why shouldn't you wrap the Christmas Roasted Salmon parcel more than 3 hours ahead?", es: "¿Por qué no conviene envolver el Salmón con más de 3 horas de antelación?", ansEn: "Lemon & salt start curing the fish", ansEs: "El limón y la sal curan el pescado", wEn: ["Foil reacts with white wine", "Herbs turn bitter in cold", "Fish dries out on the skin"], wEs: ["El aluminio reacciona con el vino", "Las hierbas amargan en frío", "La piel se seca demasiado"], expEn: "Wrap ≤3 hours ahead so the acid and salt don't begin curing the salmon.", expEs: "Envuelve máx. 3 h antes para que el limón y la sal no curen la carne." },
+      { id: "christmas-roasted-salmon", kind: "timing", showPhoto: true, en: "How long does the whole wrapped salmon parcel bake at 400°F?", es: "¿Cuánto se hornea el paquete de salmón entero a 400°F?", ansEn: "50–60 minutes", ansEs: "50–60 minutos", wEn: ["20–25 minutes", "30–35 minutes", "80–90 minutes"], wEs: ["20–25 minutos", "30–35 minutos", "80–90 minutos"], expEn: "Two whole sides baked together take 50–60 minutes until flaky.", expEs: "Dos lomos enteros juntos requieren 50–60 minutos hasta desmenuzarse." },
+      { id: "classic-apple-pie", kind: "timing", showPhoto: true, en: "How long must the Double-Crust Apple Pie cool uncovered before slicing?", es: "¿Cuánto debe enfriar destapada la Tarta de Manzana antes de cortar?", ansEn: "3 hours", ansEs: "3 horas", wEn: ["30 minutes", "1 hour", "6 hours"], wEs: ["30 minutos", "1 hora", "6 horas"], expEn: "A full 3-hour cool lets the apple juices thicken into clean slices.", expEs: "3 horas completas permiten que los jugos espesen antes de cortar." },
+      { id: "classic-apple-pie", kind: "temp", showPhoto: true, en: "At what oven temperature does the Classic Apple Pie bake?", es: "¿A qué temperatura se hornea la Tarta de Manzana Clásica?", ans: "400°F", wrongs: ["325°F", "350°F", "425°F"], expEn: "Bake ~55 minutes at 400°F (200°C) above a foil-lined drip sheet.", expEs: "Hornea ~55 min a 400°F (200°C) sobre bandeja con aluminio." },
+      { id: "black-and-white-macaroons", kind: "craft", showPhoto: true, en: "Why is 1½ tsp vegetable oil melted with the white chocolate chips for dipping?", es: "¿Para qué se añade 1½ cdta de aceite vegetal al chocolate blanco fundido?", ansEn: "Keeps it smooth and thinner for dipping", ansEs: "Lo mantiene fluido y sin grumos", wEn: ["Makes it taste nutty", "Prevents browning in the oven", "Helps coconut stick together"], wEs: ["Aporta sabor a nuez", "Evita que se dore en el horno", "Une mejor el coco"], expEn: "White chocolate is finicky; a touch of neutral oil gives a sleek, thin shell.", expEs: "El chocolate blanco es delicado; el aceite logra una cobertura fina y lisa." },
+      { id: "black-and-white-macaroons", kind: "makeahead", showPhoto: false, en: "How long do the Black-and-White Coconut Macaroons keep airtight at room temp?", es: "¿Cuánto duran los Macaroons en recipiente hermético a temperatura ambiente?", ansEn: "Up to 1 week", ansEs: "Hasta 1 semana", wEn: ["Up to 2 days", "Up to 2 weeks", "Up to 1 month"], wEs: ["Hasta 2 días", "Hasta 2 semanas", "Hasta 1 mes"], expEn: "Store in an airtight container at room temperature for up to 1 week.", expEs: "Se conservan hasta 1 semana a temperatura ambiente en recipiente hermético." },
+      { id: "warm-broccoli-salad", kind: "temp", showPhoto: true, en: "At what high oven temperature do the bacon & broccoli roast for the Warm Broccoli Salad?", es: "¿A qué alta temperatura se asan el tocino y brócoli de la Ensalada Tibia?", ans: "450°F", wrongs: ["375°F", "400°F", "425°F"], expEn: "450°F (230°C) renders the bacon fast and chars the broccoli edges nicely.", expEs: "450°F (230°C) dora rápido el tocino y tuesta los bordes del brócoli." },
+      { id: "honey-roasted-parsnips", kind: "temp", showPhoto: true, en: "What oven temperature is used for the Honey-Roasted Parsnips?", es: "¿Qué temperatura de horno llevan las Chirivías Asadas con Miel?", ans: "375°F", wrongs: ["350°F", "400°F", "425°F"], expEn: "Parsnips roast at 375°F (190°C) for 40 min so honey caramelizes without burning.", expEs: "Las chirivías van a 375°F (190°C) 40 min para caramelizar sin quemarse." },
+      { id: "honey-roasted-carrots", kind: "temp", showPhoto: true, en: "What oven temperature is used for the Honey-Roasted Carrots?", es: "¿Qué temperatura de horno llevan las Zanahorias Asadas con Miel?", ans: "425°F", wrongs: ["350°F", "375°F", "400°F"], expEn: "Carrots roast at 425°F (220°C) for 30–35 minutes, turning once.", expEs: "Las zanahorias se asan a 425°F (220°C) 30–35 min, dando la vuelta una vez." },
+      { id: "arroz-arabe", kind: "craft", showPhoto: true, en: "What gives our Peruvian Arroz Árabe its signature color & sweetness instead of soda?", es: "¿Qué aporta color y dulzor al Arroz Árabe Peruano en lugar de gaseosa?", ansEn: "Soy sauce & brown sugar", ansEs: "Sillao y azúcar rubia", wEn: ["Balsamic vinegar & honey", "Molasses & red wine", "Apple cider & cloves"], wEs: ["Vinagre balsámico y miel", "Melaza y vino tinto", "Sidra y clavos"], expEn: "Sillao (soy sauce) and azúcar rubia dissolved in boiling water replace Coca-Cola.", expEs: "Sillao y azúcar rubia disuelta en agua hirviendo sustituyen la gaseosa." },
+      { id: "classic-gravy", kind: "timing", showPhoto: true, en: "How long are the onions slowly caramelized for the Red Wine Onion Gravy?", es: "¿Cuánto tiempo se caramelizan las cebollas del Gravy de Vino Tinto?", ansEn: "45–50 minutes", ansEs: "45–50 minutos", wEn: ["10–15 minutes", "20–25 minutes", "75–90 minutes"], wEs: ["10–15 minutos", "20–25 minutos", "75–90 minutos"], expEn: "45–50 slow minutes build the deep sweet base before adding flour and wine.", expEs: "45–50 min a fuego lento crean la base profunda antes de añadir harina y vino." },
+      { id: "cranberry-punch-sumac", kind: "timing", showPhoto: true, en: "How long does the cranberry–sumac oleo saccharum stand at room temperature?", es: "¿Cuánto reposa a temperatura ambiente el oleo saccharum de arándano y zumaque?", ansEn: "12–24 hours", ansEs: "12–24 horas", wEn: ["1–2 hours", "4–6 hours", "48–72 hours"], wEs: ["1–2 horas", "4–6 horas", "48–72 horas"], expEn: "12–24 hours lets sugar pull ruby syrup from the pulsed cranberries.", expEs: "12–24 h permiten que el azúcar extraiga el sirope rubí de los arándanos." },
+      { id: "sausage-rolls", kind: "timing", showPhoto: true, en: "How much extra bake time should you add if baking Sausage Rolls straight from frozen?", es: "¿Cuánto tiempo extra llevan los Rollitos de Salchicha horneados desde congelado?", ansEn: "+10 minutes", ansEs: "+10 minutos", wEn: ["+2 minutes", "+20 minutes", "+30 minutes"], wEs: ["+2 minutos", "+20 minutos", "+30 minutos"], expEn: "Add 10 minutes to the normal 30–35 min bake at 400°F when frozen.", expEs: "Añade 10 minutos a los 30–35 min habituales a 400°F si están congelados." },
+      { id: "classic-mac-and-cheese", kind: "temp", showPhoto: true, en: "At what temperature does the Classic Baked Mac and Cheese finish in the oven?", es: "¿A qué temperatura se gratina en el horno el Mac & Cheese Clásico?", ans: "350°F", wrongs: ["325°F", "400°F", "425°F"], expEn: "Baked uncovered at 350°F (175°C) for 15 minutes until bubbly and golden.", expEs: "Horneado destapado a 350°F (175°C) durante 15 min hasta burbujear." }
+    ];
+
+    function initQuizProRound() {
+      const es = currentLang === "es";
+      const poolIds = galleryChefOnly
+        ? QUIZ_PRO_BANK.filter(q => LITTLE_CHEFS.has(q.id))
+        : QUIZ_PRO_BANK;
+      const source = poolIds.length >= 6 ? poolIds : QUIZ_PRO_BANK;
+      const chosen = shuffleArr(source).slice(0, Math.min(8, source.length));
+      const fmtT = (val) => window.convertTempsInText ? window.convertTempsInText(val) : val;
+      const kickerMap = {
+        temp: es ? "PRO · TEMPERATURA" : "PRO · OVEN TEMP",
+        internal: es ? "PRO · PUNTO INTERNO" : "PRO · INTERNAL TEMP",
+        timing: es ? "PRO · TIEMPO CLAVE" : "PRO · KEY TIMING",
+        makeahead: es ? "PRO · ANTICIPACIÓN" : "PRO · MAKE-AHEAD",
+        craft: es ? "PRO · TÉCNICA" : "PRO · CHEF CRAFT"
+      };
+      quizQuestions = chosen.map(item => {
+        const recipe = RECIPES.find(r => r.id === item.id) || RECIPES[0];
+        const correctRaw = item.ans ? fmtT(item.ans) : (es ? item.ansEs : item.ansEn);
+        const wrongList = item.wrongs
+          ? item.wrongs.map(fmtT)
+          : (es ? item.wEs : item.wEn);
+        const opts = shuffleArr([correctRaw, ...wrongList]).map((label, i) => ({
+          id: `p${i}`, label, correct: label === correctRaw
+        }));
+        return {
+          kind: "pro-" + item.kind,
+          kicker: kickerMap[item.kind] || (es ? "QUIZ PRO" : "PRO QUIZ"),
+          prompt: es ? item.es : item.en,
+          recipe,
+          showPhoto: Boolean(item.showPhoto),
+          options: opts,
+          explanation: fmtT(es ? item.expEs : item.expEn)
+        };
+      });
+      quizIndex = 0;
+      quizScore = 0;
+      quizStreak = 0;
+      quizBestStreak = 0;
+      quizSelectedOpt = null;
+      quizStartedAt = Date.now();
+      lastGameResult.quiz = null;
+      activeQuizMode = "quizpro";
     }
 
     function shuffleArr(arr) {
@@ -5464,9 +5578,38 @@
     }
 
     let roundStartedAt = 0;
+    let memStartedAt = 0;
+    let quizStartedAt = 0;
+    const lastGameResult = { match: null, ingredients: null, memory: null, quiz: null };
     function markRoundStarted() { if (!roundStartedAt) roundStartedAt = Date.now(); }
+    function fmtGameDur(secs) {
+      const n = Math.max(1, Math.round(Number(secs) || 1));
+      if (n < 60) return `${n}s`;
+      const m = Math.floor(n / 60);
+      const r = n % 60;
+      return r ? `${m}m ${r}s` : `${m}m`;
+    }
+    function gameRankHtml(res) {
+      if (!res) return "";
+      const es = currentLang === "es";
+      if (res.rank === 1) {
+        return `<span class="lb-place-badge is-gold">${escapeHtml(es ? `🏆 #1 en la Clasificación (${res.player})` : `🏆 #1 on the Leaderboard (${res.player})!`)}</span>`;
+      }
+      if (res.rank && res.rank <= 5) {
+        return `<span class="lb-place-badge">${escapeHtml(es ? `★ Puesto #${res.rank} en la Clasificación (${res.player})` : `★ Placed #${res.rank} on the Leaderboard (${res.player})`)}</span>`;
+      }
+      return `<span class="lb-place-badge is-miss">${escapeHtml(es ? "Fuera del top 5 esta vez — ¡inténtalo de nuevo!" : "Outside the top 5 this time — try again!")}</span>`;
+    }
+    function gameDoneActionsHtml(actionName, againLabel) {
+      const lbLabel = currentLang === "es" ? "Ver Clasificación" : "View Leaderboard";
+      return `<div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; justify-content:center;">
+        <button class="btn-outline" type="button" data-goto-leaderboard="1">${escapeHtml(lbLabel)}</button>
+        <button class="btn-primary" type="button" data-action="${actionName}">${escapeHtml(againLabel)}</button>
+      </div>`;
+    }
     function initMatchRound() {
       roundStartedAt = 0;
+      lastGameResult.match = null;
       const pool = galleryChefOnly ? RECIPES.filter(r => LITTLE_CHEFS.has(r.id)) : RECIPES;
       const roundSize = Math.min(pool.length, 8);
       matchItems = shuffleArr(pool).slice(0, roundSize);
@@ -5479,6 +5622,8 @@
     }
 
     function initMemoryRound() {
+      memStartedAt = 0;
+      lastGameResult.memory = null;
       const pool = galleryChefOnly ? RECIPES.filter(r => LITTLE_CHEFS.has(r.id)) : RECIPES;
       const chosen = shuffleArr(pool).slice(0, Math.min(8, pool.length));
       const deck = [];
@@ -5539,10 +5684,18 @@
         const done = matchMatched.size === matchItems.length;
         let html = "";
         if (done) {
+          const res = lastGameResult.match;
+          const timeStr = res ? fmtGameDur(res.secs) : "";
           html += `
-            <div class="puzzle-banner">
-              <strong>${escapeHtml(s.matchDoneBanner(matchItems.length))}</strong>
-              <button class="btn-primary" type="button" data-action="new-match">${escapeHtml(s.playAnother)}</button>
+            <div class="puzzle-banner" style="gap:10px 16px;">
+              <div style="display:flex; flex-direction:column; gap:5px;">
+                <strong>${escapeHtml(s.matchDoneBanner(matchItems.length))}</strong>
+                <div class="puzzle-result-meta">
+                  ${timeStr ? `<span>⏱ ${escapeHtml(currentLang === "es" ? `Tiempo: ${timeStr}` : `Time: ${timeStr}`)}</span>` : ""}
+                  ${gameRankHtml(res)}
+                </div>
+              </div>
+              ${gameDoneActionsHtml("new-match", s.playAnother)}
             </div>
           `;
         }
@@ -5601,10 +5754,18 @@
         };
         let html = "";
         if (done) {
+          const res = lastGameResult.ingredients;
+          const timeStr = res ? fmtGameDur(res.secs) : "";
           html += `
-            <div class="puzzle-banner">
-              <strong>${escapeHtml(s.ingDoneBanner(ingItems.length))}</strong>
-              <button class="btn-primary" type="button" data-action="new-ingredients">${escapeHtml(s.playAnother)}</button>
+            <div class="puzzle-banner" style="gap:10px 16px;">
+              <div style="display:flex; flex-direction:column; gap:5px;">
+                <strong>${escapeHtml(s.ingDoneBanner(ingItems.length))}</strong>
+                <div class="puzzle-result-meta">
+                  ${timeStr ? `<span>⏱ ${escapeHtml(currentLang === "es" ? `Tiempo: ${timeStr}` : `Time: ${timeStr}`)}</span>` : ""}
+                  ${gameRankHtml(res)}
+                </div>
+              </div>
+              ${gameDoneActionsHtml("new-ingredients", s.playAnother)}
             </div>
           `;
         }
@@ -5652,15 +5813,24 @@
         return;
       }
 
-      if (galleryMode === "quiz") {
-        if (quizQuestions.length === 0) initQuizRound();
+      if (galleryMode === "quiz" || galleryMode === "quizpro") {
+        if (quizQuestions.length === 0 || activeQuizMode !== galleryMode) {
+          if (galleryMode === "quizpro") initQuizProRound();
+          else initQuizRound();
+        }
         if (quizIndex >= quizQuestions.length) {
+          const res = lastGameResult.quiz;
+          const timeStr = res && res.secs ? fmtGameDur(res.secs) : "";
           container.innerHTML = `
             <div class="quiz-shell">
-              <div class="puzzle-banner" style="justify-content:center; flex-direction:column; text-align:center; padding:28px 20px;">
+              <div class="puzzle-banner" style="justify-content:center; flex-direction:column; text-align:center; padding:28px 20px; gap:10px;">
                 <strong style="font-family:var(--serif); font-size:24px; font-weight:500;">${escapeHtml(s.quizComplete(quizScore, quizQuestions.length))}</strong>
-                <span>${escapeHtml(s.quizBestStreak(quizBestStreak))}${galleryChefOnly ? escapeHtml(s.quizEdition) : ""}</span>
-                <button class="btn-primary" type="button" data-action="new-quiz" style="margin-top:8px;">${escapeHtml(s.playAnother)}</button>
+                <div class="puzzle-result-meta" style="justify-content:center;">
+                  <span>🔥 ${escapeHtml(s.quizBestStreak(quizBestStreak))}${galleryChefOnly ? escapeHtml(s.quizEdition) : ""}</span>
+                  ${timeStr ? `<span>· ⏱ ${escapeHtml(currentLang === "es" ? `Tiempo: ${timeStr}` : `Time: ${timeStr}`)}</span>` : ""}
+                </div>
+                <div>${gameRankHtml(res)}</div>
+                <div style="margin-top:4px;">${gameDoneActionsHtml("new-quiz", s.playAnother)}</div>
               </div>
             </div>
           `;
@@ -5722,10 +5892,19 @@
         const done = memMatched.size === totalPairs;
         let html = "";
         if (done) {
+          const res = lastGameResult.memory;
+          const timeStr = res && res.secs ? fmtGameDur(res.secs) : "";
           html += `
-            <div class="puzzle-banner">
-              <strong>${escapeHtml(s.memDoneBanner(memMoves))}</strong>
-              <button class="btn-primary" type="button" data-action="new-memory">${escapeHtml(s.shuffleAgain)}</button>
+            <div class="puzzle-banner" style="gap:10px 16px;">
+              <div style="display:flex; flex-direction:column; gap:5px;">
+                <strong>${escapeHtml(s.memDoneBanner(memMoves))}</strong>
+                <div class="puzzle-result-meta">
+                  <span>${escapeHtml(currentLang === "es" ? `${memMoves} movimientos` : `${memMoves} moves`)}</span>
+                  ${timeStr ? `<span>· ⏱ ${escapeHtml(currentLang === "es" ? `Tiempo: ${timeStr}` : `Time: ${timeStr}`)}</span>` : ""}
+                  ${gameRankHtml(res)}
+                </div>
+              </div>
+              ${gameDoneActionsHtml("new-memory", s.shuffleAgain)}
             </div>
           `;
         } else {
@@ -5770,11 +5949,15 @@
         selectedPhotoId = null;
         selectedWordId = null;
         wrongPair = null;
-        renderGallery();
         if (matchMatched.size === matchItems.length) {
-          if (window.recordGameScore) window.recordGameScore("match", { secs: roundStartedAt ? Math.max(1, Math.round((Date.now() - roundStartedAt) / 1000)) : 1 });
-          showToast(ui().toastMatchDone);
+          const secs = roundStartedAt ? Math.max(1, Math.round((Date.now() - roundStartedAt) / 1000)) : 1;
+          const saved = window.recordGameScore ? window.recordGameScore("match", { secs }) : null;
+          lastGameResult.match = { secs, rank: saved ? saved.rank : null, player: saved ? saved.player : "" };
+          renderGallery();
+          const rankTxt = saved && saved.rank ? (currentLang === "es" ? ` · #${saved.rank} en la clasificación` : ` · #${saved.rank} on leaderboard`) : "";
+          showToast(`${ui().toastMatchDone} (${fmtGameDur(secs)}${rankTxt})`);
         } else {
+          renderGallery();
           showToast(ui().toastMatchOk);
         }
       } else {
@@ -5798,11 +5981,15 @@
         selectedIngPhotoId = null;
         selectedIngClueId = null;
         ingWrongPair = null;
-        renderGallery();
         if (ingMatched.size === ingItems.length) {
-          if (window.recordGameScore) window.recordGameScore("ingredients", { secs: roundStartedAt ? Math.max(1, Math.round((Date.now() - roundStartedAt) / 1000)) : 1 });
-          showToast(ui().toastIngDone);
+          const secs = roundStartedAt ? Math.max(1, Math.round((Date.now() - roundStartedAt) / 1000)) : 1;
+          const saved = window.recordGameScore ? window.recordGameScore("ingredients", { secs }) : null;
+          lastGameResult.ingredients = { secs, rank: saved ? saved.rank : null, player: saved ? saved.player : "" };
+          renderGallery();
+          const rankTxt = saved && saved.rank ? (currentLang === "es" ? ` · #${saved.rank} en la clasificación` : ` · #${saved.rank} on leaderboard`) : "";
+          showToast(`${ui().toastIngDone} (${fmtGameDur(secs)}${rankTxt})`);
         } else {
+          renderGallery();
           showToast(ui().toastIngOk);
         }
       } else {
@@ -6640,7 +6827,8 @@
       if (galleryMode === "match" && matchItems.length === 0) initMatchRound();
       if (galleryMode === "ingredients" && ingItems.length === 0) initIngredientRound();
       if (galleryMode === "memory" && memCards.length === 0) initMemoryRound();
-      if (galleryMode === "quiz" && quizQuestions.length === 0) initQuizRound();
+      if (galleryMode === "quiz" && (quizQuestions.length === 0 || activeQuizMode !== "quiz")) initQuizRound();
+      if (galleryMode === "quizpro" && (quizQuestions.length === 0 || activeQuizMode !== "quizpro")) initQuizProRound();
       renderGallery();
     });
 
@@ -6649,6 +6837,7 @@
       else if (galleryMode === "ingredients") initIngredientRound();
       else if (galleryMode === "memory") initMemoryRound();
       else if (galleryMode === "quiz") initQuizRound();
+      else if (galleryMode === "quizpro") initQuizProRound();
       renderGallery();
     });
 
@@ -6780,12 +6969,31 @@
         if (actionBtn.dataset.action === "new-match") initMatchRound();
         if (actionBtn.dataset.action === "new-ingredients") initIngredientRound();
         if (actionBtn.dataset.action === "new-memory") initMemoryRound();
-        if (actionBtn.dataset.action === "new-quiz") initQuizRound();
+        if (actionBtn.dataset.action === "new-quiz") {
+          if (galleryMode === "quizpro") initQuizProRound();
+          else initQuizRound();
+        }
         if (actionBtn.dataset.action === "next-quiz") {
           quizIndex += 1;
           quizSelectedOpt = null;
-          if (quizIndex >= quizQuestions.length && window.recordGameScore) window.recordGameScore("quiz", { score: quizScore, total: quizQuestions.length, streak: quizBestStreak });
+          if (quizIndex >= quizQuestions.length) {
+            const gameKey = galleryMode === "quizpro" ? "quizpro" : "quiz";
+            const secs = quizStartedAt ? Math.max(1, Math.round((Date.now() - quizStartedAt) / 1000)) : 0;
+            const saved = window.recordGameScore ? window.recordGameScore(gameKey, { score: quizScore, total: quizQuestions.length, streak: quizBestStreak }) : null;
+            lastGameResult.quiz = { secs, rank: saved ? saved.rank : null, player: saved ? saved.player : "" };
+          }
         }
+        renderGallery();
+        return;
+      }
+      const goLbBtn = e.target.closest("[data-goto-leaderboard]");
+      if (goLbBtn) {
+        galleryMode = "leaderboard";
+        document.querySelectorAll("[data-gmode]").forEach(b => {
+          const act = b.dataset.gmode === "leaderboard";
+          b.classList.toggle("active", act);
+          b.setAttribute("aria-pressed", String(act));
+        });
         renderGallery();
         return;
       }
@@ -6857,6 +7065,7 @@
         const idx = parseInt(memBtn.dataset.memIdx, 10);
         const card = memCards[idx];
         if (!card || memMatched.has(card.pairId) || memFlipped.includes(idx)) return;
+        if (!memStartedAt) memStartedAt = Date.now();
         memFlipped.push(idx);
         renderGallery();
         if (memFlipped.length === 2) {
@@ -6865,7 +7074,11 @@
           if (memCards[i1].pairId === memCards[i2].pairId) {
             memMatched.add(memCards[i1].pairId);
             memFlipped = [];
-            if (memMatched.size === memCards.length / 2 && window.recordGameScore) window.recordGameScore("memory", { moves: memMoves });
+            if (memMatched.size === memCards.length / 2) {
+              const secs = memStartedAt ? Math.max(1, Math.round((Date.now() - memStartedAt) / 1000)) : 0;
+              const saved = window.recordGameScore ? window.recordGameScore("memory", { moves: memMoves }) : null;
+              lastGameResult.memory = { secs, rank: saved ? saved.rank : null, player: saved ? saved.player : "" };
+            }
             renderGallery();
           } else {
             memLock = true;
@@ -7089,7 +7302,10 @@
       if (lang !== "en" && lang !== "es") return;
       currentLang = lang;
       try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
-      if (quizQuestions.length > 0) initQuizRound();
+      if (quizQuestions.length > 0) {
+        if (galleryMode === "quizpro") initQuizProRound();
+        else initQuizRound();
+      }
       applyStaticTranslations();
       refreshAll();
     }
@@ -8170,24 +8386,28 @@
 
     // === #15 Game High-Score Leaderboard ===
     window.recordGameScore = function (game, entry) {
-      if (!state.gameScores) state.gameScores = { quiz: [], memory: [], match: [], ingredients: [] };
+      if (!state.gameScores) state.gameScores = { quiz: [], quizpro: [], memory: [], match: [], ingredients: [] };
       if (!Array.isArray(state.gameScores[game])) state.gameScores[game] = [];
-      const newEntry = { player: getPlayerName(), ...entry, at: new Date().toISOString().slice(0, 10) };
+      const player = getPlayerName();
+      const newEntry = { player, ...entry, at: new Date().toISOString().slice(0, 10) };
       state.gameScores[game].push(newEntry);
-      if (game === "quiz") {
+      if (game === "quiz" || game === "quizpro") {
         state.gameScores[game].sort((a, b) => (b.score - a.score) || (b.streak - a.streak));
       } else if (game === "memory") {
         state.gameScores[game].sort((a, b) => a.moves - b.moves);
       } else {
         state.gameScores[game].sort((a, b) => a.secs - b.secs);
       }
+      const idx = state.gameScores[game].indexOf(newEntry);
+      const rank = idx >= 0 && idx < 5 ? idx + 1 : null;
       state.gameScores[game] = state.gameScores[game].slice(0, 5);
       saveState();
       if (window.menuSync) window.menuSync.sendOp({ type: "recordScore", game, entry: newEntry });
+      return { rank, player, entry: newEntry };
     };
 
     window.renderLeaderboardView = function () {
-      const gs = state.gameScores || { quiz: [], memory: [], match: [], ingredients: [] };
+      const gs = state.gameScores || { quiz: [], quizpro: [], memory: [], match: [], ingredients: [] };
       const section = (title, rows, fmt) => `
         <div class="leaderboard-card" style="margin-bottom:0;">
           <h3 class="mise-panel-title">${escapeHtml(title)} <span>${rows.length}/5</span></h3>
@@ -8201,6 +8421,7 @@
           </div>
           <div class="lb-grid">
             ${section(L("Chef's Quiz", "Quiz del Chef"), gs.quiz || [], r => `${r.score}/${r.total} (🔥${r.streak})`)}
+            ${section(L("Chef's Quiz Pro", "Quiz del Chef Pro"), gs.quizpro || [], r => `${r.score}/${r.total} (🔥${r.streak})`)}
             ${section(L("Memory Pairs", "Memoria"), gs.memory || [], r => `${r.moves} ${L("moves", "mov.")}`)}
             ${section(L("Match-Up Puzzle", "Emparejar"), gs.match || [], r => `${r.secs}s`)}
             ${section(L("Ingredient Match", "Ingredientes"), gs.ingredients || [], r => `${r.secs}s`)}
@@ -8317,6 +8538,7 @@
         mcSub.placeholder = s("e.g. Christmas Eve · 2026", "ej. Nochebuena · 2026");
         mcSub.setAttribute("aria-label", s("Menu card subtitle", "Subtítulo de la tarjeta del menú"));
       }
+      setT('[data-gmode="quizpro"] .gmode-label', s("Chef's Quiz Pro", "Quiz del Chef Pro"));
       setT('[data-gmode="tasting"] .gmode-label', s("Tasting Votes", "Cata Familiar"));
       setT('[data-gmode="leaderboard"] .gmode-label', s("Leaderboard", "Clasificación"));
       const sk = document.getElementById("headerSketchBtn");
@@ -8794,6 +9016,7 @@
       state.gameScores = (s.gameScores && typeof s.gameScores === "object")
         ? {
             quiz: Array.isArray(s.gameScores.quiz) ? s.gameScores.quiz.slice() : [],
+            quizpro: Array.isArray(s.gameScores.quizpro) ? s.gameScores.quizpro.slice() : [],
             memory: Array.isArray(s.gameScores.memory) ? s.gameScores.memory.slice() : [],
             match: Array.isArray(s.gameScores.match) ? s.gameScores.match.slice() : [],
             ingredients: Array.isArray(s.gameScores.ingredients) ? s.gameScores.ingredients.slice() : []
