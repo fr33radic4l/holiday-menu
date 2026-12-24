@@ -2481,9 +2481,22 @@
       background: var(--bg);
       border: 1px solid var(--border-strong);
       border-radius: 2px;
-      padding: 4px 8px;
+      height: 26px;
+      min-height: 0;
+      padding: 0 7px;
       font-size: 12.5px;
+      line-height: 1;
       font-variant-numeric: tabular-nums;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    .dinner-time-ctrl input[type="time"]::-webkit-datetime-edit,
+    .dinner-time-ctrl input[type="time"]::-webkit-datetime-edit-fields-wrapper {
+      padding: 0;
+    }
+    .dinner-time-ctrl input[type="time"]::-webkit-calendar-picker-indicator {
+      padding: 0;
+      margin-left: 4px;
     }
     .helper-bar {
       display: flex;
@@ -2494,6 +2507,7 @@
     .helper-chip-wrap {
       display: inline-flex;
       align-items: center;
+      height: 22px;
       border: 1px solid var(--border);
       border-radius: 999px;
       overflow: hidden;
@@ -2507,18 +2521,27 @@
     .helper-chip-btn {
       background: none;
       border: none;
-      padding: 3px 9px;
+      height: 100%;
+      padding: 0 8px;
       font-size: 11.5px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
       cursor: pointer;
     }
     .helper-chip-del {
       background: none;
       border: none;
       border-left: 1px solid rgba(0, 0, 0, 0.1);
-      min-width: 26px;
-      min-height: 26px;
-      padding: 0 6px;
+      height: 100%;
+      min-width: 20px;
+      min-height: 0;
+      padding: 0 5px;
       font-size: 13px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
       opacity: 0.72;
     }
@@ -2529,11 +2552,21 @@
     .helper-chip-del:hover { opacity: 1; }
     .helper-add-input {
       width: 96px;
-      padding: 3px 7px;
+      height: 22px;
+      padding: 0 7px;
       font-size: 11.5px;
+      line-height: 1;
       background: var(--surface);
       border: 1px solid var(--border-strong);
       border-radius: 2px;
+    }
+    #addHelperBtn {
+      height: 22px;
+      padding: 0 8px !important;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
     .assign-select {
       font-size: 11px;
