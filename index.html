@@ -2296,6 +2296,8 @@
     }
     .menucard-toolbar {
       display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
       gap: 10px;
       margin-bottom: 14px;
     }
@@ -2756,6 +2758,7 @@
   <div class="menucard-backdrop" id="menuCardOverlay" role="dialog" aria-modal="true" aria-labelledby="menuCardTitle">
     <div class="menucard-toolbar">
       <button class="btn-primary" id="printMenuCardBtn" type="button">Print Menu Card</button>
+      <button class="btn-outline" id="exportMenuCardJpgBtn" type="button">Export JPEG</button>
       <button class="btn-outline" id="closeMenuCardBtn" type="button">Close</button>
     </div>
     <div class="menucard-sheet" id="menuCardSheet"></div>
@@ -6586,6 +6589,282 @@
       return false;
     };
 
+    function loadCanvasImage(src) {
+      return new Promise((resolve) => {
+        if (!src) { resolve(null); return; }
+        const img = new Image();
+        if (!src.startsWith("data:")) img.crossOrigin = "anonymous";
+        img.onload = () => resolve(img);
+        img.onerror = () => resolve(null);
+        img.src = src;
+      });
+    }
+
+    function wrapCanvasLines(ctx, text, maxWidth) {
+      const words = String(text || "").split(/\s+/).filter(Boolean);
+      if (!words.length) return [""];
+      const lines = [];
+      let line = words[0];
+      for (let i = 1; i < words.length; i++) {
+        const test = line + " " + words[i];
+        if (ctx.measureText(test).width > maxWidth) {
+          lines.push(line);
+          line = words[i];
+        } else {
+          line = test;
+        }
+      }
+      lines.push(line);
+      return lines;
+    }
+
+    function drawFadedSketch(ctx, img, x, y, w, h) {
+      const tmp = document.createElement("canvas");
+      tmp.width = Math.max(1, Math.round(w));
+      tmp.height = Math.max(1, Math.round(h));
+      const tctx = tmp.getContext("2d");
+      tctx.drawImage(img, 0, 0, tmp.width, tmp.height);
+      tctx.globalCompositeOperation = "destination-in";
+      const grad = tctx.createLinearGradient(0, 0, tmp.width, 0);
+      grad.addColorStop(0, "rgba(0,0,0,0)");
+      grad.addColorStop(0.10, "rgba(0,0,0,1)");
+      grad.addColorStop(0.90, "rgba(0,0,0,1)");
+      grad.addColorStop(1, "rgba(0,0,0,0)");
+      tctx.fillStyle = grad;
+      tctx.fillRect(0, 0, tmp.width, tmp.height);
+      ctx.save();
+      ctx.globalCompositeOperation = "multiply";
+      ctx.globalAlpha = 0.92;
+      ctx.drawImage(tmp, x, y, w, h);
+      ctx.restore();
+    }
+
+    async function exportMenuCardJpeg() {
+      const btn = document.getElementById("exportMenuCardJpgBtn");
+      const defaultLabel = L("Export JPEG", "Exportar JPEG");
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = L("Exporting…", "Exportando…");
+      }
+      try {
+        if (document.fonts && document.fonts.ready) {
+          try { await document.fonts.ready; } catch (e) {}
+        }
+        const inRecipes = RECIPES.filter(r => state.status[r.id] === "in");
+        const courseGroups = [];
+        COURSE_ORDER.forEach(course => {
+          const items = inRecipes.filter(r => r.course === course);
+          if (items.length) courseGroups.push({ title: tCourse(course).toUpperCase(), items: items.map(r => tRecipe(r).title) });
+        });
+
+        const W = 1240;
+        const padOuter = 38;
+        const padInner = 54;
+        const contentW = W - 180;
+        const useTwoCols = inRecipes.length > 12 && courseGroups.length >= 2;
+        const colGap = 64;
+        const colW = useTwoCols ? (contentW - colGap) / 2 : contentW;
+
+        const serifFont = '"Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif';
+        const sansFont = 'Inter, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif';
+
+        // Measure pass
+        const measureCanvas = document.createElement("canvas");
+        const mctx = measureCanvas.getContext("2d");
+        const itemFontSize = useTwoCols ? 25 : 29;
+        const itemLineH = useTwoCols ? 34 : 42;
+        const headFontSize = 18;
+        const headGap = 14;
+        const courseGap = useTwoCols ? 34 : 38;
+
+        const measured = courseGroups.map(g => {
+          mctx.font = `${itemFontSize}px ${serifFont}`;
+          const linesByItem = g.items.map(name => wrapCanvasLines(mctx, name, colW - 8));
+          const h = headFontSize + headGap + linesByItem.reduce((sum, ls) => sum + ls.length * itemLineH, 0) + courseGap;
+          return { ...g, linesByItem, h };
+        });
+
+        // Balance courses across 2 columns using greedy height packing while keeping editorial order cleanly split
+        let cols = [measured];
+        let bodyH = measured.reduce((sum, g) => sum + g.h, 0);
+        if (useTwoCols) {
+          let bestIdx = 1;
+          let bestDiff = Infinity;
+          for (let i = 1; i < measured.length; i++) {
+            const hL = measured.slice(0, i).reduce((s, g) => s + g.h, 0);
+            const hR = measured.slice(i).reduce((s, g) => s + g.h, 0);
+            const diff = Math.abs(hL - hR);
+            if (diff < bestDiff) { bestDiff = diff; bestIdx = i; }
+          }
+          cols = [measured.slice(0, bestIdx), measured.slice(bestIdx)];
+          const hL = cols[0].reduce((s, g) => s + g.h, 0);
+          const hR = cols[1].reduce((s, g) => s + g.h, 0);
+          bodyH = Math.max(hL, hR);
+        }
+
+        const mastheadSrc = document.querySelector(".masthead-sketch")?.getAttribute("src") || "assets/header-sketch.jpg?v=1";
+        const sketchImg = await loadCanvasImage(mastheadSrc);
+        const sketchMaxW = 760;
+        const sketchMaxH = 320;
+        let sketchW = 0;
+        let sketchH = 0;
+        if (sketchImg && sketchImg.naturalWidth > 0) {
+          const ratio = Math.min(sketchMaxW / sketchImg.naturalWidth, sketchMaxH / sketchImg.naturalHeight);
+          sketchW = Math.round(sketchImg.naturalWidth * ratio);
+          sketchH = Math.round(sketchImg.naturalHeight * ratio);
+        }
+
+        const topPad = 88;
+        const sketchBlockH = sketchH ? sketchH + 26 : 0;
+        const titleBlockH = 34 + 86 + 34; // kicker + title + spacing
+        const footerBlockH = 92;
+        const emptyH = courseGroups.length ? 0 : 90;
+        const H = Math.max(1500, Math.round(topPad + sketchBlockH + titleBlockH + (courseGroups.length ? bodyH : emptyH) + footerBlockH + 80));
+
+        const canvas = document.createElement("canvas");
+        canvas.width = W;
+        canvas.height = H;
+        const ctx = canvas.getContext("2d");
+
+        // Warm editorial background
+        ctx.fillStyle = "#f8f6f1";
+        ctx.fillRect(0, 0, W, H);
+
+        // Outer pine border & inner hairline frame
+        ctx.strokeStyle = "#1f3a2f";
+        ctx.lineWidth = 4;
+        ctx.strokeRect(padOuter, padOuter, W - padOuter * 2, H - padOuter * 2);
+        ctx.strokeStyle = "#c2bbb0";
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(padInner, padInner, W - padInner * 2, H - padInner * 2);
+
+        let y = topPad;
+
+        // Festive family sketch (blended with multiply + soft side fades)
+        if (sketchImg && sketchW > 0) {
+          drawFadedSketch(ctx, sketchImg, (W - sketchW) / 2, y, sketchW, sketchH);
+          y += sketchH + 26;
+        }
+
+        // Helper for tracked uppercase sans-serif centered text
+        const drawTrackedCenter = (text, cx, cy, tracking) => {
+          const chars = Array.from(text);
+          const widths = chars.map(ch => ctx.measureText(ch).width);
+          const totalW = widths.reduce((a, b) => a + b, 0) + tracking * Math.max(0, chars.length - 1);
+          let curX = cx - totalW / 2;
+          ctx.textAlign = "left";
+          chars.forEach((ch, idx) => {
+            ctx.fillText(ch, curX, cy);
+            curX += widths[idx] + tracking;
+          });
+        };
+
+        // Kicker
+        ctx.fillStyle = "#6b665e";
+        ctx.font = `500 18px ${sansFont}`;
+        ctx.textBaseline = "top";
+        drawTrackedCenter(L("Holiday Dinner Table Menu", "Menú de la Cena Navideña").toUpperCase(), W / 2, y, 4.2);
+        y += 34;
+
+        // Title
+        ctx.fillStyle = "#1f3a2f";
+        ctx.font = `500 66px ${serifFont}`;
+        ctx.textAlign = "center";
+        ctx.fillText(L("Holiday Menu", "Menú Navideño"), W / 2, y);
+        y += 86;
+
+        // Subtle divider under title
+        ctx.strokeStyle = "#ddd8ce";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(W / 2 - 120, y);
+        ctx.lineTo(W / 2 + 120, y);
+        ctx.stroke();
+        y += 34;
+
+        // Courses
+        if (!courseGroups.length) {
+          ctx.fillStyle = "#6b665e";
+          ctx.font = `italic 28px ${serifFont}`;
+          ctx.textAlign = "center";
+          ctx.fillText(L("No dishes selected yet.", "Aún no hay platos seleccionados."), W / 2, y + 20);
+        } else {
+          const startXLeft = (W - contentW) / 2;
+          cols.forEach((col, ci) => {
+            let cy = y;
+            const cx = useTwoCols ? startXLeft + ci * (colW + colGap) + colW / 2 : W / 2;
+            col.forEach(g => {
+              ctx.fillStyle = "#7a2e2e";
+              ctx.font = `600 ${headFontSize}px ${sansFont}`;
+              drawTrackedCenter(g.title, cx, cy, 3.6);
+              cy += headFontSize + headGap;
+
+              ctx.fillStyle = "#1c1b19";
+              ctx.font = `400 ${itemFontSize}px ${serifFont}`;
+              ctx.textAlign = "center";
+              g.linesByItem.forEach(lines => {
+                lines.forEach(line => {
+                  ctx.fillText(line, cx, cy);
+                  cy += itemLineH;
+                });
+              });
+              cy += courseGap;
+            });
+          });
+        }
+
+        // Footer rule + caption pinned cleanly near bottom frame
+        const footRuleY = H - padInner - 88;
+        ctx.strokeStyle = "#ddd8ce";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(140, footRuleY);
+        ctx.lineTo(W - 140, footRuleY);
+        ctx.stroke();
+
+        ctx.fillStyle = "#6b665e";
+        ctx.font = `500 18px ${sansFont}`;
+        drawTrackedCenter(
+          L(`${inRecipes.length} dishes · Prepared with love`, `${inRecipes.length} platos · Hecho con cariño`).toUpperCase(),
+          W / 2,
+          footRuleY + 26,
+          2.6
+        );
+
+        const filename = `holiday-menu-card-${currentLang === "es" ? "es" : "en"}.jpg`;
+        const triggerDownload = (href) => {
+          const a = document.createElement("a");
+          a.href = href;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+        };
+
+        if (typeof canvas.toBlob === "function") {
+          await new Promise((resolve, reject) => {
+            canvas.toBlob((blob) => {
+              if (!blob) { reject(new Error("Empty blob")); return; }
+              const url = URL.createObjectURL(blob);
+              triggerDownload(url);
+              setTimeout(() => URL.revokeObjectURL(url), 4000);
+              resolve();
+            }, "image/jpeg", 0.94);
+          });
+        } else {
+          triggerDownload(canvas.toDataURL("image/jpeg", 0.94));
+        }
+        showToast(L("Menu card saved as JPEG!", "¡Tarjeta del menú guardada como JPEG!"));
+      } catch (err) {
+        showToast(L("Could not export JPEG on this device.", "No se pudo exportar el JPEG en este dispositivo."));
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = defaultLabel;
+        }
+      }
+    }
+
     // === #2 Interactive Multi-Dish Kitchen Timers (drift-free endsAt + single loop!) ===
     let timers = []; // { id, label, totalSec, endsAt, remainSec, running, done }
     let timerInterval = null;
@@ -7082,6 +7361,7 @@
       const setT = (sel, val) => { const el = document.querySelector(sel); if (el) el.textContent = val; };
       setT("#menuCardBtn", s("Menu Card", "Tarjeta Menú"));
       setT("#printMenuCardBtn", s("Print Menu Card", "Imprimir Tarjeta"));
+      setT("#exportMenuCardJpgBtn", s("Export JPEG", "Exportar JPEG"));
       setT("#closeMenuCardBtn", s("Close", "Cerrar"));
       setT('[data-gmode="tasting"]', s("Tasting Votes", "Cata Familiar"));
       setT('[data-gmode="leaderboard"]', s("Leaderboard", "Clasificación"));
@@ -7142,6 +7422,7 @@
     document.getElementById("menuCardBtn").addEventListener("click", openMenuCard);
     document.getElementById("closeMenuCardBtn").addEventListener("click", () => closeMenuCard(false));
     document.getElementById("printMenuCardBtn").addEventListener("click", () => window.print());
+    document.getElementById("exportMenuCardJpgBtn").addEventListener("click", exportMenuCardJpeg);
     document.getElementById("menuCardOverlay").addEventListener("click", (e) => {
       if (e.target.id === "menuCardOverlay") closeMenuCard(false);
     });
