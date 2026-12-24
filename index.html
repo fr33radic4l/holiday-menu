@@ -368,26 +368,17 @@
       white-space: nowrap;
     }
 
-    /* Course-balance ledger strip & Gallery micro-badges */
-    .course-balance-strip {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px 12px;
-      padding: 8px 0 10px;
-      margin-bottom: 16px;
-      border-bottom: 1px solid var(--border);
-      font-size: 11.5px;
-      color: var(--ink-secondary);
-      font-variant-numeric: tabular-nums;
-      letter-spacing: 0.02em;
-    }
-    .course-balance-strip strong {
-      color: var(--pine);
+    /* Gallery micro-badges & Menu filter pill counts */
+    .filter-count {
+      display: inline-block;
+      margin-left: 5px;
+      font-size: 10px;
       font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      opacity: 0.72;
     }
-    .course-balance-sep {
-      color: var(--border-strong);
+    .pill-btn.active .filter-count {
+      opacity: 0.88;
     }
     .gallery-micro-badges {
       display: inline-flex;
@@ -4670,6 +4661,14 @@
         const tasks = getActiveMiseTasks();
         miseEl.textContent = String(tasks.length);
       }
+      document.querySelectorAll("#courseFilters [data-course]").forEach(btn => {
+        const c = btn.dataset.course;
+        const count = c === "All"
+          ? inCount
+          : inRecipes.filter(r => r.course === c).length;
+        const label = tCourse(c);
+        btn.innerHTML = `${escapeHtml(label)}<span class="filter-count">${count}</span>`;
+      });
     }
 
     function renderMenu() {
@@ -5440,15 +5439,7 @@
       if (galleryMode === "leaderboard" && window.renderLeaderboardView) { container.innerHTML = window.renderLeaderboardView(); newRoundBtn.classList.add("hidden"); return; }
       if (galleryMode === "board") {
         const items = galleryChefOnly ? RECIPES.filter(r => LITTLE_CHEFS.has(r.id)) : RECIPES;
-        const inItems = items.filter(r => state.status[r.id] === "in");
-        const balanceParts = COURSE_ORDER.map(course => {
-          const n = inItems.filter(r => r.course === course).length;
-          return n ? `<span><strong>${n}</strong> ${escapeHtml(tCourse(course))}</span>` : "";
-        }).filter(Boolean).join(`<span class="course-balance-sep" aria-hidden="true">·</span>`);
-        let html = balanceParts
-          ? `<div class="course-balance-strip" aria-label="${escapeHtml(currentLang === "es" ? "Resumen del menú incluido" : "Included menu balance")}">${balanceParts}</div>`
-          : "";
-        html += `<div class="gallery-grid">`;
+        let html = `<div class="gallery-grid">`;
         items.forEach(r => {
           const dr = tRecipe(r);
           const isOut = state.status[r.id] === "out";
@@ -6985,7 +6976,11 @@
       setGmodeLabel("quiz", s.gQuiz);
       setText("#puzzleNewRoundBtn", s.newRound);
       setText("#galleryChefOnlyBtn", s.littleChefs);
-      document.querySelectorAll("[data-course]").forEach(b => { b.textContent = tCourse(b.dataset.course); });
+      document.querySelectorAll("[data-course]").forEach(b => {
+        const countEl = b.querySelector(".filter-count");
+        const cHtml = countEl ? `<span class="filter-count">${escapeHtml(countEl.textContent)}</span>` : "";
+        b.innerHTML = `${escapeHtml(tCourse(b.dataset.course))}${cHtml}`;
+      });
       setText('[data-status="all"]', s.statusAll);
       setText('[data-status="in"]', s.statusIn);
       setText('[data-status="out"]', s.statusOut);
