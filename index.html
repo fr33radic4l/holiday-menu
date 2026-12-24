@@ -122,6 +122,62 @@
       font-weight: 600;
     }
 
+    .masthead-meta-row {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: rgba(248, 246, 241, 0.90);
+      color: var(--ink-secondary);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .sync-pill:hover {
+      background: var(--surface);
+      border-color: var(--ink);
+    }
+
+    .sync-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #c2820a;
+      flex-shrink: 0;
+    }
+
+    .sync-pill[data-sync="live"] .sync-dot {
+      background: #2f7a4d;
+    }
+
+    .sync-pill[data-sync="live"] {
+      border-color: rgba(47, 122, 77, 0.35);
+      color: var(--pine);
+    }
+
+    .sync-pill[data-sync="offline"] .sync-dot {
+      background: #8f3e3e;
+    }
+
+    .sync-pill[data-sync="offline"] {
+      border-color: rgba(143, 62, 62, 0.35);
+      color: var(--oxblood);
+    }
+
     /* Top Nav */
     .nav-bar {
       display: flex;
@@ -1829,7 +1885,7 @@
         padding: 0;
         max-width: 100%;
       }
-      .nav-bar, .filter-strip, .shopping-toolbar, .add-item-form, .row-controls, .remove-custom-btn, .mise-toolbar, .mise-filters, .gallery-toolbar, .word-bank, .toast, .modal-backdrop, .lightbox-backdrop {
+      .nav-bar, .filter-strip, .shopping-toolbar, .add-item-form, .row-controls, .remove-custom-btn, .mise-toolbar, .mise-filters, .gallery-toolbar, .word-bank, .toast, .modal-backdrop, .lightbox-backdrop, .sync-pill {
         display: none !important;
       }
       .oven-temp, .mise-tag, .masthead-sketch, .rack-bar, .mise-time-badge, .assign-badge {
@@ -2538,8 +2594,14 @@
         <div class="masthead-kicker">Mise en Place &amp; Market Ledger</div>
         <h1>Holiday Menu</h1>
       </div>
-      <div class="masthead-meta" id="headerSummary">
-        Loading menu…
+      <div class="masthead-meta-row">
+        <div class="masthead-meta" id="headerSummary">
+          Loading menu…
+        </div>
+        <button class="sync-pill" id="syncStatusPill" type="button" data-sync="connecting" role="status" aria-live="polite" title="Shared family sync status">
+          <span class="sync-dot" aria-hidden="true"></span>
+          <span id="syncStatusLabel">Syncing…</span>
+        </button>
       </div>
     </header>
 
@@ -4362,6 +4424,9 @@
     }
 
     function finalizeCloseModal() {
+      if (window.menuSync && typeof window.menuSync.flushNotes === "function") {
+        window.menuSync.flushNotes();
+      }
       activeModalId = null;
       document.getElementById("recipeModal").classList.remove("open");
       document.body.style.overflow = "";
@@ -5873,6 +5938,7 @@
       if (cb.checked) state.miseChecked[key] = true;
       else delete state.miseChecked[key];
       saveState();
+      if (window.menuSync) window.menuSync.sendOp({ type: "setMap", map: "miseChecked", key, value: cb.checked });
       renderMise();
     });
 
@@ -5885,6 +5951,7 @@
     document.getElementById("clearMiseChecksBtn").addEventListener("click", () => {
       state.miseChecked = {};
       saveState();
+      if (window.menuSync) window.menuSync.sendOp({ type: "clearMap", map: "miseChecked" });
       renderMise();
       showToast(ui().toastClearMise);
     });
@@ -5936,6 +6003,7 @@
         const val = toggleBtn.dataset.val;
         state.status[id] = val;
         saveState();
+        if (window.menuSync) window.menuSync.sendOp({ type: "setMap", map: "status", key: id, value: val });
         refreshAll();
         return;
       }
@@ -5956,6 +6024,7 @@
         const cur = state.servings[id] || 1;
         state.servings[id] = Math.max(1, cur + delta);
         saveState();
+        if (window.menuSync) window.menuSync.sendOp({ type: "setMap", map: "servings", key: id, value: state.servings[id] });
         refreshAll();
         return;
       }
@@ -6066,7 +6135,9 @@
       if (removeBtn) {
         const cid = removeBtn.dataset.removeCustom;
         state.customItems = state.customItems.filter(x => x.id !== cid);
+        delete state.checked[`custom::${cid}`];
         saveState();
+        if (window.menuSync) window.menuSync.sendOp({ type: "removeCustomItem", id: cid });
         refreshAll();
       }
     });
@@ -6078,6 +6149,7 @@
       if (cb.checked) state.checked[key] = true;
       else delete state.checked[key];
       saveState();
+      if (window.menuSync) window.menuSync.sendOp({ type: "setMap", map: "checked", key, value: cb.checked });
       renderShopping();
     });
 
@@ -6090,6 +6162,7 @@
     document.getElementById("clearChecksBtn").addEventListener("click", () => {
       state.checked = {};
       saveState();
+      if (window.menuSync) window.menuSync.sendOp({ type: "clearMap", map: "checked" });
       renderShopping();
       showToast(ui().toastClearShop);
     });
@@ -6103,13 +6176,15 @@
       const aisle = document.getElementById("customAisleSelect").value;
       const text = input.value.trim();
       if (!text) return;
-      state.customItems.push({
+      const item = {
         id: "c_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
         text,
         aisle
-      });
+      };
+      state.customItems.push(item);
       input.value = "";
       saveState();
+      if (window.menuSync) window.menuSync.sendOp({ type: "addCustomItem", item });
       refreshAll();
       showToast(ui().toastAdded);
     });
@@ -6962,7 +7037,8 @@
     window.recordGameScore = function (game, entry) {
       if (!state.gameScores) state.gameScores = { quiz: [], memory: [], match: [], ingredients: [] };
       if (!Array.isArray(state.gameScores[game])) state.gameScores[game] = [];
-      state.gameScores[game].push({ player: getPlayerName(), ...entry, at: new Date().toISOString().slice(0, 10) });
+      const newEntry = { player: getPlayerName(), ...entry, at: new Date().toISOString().slice(0, 10) };
+      state.gameScores[game].push(newEntry);
       if (game === "quiz") {
         state.gameScores[game].sort((a, b) => (b.score - a.score) || (b.streak - a.streak));
       } else if (game === "memory") {
@@ -6972,6 +7048,7 @@
       }
       state.gameScores[game] = state.gameScores[game].slice(0, 5);
       saveState();
+      if (window.menuSync) window.menuSync.sendOp({ type: "recordScore", game, entry: newEntry });
     };
 
     window.renderLeaderboardView = function () {
@@ -7017,6 +7094,9 @@
       updateUnitToggleUI();
       updateWakeLockUI();
       renderTimerBar();
+      if (window.menuSync && typeof window.menuSync.updateStatusUI === "function") {
+        window.menuSync.updateStatusUI();
+      }
     }
 
     const origApply = window.applyStaticTranslations;
@@ -7040,6 +7120,7 @@
       if (name && !state.helpers.includes(name)) {
         state.helpers.push(name);
         saveState();
+        if (window.menuSync) window.menuSync.sendOp({ type: "addHelper", name });
         renderMise();
       }
     }
@@ -7049,6 +7130,7 @@
       if (state.cookProgress[rid].steps[idx]) delete state.cookProgress[rid].steps[idx];
       else state.cookProgress[rid].steps[idx] = true;
       saveState();
+      if (window.menuSync) window.menuSync.sendOp({ type: "setCookItem", rid, section: "steps", idx, value: Boolean(state.cookProgress[rid].steps[idx]) });
       const r = RECIPES.find(x => x.id === rid);
       if (r) rerenderModalPreservingFocus(r, `[data-cook-step="${rid}:${idx}"]`);
     }
@@ -7104,6 +7186,7 @@
         const rid = cr.dataset.cookReset;
         delete state.cookProgress[rid];
         saveState();
+        if (window.menuSync) window.menuSync.sendOp({ type: "resetCook", rid });
         const r = RECIPES.find(x => x.id === rid);
         if (r) rerenderModalPreservingFocus(r, "#modalCloseBtn");
         return;
@@ -7115,6 +7198,7 @@
         if (!state.recipeNotes[rid]) state.recipeNotes[rid] = { rating: 0, note: "" };
         state.recipeNotes[rid].rating = state.recipeNotes[rid].rating === val ? 0 : val;
         saveState();
+        if (window.menuSync) window.menuSync.sendOp({ type: "setRecipeNote", rid, rating: state.recipeNotes[rid].rating });
         const r = RECIPES.find(x => x.id === rid);
         if (r) rerenderModalPreservingFocus(r, `[data-rate-dish="${rid}"][data-rate-val="${val}"]`);
         renderMenu();
@@ -7141,6 +7225,7 @@
           try { localStorage.removeItem(ME_KEY); } catch (err) {}
         }
         saveState();
+        if (window.menuSync) window.menuSync.sendOp({ type: "removeHelper", name });
         renderMise();
         renderMenu();
         return;
@@ -7151,8 +7236,11 @@
       }
       const dv = e.target.closest("[data-del-vote]");
       if (dv) {
-        state.tastingVotes.splice(Number(dv.dataset.delVote), 1);
+        const idx = Number(dv.dataset.delVote);
+        const removed = state.tastingVotes[idx];
+        state.tastingVotes.splice(idx, 1);
         saveState();
+        if (window.menuSync) window.menuSync.sendOp({ type: "removeVote", id: removed && removed.id, index: idx });
         renderGallery();
         return;
       }
@@ -7179,6 +7267,7 @@
       if (e.target.id === "dinnerTimeInput") {
         state.dinnerTime = e.target.value || "18:00";
         saveState();
+        if (window.menuSync) window.menuSync.sendOp({ type: "setDinnerTime", value: state.dinnerTime });
         renderMise();
         return;
       }
@@ -7189,6 +7278,7 @@
         if (ci.checked) state.cookProgress[rid].ings[idx] = true;
         else delete state.cookProgress[rid].ings[idx];
         saveState();
+        if (window.menuSync) window.menuSync.sendOp({ type: "setCookItem", rid, section: "ings", idx, value: ci.checked });
         const r = RECIPES.find(x => x.id === rid);
         if (r) rerenderModalPreservingFocus(r, `[data-cook-ing="${rid}:${idx}"]`);
         return;
@@ -7199,6 +7289,7 @@
         if (at.value) state.taskAssign[tid] = at.value;
         else delete state.taskAssign[tid];
         saveState();
+        if (window.menuSync) window.menuSync.sendOp({ type: "setMap", map: "taskAssign", key: tid, value: at.value || null });
         if (window.miseHelperFilter) renderMise();
         return;
       }
@@ -7208,6 +7299,7 @@
         if (ad.value) state.dishAssign[rid] = ad.value;
         else delete state.dishAssign[rid];
         saveState();
+        if (window.menuSync) window.menuSync.sendOp({ type: "setMap", map: "dishAssign", key: rid, value: ad.value || null });
         renderMenu();
         return;
       }
@@ -7220,6 +7312,7 @@
         if (!state.recipeNotes[rid]) state.recipeNotes[rid] = { rating: 0, note: "" };
         state.recipeNotes[rid].note = nt.value;
         saveState();
+        if (window.menuSync) window.menuSync.queueNote(rid, nt.value);
         return;
       }
       if (e.target.id === "lbPlayerInput") {
@@ -7247,16 +7340,488 @@
           showToast(L("Please pick different dishes for each rank.", "Elige platos distintos para cada puesto."));
           return;
         }
-        state.tastingVotes.push({ name, top3: rawPicks });
+        const vote = {
+          id: "v_" + Date.now() + "_" + Math.floor(Math.random() * 10000),
+          name,
+          top3: rawPicks
+        };
+        state.tastingVotes.push(vote);
         saveState();
+        if (window.menuSync) window.menuSync.sendOp({ type: "addVote", vote });
         renderGallery();
         showToast(L("Vote recorded!", "¡Voto registrado!"));
+      }
+    });
+
+    // === Real-Time Family Sync (Cloudflare Worker + SQLite Durable Object) ===
+    const SYNC_URL = "https://holiday-menu-sync.d12017k.workers.dev";
+    const WS_URL = SYNC_URL.replace(/^http/, "ws") + "/ws";
+    const CLIENT_ID = "cli_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 8);
+    let syncStatus = "connecting"; // "live" | "connecting" | "offline"
+    let ws = null;
+    let reconnectTimer = null;
+    let heartbeatTimer = null;
+    let reconnectDelayMs = 1000;
+    const noteDebounceTimers = new Map();
+    const pendingNotes = new Map();
+
+    function syncLabelText(status) {
+      if (status === "live") return L("Live", "En vivo");
+      if (status === "offline") return L("Offline", "Sin conexión");
+      return L("Syncing…", "Sincronizando…");
+    }
+
+    function updateSyncStatusUI() {
+      const pill = document.getElementById("syncStatusPill");
+      const lbl = document.getElementById("syncStatusLabel");
+      if (!pill || !lbl) return;
+      pill.setAttribute("data-sync", syncStatus);
+      lbl.textContent = syncLabelText(syncStatus);
+      const tip = syncStatus === "live"
+        ? L("Connected — changes sync live across devices. Tap to refresh.", "Conectado — los cambios se sincronizan en vivo. Toca para actualizar.")
+        : syncStatus === "offline"
+          ? L("Offline — saved locally. Tap to reconnect.", "Sin conexión — guardado local. Toca para reconectar.")
+          : L("Connecting to shared family list…", "Conectando a la lista familiar compartida…");
+      pill.title = tip;
+    }
+
+    function setSyncStatus(next) {
+      if (syncStatus === next) { updateSyncStatusUI(); return; }
+      syncStatus = next;
+      updateSyncStatusUI();
+    }
+
+    function isTypingNoteFor(rid) {
+      const el = document.activeElement;
+      return Boolean(el && el.dataset && el.dataset.noteDish && (!rid || el.dataset.noteDish === rid));
+    }
+
+    function captureInputDraft(id) {
+      const el = document.getElementById(id);
+      if (!el) return null;
+      return {
+        value: el.value,
+        focused: document.activeElement === el,
+        start: typeof el.selectionStart === "number" ? el.selectionStart : null,
+        end: typeof el.selectionEnd === "number" ? el.selectionEnd : null
+      };
+    }
+
+    function restoreInputDraft(id, draft) {
+      if (!draft) return;
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.value = draft.value;
+      if (draft.focused) {
+        try {
+          el.focus();
+          if (draft.start !== null && draft.end !== null) el.setSelectionRange(draft.start, draft.end);
+        } catch (err) {}
+      }
+    }
+
+    function refreshMisePreservingFocus() {
+      const helperDraft = captureInputDraft("newHelperInput");
+      renderMise();
+      restoreInputDraft("newHelperInput", helperDraft);
+    }
+
+    function refreshGalleryPreservingFocus(targetMode) {
+      if (targetMode && galleryMode !== targetMode) return;
+      if (galleryMode === "tasting") {
+        const bName = captureInputDraft("ballotName");
+        const b1 = captureInputDraft("ballot1");
+        const b2 = captureInputDraft("ballot2");
+        const b3 = captureInputDraft("ballot3");
+        renderGallery();
+        restoreInputDraft("ballotName", bName);
+        if (b1 && b1.value) { const el = document.getElementById("ballot1"); if (el) el.value = b1.value; }
+        if (b2 && b2.value) { const el = document.getElementById("ballot2"); if (el) el.value = b2.value; }
+        if (b3 && b3.value) { const el = document.getElementById("ballot3"); if (el) el.value = b3.value; }
+        return;
+      }
+      if (galleryMode === "leaderboard") {
+        const lbDraft = captureInputDraft("lbPlayerInput");
+        renderGallery();
+        restoreInputDraft("lbPlayerInput", lbDraft);
+        return;
+      }
+      renderGallery();
+    }
+
+    function updateModalStarsOnly(rid, rating) {
+      document.querySelectorAll(`[data-rate-dish="${rid}"]`).forEach(btn => {
+        const val = Number(btn.dataset.rateVal);
+        const lit = rating >= val;
+        btn.classList.toggle("lit", lit);
+        btn.setAttribute("aria-pressed", String(lit));
+      });
+    }
+
+    function applyRemoteSnapshot(msg) {
+      if (!msg || !msg.initialized || !msg.state || typeof msg.state !== "object") return;
+      const s = msg.state;
+      const localHideChecked = Boolean(state.hideChecked);
+      const localHideMiseDone = Boolean(state.hideMiseDone);
+      state.baselineVersion = typeof s.baselineVersion === "number" ? s.baselineVersion : BASELINE_VERSION;
+      state.status = (s.status && typeof s.status === "object") ? { ...s.status } : state.status;
+      state.servings = (s.servings && typeof s.servings === "object") ? { ...s.servings } : state.servings;
+      state.checked = (s.checked && typeof s.checked === "object") ? { ...s.checked } : {};
+      state.miseChecked = (s.miseChecked && typeof s.miseChecked === "object") ? { ...s.miseChecked } : {};
+      state.customItems = Array.isArray(s.customItems) ? s.customItems.slice() : [];
+      state.cookProgress = (s.cookProgress && typeof s.cookProgress === "object") ? s.cookProgress : {};
+      state.helpers = Array.isArray(s.helpers) ? s.helpers.slice() : ["Yang", "Abuela", "Kids"];
+      state.taskAssign = (s.taskAssign && typeof s.taskAssign === "object") ? { ...s.taskAssign } : {};
+      state.dishAssign = (s.dishAssign && typeof s.dishAssign === "object") ? { ...s.dishAssign } : {};
+      state.dinnerTime = typeof s.dinnerTime === "string" && /^\d{2}:\d{2}$/.test(s.dinnerTime) ? s.dinnerTime : "18:00";
+      state.recipeNotes = (s.recipeNotes && typeof s.recipeNotes === "object") ? s.recipeNotes : {};
+      state.tastingVotes = Array.isArray(s.tastingVotes) ? s.tastingVotes.slice() : [];
+      state.gameScores = (s.gameScores && typeof s.gameScores === "object")
+        ? {
+            quiz: Array.isArray(s.gameScores.quiz) ? s.gameScores.quiz.slice() : [],
+            memory: Array.isArray(s.gameScores.memory) ? s.gameScores.memory.slice() : [],
+            match: Array.isArray(s.gameScores.match) ? s.gameScores.match.slice() : [],
+            ingredients: Array.isArray(s.gameScores.ingredients) ? s.gameScores.ingredients.slice() : []
+          }
+        : { quiz: [], memory: [], match: [], ingredients: [] };
+      state.hideChecked = localHideChecked;
+      state.hideMiseDone = localHideMiseDone;
+      if (window.miseHelperFilter && !state.helpers.includes(window.miseHelperFilter)) {
+        window.miseHelperFilter = "";
+        try { localStorage.removeItem(ME_KEY); } catch (err) {}
+      }
+      // Keep any unsent note edits the user is actively typing
+      pendingNotes.forEach((txt, rid) => {
+        if (!state.recipeNotes[rid]) state.recipeNotes[rid] = { rating: 0, note: "" };
+        state.recipeNotes[rid].note = txt;
+      });
+      saveState();
+      updateSummaryCounts();
+      renderMenu();
+      renderShopping();
+      refreshMisePreservingFocus();
+      refreshGalleryPreservingFocus(null);
+      if (activeModalId && !isTypingNoteFor(activeModalId)) {
+        const r = RECIPES.find(x => x.id === activeModalId);
+        if (r) renderModalContent(r);
+      } else if (activeModalId) {
+        const rn = state.recipeNotes[activeModalId] || { rating: 0 };
+        updateModalStarsOnly(activeModalId, rn.rating || 0);
+      }
+    }
+
+    function applyRemoteOp(msg) {
+      if (!msg || !msg.op || typeof msg.op !== "object") return;
+      const op = msg.op;
+      const isCanonical = op.type === "setVotes" || op.type === "setGameScores";
+      if (!isCanonical && msg.senderId && msg.senderId === CLIENT_ID) return;
+
+      switch (op.type) {
+        case "setMap": {
+          if (!state[op.map] || typeof state[op.map] !== "object") state[op.map] = {};
+          if (op.value === null || op.value === undefined) delete state[op.map][op.key];
+          else state[op.map][op.key] = op.value;
+          saveState();
+          updateSummaryCounts();
+          if (op.map === "checked") renderShopping();
+          else if (op.map === "miseChecked" || op.map === "taskAssign") refreshMisePreservingFocus();
+          else if (op.map === "dishAssign") {
+            renderMenu();
+            if (activeModalId === op.key && !isTypingNoteFor(op.key)) {
+              const r = RECIPES.find(x => x.id === op.key);
+              if (r) renderModalContent(r);
+            }
+          } else {
+            refreshGalleryPreservingFocus("board");
+            renderMenu();
+            renderShopping();
+            refreshMisePreservingFocus();
+            if (activeModalId === op.key && !isTypingNoteFor(op.key)) {
+              const r = RECIPES.find(x => x.id === op.key);
+              if (r) renderModalContent(r);
+            }
+          }
+          break;
+        }
+        case "clearMap": {
+          if (op.map === "checked") { state.checked = {}; saveState(); renderShopping(); }
+          else if (op.map === "miseChecked") { state.miseChecked = {}; saveState(); refreshMisePreservingFocus(); }
+          break;
+        }
+        case "addCustomItem": {
+          if (op.item && op.item.id) {
+            state.customItems = state.customItems.filter(x => x && x.id !== op.item.id);
+            state.customItems.push(op.item);
+            saveState();
+            updateSummaryCounts();
+            renderShopping();
+          }
+          break;
+        }
+        case "removeCustomItem": {
+          state.customItems = state.customItems.filter(x => x && x.id !== op.id);
+          delete state.checked[`custom::${op.id}`];
+          saveState();
+          updateSummaryCounts();
+          renderShopping();
+          break;
+        }
+        case "setCookItem": {
+          if (!state.cookProgress) state.cookProgress = {};
+          if (!state.cookProgress[op.rid]) state.cookProgress[op.rid] = { ings: {}, steps: {} };
+          if (op.value) state.cookProgress[op.rid][op.section][op.idx] = true;
+          else delete state.cookProgress[op.rid][op.section][op.idx];
+          saveState();
+          if (activeModalId === op.rid && !isTypingNoteFor(op.rid)) {
+            const r = RECIPES.find(x => x.id === op.rid);
+            if (r) renderModalContent(r);
+          }
+          break;
+        }
+        case "resetCook": {
+          if (state.cookProgress) delete state.cookProgress[op.rid];
+          saveState();
+          if (activeModalId === op.rid && !isTypingNoteFor(op.rid)) {
+            const r = RECIPES.find(x => x.id === op.rid);
+            if (r) renderModalContent(r);
+          }
+          break;
+        }
+        case "addHelper": {
+          if (op.name && !state.helpers.includes(op.name)) {
+            state.helpers.push(op.name);
+            saveState();
+            refreshMisePreservingFocus();
+          }
+          break;
+        }
+        case "removeHelper": {
+          state.helpers = state.helpers.filter(x => x !== op.name);
+          Object.keys(state.taskAssign).forEach(k => { if (state.taskAssign[k] === op.name) delete state.taskAssign[k]; });
+          Object.keys(state.dishAssign).forEach(k => { if (state.dishAssign[k] === op.name) delete state.dishAssign[k]; });
+          if (window.miseHelperFilter === op.name) {
+            window.miseHelperFilter = "";
+            try { localStorage.removeItem(ME_KEY); } catch (err) {}
+          }
+          saveState();
+          refreshMisePreservingFocus();
+          renderMenu();
+          break;
+        }
+        case "setDinnerTime": {
+          if (typeof op.value === "string" && /^\d{2}:\d{2}$/.test(op.value)) {
+            state.dinnerTime = op.value;
+            saveState();
+            refreshMisePreservingFocus();
+          }
+          break;
+        }
+        case "setRecipeNote": {
+          if (!state.recipeNotes) state.recipeNotes = {};
+          const existing = state.recipeNotes[op.rid] || { rating: 0, note: "" };
+          const nextRating = op.rating !== undefined ? op.rating : existing.rating;
+          const nextNote = pendingNotes.has(op.rid) ? pendingNotes.get(op.rid) : (op.note !== undefined ? op.note : existing.note);
+          state.recipeNotes[op.rid] = { rating: nextRating, note: nextNote };
+          saveState();
+          renderMenu();
+          if (activeModalId === op.rid) {
+            updateModalStarsOnly(op.rid, nextRating);
+            if (!isTypingNoteFor(op.rid)) {
+              const ta = document.getElementById(`note-${op.rid}`);
+              if (ta && ta.value !== nextNote) ta.value = nextNote;
+            }
+          }
+          break;
+        }
+        case "setVotes": {
+          if (Array.isArray(op.votes)) {
+            state.tastingVotes = op.votes;
+            saveState();
+            refreshGalleryPreservingFocus("tasting");
+          }
+          break;
+        }
+        case "setGameScores": {
+          if (op.gameScores && typeof op.gameScores === "object") {
+            state.gameScores = op.gameScores;
+            saveState();
+            refreshGalleryPreservingFocus("leaderboard");
+          }
+          break;
+        }
+      }
+    }
+
+    async function sendOpHttp(payload) {
+      try {
+        const res = await fetch(SYNC_URL + "/op", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) { setSyncStatus("offline"); return; }
+        const data = await res.json();
+        if (data && Array.isArray(data.votes)) applyRemoteOp({ op: { type: "setVotes", votes: data.votes } });
+        if (data && data.gameScores) applyRemoteOp({ op: { type: "setGameScores", gameScores: data.gameScores } });
+        if (ws && ws.readyState === WebSocket.OPEN) setSyncStatus("live");
+      } catch (err) {
+        setSyncStatus("offline");
+      }
+    }
+
+    function sendOp(op) {
+      const payload = { ...op, senderId: CLIENT_ID };
+      if (ws && ws.readyState === WebSocket.OPEN) {
+        try {
+          ws.send(JSON.stringify(payload));
+          return;
+        } catch (err) {}
+      }
+      sendOpHttp(payload);
+    }
+
+    function queueNote(rid, note) {
+      pendingNotes.set(rid, note);
+      if (noteDebounceTimers.has(rid)) clearTimeout(noteDebounceTimers.get(rid));
+      noteDebounceTimers.set(rid, setTimeout(() => {
+        noteDebounceTimers.delete(rid);
+        const latest = pendingNotes.get(rid);
+        pendingNotes.delete(rid);
+        if (latest !== undefined) sendOp({ type: "setRecipeNote", rid, note: latest });
+      }, 400));
+    }
+
+    function flushNotes() {
+      noteDebounceTimers.forEach((timerId, rid) => {
+        clearTimeout(timerId);
+        noteDebounceTimers.delete(rid);
+        const latest = pendingNotes.get(rid);
+        pendingNotes.delete(rid);
+        if (latest !== undefined) sendOp({ type: "setRecipeNote", rid, note: latest });
+      });
+    }
+
+    async function fetchStateSnapshot(showFeedback = false) {
+      try {
+        const res = await fetch(SYNC_URL + "/state", { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        applyRemoteSnapshot(data);
+        if (ws && ws.readyState === WebSocket.OPEN) setSyncStatus("live");
+        else if (showFeedback) setSyncStatus("connecting");
+        if (showFeedback) showToast(L("Synced with family list!", "¡Sincronizado con la lista familiar!"));
+        return true;
+      } catch (err) {
+        setSyncStatus("offline");
+        if (showFeedback) showToast(L("Offline — changes saved locally.", "Sin conexión — guardado local."));
+        return false;
+      }
+    }
+
+    function clearTimers() {
+      if (heartbeatTimer) { clearInterval(heartbeatTimer); heartbeatTimer = null; }
+      if (reconnectTimer) { clearTimeout(reconnectTimer); reconnectTimer = null; }
+    }
+
+    function scheduleReconnect() {
+      if (reconnectTimer) return;
+      const delay = reconnectDelayMs;
+      reconnectDelayMs = Math.min(30000, Math.round(reconnectDelayMs * 1.8));
+      reconnectTimer = setTimeout(() => {
+        reconnectTimer = null;
+        connectWS();
+      }, delay);
+    }
+
+    function connectWS() {
+      if (typeof WebSocket !== "function") {
+        fetchStateSnapshot(false);
+        return;
+      }
+      if (ws && (ws.readyState === WebSocket.OPEN || ws.readyState === WebSocket.CONNECTING)) return;
+      clearTimers();
+      setSyncStatus("connecting");
+      let sock;
+      try {
+        sock = new WebSocket(WS_URL);
+      } catch (err) {
+        setSyncStatus("offline");
+        scheduleReconnect();
+        return;
+      }
+      ws = sock;
+
+      sock.addEventListener("open", () => {
+        if (ws !== sock) return;
+        reconnectDelayMs = 1000;
+        setSyncStatus("live");
+        heartbeatTimer = setInterval(() => {
+          if (ws && ws.readyState === WebSocket.OPEN) {
+            try { ws.send("ping"); } catch (err) {}
+          }
+        }, 25000);
+      });
+
+      sock.addEventListener("message", (evt) => {
+        if (evt.data === "pong") return;
+        try {
+          const msg = JSON.parse(evt.data);
+          if (msg.type === "snapshot") applyRemoteSnapshot(msg);
+          else if (msg.type === "op") applyRemoteOp(msg);
+        } catch (err) {}
+      });
+
+      sock.addEventListener("close", () => {
+        if (ws !== sock) return;
+        ws = null;
+        clearTimers();
+        setSyncStatus("offline");
+        scheduleReconnect();
+      });
+
+      sock.addEventListener("error", () => {
+        try { sock.close(); } catch (err) {}
+      });
+    }
+
+    function syncNow() {
+      flushNotes();
+      fetchStateSnapshot(true);
+      if (!ws || ws.readyState !== WebSocket.OPEN) {
+        reconnectDelayMs = 1000;
+        connectWS();
+      }
+    }
+
+    window.menuSync = { sendOp, queueNote, flushNotes, syncNow, updateStatusUI: updateSyncStatusUI, applyRemoteOp, applyRemoteSnapshot };
+
+    const syncPillEl = document.getElementById("syncStatusPill");
+    if (syncPillEl) syncPillEl.addEventListener("click", syncNow);
+
+    window.addEventListener("online", () => {
+      reconnectDelayMs = 1000;
+      fetchStateSnapshot(false);
+      connectWS();
+    });
+    window.addEventListener("offline", () => setSyncStatus("offline"));
+    window.addEventListener("pagehide", flushNotes);
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "hidden") {
+        flushNotes();
+      } else {
+        if (!ws || ws.readyState !== WebSocket.OPEN) {
+          fetchStateSnapshot(false);
+          connectWS();
+        }
       }
     });
 
     // Critical fix (1.1): sync static text & re-render ALL views now that Script 3 hooks are registered!
     syncFeatureStaticText();
     refreshAll();
+    // Fetch initial snapshot immediately + open live WebSocket
+    fetchStateSnapshot(false);
+    connectWS();
   })();
   </script>
 </body>
