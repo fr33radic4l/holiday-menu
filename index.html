@@ -595,6 +595,9 @@
       display: block;
       font-weight: 400;
       color: var(--ink-secondary);
+      white-space: normal;
+      max-width: 240px;
+      margin-left: auto;
     }
     .passoven-controls {
       display: flex;
@@ -5766,28 +5769,28 @@
     let quizStartedAt = 0;
     const lastGameResult = { match: null, ingredients: null, memory: null, quiz: null, passoven: null };
 
-    // === Pass the Oven (chronological timeline gauntlet) ===
+    // === Pass the Oven (chronological timeline gauntlet — mandatory total time only) ===
     const PASS_OVEN_BANK = [
-      { id: "cranberry-punch-sumac", stepEn: "Start oleo saccharum", stepEs: "Iniciar oleo saccharum", dayEn: "24–48h+ ahead", dayEs: "24–48h+ antes", durEn: "12–24h stand", durEs: "reposo 12–24h", fixedMin: -2160 },
-      { id: "cranberry-sauce", stepEn: "Cook & chill cranberry sauce", stepEs: "Cocinar y enfriar salsa", dayEn: "1–7 days ahead", dayEs: "1–7 días antes", durEn: "15m cook · keeps ≤1 wk", durEs: "15m · dura ≤1 sem", fixedMin: -1800 },
-      { id: "classic-gravy", stepEn: "Caramelize onions & gravy", stepEs: "Caramelizar cebollas y gravy", dayEn: "2–3 days ahead", dayEs: "2–3 días antes", durEn: "1h 15m · keeps 2–3d", durEs: "1h 15m · dura 2–3d", fixedMin: -1680 },
-      { id: "black-and-white-macaroons", stepEn: "Bake & dip macaroons (incl. chilling)", stepEs: "Hornear y bañar macaroons (incl. frío)", dayEn: "Day+ before", dayEs: "Día anterior+", durEn: "3h 15m · keeps ≤1 wk", durEs: "3h 15m · dura ≤1 sem", fixedMin: -1500 },
-      { id: "rack-of-pork", stepEn: "Marinate pork rack overnight", stepEs: "Marinar costillar toda la noche", dayEn: "Night before", dayEs: "Noche anterior", durEn: "8h+ marinade", durEs: "8h+ marinado", fixedMin: -960 },
-      { id: "beef-wellington", stepEn: "Assemble & chill Wellington", stepEs: "Armar y enfriar Wellington", dayEn: "Night before", dayEs: "Noche anterior", durEn: "chill ≤24h", durEs: "frío ≤24h", fixedMin: -720 },
-      { id: "classic-apple-pie", stepEn: "Bake pie (incl. cooling)", stepEs: "Hornear tarta (incl. enfriado)", dayEn: "Morning bake", dayEs: "Mañana", durEn: "55m bake + 3h cool", durEs: "55m + 3h frío", fixedMin: -420 },
-      { id: "sausage-rolls", stepEn: "Bake sausage rolls (incl. cooling)", stepEs: "Hornear rollitos (incl. enfriado)", durEn: "30–35m bake + 10m cool", durEs: "30–35m + 10m reposo", rel: "dinner", off: -50 },
-      { id: "charcuterie-board", stepEn: "Temper cheeses & build board", stepEs: "Atemperar quesos y tabla", durEn: "30–45m cheese temper", durEs: "30–45m atemperar", rel: "dinner", off: -35 },
-      { id: "baked-brie", stepEn: "Bake Brie & honey–walnuts", stepEs: "Hornear Brie con miel y nueces", durEn: "5–15m bake", durEs: "5–15m horno", rel: "dinner", off: -15 },
-      { id: "glazed-ham", stepEn: "Put ham in the oven (incl. glazing)", stepEs: "Meter jamón al horno (incl. glaseado)", durEn: "~3h 55m total · 325°→375°F", durEs: "~3h 55m total · 165°→190°C", rel: "dinner", off: -235 },
-      { id: "christmas-roasted-salmon", stepEn: "Wrap salmon parcel ahead", stepEs: "Envolver paquete de salmón antes", durEn: "wrap ≤3h · 50–60m bake", durEs: "envolver ≤3h · 55m", rel: "dinner", off: -150 },
-      { id: "classic-roast-potatoes", stepEn: "Roast potatoes in hot fat", stepEs: "Asar papas en grasa caliente", durEn: "15+15+10–20m roast @ 400°F + 5m oil", durEs: "15+15+10–20m @ 200°C + 5m aceite", rel: "dinner", off: -55 },
-      { id: "honey-roasted-parsnips", stepEn: "Roast honeyed parsnips", stepEs: "Asar chirivías con miel", durEn: "40m roast @ 375°F", durEs: "40m horno @ 190°C", rel: "dinner", off: -42 },
-      { id: "honey-roasted-carrots", stepEn: "Roast honeyed carrots", stepEs: "Asar zanahorias con miel", durEn: "30–35m roast @ 425°F", durEs: "30–35m horno @ 220°C", rel: "dinner", off: -40 },
-      { id: "arroz-arabe", stepEn: "Cook arroz árabe on stovetop", stepEs: "Cocinar arroz árabe en fuego", durEn: "10m toast + 20m simmer", durEs: "10m + 20m cocción", rel: "dinner", off: -35 },
-      { id: "roasted-brussels-sprouts", stepEn: "Roast Brussels sprouts", stepEs: "Asar coles de Bruselas", durEn: "20–30m roast @ 400°F", durEs: "20–30m horno @ 200°C", rel: "dinner", off: -32 },
-      { id: "crab-stuffed-mushrooms", stepEn: "Final mushroom bake", stepEs: "Horneado final champiñones", durEn: "12–15m @ 375°F + 5m serve", durEs: "12–15m @ 190°C + 5m servir", rel: "dinner", off: -20 },
-      { id: "spinach-salad-maple", stepEn: "Warm dressing & toss spinach", stepEs: "Aliñar ensalada de espinaca", durEn: "last-minute toss", durEs: "al último minuto", rel: "dinner", off: -8 },
-      { id: "champagne-cocktail", stepEn: "Pour chilled Champagne", stepEs: "Servir cóctel de champán", durEn: "pour to order", durEs: "servir al momento", rel: "dinner", off: -5 }
+      { id: "cranberry-punch-sumac", stepEn: "Steep oleo saccharum & mix punch", stepEs: "Reposar oleo saccharum y mezclar ponche", durEn: "10m prep + 12h+ mandatory stand", durEs: "10m + reposo obligatorio 12h+", off: -730 },
+      { id: "rack-of-pork", stepEn: "Marinate, roast & rest pork rack", stepEs: "Marinar, asar y reposar costillar", durEn: "8h+ marinade + 3h 50m (325°F→350°F & rest)", durEs: "8h+ marinado + 3h 50m (325°F→350°F y reposo)", off: -710 },
+      { id: "classic-apple-pie", stepEn: "Bake pie (incl. cooling)", stepEs: "Hornear tarta (incl. enfriado)", durEn: "1h 15m prep/bake @ 400°F + 3h cool", durEs: "1h 15m prep/horno @ 400°F + 3h enfriado", off: -255 },
+      { id: "glazed-ham", stepEn: "Score, stud & bake ham (incl. glazing)", stepEs: "Marcar, clavar y hornear jamón (incl. glaseado)", durEn: "~3h 55m total · 325°F→375°F", durEs: "~3h 55m total · 325°F→375°F", off: -235 },
+      { id: "black-and-white-macaroons", stepEn: "Bake & dip macaroons (incl. chilling)", stepEs: "Hornear y bañar macaroons (incl. frío)", durEn: "3h 15m total (1h chill + bake @ 325°F + cool + dip chills)", durEs: "3h 15m total (1h frío + horno @ 325°F + enfriado + frío baños)", off: -195 },
+      { id: "beef-wellington", stepEn: "Sear, wrap, chill & bake Wellington", stepEs: "Sellar, envolver, enfriar y hornear Wellington", durEn: "1h 40m + 50m min chill (20m + 30m) + 10m rest", durEs: "1h 40m + 50m frío mín. (20m + 30m) + 10m reposo", off: -150 },
+      { id: "sausage-rolls", stepEn: "Roll, chill & bake sausage rolls", stepEs: "Armar, enfriar y hornear rollitos", durEn: "~1h 25m total (25m prep + 20m chill + 30–35m @ 400°F + 10m cool)", durEs: "~1h 25m total (25m prep + 20m frío + 30–35m @ 400°F + 10m reposo)", off: -85 },
+      { id: "christmas-roasted-salmon", stepEn: "Prep & bake salmon parcel", stepEs: "Preparar y hornear paquete de salmón", durEn: "1h 20m total (50–60m @ 400°F)", durEs: "1h 20m total (50–60m @ 400°F)", off: -80 },
+      { id: "crab-stuffed-mushrooms", stepEn: "Pre-roast, stuff & bake mushrooms", stepEs: "Pre-asar, rellenar y hornear champiñones", durEn: "1h 20m total (20m @ 425°F + 12–15m @ 375°F)", durEs: "1h 20m total (20m @ 425°F + 12–15m @ 375°F)", off: -80 },
+      { id: "classic-gravy", stepEn: "Caramelize onions & make gravy", stepEs: "Caramelizar cebollas y hacer gravy", durEn: "1h 15m total (45–50m onions)", durEs: "1h 15m total (45–50m cebollas)", off: -75 },
+      { id: "classic-roast-potatoes", stepEn: "Parboil & roast potatoes", stepEs: "Hervir y asar papas", durEn: "1h 10m total (parboil + 40–50m @ 400°F)", durEs: "1h 10m total (hervir + 40–50m @ 400°F)", off: -70 },
+      { id: "honey-roasted-parsnips", stepEn: "Parboil & roast parsnips", stepEs: "Hervir y asar chirivías", durEn: "~1h total (10m prep + 5m parboil + 40m @ 375°F)", durEs: "~1h total (10m prep + 5m hervir + 40m @ 375°F)", off: -60 },
+      { id: "honey-roasted-carrots", stepEn: "Toss & roast honeyed carrots", stepEs: "Aderezar y asar zanahorias con miel", durEn: "45m total (30–35m roast @ 425°F)", durEs: "45m total (30–35m horno @ 425°F)", off: -45 },
+      { id: "cranberry-sauce", stepEn: "Cook & cool cranberry sauce", stepEs: "Cocinar y enfriar salsa de arándanos", durEn: "15m prep/cook + ~30m cool", durEs: "15m prep/cocción + ~30m enfriado", off: -45 },
+      { id: "arroz-arabe", stepEn: "Toast pasta & simmer arroz árabe", stepEs: "Tostar fideos y cocinar arroz árabe", durEn: "~35m total (soak/toast + 20m simmer)", durEs: "~35m total (remojo/tostado + 20m cocción)", off: -35 },
+      { id: "roasted-brussels-sprouts", stepEn: "Trim & roast Brussels sprouts", stepEs: "Limpiar y asar coles de Bruselas", durEn: "~30m total (5–10m prep + 20–30m @ 400°F)", durEs: "~30m total (5–10m prep + 20–30m @ 400°F)", off: -30 },
+      { id: "charcuterie-board", stepEn: "Assemble charcuterie board", stepEs: "Montar tabla de embutidos", durEn: "20m assembly", durEs: "20m de montaje", off: -20 },
+      { id: "spinach-salad-maple", stepEn: "Make dressing & toss spinach salad", stepEs: "Preparar aliño y ensalada de espinaca", durEn: "20m total (dressing + toast + toss)", durEs: "20m total (aliño + tostar + mezclar)", off: -20 },
+      { id: "baked-brie", stepEn: "Bake Brie & top with honey–walnuts", stepEs: "Hornear Brie y cubrir con miel y nueces", durEn: "15–20m total (5–15m @ 350°F)", durEs: "15–20m total (5–15m @ 350°F)", off: -18 },
+      { id: "champagne-cocktail", stepEn: "Build & pour Champagne cocktail", stepEs: "Preparar y servir cóctel de champán", durEn: "5m · pour to order", durEs: "5m · servir al momento", off: -5 }
     ];
 
     let poItems = []; // shuffled cards for display
@@ -5809,15 +5812,18 @@
         return `${h24 % 12 || 12}:${mm} ${ap}`;
       };
       const dMin = parseHM(state.dinnerTime, "18:00");
-      if (item.fixedMin !== undefined) {
-        return { sortKey: item.fixedMin, label: currentLang === "es" ? item.dayEs : item.dayEn, dur: currentLang === "es" ? item.durEs : item.durEn };
-      }
       const abs = dMin + item.off;
+      const dayDiff = Math.floor(abs / 1440);
+      const timeStr = fmtM(abs);
+      const label = dayDiff < 0
+        ? (currentLang === "es" ? `Día ant. · ${timeStr}` : `Prev. day · ${timeStr}`)
+        : timeStr;
+      const rawDur = currentLang === "es" ? item.durEs : item.durEn;
       return {
         sortKey: item.off,
-        label: fmtM(abs),
+        label,
         targetLabel: currentLang === "es" ? `para ${fmtM(dMin)}` : `for ${fmtM(dMin)}`,
-        dur: currentLang === "es" ? item.durEs : item.durEn
+        dur: window.convertTempsInText ? window.convertTempsInText(rawDur) : rawDur
       };
     }
 
@@ -5826,12 +5832,24 @@
         ? PASS_OVEN_BANK.filter(x => LITTLE_CHEFS.has(x.id))
         : PASS_OVEN_BANK;
       const source = basePool.length >= 5 ? basePool : PASS_OVEN_BANK;
-      const picked = [];
-      for (const cand of shuffleArr(source)) {
-        if (picked.length >= 5) break;
-        const cInfo = getPassOvenTimeInfo(cand);
-        const tooClose = picked.some(p => Math.abs(getPassOvenTimeInfo(p).sortKey - cInfo.sortKey) < 10);
-        if (!tooClose) picked.push(cand);
+      let picked = [];
+      for (let attempt = 0; attempt < 20 && picked.length < 5; attempt++) {
+        picked = [];
+        for (const cand of shuffleArr(source)) {
+          if (picked.length >= 5) break;
+          const cOff = cand.off;
+          const tooClose = picked.some(p => {
+            const minGap = Math.max(10, Math.round(Math.min(Math.abs(p.off), Math.abs(cOff)) * 0.30));
+            return Math.abs(p.off - cOff) < minGap;
+          });
+          if (!tooClose) picked.push(cand);
+        }
+      }
+      if (picked.length < 5) {
+        for (const cand of shuffleArr(source)) {
+          if (picked.length >= 5) break;
+          if (!picked.some(p => p.off === cand.off)) picked.push(cand);
+        }
       }
       poItems = shuffleArr(picked);
       poPicks = [];
@@ -6108,7 +6126,7 @@
           const dLbl = fmtM(parseHM(state.dinnerTime, "18:00"));
           html += `
             <div class="word-bank" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-              <span style="font-size:12.5px; color:var(--ink-secondary);">${escapeHtml(es ? `Toca del 1.º (empezar primero) al 5.º (último) suponiendo que todo sale a las ${dLbl}.` : `Tap from 1 (start FIRST) to 5 (start LAST) assuming everything finishes together at ${dLbl}.`)}</span>
+              <span style="font-size:12.5px; color:var(--ink-secondary);">${escapeHtml(es ? `Toca del 1.º (empezar primero) al ${poItems.length}.º (último) según el tiempo obligatorio total para que todo termine junto a las ${dLbl}.` : `Tap from 1 (start FIRST) to ${poItems.length} (start LAST) by mandatory start-to-finish time so everything finishes together at ${dLbl}.`)}</span>
               <span style="display:inline-flex; align-items:center; gap:12px; flex-wrap:wrap;">
                 ${window.renderPlayerSelect ? window.renderPlayerSelect("poPlayerSelect") : ""}
                 <strong style="color:var(--pine); font-size:12px;">${poPicks.length} / ${poItems.length}</strong>
@@ -7764,9 +7782,9 @@
     window.convertTempsInText = function (text) {
       if (unitSystem !== "metric" || !text) return text;
       let out = text;
-      // 1. Convert °F ranges first (e.g. "425–450°F" -> "220–230°C")
-      out = out.replace(/(\d{3})\s*([–-])\s*(\d{3})\s*°F(?!\s*(?:\(|\/)\s*\d+\s*°C)/g, (_, f1, dash, f2) => {
-        return `${fToC(Number(f1))}${dash}${fToC(Number(f2))}°C`;
+      // 1. Convert °F ranges/arrows first (e.g. "425–450°F" -> "220–230°C", "325°→375°F" -> "165°→190°C")
+      out = out.replace(/(\d{3})\s*°?(?:F)?\s*([–\-→])\s*(\d{3})\s*°F(?!\s*(?:\(|\/)\s*\d+\s*°C)/g, (_, f1, sep, f2) => {
+        return sep === "→" ? `${fToC(Number(f1))}°C→${fToC(Number(f2))}°C` : `${fToC(Number(f1))}${sep}${fToC(Number(f2))}°C`;
       });
       // 2. Convert standalone °F (skipping already paired "(200°C)" or "/ 63°C")
       out = out.replace(/(\d{3})\s*°F(?!\s*(?:\(|\/)\s*\d+\s*°C)/g, (_, fStr) => `${fToC(Number(fStr))}°C`);
@@ -9603,6 +9621,7 @@
             state.dinnerTime = op.value;
             saveState();
             refreshMisePreservingFocus();
+            refreshGalleryPreservingFocus("passoven");
           }
           break;
         }
