@@ -230,15 +230,43 @@
 
     .nav-actions {
       display: flex;
-      gap: 8px;
-      padding-bottom: 8px;
-    }
-
-    .nav-actions {
-      display: flex;
+      flex-wrap: wrap;
       align-items: center;
+      justify-content: flex-end;
       gap: 8px;
       padding: 6px 0;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    [tabindex="0"]:focus-visible {
+      outline: 2px solid var(--pine);
+      outline-offset: 2px;
+    }
+
+    .timer-bar button:focus-visible,
+    .lightbox-close:focus-visible,
+    .mem-card:not(.revealed):focus-visible {
+      outline-color: #f8f6f1;
+    }
+
+    .btn-outline:disabled,
+    .btn-primary:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-chef-filter {
+      border-color: #e6cb99;
+      color: #8c4f1c;
+    }
+
+    .btn-chef-filter[aria-pressed="true"] {
+      background: #f9ebd2;
+      font-weight: 600;
     }
 
     .lang-toggle {
@@ -720,7 +748,73 @@
     .gallery-mode-group {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       gap: 6px;
+    }
+
+    .gallery-mode-sep {
+      width: 1px;
+      height: 20px;
+      background: var(--border-strong);
+      margin: 0 2px;
+      flex-shrink: 0;
+    }
+
+    .pill-btn.is-game,
+    .pill-btn.is-leaderboard {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .pill-btn .gmode-icon {
+      width: 13px;
+      height: 13px;
+      flex-shrink: 0;
+      opacity: 0.9;
+    }
+
+    .pill-btn.is-game {
+      background: #f6efe4;
+      border-color: #d6c3a5;
+      color: #5a3f20;
+    }
+
+    .pill-btn.is-game:hover {
+      background: #efe5d6;
+      border-color: #b79c73;
+      color: #3d2810;
+    }
+
+    .pill-btn.is-game.active {
+      background: var(--oxblood);
+      border-color: var(--oxblood);
+      color: #ffffff;
+    }
+
+    .pill-btn.is-leaderboard {
+      background: var(--pine-soft);
+      border-color: #b6c7bc;
+      color: var(--pine);
+      font-weight: 500;
+    }
+
+    .pill-btn.is-leaderboard:hover {
+      background: #dde7e0;
+      border-color: #7c9786;
+      color: #162b22;
+    }
+
+    .pill-btn.is-leaderboard.active {
+      background: var(--pine);
+      border-color: var(--pine);
+      color: #ffffff;
+    }
+
+    @media (max-width: 600px) {
+      .gallery-mode-sep {
+        display: none;
+      }
     }
 
     .gallery-grid {
@@ -1145,6 +1239,12 @@
         grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 8px;
       }
+      .mem-card-text {
+        font-size: 10.5px;
+        line-height: 1.18;
+        padding: 2px;
+        overflow-wrap: anywhere;
+      }
       .quiz-options {
         grid-template-columns: 1fr;
       }
@@ -1213,7 +1313,7 @@
 
     .aisle-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
       gap: 24px 32px;
     }
 
@@ -1299,6 +1399,11 @@
       font-size: 14px;
       cursor: pointer;
       padding: 0 4px;
+      min-width: 28px;
+      min-height: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       line-height: 1;
     }
 
@@ -1348,8 +1453,8 @@
       background: none;
       border: 1px solid var(--border);
       border-radius: 2px;
-      width: 30px;
-      height: 30px;
+      width: 34px;
+      height: 34px;
       font-size: 18px;
       line-height: 1;
       cursor: pointer;
@@ -1403,8 +1508,8 @@
     }
 
     .scale-btn {
-      width: 24px;
-      height: 24px;
+      width: 30px;
+      height: 30px;
       border: 1px solid var(--border-strong);
       background: var(--surface);
       border-radius: 2px;
@@ -1549,8 +1654,10 @@
       padding-bottom: 5px;
       border-bottom: 1px solid var(--border-strong);
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: baseline;
+      gap: 4px 10px;
     }
 
     .mise-panel-title span {
@@ -1859,15 +1966,17 @@
         min-height: 162px;
         padding-top: 14px;
       }
-      .masthead-sketch {
-        right: -12px;
-        bottom: 0;
-        height: 158px;
+      .nav-actions {
+        justify-content: flex-start;
+        width: 100%;
+      }
+      .search-input {
+        flex: 1 1 180px;
         width: auto;
-        max-width: none;
-        opacity: 0.62;
-        -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.42) 18%, #000 38%, #000 95%, transparent 100%);
-        mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.42) 18%, #000 38%, #000 95%, transparent 100%);
+      }
+      .lightbox-close {
+        top: 8px;
+        right: 8px;
       }
       .masthead-title-block {
         max-width: 82%;
@@ -1933,10 +2042,6 @@
       height: 100%;
       width: auto;
       max-width: none;
-    }
-    .nav-actions {
-      flex-wrap: wrap;
-      justify-content: flex-end;
     }
 
     /* Cook mode (#4) */
@@ -2083,8 +2188,22 @@
     body.has-timers .container {
       padding-bottom: 112px;
     }
+    body.has-timers .modal-backdrop {
+      padding-bottom: 88px;
+    }
+    body.has-timers .modal-sheet {
+      max-height: calc(100vh - 108px);
+    }
     body.has-timers .toast {
       bottom: 72px;
+    }
+    @media (max-width: 680px) {
+      body.has-timers .toast {
+        bottom: 108px;
+      }
+    }
+    .mise-task-head .timer-chip {
+      margin-left: 0;
     }
 
     /* Countdown & Helper bar (#1 & #5) */
@@ -2395,6 +2514,11 @@
       cursor: pointer;
       color: #8f897e;
       padding: 2px 3px;
+      min-width: 30px;
+      min-height: 30px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
     .star-btn.lit {
       color: #c2871e;
@@ -2508,8 +2632,9 @@
       gap: 6px;
       font-size: 12px;
       color: var(--ink-secondary);
+      text-transform: none;
+      letter-spacing: normal;
     }
-    .player-bar input,
     .player-bar select {
       padding: 4px 8px;
       border: 1px solid var(--border-strong);
@@ -2517,11 +2642,6 @@
       background: var(--surface);
       font-size: 12px;
       color: var(--ink);
-    }
-    .player-bar input {
-      width: 104px;
-    }
-    .player-bar select {
       min-width: 112px;
       cursor: pointer;
     }
@@ -2552,6 +2672,9 @@
       body.print-menu-card #imageLightbox,
       body.print-menu-card .toast {
         display: none !important;
+      }
+      body.print-menu-card {
+        overflow: visible !important;
       }
       body.print-menu-card #menuCardOverlay {
         position: static !important;
@@ -2608,9 +2731,9 @@
         <div class="masthead-meta" id="headerSummary">
           Loading menu…
         </div>
-        <button class="sync-pill" id="syncStatusPill" type="button" data-sync="connecting" role="status" aria-live="polite" title="Shared family sync status">
+        <button class="sync-pill" id="syncStatusPill" type="button" data-sync="connecting" title="Shared family sync status">
           <span class="sync-dot" aria-hidden="true"></span>
-          <span id="syncStatusLabel">Syncing…</span>
+          <span id="syncStatusLabel" role="status" aria-live="polite">Syncing…</span>
         </button>
       </div>
     </header>
@@ -2652,17 +2775,18 @@
     <section id="viewGallery" role="tabpanel" aria-labelledby="tabGallery">
       <div class="gallery-toolbar">
         <div class="gallery-mode-group" id="galleryModes">
-          <button class="pill-btn active" data-gmode="board" type="button" aria-pressed="true">Menu Board (25)</button>
-          <button class="pill-btn" data-gmode="match" type="button" aria-pressed="false">Match-Up Puzzle</button>
-          <button class="pill-btn" data-gmode="ingredients" type="button" aria-pressed="false">Ingredient Match</button>
-          <button class="pill-btn" data-gmode="memory" type="button" aria-pressed="false">Memory Pairs</button>
-          <button class="pill-btn" data-gmode="quiz" type="button" aria-pressed="false">Chef's Quiz</button>
-          <button class="pill-btn" data-gmode="tasting" type="button" aria-pressed="false">Tasting Votes</button>
-          <button class="pill-btn" data-gmode="leaderboard" type="button" aria-pressed="false">Leaderboard</button>
+          <button class="pill-btn active" data-gmode="board" type="button" aria-pressed="true"><span class="gmode-label">Menu Board (25)</span></button>
+          <button class="pill-btn" data-gmode="tasting" type="button" aria-pressed="false"><span class="gmode-label">Tasting Votes</span></button>
+          <span class="gallery-mode-sep" aria-hidden="true"></span>
+          <button class="pill-btn is-game" data-gmode="match" type="button" aria-pressed="false"><svg class="gmode-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/><path d="M7 4.5h2.5a1.5 1.5 0 0 1 1.5 1.5V9M9 11.5H6.5A1.5 1.5 0 0 1 5 10V7"/></svg><span class="gmode-label">Match-Up Puzzle</span></button>
+          <button class="pill-btn is-game" data-gmode="ingredients" type="button" aria-pressed="false"><svg class="gmode-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3c-4 0-7.5 1.8-9 5.5C3.5 10 3.5 11.5 4.5 12.5S7 13 8.5 12.5C12.2 11 13 7 13 3Z"/><path d="M4.5 12.5 9 8"/></svg><span class="gmode-label">Ingredient Match</span></button>
+          <button class="pill-btn is-game" data-gmode="memory" type="button" aria-pressed="false"><svg class="gmode-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="7.5" height="9.5" rx="1.2"/><path d="M6 4V2.8A1.2 1.2 0 0 1 7.2 1.6h5.1a1.2 1.2 0 0 1 1.2 1.2v7.7a1.2 1.2 0 0 1-1.2 1.2H10"/></svg><span class="gmode-label">Memory Pairs</span></button>
+          <button class="pill-btn is-game" data-gmode="quiz" type="button" aria-pressed="false"><svg class="gmode-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M6.2 6.3a1.9 1.9 0 0 1 3.7.6c0 1.2-1.9 1.6-1.9 2.9"/><circle cx="8" cy="11.7" r=".5" fill="currentColor" stroke="none"/></svg><span class="gmode-label">Chef's Quiz</span></button>
+          <button class="pill-btn is-leaderboard" data-gmode="leaderboard" type="button" aria-pressed="false"><svg class="gmode-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2.5h6v4a3 3 0 0 1-6 0v-4Z"/><path d="M5 4H3a1.5 1.5 0 0 0 0 3h2M11 4h2a1.5 1.5 0 0 1 0 3h-2M8 9.5v3M5.5 13h5"/></svg><span class="gmode-label">Leaderboard</span></button>
         </div>
         <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
           <button class="btn-outline hidden" id="puzzleNewRoundBtn" type="button">New Round</button>
-          <button class="btn-outline" id="galleryChefOnlyBtn" type="button" aria-pressed="false" style="border-color:#e6cb99; color:#8c4f1c;">little chefs</button>
+          <button class="btn-outline btn-chef-filter" id="galleryChefOnlyBtn" type="button" aria-pressed="false">little chefs</button>
         </div>
       </div>
       <div id="galleryContainer"></div>
@@ -2684,7 +2808,7 @@
           <button class="pill-btn active" data-status="all" type="button" aria-pressed="true">All</button>
           <button class="pill-btn" data-status="in" type="button" aria-pressed="false">In</button>
           <button class="pill-btn" data-status="out" type="button" aria-pressed="false">Out</button>
-          <button class="pill-btn" id="littleChefFilterBtn" type="button" aria-pressed="false" style="border-color:#e6cb99; color:#8c4f1c;">little chefs</button>
+          <button class="pill-btn btn-chef-filter" id="littleChefFilterBtn" type="button" aria-pressed="false">little chefs</button>
           <input type="text" class="search-input" id="searchInput" placeholder="Search recipe or ingredient…" aria-label="Search recipes or ingredients" />
         </div>
       </div>
@@ -4561,14 +4685,14 @@
             <span><strong>${escapeHtml(s.time)}</strong> ${escapeHtml(dr.totalTime)}</span>
             <span><strong>${escapeHtml(s.source)}</strong> ${sourceHtml}</span>
           </div>
-          <div style="display:flex; align-items:center; gap:14px;">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:14px;">
             <div class="scale-ctrl">
               <span style="font-size:11px; text-transform:uppercase; letter-spacing:0.06em; color:var(--ink-muted);">${escapeHtml(s.serves)}</span>
-              <button class="scale-btn" type="button" data-scale="${r.id}" data-delta="-1" aria-label="Decrease servings">−</button>
+              <button class="scale-btn" type="button" data-scale="${r.id}" data-delta="-1" aria-label="${escapeHtml(currentLang === "es" ? "Reducir raciones" : "Decrease servings")}">−</button>
               <strong style="min-width:22px; text-align:center; font-variant-numeric:tabular-nums;">${srv}</strong>
-              <button class="scale-btn" type="button" data-scale="${r.id}" data-delta="1" aria-label="Increase servings">+</button>
+              <button class="scale-btn" type="button" data-scale="${r.id}" data-delta="1" aria-label="${escapeHtml(currentLang === "es" ? "Aumentar raciones" : "Increase servings")}">+</button>
             </div>
-            <div class="segmented">
+            <div class="segmented" role="group" aria-label="${escapeHtml(dr.title)}">
               <button class="seg-btn ${st === "in" ? "active-in" : ""}" type="button" data-toggle="${r.id}" data-val="in" aria-pressed="${st === "in"}">${escapeHtml(s.statusIn)}</button>
               <button class="seg-btn ${st === "out" ? "active-out" : ""}" type="button" data-toggle="${r.id}" data-val="out" aria-pressed="${st === "out"}">${escapeHtml(s.statusOut)}</button>
             </div>
@@ -5033,7 +5157,7 @@
               return `
                 <button class="gallery-tile ${matched ? "is-matched" : ""} ${selected ? "is-selected" : ""} ${isWrong ? "is-wrong" : ""}" type="button" data-pick-photo="${r.id}">
                   <div class="gallery-img-wrap">
-                    <img class="gallery-img" src="${thumbSrc(r.id)}" alt="Mystery dish photo" />
+                    <img class="gallery-img" src="${thumbSrc(r.id)}" alt="${escapeHtml(matched ? dr.title : (currentLang === "es" ? "Foto de plato misterioso" : "Mystery dish photo"))}" />
                     ${matched ? `<span class="gallery-status-dot">${escapeHtml(s.matched)}</span>` : ""}
                   </div>
                   ${matched
@@ -5206,8 +5330,11 @@
           const locTitle = recObj ? tRecipe(recObj).title : c.title;
           const isMatched = memMatched.has(c.pairId);
           const isRevealed = memFlipped.includes(idx) || isMatched;
+          const cardAria = isRevealed
+            ? (currentLang === "es" ? `Carta de memoria ${idx + 1}: ${locTitle}` : `Memory card ${idx + 1}: ${locTitle}`)
+            : (currentLang === "es" ? `Carta de memoria ${idx + 1} (oculta)` : `Memory card ${idx + 1} (hidden)`);
           html += `
-            <button class="mem-card ${isMatched ? "matched" : ""} ${isRevealed ? "revealed" : ""}" type="button" data-mem-idx="${idx}" aria-label="Memory card ${idx + 1}">
+            <button class="mem-card ${isMatched ? "matched" : ""} ${isRevealed ? "revealed" : ""}" type="button" data-mem-idx="${idx}" aria-label="${escapeHtml(cardAria)}">
               ${isRevealed
                 ? (c.kind === "img"
                   ? `<img src="${thumbSrc(c.pairId)}" alt="${escapeHtml(locTitle)}" />`
@@ -5928,10 +6055,11 @@
       OVEN_BANDS.forEach(b => {
         const matched = b.ids.filter(id => inMap.has(id)).map(id => tRecipe(inMap.get(id)).title);
         if (!matched.length) return;
-        const tLbl = b.temp === "Stove" ? s.stove : (b.temp === "No Heat" ? s.noHeat : b.temp);
+        const rawT = b.temp === "Stove" ? s.stove : (b.temp === "No Heat" ? s.noHeat : b.temp);
+        const tLbl = window.convertTempsInText ? window.convertTempsInText(rawT) : rawT;
         lines.push(`- ${tLbl}: ${matched.join(" · ")}`);
       });
-      lines.push(`${s.singleOvenTipLabel} ${s.singleOvenTip}`);
+      lines.push(`${s.singleOvenTipLabel} ${window.convertTempsInText ? window.convertTempsInText(s.singleOvenTip) : s.singleOvenTip}`);
       lines.push("");
       MISE_PHASES.forEach(p => {
         let tasks = activeTasks.filter(t => t.phase === p.id);
@@ -6089,10 +6217,7 @@
 
     document.getElementById("galleryChefOnlyBtn").addEventListener("click", (e) => {
       galleryChefOnly = !galleryChefOnly;
-      const btn = e.currentTarget;
-      btn.setAttribute("aria-pressed", String(galleryChefOnly));
-      btn.style.background = galleryChefOnly ? "#f9ebd2" : "";
-      btn.style.fontWeight = galleryChefOnly ? "600" : "";
+      e.currentTarget.setAttribute("aria-pressed", String(galleryChefOnly));
       matchItems = [];
       ingItems = [];
       memCards = [];
@@ -6172,10 +6297,7 @@
 
     document.getElementById("littleChefFilterBtn").addEventListener("click", (e) => {
       littleChefOnly = !littleChefOnly;
-      const btn = e.currentTarget;
-      btn.setAttribute("aria-pressed", String(littleChefOnly));
-      btn.style.background = littleChefOnly ? "#f9ebd2" : "";
-      btn.style.fontWeight = littleChefOnly ? "600" : "";
+      e.currentTarget.setAttribute("aria-pressed", String(littleChefOnly));
       renderMenu();
     });
 
@@ -6477,11 +6599,15 @@
       setTabWithCount("tabShopping", s.tabShopping, "shoppingCount");
       setTabWithCount("tabMise", s.tabMise, "miseCount");
       setText("#printBtn", s.printBtn);
-      setText('[data-gmode="board"]', s.gBoard);
-      setText('[data-gmode="match"]', s.gMatch);
-      setText('[data-gmode="ingredients"]', s.gIng);
-      setText('[data-gmode="memory"]', s.gMem);
-      setText('[data-gmode="quiz"]', s.gQuiz);
+      const setGmodeLabel = (mode, val) => {
+        const el = document.querySelector(`[data-gmode="${mode}"] .gmode-label`) || document.querySelector(`[data-gmode="${mode}"]`);
+        if (el) el.textContent = val;
+      };
+      setGmodeLabel("board", s.gBoard);
+      setGmodeLabel("match", s.gMatch);
+      setGmodeLabel("ingredients", s.gIng);
+      setGmodeLabel("memory", s.gMem);
+      setGmodeLabel("quiz", s.gQuiz);
       setText("#puzzleNewRoundBtn", s.newRound);
       setText("#galleryChefOnlyBtn", s.littleChefs);
       document.querySelectorAll("[data-course]").forEach(b => { b.textContent = tCourse(b.dataset.course); });
@@ -7407,7 +7533,6 @@
       if (!active.length) return "";
       const minT = -240, maxT = 0, span = maxT - minT;
       const dMin = dinnerMinutesFromMidnight();
-      const fmtTemp = t => t === null ? "145°F*" : (unitSystem === "metric" ? `${fToC(t)}°C` : `${t}°F`);
       const fmtTempSafe = t => t === null ? (unitSystem === "metric" ? "63°C*" : "145°F*") : (unitSystem === "metric" ? `${fToC(t)}°C` : `${t}°F`);
       const ticks = [-240, -180, -120, -60, 0].map(off => `<span>${fmtWallTime(dMin + off)}</span>`).join("");
 
@@ -7559,8 +7684,8 @@
       setT("#printMenuCardBtn", s("Print Menu Card", "Imprimir Tarjeta"));
       setT("#exportMenuCardJpgBtn", s("Export JPEG", "Exportar JPEG"));
       setT("#closeMenuCardBtn", s("Close", "Cerrar"));
-      setT('[data-gmode="tasting"]', s("Tasting Votes", "Cata Familiar"));
-      setT('[data-gmode="leaderboard"]', s("Leaderboard", "Clasificación"));
+      setT('[data-gmode="tasting"] .gmode-label', s("Tasting Votes", "Cata Familiar"));
+      setT('[data-gmode="leaderboard"] .gmode-label', s("Leaderboard", "Clasificación"));
       const sk = document.getElementById("headerSketchBtn");
       if (sk) {
         const lbl = s("View full family sketch", "Ver ilustración familiar completa");
@@ -7694,6 +7819,8 @@
       const dh = e.target.closest("[data-del-helper]");
       if (dh) {
         const name = dh.dataset.delHelper;
+        const msg = L(`Remove "${name}" and clear their assigned tasks and dishes for everyone?`, `¿Quitar a "${name}" y borrar sus tareas y platos asignados para todos?`);
+        if (typeof window.confirm === "function" && !window.confirm(msg)) return;
         state.helpers = state.helpers.filter(x => x !== name);
         Object.keys(state.taskAssign).forEach(k => { if (state.taskAssign[k] === name) delete state.taskAssign[k]; });
         Object.keys(state.dishAssign).forEach(k => { if (state.dishAssign[k] === name) delete state.dishAssign[k]; });
@@ -7865,6 +7992,7 @@
           ? L("Offline — saved locally. Tap to reconnect.", "Sin conexión — guardado local. Toca para reconectar.")
           : L("Connecting to shared family list…", "Conectando a la lista familiar compartida…");
       pill.title = tip;
+      pill.setAttribute("aria-label", `${syncLabelText(syncStatus)} — ${tip}`);
     }
 
     function setSyncStatus(next) {
@@ -8072,6 +8200,11 @@
             state.helpers.push(op.name);
             saveState();
             refreshMisePreservingFocus();
+            if (galleryMode !== "board") refreshGalleryPreservingFocus(null);
+            if (activeModalId && !isTypingNoteFor(activeModalId)) {
+              const r = RECIPES.find(x => x.id === activeModalId);
+              if (r) renderModalContent(r);
+            }
           }
           break;
         }
@@ -8086,6 +8219,11 @@
           saveState();
           refreshMisePreservingFocus();
           renderMenu();
+          if (galleryMode !== "board") refreshGalleryPreservingFocus(null);
+          if (activeModalId && !isTypingNoteFor(activeModalId)) {
+            const r = RECIPES.find(x => x.id === activeModalId);
+            if (r) renderModalContent(r);
+          }
           break;
         }
         case "setDinnerTime": {
@@ -8293,6 +8431,25 @@
           fetchStateSnapshot(false);
           connectWS();
         }
+      }
+    });
+
+    // Keyboard focus trap for open modal/lightbox/menu-card dialogs
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Tab") return;
+      const openDialog = document.querySelector("#imageLightbox.open, #menuCardOverlay.open, #recipeModal.open");
+      if (!openDialog) return;
+      const focusable = Array.from(openDialog.querySelectorAll('button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'))
+        .filter(el => el.offsetParent !== null);
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
       }
     });
 
