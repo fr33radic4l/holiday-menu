@@ -253,6 +253,229 @@
       outline-color: #f8f6f1;
     }
 
+    /* Mobile Tools dropdown & tab scroll cue */
+    .tabs-scroll-wrap {
+      position: relative;
+      max-width: 100%;
+    }
+    .tabs-scroll-wrap.has-overflow-right::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 2px;
+      width: 28px;
+      pointer-events: none;
+      background: linear-gradient(to right, rgba(248, 246, 241, 0), var(--bg));
+    }
+    .tools-menu-wrap {
+      display: contents;
+    }
+    .tools-menu-btn {
+      display: none;
+    }
+    .tools-menu-panel {
+      display: contents;
+    }
+    @media (max-width: 680px) {
+      .tools-menu-wrap {
+        display: inline-block;
+        position: relative;
+      }
+      .tools-menu-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+      }
+      .tools-menu-panel {
+        display: none;
+        position: absolute;
+        top: calc(100% + 6px);
+        right: 0;
+        z-index: 90;
+        min-width: 168px;
+        flex-direction: column;
+        gap: 6px;
+        padding: 8px;
+        background: var(--surface);
+        border: 1px solid var(--border-strong);
+        border-radius: 2px;
+        box-shadow: 0 8px 24px rgba(28, 27, 25, 0.14);
+      }
+      .tools-menu-panel.open {
+        display: flex;
+      }
+      .tools-menu-panel .btn-outline {
+        width: 100%;
+        justify-content: flex-start;
+        text-align: left;
+      }
+    }
+
+    /* Live Dinner-Day banner & Now hairline */
+    .live-day-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 14px;
+      padding: 9px 14px;
+      margin-bottom: 14px;
+      background: #fdf9f3;
+      border: 1px solid #d6c3a5;
+      border-left: 3px solid var(--oxblood);
+      font-size: 12.5px;
+      color: var(--ink);
+    }
+    .live-day-banner strong {
+      color: var(--oxblood);
+      font-weight: 600;
+    }
+    .live-day-pill {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 2px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: var(--oxblood);
+      color: #ffffff;
+      margin-right: 6px;
+    }
+    .rack-now-line {
+      position: absolute;
+      top: -6px;
+      bottom: -4px;
+      width: 1.5px;
+      background: var(--oxblood);
+      z-index: 6;
+      pointer-events: none;
+    }
+    .rack-now-tag {
+      position: absolute;
+      top: -16px;
+      transform: translateX(-50%);
+      padding: 0 4px;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #ffffff;
+      background: var(--oxblood);
+      border-radius: 2px;
+      line-height: 1.4;
+      white-space: nowrap;
+    }
+
+    /* Course-balance ledger strip & Gallery micro-badges */
+    .course-balance-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 12px;
+      padding: 8px 0 10px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
+    }
+    .course-balance-strip strong {
+      color: var(--pine);
+      font-weight: 600;
+    }
+    .course-balance-sep {
+      color: var(--border-strong);
+    }
+    .gallery-micro-badges {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .gallery-chef-init {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      font-size: 9.5px;
+      font-weight: 700;
+      background: var(--pine-soft);
+      color: var(--pine);
+      border: 1px solid rgba(31, 58, 47, 0.22);
+    }
+    .gallery-star-mini {
+      font-size: 10px;
+      font-weight: 600;
+      color: #9e6b10;
+    }
+
+    /* Menu Card customizable subtitle & aspect options */
+    .menucard-options-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px 12px;
+      margin-bottom: 12px;
+      width: min(94vw, 680px);
+    }
+    .menucard-subtitle-input {
+      flex: 1 1 240px;
+      min-width: 180px;
+      padding: 6px 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: 2px;
+      background: var(--surface);
+      font-size: 12.5px;
+      color: var(--ink);
+    }
+    .menucard-subtitle {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      margin: -10px 0 18px;
+    }
+    .menucard-sheet.is-share-45 {
+      width: min(94vw, 540px);
+      padding: 28px 30px 26px;
+    }
+
+    /* Single-recipe print mode */
+    @media print {
+      body.print-recipe-modal {
+        overflow: visible !important;
+      }
+      body.print-recipe-modal .container,
+      body.print-recipe-modal #menuCardOverlay,
+      body.print-recipe-modal #imageLightbox,
+      body.print-recipe-modal .toast,
+      body.print-recipe-modal .modal-close,
+      body.print-recipe-modal .print-recipe-btn,
+      body.print-recipe-modal .scale-btn,
+      body.print-recipe-modal .segmented {
+        display: none !important;
+      }
+      body.print-recipe-modal #recipeModal {
+        position: static !important;
+        display: block !important;
+        background: #ffffff !important;
+        padding: 0 !important;
+      }
+      body.print-recipe-modal .modal-sheet {
+        max-width: none !important;
+        max-height: none !important;
+        overflow: visible !important;
+        border: none !important;
+        padding: 8px 12px !important;
+        background: #ffffff !important;
+      }
+    }
+
     .btn-outline:disabled,
     .btn-primary:disabled {
       opacity: 0.55;
@@ -2776,15 +2999,17 @@
     </header>
 
     <nav class="nav-bar" aria-label="Primary navigation">
-      <div class="tabs" role="tablist" aria-label="Menu views">
-        <button class="tab-btn active" id="tabGallery" type="button" role="tab" aria-selected="true" aria-controls="viewGallery" data-view="gallery">Gallery &amp; Puzzle</button>
-        <button class="tab-btn" id="tabMenu" type="button" role="tab" aria-selected="false" aria-controls="viewMenu" data-view="menu">Menu &amp; Recipes</button>
-        <button class="tab-btn" id="tabShopping" type="button" role="tab" aria-selected="false" aria-controls="viewShopping" data-view="shopping">
-          Shopping List <span class="tab-count" id="shoppingCount">0</span>
-        </button>
-        <button class="tab-btn" id="tabMise" type="button" role="tab" aria-selected="false" aria-controls="viewMise" data-view="mise">
-          Mise en Place <span class="tab-count" id="miseCount">0</span>
-        </button>
+      <div class="tabs-scroll-wrap" id="tabsScrollWrap">
+        <div class="tabs" id="primaryTabs" role="tablist" aria-label="Menu views">
+          <button class="tab-btn active" id="tabGallery" type="button" role="tab" aria-selected="true" aria-controls="viewGallery" data-view="gallery">Gallery &amp; Puzzle</button>
+          <button class="tab-btn" id="tabMenu" type="button" role="tab" aria-selected="false" aria-controls="viewMenu" data-view="menu">Menu &amp; Recipes</button>
+          <button class="tab-btn" id="tabShopping" type="button" role="tab" aria-selected="false" aria-controls="viewShopping" data-view="shopping">
+            Shopping List <span class="tab-count" id="shoppingCount">0</span>
+          </button>
+          <button class="tab-btn" id="tabMise" type="button" role="tab" aria-selected="false" aria-controls="viewMise" data-view="mise">
+            Mise en Place <span class="tab-count" id="miseCount">0</span>
+          </button>
+        </div>
       </div>
       <div class="nav-actions">
         <div class="lang-toggle" role="group" aria-label="Language / Idioma">
@@ -2795,16 +3020,21 @@
           <button class="lang-btn active" id="unitUsBtn" type="button" data-unit="us" aria-pressed="true">US</button>
           <button class="lang-btn" id="unitMetricBtn" type="button" data-unit="metric" aria-pressed="false">g/°C</button>
         </div>
-        <button class="btn-outline btn-fullscreen" id="wakeLockBtn" type="button" aria-pressed="false" title="Keep screen awake">
-          <span id="wakeLockIcon" aria-hidden="true">☀</span>
-          <span id="wakeLockLabel">Awake</span>
-        </button>
         <button class="btn-outline btn-fullscreen" id="fullscreenBtn" type="button" aria-pressed="false" title="Toggle full screen">
           <span id="fullscreenIcon" aria-hidden="true">⛶</span>
           <span id="fullscreenLabel">Full Screen</span>
         </button>
-        <button class="btn-outline" id="menuCardBtn" type="button">Menu Card</button>
-        <button class="btn-outline" id="printBtn" type="button">Print View</button>
+        <div class="tools-menu-wrap" id="toolsMenuWrap">
+          <button class="btn-outline tools-menu-btn" id="toolsMenuBtn" type="button" aria-expanded="false" aria-haspopup="menu" aria-controls="toolsMenuPanel">Tools ▾</button>
+          <div class="tools-menu-panel" id="toolsMenuPanel">
+            <button class="btn-outline btn-fullscreen" id="wakeLockBtn" type="button" aria-pressed="false" title="Keep screen awake">
+              <span id="wakeLockIcon" aria-hidden="true">☀</span>
+              <span id="wakeLockLabel">Awake</span>
+            </button>
+            <button class="btn-outline" id="menuCardBtn" type="button">Menu Card</button>
+            <button class="btn-outline" id="printBtn" type="button">Print View</button>
+          </div>
+        </div>
       </div>
     </nav>
 
@@ -2857,7 +3087,11 @@
     <section id="viewShopping" class="hidden" role="tabpanel" aria-labelledby="tabShopping">
       <div class="shopping-toolbar">
         <div id="shoppingSummary" style="font-size: 13px; color: var(--ink-secondary); font-variant-numeric: tabular-nums;"></div>
-        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
+          <div class="segmented" id="shopViewToggle" role="group" aria-label="Shopping list view">
+            <button class="seg-btn active-in" id="shopByAisleBtn" type="button" data-shop-view="aisle" aria-pressed="true">By Aisle</button>
+            <button class="seg-btn" id="shopByDishBtn" type="button" data-shop-view="dish" aria-pressed="false">By Dish</button>
+          </div>
           <button class="btn-outline" id="toggleCheckedBtn" type="button" aria-pressed="false">Hide Checked</button>
           <button class="btn-outline" id="clearChecksBtn" type="button">Clear Checks</button>
           <button class="btn-outline" id="copyUntickedBtn" type="button">Copy Unticked</button>
@@ -2887,6 +3121,7 @@
       <div class="mise-toolbar">
         <div id="miseSummary" style="font-size: 13px; color: var(--ink-secondary); font-variant-numeric: tabular-nums;"></div>
         <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+          <button class="btn-outline" id="liveDinnerDayBtn" type="button" aria-pressed="false">Live Dinner Day</button>
           <button class="btn-outline" id="toggleMiseDoneBtn" type="button" aria-pressed="false">Hide Done</button>
           <button class="btn-outline" id="clearMiseChecksBtn" type="button">Clear Checks</button>
           <button class="btn-primary" id="copyMiseBtn" type="button">Copy Plan</button>
@@ -2930,6 +3165,13 @@
       <button class="btn-primary" id="printMenuCardBtn" type="button">Print Menu Card</button>
       <button class="btn-outline" id="exportMenuCardJpgBtn" type="button">Export JPEG</button>
       <button class="btn-outline" id="closeMenuCardBtn" type="button">Close</button>
+    </div>
+    <div class="menucard-options-row">
+      <input class="menucard-subtitle-input" id="menuCardSubtitleInput" type="text" maxlength="90" placeholder="e.g. Christmas Eve · 2026" aria-label="Menu card subtitle" />
+      <div class="segmented" role="group" aria-label="Menu card aspect ratio">
+        <button class="seg-btn active-in" id="mcPresetLedgerBtn" type="button" data-mc-preset="ledger" aria-pressed="true">Classic Ledger</button>
+        <button class="seg-btn" id="mcPresetShareBtn" type="button" data-mc-preset="share45" aria-pressed="false">4:5 Share Card</button>
+      </div>
     </div>
     <div class="menucard-sheet" id="menuCardSheet"></div>
   </div>
@@ -3324,7 +3566,7 @@
       "Beverages & Bar"
     ];
 
-    const thumbSrc = (id) => `assets/${id}.jpg?v=4`;
+    const thumbSrc = (id) => `assets/${id}.jpg?v=5`;
 
     const RECIPES = [
       {
@@ -4534,7 +4776,68 @@
         return;
       }
 
+      const shopView = window.getShopView ? window.getShopView() : "aisle";
       let html = `<div class="aisle-grid">`;
+      if (shopView === "dish") {
+        const inRecipesList = RECIPES.filter(r => state.status[r.id] === "in");
+        let shopIdx = 0;
+        inRecipesList.forEach(r => {
+          const dr = tRecipe(r);
+          const group = visible.filter(it => !it.isCustom && it.sources.includes(dr.title))
+            .sort((a, b) => a.item.localeCompare(b.item));
+          if (group.length === 0) return;
+          html += `
+            <div class="aisle-block">
+              <h3 class="aisle-title">${escapeHtml(dr.title)}${AFTERNOON_IDS.has(r.id) ? `<span class="afternoon-badge">${escapeHtml(currentLang === "es" ? "Tarde" : "Afternoon")}</span>` : ""} <span>${group.length}</span></h3>
+              <ul class="shop-list">
+          `;
+          group.forEach(it => {
+            const isChecked = Boolean(state.checked[it.id]);
+            const safeKey = escapeHtml(it.id);
+            const domId = `chk-dish-${shopIdx++}-${r.id}`;
+            html += `
+              <li class="shop-item ${isChecked ? "checked" : ""}">
+                <input type="checkbox" id="${domId}" data-check="${safeKey}" ${isChecked ? "checked" : ""} />
+                <div class="shop-item-body">
+                  <label class="shop-item-label" for="${domId}">
+                    ${it.qtyLabel ? `<span class="shop-qty">${escapeHtml(it.qtyLabel)}</span> ` : ""}${escapeHtml(it.item)}
+                  </label>
+                  <div class="shop-sources">${escapeHtml(tAisle(it.aisle))}</div>
+                </div>
+              </li>
+            `;
+          });
+          html += `</ul></div>`;
+        });
+        const customGroup = visible.filter(it => it.isCustom);
+        if (customGroup.length) {
+          html += `
+            <div class="aisle-block">
+              <h3 class="aisle-title">${escapeHtml(currentLang === "es" ? "Artículos Extra" : "Custom Items")} <span>${customGroup.length}</span></h3>
+              <ul class="shop-list">
+          `;
+          customGroup.forEach(it => {
+            const isChecked = Boolean(state.checked[it.id]);
+            const safeKey = escapeHtml(it.id);
+            const domId = `chk-dish-${shopIdx++}-custom`;
+            html += `
+              <li class="shop-item ${isChecked ? "checked" : ""}">
+                <input type="checkbox" id="${domId}" data-check="${safeKey}" ${isChecked ? "checked" : ""} />
+                <div class="shop-item-body">
+                  <label class="shop-item-label" for="${domId}">${escapeHtml(it.item)}</label>
+                  <div class="shop-sources">${escapeHtml(tAisle(it.aisle))}</div>
+                </div>
+                <button class="remove-custom-btn" type="button" data-remove-custom="${escapeHtml(it.customId)}" title="${escapeHtml(s.removeItem)}">&times;</button>
+              </li>
+            `;
+          });
+          html += `</ul></div>`;
+        }
+        html += `</div>`;
+        container.innerHTML = html;
+        return;
+      }
+
       AISLE_ORDER.forEach(aisle => {
         const group = visible.filter(i => i.aisle === aisle)
           .sort((a, b) => a.item.localeCompare(b.item));
@@ -4736,6 +5039,7 @@
               <button class="seg-btn ${st === "in" ? "active-in" : ""}" type="button" data-toggle="${r.id}" data-val="in" aria-pressed="${st === "in"}">${escapeHtml(s.statusIn)}</button>
               <button class="seg-btn ${st === "out" ? "active-out" : ""}" type="button" data-toggle="${r.id}" data-val="out" aria-pressed="${st === "out"}">${escapeHtml(s.statusOut)}</button>
             </div>
+            <button class="btn-outline print-recipe-btn" type="button" data-print-recipe="${r.id}" style="padding:3px 9px; font-size:11px;">${escapeHtml(currentLang === "es" ? "Imprimir Receta" : "Print Recipe")}</button>
           </div>
         </div>
         ${window.renderModalCookBar ? window.renderModalCookBar(r) : ""}
@@ -5136,10 +5440,24 @@
       if (galleryMode === "leaderboard" && window.renderLeaderboardView) { container.innerHTML = window.renderLeaderboardView(); newRoundBtn.classList.add("hidden"); return; }
       if (galleryMode === "board") {
         const items = galleryChefOnly ? RECIPES.filter(r => LITTLE_CHEFS.has(r.id)) : RECIPES;
-        let html = `<div class="gallery-grid">`;
+        const inItems = items.filter(r => state.status[r.id] === "in");
+        const balanceParts = COURSE_ORDER.map(course => {
+          const n = inItems.filter(r => r.course === course).length;
+          return n ? `<span><strong>${n}</strong> ${escapeHtml(tCourse(course))}</span>` : "";
+        }).filter(Boolean).join(`<span class="course-balance-sep" aria-hidden="true">·</span>`);
+        let html = balanceParts
+          ? `<div class="course-balance-strip" aria-label="${escapeHtml(currentLang === "es" ? "Resumen del menú incluido" : "Included menu balance")}">${balanceParts}</div>`
+          : "";
+        html += `<div class="gallery-grid">`;
         items.forEach(r => {
           const dr = tRecipe(r);
           const isOut = state.status[r.id] === "out";
+          const helperName = state.dishAssign && state.dishAssign[r.id];
+          const rn = state.recipeNotes && state.recipeNotes[r.id];
+          const hasStar = rn && rn.rating > 0;
+          const micro = (helperName || hasStar)
+            ? `<span class="gallery-micro-badges">${hasStar ? `<span class="gallery-star-mini" title="${escapeHtml((currentLang === "es" ? "Valoración: " : "Rating: ") + rn.rating + "/5")}">★${rn.rating}</span>` : ""}${helperName ? `<span class="gallery-chef-init" title="${escapeHtml(helperName)}">${escapeHtml(helperName.trim().slice(0, 1).toUpperCase())}</span>` : ""}</span>`
+            : "";
           html += `
             <button class="gallery-tile ${isOut ? "is-out" : ""}" type="button" data-open="${r.id}">
               <div class="gallery-img-wrap">
@@ -5149,7 +5467,7 @@
               <div class="gallery-title">${escapeHtml(dr.title)}</div>
               <div class="gallery-sub">
                 <span>${escapeHtml(tCourse(r.course))}${AFTERNOON_IDS.has(r.id) ? " · " + escapeHtml(currentLang === "es" ? "Tarde" : "Afternoon") : ""}</span>
-                ${LITTLE_CHEFS.has(r.id) ? `<span class="badge-little-chef" style="margin-left:0;">${escapeHtml(s.littleChefs)}</span>` : ""}
+                ${micro || (LITTLE_CHEFS.has(r.id) ? `<span class="badge-little-chef" style="margin-left:0;">${escapeHtml(s.littleChefs)}</span>` : "")}
               </div>
             </button>
           `;
@@ -5966,6 +6284,7 @@
       `).join("");
 
       let html = window.renderMiseTopControls ? window.renderMiseTopControls() : "";
+      if (window.renderLiveDayBanner) html += window.renderLiveDayBanner(activeTasks);
       if (misePhaseFilter === "All") {
         html += (window.renderOvenRackPlanner ? window.renderOvenRackPlanner(inMap) : "") + `
           <div class="mise-summary-grid">
@@ -6286,7 +6605,7 @@
     });
     document.getElementById("tabShopping").addEventListener("click", () => setView("shopping"));
     document.getElementById("tabMise").addEventListener("click", () => setView("mise"));
-    document.getElementById("printBtn").addEventListener("click", () => window.print());
+    document.getElementById("printBtn").addEventListener("click", () => { if (typeof window.closeToolsMenu === "function") window.closeToolsMenu(); window.print(); });
 
     document.getElementById("misePhaseFilters").addEventListener("click", (e) => {
       const btn = e.target.closest("[data-mphase]");
@@ -6905,8 +7224,17 @@
     let menuCardOpen = false;
     let menuCardFocusEl = null;
     let menuCardHistPushed = false;
+    let menuCardSubtitle = "";
+    let menuCardSubtitleDirty = false;
+    let menuCardPreset = "ledger"; // "ledger" | "share45"
 
-    function openMenuCard() {
+    function defaultMenuCardSubtitle() {
+      const a = fmtWallTime(afternoonMinutesFromMidnight());
+      const d = fmtWallTime(dinnerMinutesFromMidnight());
+      return L(`Afternoon bites ${a} · Dinner ${d}`, `Pre-cena ${a} · Cena ${d}`);
+    }
+
+    function renderMenuCardSheet() {
       const inRecipes = RECIPES.filter(r => state.status[r.id] === "in");
       const sheet = document.getElementById("menuCardSheet");
       const mastheadSrc = document.querySelector(".masthead-sketch")?.getAttribute("src") || "assets/header-sketch.jpg?v=1";
@@ -6920,13 +7248,31 @@
             <ul>${items.map(r => `<li>${escapeHtml(tRecipe(r).title)}${AFTERNOON_IDS.has(r.id) ? `<span class="menucard-afternoon-note">· ${escapeHtml(L("Afternoon", "Tarde"))}</span>` : ""}</li>`).join("")}</ul>
           </div>`;
       });
+      const subText = (menuCardSubtitle || "").trim();
+      sheet.classList.toggle("is-share-45", menuCardPreset === "share45");
       sheet.innerHTML = `
         <img class="menucard-sketch" src="${escapeHtml(mastheadSrc)}" alt="" />
         <div class="menucard-kicker">${escapeHtml(L("Holiday Dinner Table Menu", "Menú de la Cena Navideña"))}</div>
         <h2 class="menucard-title" id="menuCardTitle">${escapeHtml(L("Holiday Menu", "Menú Navideño"))}</h2>
+        ${subText ? `<div class="menucard-subtitle">${escapeHtml(subText)}</div>` : ""}
         ${sections ? `<div class="menucard-courses-grid">${sections}</div>` : `<p style="color:var(--ink-muted);">${escapeHtml(L("No dishes selected yet.", "Aún no hay platos seleccionados."))}</p>`}
         <div class="menucard-footer">${escapeHtml(L(`${inRecipes.length} dishes · Prepared with love`, `${inRecipes.length} platos · Hecho con cariño`))}</div>
       `;
+    }
+
+    function openMenuCard() {
+      if (!menuCardSubtitleDirty) menuCardSubtitle = defaultMenuCardSubtitle();
+      const subInput = document.getElementById("menuCardSubtitleInput");
+      if (subInput) subInput.value = menuCardSubtitle;
+      const lb = document.getElementById("mcPresetLedgerBtn");
+      const sb = document.getElementById("mcPresetShareBtn");
+      if (lb && sb) {
+        lb.classList.toggle("active-in", menuCardPreset === "ledger");
+        lb.setAttribute("aria-pressed", String(menuCardPreset === "ledger"));
+        sb.classList.toggle("active-in", menuCardPreset === "share45");
+        sb.setAttribute("aria-pressed", String(menuCardPreset === "share45"));
+      }
+      renderMenuCardSheet();
       menuCardFocusEl = document.activeElement;
       menuCardOpen = true;
       document.body.classList.add("print-menu-card");
@@ -7041,12 +7387,13 @@
           });
         });
 
-        const W = 1240;
-        const padOuter = 38;
-        const padInner = 54;
-        const contentW = W - 180;
+        const isShare45 = menuCardPreset === "share45";
+        const W = isShare45 ? 1080 : 1240;
+        const padOuter = isShare45 ? 30 : 38;
+        const padInner = isShare45 ? 44 : 54;
+        const contentW = W - (isShare45 ? 136 : 180);
         const useTwoCols = inRecipes.length > 12 && courseGroups.length >= 2;
-        const colGap = 64;
+        const colGap = isShare45 ? 42 : 64;
         const colW = useTwoCols ? (contentW - colGap) / 2 : contentW;
 
         const serifFont = '"Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif';
@@ -7055,11 +7402,11 @@
         // Measure pass
         const measureCanvas = document.createElement("canvas");
         const mctx = measureCanvas.getContext("2d");
-        const itemFontSize = useTwoCols ? 25 : 29;
-        const itemLineH = useTwoCols ? 34 : 42;
-        const headFontSize = 18;
-        const headGap = 14;
-        const courseGap = useTwoCols ? 34 : 38;
+        const itemFontSize = isShare45 ? (useTwoCols ? 21 : 25) : (useTwoCols ? 25 : 29);
+        const itemLineH = isShare45 ? (useTwoCols ? 28 : 35) : (useTwoCols ? 34 : 42);
+        const headFontSize = isShare45 ? 15 : 18;
+        const headGap = isShare45 ? 10 : 14;
+        const courseGap = isShare45 ? 20 : (useTwoCols ? 34 : 38);
 
         const measured = courseGroups.map(g => {
           mctx.font = `${itemFontSize}px ${serifFont}`;
@@ -7088,8 +7435,8 @@
 
         const mastheadSrc = document.querySelector(".masthead-sketch")?.getAttribute("src") || "assets/header-sketch.jpg?v=1";
         const sketchImg = await loadCanvasImage(mastheadSrc);
-        const sketchMaxW = 760;
-        const sketchMaxH = 320;
+        const sketchMaxW = isShare45 ? 580 : 760;
+        const sketchMaxH = isShare45 ? 220 : 320;
         let sketchW = 0;
         let sketchH = 0;
         if (sketchImg && sketchImg.naturalWidth > 0) {
@@ -7098,12 +7445,17 @@
           sketchH = Math.round(sketchImg.naturalHeight * ratio);
         }
 
-        const topPad = 88;
-        const sketchBlockH = sketchH ? sketchH + 26 : 0;
-        const titleBlockH = 34 + 86 + 34; // kicker + title + spacing
-        const footerBlockH = 92;
+        const subText = (menuCardSubtitle || "").trim();
+        const subBlockH = subText ? (isShare45 ? 34 : 42) : 0;
+        const topPad = isShare45 ? 64 : 88;
+        const sketchBlockH = sketchH ? sketchH + (isShare45 ? 18 : 26) : 0;
+        const titleBlockH = (isShare45 ? 28 + 68 + 26 : 34 + 86 + 34) + subBlockH;
+        const footerBlockH = isShare45 ? 76 : 92;
         const emptyH = courseGroups.length ? 0 : 90;
-        const H = Math.max(1500, Math.round(topPad + sketchBlockH + titleBlockH + (courseGroups.length ? bodyH : emptyH) + footerBlockH + 80));
+        const minH = isShare45 ? 1350 : 1500;
+        const H = isShare45
+          ? Math.max(1350, Math.round(topPad + sketchBlockH + titleBlockH + (courseGroups.length ? bodyH : emptyH) + footerBlockH + 56))
+          : Math.max(minH, Math.round(topPad + sketchBlockH + titleBlockH + (courseGroups.length ? bodyH : emptyH) + footerBlockH + 80));
 
         const canvas = document.createElement("canvas");
         canvas.width = W;
@@ -7127,7 +7479,7 @@
         // Festive family sketch (blended with multiply + soft side fades)
         if (sketchImg && sketchW > 0) {
           drawFadedSketch(ctx, sketchImg, (W - sketchW) / 2, y, sketchW, sketchH);
-          y += sketchH + 26;
+          y += sketchH + (isShare45 ? 18 : 26);
         }
 
         // Helper for tracked uppercase sans-serif centered text
@@ -7145,17 +7497,26 @@
 
         // Kicker
         ctx.fillStyle = "#6b665e";
-        ctx.font = `500 18px ${sansFont}`;
+        ctx.font = `500 ${isShare45 ? 15 : 18}px ${sansFont}`;
         ctx.textBaseline = "top";
-        drawTrackedCenter(L("Holiday Dinner Table Menu", "Menú de la Cena Navideña").toUpperCase(), W / 2, y, 4.2);
-        y += 34;
+        drawTrackedCenter(L("Holiday Dinner Table Menu", "Menú de la Cena Navideña").toUpperCase(), W / 2, y, isShare45 ? 3.2 : 4.2);
+        y += isShare45 ? 28 : 34;
 
         // Title
         ctx.fillStyle = "#1f3a2f";
-        ctx.font = `500 66px ${serifFont}`;
+        ctx.font = `500 ${isShare45 ? 56 : 66}px ${serifFont}`;
         ctx.textAlign = "center";
         ctx.fillText(L("Holiday Menu", "Menú Navideño"), W / 2, y);
-        y += 86;
+        y += isShare45 ? 68 : 86;
+
+        // Optional editable subtitle
+        if (subText) {
+          ctx.fillStyle = "#5a564f";
+          ctx.font = `italic ${isShare45 ? 21 : 25}px ${serifFont}`;
+          ctx.textAlign = "center";
+          ctx.fillText(subText, W / 2, y - 6);
+          y += subBlockH;
+        }
 
         // Subtle divider under title
         ctx.strokeStyle = "#ddd8ce";
@@ -7164,7 +7525,7 @@
         ctx.moveTo(W / 2 - 120, y);
         ctx.lineTo(W / 2 + 120, y);
         ctx.stroke();
-        y += 34;
+        y += isShare45 ? 26 : 34;
 
         // Courses
         if (!courseGroups.length) {
@@ -7645,7 +8006,7 @@
           const tipTemp = sl.temp === null ? L("oven temp cropped; internal target 145°F", "temp. de horno recortada; objetivo interno 63°C") : fmtTempSafe(sl.temp);
           return `<button type="button" class="rack-bar ${sl.cls}" style="left:${left.toFixed(1)}%; width:${width.toFixed(1)}%; top:${topPx}px;" data-open="${sl.id}" title="${escapeHtml(title)} (${escapeHtml(tipTemp)}, ${sl.dur}m)">${escapeHtml(lbl)} ${escapeHtml(fmtTempSafe(sl.temp))}</button>`;
         }).join("");
-        return `<div class="rack-track" style="height:${heightPx}px;">${bars}</div>`;
+        return `<div class="rack-track" style="height:${heightPx}px;">${bars}${window.renderNowLineHtml ? window.renderNowLineHtml(dMin + minT, span) : ""}</div>`;
       };
 
       // Check overlapping >25°F conflicts across ALL active known-temp slots
@@ -7773,6 +8134,99 @@
         </div>`;
     };
 
+    // === Feature 1: Live Dinner-Day "Now" Line & Next-Up Countdown ===
+    const LIVE_DAY_KEY = "holiday_menu_live_day_v1";
+    const SHOP_VIEW_KEY = "holiday_menu_shop_view_v1";
+    let liveDayOn = false;
+    let shopViewMode = "aisle";
+    let liveDayInterval = null;
+    try { liveDayOn = localStorage.getItem(LIVE_DAY_KEY) === "1"; } catch (e) {}
+    try { const sv = localStorage.getItem(SHOP_VIEW_KEY); if (sv === "dish" || sv === "aisle") shopViewMode = sv; } catch (e) {}
+
+    window.getShopView = () => shopViewMode;
+
+    function nowMinutesOfDay() {
+      const d = new Date();
+      return d.getHours() * 60 + d.getMinutes();
+    }
+
+    function updateLiveDayBtnUI() {
+      const btn = document.getElementById("liveDinnerDayBtn");
+      if (!btn) return;
+      btn.setAttribute("aria-pressed", String(liveDayOn));
+      btn.textContent = L(liveDayOn ? "● Live Day: On" : "Live Dinner Day", liveDayOn ? "● En Vivo: Activo" : "Día de Cena en Vivo");
+      btn.style.background = liveDayOn ? "#f5ecec" : "";
+      btn.style.borderColor = liveDayOn ? "var(--oxblood)" : "";
+      btn.style.color = liveDayOn ? "var(--oxblood)" : "";
+    }
+
+    function ensureLiveDayLoop() {
+      if (liveDayInterval) { clearInterval(liveDayInterval); liveDayInterval = null; }
+      if (!liveDayOn) return;
+      liveDayInterval = setInterval(() => {
+        if (activeView === "mise" && !document.hidden) renderMise();
+      }, 30000);
+    }
+
+    window.renderNowLineHtml = function (windowStartMin, spanMin) {
+      if (!liveDayOn) return "";
+      const nowM = nowMinutesOfDay();
+      if (nowM < windowStartMin || nowM > windowStartMin + spanMin) return "";
+      const pct = ((nowM - windowStartMin) / spanMin) * 100;
+      return `<div class="rack-now-line" style="left:${pct.toFixed(2)}%;"><span class="rack-now-tag">${escapeHtml(L("NOW", "AHORA"))}</span></div>`;
+    };
+
+    window.renderLiveDayBanner = function (activeTasks) {
+      if (!liveDayOn) return "";
+      const nowM = nowMinutesOfDay();
+      const pending = activeTasks
+        .filter(t => getTaskTiming(t.id) !== null && !state.miseChecked[t.id])
+        .map(t => {
+          const tm = getTaskTiming(t.id);
+          const target = (tm.isAfternoon ? afternoonMinutesFromMidnight() : dinnerMinutesFromMidnight()) + tm.offset;
+          return { t, tm, target, delta: target - nowM };
+        })
+        .sort((a, b) => a.target - b.target);
+      if (!pending.length) {
+        return `<div class="live-day-banner"><span><span class="live-day-pill">${escapeHtml(L("Live", "En Vivo"))}</span><strong>${escapeHtml(L("All timed tasks complete!", "¡Todas las tareas programadas están listas!"))}</strong></span><span>${escapeHtml(fmtWallTime(nowM))}</span></div>`;
+      }
+      const next = pending[0];
+      const title = tTaskMeta(next.t).title;
+      const whenLbl = next.delta > 0
+        ? L(`Next up in ${next.delta} min`, `Siguiente en ${next.delta} min`)
+        : (next.delta === 0 ? L("Due right now", "Toca ahora mismo") : L(`Started ${Math.abs(next.delta)} min ago`, `Inició hace ${Math.abs(next.delta)} min`));
+      const scope = next.tm.isAfternoon ? `${L("Afternoon", "Tarde")} · ` : "";
+      return `<div class="live-day-banner"><span><span class="live-day-pill">${escapeHtml(L("Live", "En Vivo"))}</span><strong>${escapeHtml(whenLbl)}</strong> · ${escapeHtml(scope + fmtWallTime(next.target))} — <button class="mise-link-inline" type="button" data-open="${escapeHtml(next.t.recipeIds[0] || "")}">${escapeHtml(title)}</button></span><span style="font-size:11.5px; color:var(--ink-muted); font-variant-numeric:tabular-nums;">${escapeHtml(L("Now: ", "Ahora: ") + fmtWallTime(nowM))}</span></div>`;
+    };
+
+    function updateTabsScrollCue() {
+      const wrap = document.getElementById("tabsScrollWrap");
+      const tabs = document.getElementById("primaryTabs");
+      if (!wrap || !tabs) return;
+      const hasOverflow = tabs.scrollWidth - tabs.clientWidth - tabs.scrollLeft > 4;
+      wrap.classList.toggle("has-overflow-right", hasOverflow);
+    }
+
+    function closeToolsMenu() {
+      const btn = document.getElementById("toolsMenuBtn");
+      const panel = document.getElementById("toolsMenuPanel");
+      if (btn) btn.setAttribute("aria-expanded", "false");
+      if (panel) panel.classList.remove("open");
+    }
+    window.closeToolsMenu = closeToolsMenu;
+
+    function syncShopViewUI() {
+      const ab = document.getElementById("shopByAisleBtn");
+      const db = document.getElementById("shopByDishBtn");
+      if (!ab || !db) return;
+      ab.textContent = L("By Aisle", "Por Pasillo");
+      db.textContent = L("By Dish", "Por Plato");
+      ab.classList.toggle("active-in", shopViewMode === "aisle");
+      ab.setAttribute("aria-pressed", String(shopViewMode === "aisle"));
+      db.classList.toggle("active-in", shopViewMode === "dish");
+      db.setAttribute("aria-pressed", String(shopViewMode === "dish"));
+    }
+
     // === Static text sync ===
     function syncFeatureStaticText() {
       const s = L;
@@ -7781,6 +8235,14 @@
       setT("#printMenuCardBtn", s("Print Menu Card", "Imprimir Tarjeta"));
       setT("#exportMenuCardJpgBtn", s("Export JPEG", "Exportar JPEG"));
       setT("#closeMenuCardBtn", s("Close", "Cerrar"));
+      setT("#toolsMenuBtn", s("Tools ▾", "Herramientas ▾"));
+      setT("#mcPresetLedgerBtn", s("Classic Ledger", "Clásica"));
+      setT("#mcPresetShareBtn", s("4:5 Share Card", "Tarjeta 4:5"));
+      const mcSub = document.getElementById("menuCardSubtitleInput");
+      if (mcSub) {
+        mcSub.placeholder = s("e.g. Christmas Eve · 2026", "ej. Nochebuena · 2026");
+        mcSub.setAttribute("aria-label", s("Menu card subtitle", "Subtítulo de la tarjeta del menú"));
+      }
       setT('[data-gmode="tasting"] .gmode-label', s("Tasting Votes", "Cata Familiar"));
       setT('[data-gmode="leaderboard"] .gmode-label', s("Leaderboard", "Clasificación"));
       const sk = document.getElementById("headerSketchBtn");
@@ -7791,6 +8253,9 @@
       }
       updateUnitToggleUI();
       updateWakeLockUI();
+      updateLiveDayBtnUI();
+      syncShopViewUI();
+      updateTabsScrollCue();
       renderTimerBar();
       if (window.menuSync && typeof window.menuSync.updateStatusUI === "function") {
         window.menuSync.updateStatusUI();
@@ -7837,15 +8302,77 @@
     document.getElementById("unitMetricBtn").addEventListener("click", () => setUnits("metric"));
     document.getElementById("wakeLockBtn").addEventListener("click", toggleWakeLock);
     document.getElementById("headerSketchBtn").addEventListener("click", openSketchLightbox);
-    document.getElementById("menuCardBtn").addEventListener("click", openMenuCard);
+    document.getElementById("menuCardBtn").addEventListener("click", () => { closeToolsMenu(); openMenuCard(); });
     document.getElementById("closeMenuCardBtn").addEventListener("click", () => closeMenuCard(false));
     document.getElementById("printMenuCardBtn").addEventListener("click", () => window.print());
     document.getElementById("exportMenuCardJpgBtn").addEventListener("click", exportMenuCardJpeg);
     document.getElementById("menuCardOverlay").addEventListener("click", (e) => {
       if (e.target.id === "menuCardOverlay") closeMenuCard(false);
     });
+    const toolsBtnEl = document.getElementById("toolsMenuBtn");
+    if (toolsBtnEl) {
+      toolsBtnEl.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const panel = document.getElementById("toolsMenuPanel");
+        const open = !panel.classList.contains("open");
+        panel.classList.toggle("open", open);
+        toolsBtnEl.setAttribute("aria-expanded", String(open));
+      });
+    }
+    const liveDayBtnEl = document.getElementById("liveDinnerDayBtn");
+    if (liveDayBtnEl) {
+      liveDayBtnEl.addEventListener("click", () => {
+        liveDayOn = !liveDayOn;
+        try { localStorage.setItem(LIVE_DAY_KEY, liveDayOn ? "1" : "0"); } catch (e) {}
+        updateLiveDayBtnUI();
+        ensureLiveDayLoop();
+        renderMise();
+      });
+    }
+    document.querySelectorAll("[data-shop-view]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        shopViewMode = btn.dataset.shopView === "dish" ? "dish" : "aisle";
+        try { localStorage.setItem(SHOP_VIEW_KEY, shopViewMode); } catch (e) {}
+        syncShopViewUI();
+        renderShopping();
+      });
+    });
+    const mcSubInputEl = document.getElementById("menuCardSubtitleInput");
+    if (mcSubInputEl) {
+      mcSubInputEl.addEventListener("input", () => {
+        menuCardSubtitle = mcSubInputEl.value;
+        menuCardSubtitleDirty = true;
+        renderMenuCardSheet();
+      });
+    }
+    document.querySelectorAll("[data-mc-preset]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        menuCardPreset = btn.dataset.mcPreset === "share45" ? "share45" : "ledger";
+        document.querySelectorAll("[data-mc-preset]").forEach(b => {
+          const act = b === btn;
+          b.classList.toggle("active-in", act);
+          b.setAttribute("aria-pressed", String(act));
+        });
+        renderMenuCardSheet();
+      });
+    });
+    const primaryTabsEl = document.getElementById("primaryTabs");
+    if (primaryTabsEl) {
+      primaryTabsEl.addEventListener("scroll", updateTabsScrollCue, { passive: true });
+    }
+    window.addEventListener("resize", updateTabsScrollCue);
+    window.addEventListener("afterprint", () => document.body.classList.remove("print-recipe-modal"));
+    ensureLiveDayLoop();
 
     document.addEventListener("click", (e) => {
+      if (!e.target.closest("#toolsMenuWrap")) closeToolsMenu();
+      const prBtn = e.target.closest("[data-print-recipe]");
+      if (prBtn) {
+        document.body.classList.add("print-recipe-modal");
+        window.print();
+        setTimeout(() => document.body.classList.remove("print-recipe-modal"), 1000);
+        return;
+      }
       const tBtn = e.target.closest("[data-start-timer]");
       if (tBtn) {
         e.stopPropagation();
@@ -7948,6 +8475,7 @@
     });
 
     document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeToolsMenu();
       if (e.key === "Escape" && menuCardOpen) {
         closeMenuCard(false);
         return;
