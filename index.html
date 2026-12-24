@@ -499,6 +499,125 @@
       color: var(--ink-secondary);
       font-variant-numeric: tabular-nums;
     }
+    /* Pass the Oven timeline gauntlet */
+    .passoven-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .passoven-card {
+      display: grid;
+      grid-template-columns: 34px 52px 1fr auto;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      padding: 9px 12px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 2px;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .passoven-card:hover:not(:disabled) {
+      border-color: var(--pine);
+      background: var(--surface-subtle);
+    }
+    .passoven-card.picked {
+      border-color: var(--pine);
+      background: var(--pine-soft);
+    }
+    .passoven-card.is-right {
+      border-color: var(--pine);
+      background: var(--pine-soft);
+    }
+    .passoven-card.is-wrong {
+      border-color: var(--oxblood);
+      background: var(--oxblood-soft);
+    }
+    .passoven-slot {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      background: var(--bg);
+      font-variant-numeric: tabular-nums;
+    }
+    .passoven-card.picked .passoven-slot,
+    .passoven-card.is-right .passoven-slot {
+      background: var(--pine);
+      border-color: var(--pine);
+      color: #ffffff;
+    }
+    .passoven-card.is-wrong .passoven-slot {
+      background: var(--oxblood);
+      border-color: var(--oxblood);
+      color: #ffffff;
+    }
+    .passoven-thumb {
+      width: 52px;
+      height: 52px;
+      object-fit: cover;
+      border-radius: 2px;
+      display: block;
+    }
+    .passoven-title {
+      font-family: var(--serif);
+      font-size: 15.5px;
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+    .passoven-step {
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+      margin-top: 2px;
+    }
+    .passoven-reveal {
+      text-align: right;
+      font-size: 11.5px;
+      font-variant-numeric: tabular-nums;
+      color: var(--pine);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .passoven-card.is-wrong .passoven-reveal {
+      color: var(--oxblood);
+    }
+    .passoven-reveal small {
+      display: block;
+      font-weight: 400;
+      color: var(--ink-secondary);
+    }
+    .passoven-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    @media (max-width: 520px) {
+      .passoven-card {
+        grid-template-columns: 30px 44px 1fr;
+        gap: 10px;
+      }
+      .passoven-thumb {
+        width: 44px;
+        height: 44px;
+      }
+      .passoven-reveal {
+        grid-column: 1 / -1;
+        text-align: left;
+        padding-left: 40px;
+      }
+    }
     /* Play-limit humorous warning placard */
     .playwarn-backdrop {
       position: fixed;
@@ -3182,6 +3301,7 @@
           <button class="pill-btn is-game" data-gmode="memory" type="button" aria-pressed="false"><svg class="gmode-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="7.5" height="9.5" rx="1.2"/><path d="M6 4V2.8A1.2 1.2 0 0 1 7.2 1.6h5.1a1.2 1.2 0 0 1 1.2 1.2v7.7a1.2 1.2 0 0 1-1.2 1.2H10"/></svg><span class="gmode-label">Memory Pairs</span></button>
           <button class="pill-btn is-game" data-gmode="quiz" type="button" aria-pressed="false"><svg class="gmode-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M6.2 6.3a1.9 1.9 0 0 1 3.7.6c0 1.2-1.9 1.6-1.9 2.9"/><circle cx="8" cy="11.7" r=".5" fill="currentColor" stroke="none"/></svg><span class="gmode-label">Chef's Quiz</span></button>
           <button class="pill-btn is-game" data-gmode="quizpro" type="button" aria-pressed="false"><svg class="gmode-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 1.8l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.6 4.2 13.6l.7-4.3-3.1-3 4.3-.6L8 1.8Z"/></svg><span class="gmode-label">Chef's Quiz Pro</span></button>
+          <button class="pill-btn is-game" data-gmode="passoven" type="button" aria-pressed="false"><svg class="gmode-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 5h11M2.5 11h11"/><circle cx="5.5" cy="5" r="1.4" fill="currentColor" stroke="none"/><circle cx="10.5" cy="11" r="1.4" fill="currentColor" stroke="none"/><path d="M8 2.5v11" stroke-dasharray="1.8 1.8"/></svg><span class="gmode-label">Pass the Oven</span></button>
           <button class="pill-btn is-leaderboard" data-gmode="leaderboard" type="button" aria-pressed="false"><svg class="gmode-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2.5h6v4a3 3 0 0 1-6 0v-4Z"/><path d="M5 4H3a1.5 1.5 0 0 0 0 3h2M11 4h2a1.5 1.5 0 0 1 0 3h-2M8 9.5v3M5.5 13h5"/></svg><span class="gmode-label">Leaderboard</span></button>
         </div>
         <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
@@ -4604,7 +4724,7 @@
         afternoonTime: "14:30",
         recipeNotes: {},
         tastingVotes: [],
-        gameScores: { quiz: [], quizpro: [], memory: [], match: [], ingredients: [] }
+        gameScores: { quiz: [], quizpro: [], passoven: [], memory: [], match: [], ingredients: [] }
       };
     }
 
@@ -4636,6 +4756,7 @@
             ? {
                 quiz: Array.isArray(parsed.gameScores.quiz) ? parsed.gameScores.quiz : [],
                 quizpro: Array.isArray(parsed.gameScores.quizpro) ? parsed.gameScores.quizpro : [],
+                passoven: Array.isArray(parsed.gameScores.passoven) ? parsed.gameScores.passoven : [],
                 memory: Array.isArray(parsed.gameScores.memory) ? parsed.gameScores.memory : [],
                 match: Array.isArray(parsed.gameScores.match) ? parsed.gameScores.match : [],
                 ingredients: Array.isArray(parsed.gameScores.ingredients) ? parsed.gameScores.ingredients : []
@@ -5643,7 +5764,81 @@
     let roundStartedAt = 0;
     let memStartedAt = 0;
     let quizStartedAt = 0;
-    const lastGameResult = { match: null, ingredients: null, memory: null, quiz: null };
+    const lastGameResult = { match: null, ingredients: null, memory: null, quiz: null, passoven: null };
+
+    // === Pass the Oven (chronological timeline gauntlet) ===
+    const PASS_OVEN_BANK = [
+      { id: "cranberry-punch-sumac", stepEn: "Start oleo saccharum", stepEs: "Iniciar oleo saccharum", dayEn: "24–48h ahead", dayEs: "24–48h antes", fixedMin: -2160 },
+      { id: "cranberry-sauce", stepEn: "Cook & chill cranberry sauce", stepEs: "Cocinar y enfriar salsa", dayEn: "1–2 days ahead", dayEs: "1–2 días antes", fixedMin: -1800 },
+      { id: "classic-gravy", stepEn: "Caramelize onions & gravy", stepEs: "Caramelizar cebollas y gravy", dayEn: "2–3 days ahead", dayEs: "2–3 días antes", fixedMin: -1680 },
+      { id: "black-and-white-macaroons", stepEn: "Bake & dip macaroons", stepEs: "Hornear y bañar macaroons", dayEn: "Day before", dayEs: "Día anterior", fixedMin: -1500 },
+      { id: "rack-of-pork", stepEn: "Marinate pork rack (8h)", stepEs: "Marinar costillar (8h)", dayEn: "Night before", dayEs: "Noche anterior", fixedMin: -960 },
+      { id: "beef-wellington", stepEn: "Assemble & chill Wellington", stepEs: "Armar y enfriar Wellington", dayEn: "Night before", dayEs: "Noche anterior", fixedMin: -720 },
+      { id: "classic-apple-pie", stepEn: "Bake pie & begin 3h cool", stepEs: "Hornear tarta (enfriado 3h)", dayEn: "Morning bake", dayEs: "Mañana", fixedMin: -420 },
+      { id: "sausage-rolls", stepEn: "Bake afternoon sausage rolls", stepEs: "Hornear rollitos (tarde)", rel: "afternoon", off: -50 },
+      { id: "charcuterie-board", stepEn: "Temper cheeses & build board", stepEs: "Atemperar quesos y tabla", rel: "afternoon", off: -35 },
+      { id: "baked-brie", stepEn: "Bake Brie for afternoon bites", stepEs: "Hornear Brie (pre-cena)", rel: "afternoon", off: -15 },
+      { id: "glazed-ham", stepEn: "Put ham in the oven (325°F)", stepEs: "Meter jamón al horno (165°C)", rel: "dinner", off: -235 },
+      { id: "christmas-roasted-salmon", stepEn: "Wrap salmon parcel (≤3h)", stepEs: "Envolver paquete de salmón", rel: "dinner", off: -150 },
+      { id: "classic-roast-potatoes", stepEn: "Start roasting potatoes (400°F)", stepEs: "Asar papas crujientes (200°C)", rel: "dinner", off: -50 },
+      { id: "honey-roasted-parsnips", stepEn: "Start roasting parsnips (375°F)", stepEs: "Asar chirivías con miel (190°C)", rel: "dinner", off: -42 },
+      { id: "honey-roasted-carrots", stepEn: "Start roasting carrots (425°F)", stepEs: "Asar zanahorias (220°C)", rel: "dinner", off: -40 },
+      { id: "arroz-arabe", stepEn: "Start arroz árabe on stovetop", stepEs: "Cocinar arroz árabe en fuego", rel: "dinner", off: -35 },
+      { id: "roasted-brussels-sprouts", stepEn: "Roast Brussels sprouts (400°F)", stepEs: "Asar coles de Bruselas (200°C)", rel: "dinner", off: -32 },
+      { id: "crab-stuffed-mushrooms", stepEn: "Final 375°F mushroom bake", stepEs: "Horneado final champiñones", rel: "dinner", off: -20 },
+      { id: "spinach-salad-maple", stepEn: "Warm dressing & toss spinach", stepEs: "Aliñar ensalada de espinaca", rel: "dinner", off: -8 },
+      { id: "champagne-cocktail", stepEn: "Pour chilled Champagne", stepEs: "Servir cóctel de champán", rel: "dinner", off: -5 }
+    ];
+
+    let poItems = []; // shuffled cards for display
+    let poPicks = []; // array of recipeIds in player's chosen order
+    let poChecked = false;
+    let poStartedAt = 0;
+
+    function getPassOvenTimeInfo(item) {
+      const parseHM = (str, def) => {
+        const m = /^(\d{2}):(\d{2})$/.exec(str || def);
+        return m ? Number(m[1]) * 60 + Number(m[2]) : Number(def.slice(0, 2)) * 60 + Number(def.slice(3, 5));
+      };
+      const fmtM = (tot) => {
+        const w = ((tot % 1440) + 1440) % 1440;
+        const h24 = Math.floor(w / 60);
+        const mm = String(w % 60).padStart(2, "0");
+        if (currentLang === "es" || unitSystem === "metric") return `${String(h24).padStart(2, "0")}:${mm}`;
+        const ap = h24 >= 12 ? "PM" : "AM";
+        return `${h24 % 12 || 12}:${mm} ${ap}`;
+      };
+      const dMin = parseHM(state.dinnerTime, "18:00");
+      const aMin = parseHM(state.afternoonTime, "14:30");
+      if (item.fixedMin !== undefined) {
+        return { sortKey: item.fixedMin, label: currentLang === "es" ? item.dayEs : item.dayEn };
+      }
+      if (item.rel === "afternoon") {
+        const abs = aMin + item.off;
+        return { sortKey: abs - dMin, label: `${currentLang === "es" ? "Tarde" : "Afternoon"} · ${fmtM(abs)}` };
+      }
+      const abs = dMin + item.off;
+      return { sortKey: item.off, label: fmtM(abs) };
+    }
+
+    function initPassOvenRound() {
+      const basePool = galleryChefOnly
+        ? PASS_OVEN_BANK.filter(x => LITTLE_CHEFS.has(x.id))
+        : PASS_OVEN_BANK;
+      const source = basePool.length >= 5 ? basePool : PASS_OVEN_BANK;
+      const picked = [];
+      for (const cand of shuffleArr(source)) {
+        if (picked.length >= 5) break;
+        const cInfo = getPassOvenTimeInfo(cand);
+        const tooClose = picked.some(p => Math.abs(getPassOvenTimeInfo(p).sortKey - cInfo.sortKey) < 10);
+        if (!tooClose) picked.push(cand);
+      }
+      poItems = shuffleArr(picked);
+      poPicks = [];
+      poChecked = false;
+      poStartedAt = 0;
+      lastGameResult.passoven = null;
+    }
     function markRoundStarted() { if (!roundStartedAt) roundStartedAt = Date.now(); }
     function fmtGameDur(secs) {
       const n = Math.max(1, Math.round(Number(secs) || 1));
@@ -5872,6 +6067,81 @@
             }).join("")}
           </div>
         `;
+        container.innerHTML = html;
+        return;
+      }
+
+      if (galleryMode === "passoven") {
+        if (poItems.length === 0) initPassOvenRound();
+        const es = currentLang === "es";
+        const sortedTrue = poItems.slice().sort((a, b) => getPassOvenTimeInfo(a).sortKey - getPassOvenTimeInfo(b).sortKey);
+        const trueRankMap = new Map(sortedTrue.map((it, i) => [it.id, i + 1]));
+        let html = `<div class="quiz-shell">`;
+        if (poChecked) {
+          const res = lastGameResult.passoven;
+          const timeStr = res ? fmtGameDur(res.secs) : "";
+          const scoreVal = res ? res.score : 0;
+          html += `
+            <div class="puzzle-banner" style="gap:10px 16px; margin-bottom:14px;">
+              <div style="display:flex; flex-direction:column; gap:5px;">
+                <strong>${escapeHtml(es ? `Pasa el Horno — ${scoreVal} / ${poItems.length} en orden exacto` : `Pass the Oven — ${scoreVal} / ${poItems.length} in exact order`)}</strong>
+                <div class="puzzle-result-meta">
+                  ${timeStr ? `<span>⏱ ${escapeHtml(es ? `Tiempo: ${timeStr}` : `Time: ${timeStr}`)}</span>` : ""}
+                  ${gameRankHtml(res)}
+                </div>
+              </div>
+              ${gameDoneActionsHtml("new-passoven", s.playAnother)}
+            </div>
+          `;
+        } else {
+          html += `
+            <div class="word-bank" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+              <span style="font-size:12.5px; color:var(--ink-secondary);">${escapeHtml(es ? "Toca los platos en orden desde el 1.º (empezar primero) hasta el 5.º (último)." : "Tap dishes in order from 1 (start FIRST) to 5 (start LAST).")}</span>
+              <span style="display:inline-flex; align-items:center; gap:12px; flex-wrap:wrap;">
+                ${window.renderPlayerSelect ? window.renderPlayerSelect("poPlayerSelect") : ""}
+                <strong style="color:var(--pine); font-size:12px;">${poPicks.length} / ${poItems.length}</strong>
+              </span>
+            </div>
+          `;
+        }
+        const convT = (txt) => window.convertTempsInText ? window.convertTempsInText(txt) : txt;
+        html += `<div class="passoven-list">`;
+        const renderList = poChecked ? sortedTrue : poItems;
+        renderList.forEach(item => {
+          const rec = RECIPES.find(r => r.id === item.id);
+          if (!rec) return;
+          const dr = tRecipe(rec);
+          const pickedIdx = poPicks.indexOf(item.id);
+          const slotNum = pickedIdx >= 0 ? pickedIdx + 1 : null;
+          const truePos = trueRankMap.get(item.id);
+          const isRight = poChecked && slotNum === truePos;
+          const isWrong = poChecked && slotNum !== truePos;
+          const stepTxt = convT(es ? item.stepEs : item.stepEn);
+          const timeInfo = getPassOvenTimeInfo(item);
+          const cls = poChecked ? (isRight ? "is-right" : "is-wrong") : (slotNum ? "picked" : "");
+          const actionAttr = poChecked ? `data-open="${rec.id}"` : `data-po-pick="${item.id}"`;
+          html += `
+            <button type="button" class="passoven-card ${cls}" ${actionAttr}>
+              <span class="passoven-slot">${poChecked ? truePos : (slotNum || "·")}</span>
+              <img class="passoven-thumb" src="${thumbSrc(rec.id)}" alt="${escapeHtml(dr.title)}" />
+              <div>
+                <div class="passoven-title">${escapeHtml(dr.title)}</div>
+                <div class="passoven-step">${escapeHtml(stepTxt)}</div>
+              </div>
+              ${poChecked ? `<div class="passoven-reveal">${escapeHtml(timeInfo.label)}<small>${escapeHtml(isRight ? (es ? "✓ Acierto" : "✓ Exact") : (es ? `Pusiste #${slotNum}` : `You picked #${slotNum}`))}</small></div>` : `<div class="passoven-reveal" style="color:var(--ink-muted); font-weight:400;">${slotNum ? (es ? "Quitar" : "Tap to undo") : ""}</div>`}
+            </button>
+          `;
+        });
+        html += `</div>`;
+        if (!poChecked) {
+          html += `
+            <div class="passoven-controls">
+              <button class="btn-outline" type="button" data-action="reset-passoven" ${poPicks.length === 0 ? "disabled" : ""}>${escapeHtml(es ? "Reiniciar orden" : "Clear order")}</button>
+              <button class="btn-primary" type="button" data-action="check-passoven" ${poPicks.length < poItems.length ? "disabled" : ""}>${escapeHtml(es ? "Comprobar orden" : "Check Order")}</button>
+            </div>
+          `;
+        }
+        html += `</div>`;
         container.innerHTML = html;
         return;
       }
@@ -6892,6 +7162,7 @@
       if (galleryMode === "memory" && memCards.length === 0) initMemoryRound();
       if (galleryMode === "quiz" && (quizQuestions.length === 0 || activeQuizMode !== "quiz")) initQuizRound();
       if (galleryMode === "quizpro" && (quizQuestions.length === 0 || activeQuizMode !== "quizpro")) initQuizProRound();
+      if (galleryMode === "passoven" && poItems.length === 0) initPassOvenRound();
       renderGallery();
     });
 
@@ -6901,6 +7172,7 @@
       else if (galleryMode === "memory") initMemoryRound();
       else if (galleryMode === "quiz") initQuizRound();
       else if (galleryMode === "quizpro") initQuizProRound();
+      else if (galleryMode === "passoven") initPassOvenRound();
       renderGallery();
     });
 
@@ -6911,10 +7183,13 @@
       ingItems = [];
       memCards = [];
       quizQuestions = [];
+      poItems = [];
       if (galleryMode === "match") initMatchRound();
       if (galleryMode === "ingredients") initIngredientRound();
       if (galleryMode === "memory") initMemoryRound();
       if (galleryMode === "quiz") initQuizRound();
+      if (galleryMode === "quizpro") initQuizProRound();
+      if (galleryMode === "passoven") initPassOvenRound();
       renderGallery();
     });
     document.getElementById("tabShopping").addEventListener("click", () => setView("shopping"));
@@ -7032,6 +7307,19 @@
         if (actionBtn.dataset.action === "new-match") initMatchRound();
         if (actionBtn.dataset.action === "new-ingredients") initIngredientRound();
         if (actionBtn.dataset.action === "new-memory") initMemoryRound();
+        if (actionBtn.dataset.action === "new-passoven") initPassOvenRound();
+        if (actionBtn.dataset.action === "reset-passoven") { poPicks = []; renderGallery(); return; }
+        if (actionBtn.dataset.action === "check-passoven" && !poChecked && poPicks.length === poItems.length) {
+          const sortedTrue = poItems.slice().sort((a, b) => getPassOvenTimeInfo(a).sortKey - getPassOvenTimeInfo(b).sortKey);
+          let score = 0;
+          sortedTrue.forEach((it, i) => { if (poPicks[i] === it.id) score++; });
+          const secs = poStartedAt ? Math.max(1, Math.round((Date.now() - poStartedAt) / 1000)) : 1;
+          poChecked = true;
+          const saved = window.recordGameScore ? window.recordGameScore("passoven", { score, total: poItems.length, secs }) : null;
+          lastGameResult.passoven = { score, secs, rank: saved ? saved.rank : null, player: saved ? saved.player : "" };
+          renderGallery();
+          return;
+        }
         if (actionBtn.dataset.action === "new-quiz") {
           if (galleryMode === "quizpro") initQuizProRound();
           else initQuizRound();
@@ -7046,6 +7334,16 @@
             lastGameResult.quiz = { secs, rank: saved ? saved.rank : null, player: saved ? saved.player : "" };
           }
         }
+        renderGallery();
+        return;
+      }
+      const poBtn = e.target.closest("[data-po-pick]");
+      if (poBtn && !poChecked) {
+        const pid = poBtn.dataset.poPick;
+        if (!poStartedAt) poStartedAt = Date.now();
+        const at = poPicks.indexOf(pid);
+        if (at >= 0) poPicks.splice(at, 1);
+        else if (poPicks.length < poItems.length) poPicks.push(pid);
         renderGallery();
         return;
       }
@@ -8511,13 +8809,15 @@
 
     // === #15 Game High-Score Leaderboard ===
     window.recordGameScore = function (game, entry) {
-      if (!state.gameScores) state.gameScores = { quiz: [], quizpro: [], memory: [], match: [], ingredients: [] };
+      if (!state.gameScores) state.gameScores = { quiz: [], quizpro: [], passoven: [], memory: [], match: [], ingredients: [] };
       if (!Array.isArray(state.gameScores[game])) state.gameScores[game] = [];
       const player = getPlayerName();
       const newEntry = { player, ...entry, at: new Date().toISOString().slice(0, 10) };
       state.gameScores[game].push(newEntry);
       if (game === "quiz" || game === "quizpro") {
         state.gameScores[game].sort((a, b) => (b.score - a.score) || (b.streak - a.streak) || ((a.secs || 1e9) - (b.secs || 1e9)));
+      } else if (game === "passoven") {
+        state.gameScores[game].sort((a, b) => (b.score - a.score) || ((a.secs || 1e9) - (b.secs || 1e9)));
       } else if (game === "memory") {
         state.gameScores[game].sort((a, b) => a.moves - b.moves);
       } else {
@@ -8533,7 +8833,7 @@
     };
 
     window.renderLeaderboardView = function () {
-      const gs = state.gameScores || { quiz: [], quizpro: [], memory: [], match: [], ingredients: [] };
+      const gs = state.gameScores || { quiz: [], quizpro: [], passoven: [], memory: [], match: [], ingredients: [] };
       const section = (title, rows, fmt) => `
         <div class="leaderboard-card" style="margin-bottom:0;">
           <h3 class="mise-panel-title">${escapeHtml(title)} <span>${rows.length}/5</span></h3>
@@ -8548,6 +8848,7 @@
           <div class="lb-grid">
             ${section(L("Chef's Quiz", "Quiz del Chef"), gs.quiz || [], r => `${r.score}/${r.total} (🔥${r.streak}${r.secs ? ` · ${fmtGameDur(r.secs)}` : ""})`)}
             ${section(L("Chef's Quiz Pro", "Quiz del Chef Pro"), gs.quizpro || [], r => `${r.score}/${r.total} (🔥${r.streak}${r.secs ? ` · ${fmtGameDur(r.secs)}` : ""})`)}
+            ${section(L("Pass the Oven", "Pasa el Horno"), gs.passoven || [], r => `${r.score}/${r.total} (${fmtGameDur(r.secs)})`)}
             ${section(L("Memory Pairs", "Memoria"), gs.memory || [], r => `${r.moves} ${L("moves", "mov.")}`)}
             ${section(L("Match-Up Puzzle", "Emparejar"), gs.match || [], r => `${r.secs}s`)}
             ${section(L("Ingredient Match", "Ingredientes"), gs.ingredients || [], r => `${r.secs}s`)}
@@ -8665,6 +8966,7 @@
         mcSub.setAttribute("aria-label", s("Menu card subtitle", "Subtítulo de la tarjeta del menú"));
       }
       setT('[data-gmode="quizpro"] .gmode-label', s("Chef's Quiz Pro", "Quiz del Chef Pro"));
+      setT('[data-gmode="passoven"] .gmode-label', s("Pass the Oven", "Pasa el Horno"));
       setT('[data-gmode="tasting"] .gmode-label', s("Tasting Votes", "Cata Familiar"));
       setT('[data-gmode="leaderboard"] .gmode-label', s("Leaderboard", "Clasificación"));
       const sk = document.getElementById("headerSketchBtn");
@@ -9143,6 +9445,7 @@
         ? {
             quiz: Array.isArray(s.gameScores.quiz) ? s.gameScores.quiz.slice() : [],
             quizpro: Array.isArray(s.gameScores.quizpro) ? s.gameScores.quizpro.slice() : [],
+            passoven: Array.isArray(s.gameScores.passoven) ? s.gameScores.passoven.slice() : [],
             memory: Array.isArray(s.gameScores.memory) ? s.gameScores.memory.slice() : [],
             match: Array.isArray(s.gameScores.match) ? s.gameScores.match.slice() : [],
             ingredients: Array.isArray(s.gameScores.ingredients) ? s.gameScores.ingredients.slice() : []
