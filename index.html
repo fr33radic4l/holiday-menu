@@ -7041,8 +7041,8 @@
           quizSelectedOpt = null;
           if (quizIndex >= quizQuestions.length) {
             const gameKey = galleryMode === "quizpro" ? "quizpro" : "quiz";
-            const secs = quizStartedAt ? Math.max(1, Math.round((Date.now() - quizStartedAt) / 1000)) : 0;
-            const saved = window.recordGameScore ? window.recordGameScore(gameKey, { score: quizScore, total: quizQuestions.length, streak: quizBestStreak }) : null;
+            const secs = quizStartedAt ? Math.max(1, Math.round((Date.now() - quizStartedAt) / 1000)) : 1;
+            const saved = window.recordGameScore ? window.recordGameScore(gameKey, { score: quizScore, total: quizQuestions.length, streak: quizBestStreak, secs }) : null;
             lastGameResult.quiz = { secs, rank: saved ? saved.rank : null, player: saved ? saved.player : "" };
           }
         }
@@ -8517,7 +8517,7 @@
       const newEntry = { player, ...entry, at: new Date().toISOString().slice(0, 10) };
       state.gameScores[game].push(newEntry);
       if (game === "quiz" || game === "quizpro") {
-        state.gameScores[game].sort((a, b) => (b.score - a.score) || (b.streak - a.streak));
+        state.gameScores[game].sort((a, b) => (b.score - a.score) || (b.streak - a.streak) || ((a.secs || 1e9) - (b.secs || 1e9)));
       } else if (game === "memory") {
         state.gameScores[game].sort((a, b) => a.moves - b.moves);
       } else {
@@ -8546,8 +8546,8 @@
             ${window.renderPlayerSelect("lbPlayerSelect")}
           </div>
           <div class="lb-grid">
-            ${section(L("Chef's Quiz", "Quiz del Chef"), gs.quiz || [], r => `${r.score}/${r.total} (🔥${r.streak})`)}
-            ${section(L("Chef's Quiz Pro", "Quiz del Chef Pro"), gs.quizpro || [], r => `${r.score}/${r.total} (🔥${r.streak})`)}
+            ${section(L("Chef's Quiz", "Quiz del Chef"), gs.quiz || [], r => `${r.score}/${r.total} (🔥${r.streak}${r.secs ? ` · ${fmtGameDur(r.secs)}` : ""})`)}
+            ${section(L("Chef's Quiz Pro", "Quiz del Chef Pro"), gs.quizpro || [], r => `${r.score}/${r.total} (🔥${r.streak}${r.secs ? ` · ${fmtGameDur(r.secs)}` : ""})`)}
             ${section(L("Memory Pairs", "Memoria"), gs.memory || [], r => `${r.moves} ${L("moves", "mov.")}`)}
             ${section(L("Match-Up Puzzle", "Emparejar"), gs.match || [], r => `${r.secs}s`)}
             ${section(L("Ingredient Match", "Ingredientes"), gs.ingredients || [], r => `${r.secs}s`)}
