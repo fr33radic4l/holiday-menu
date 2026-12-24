@@ -5804,7 +5804,7 @@
         const w = ((tot % 1440) + 1440) % 1440;
         const h24 = Math.floor(w / 60);
         const mm = String(w % 60).padStart(2, "0");
-        if (currentLang === "es" || unitSystem === "metric") return `${String(h24).padStart(2, "0")}:${mm}`;
+        if (currentLang === "es" || (window.getUnitSystem && window.getUnitSystem() === "metric")) return `${String(h24).padStart(2, "0")}:${mm}`;
         const ap = h24 >= 12 ? "PM" : "AM";
         return `${h24 % 12 || 12}:${mm} ${ap}`;
       };
@@ -8866,6 +8866,7 @@
     try { const sv = localStorage.getItem(SHOP_VIEW_KEY); if (sv === "dish" || sv === "aisle") shopViewMode = sv; } catch (e) {}
 
     window.getShopView = () => shopViewMode;
+    window.getUnitSystem = () => unitSystem;
 
     function nowMinutesOfDay() {
       const d = new Date();
