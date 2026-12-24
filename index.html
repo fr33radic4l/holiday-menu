@@ -2509,13 +2509,21 @@
       font-size: 12px;
       color: var(--ink-secondary);
     }
-    .player-bar input {
-      width: 104px;
+    .player-bar input,
+    .player-bar select {
       padding: 4px 8px;
       border: 1px solid var(--border-strong);
       border-radius: 2px;
       background: var(--surface);
       font-size: 12px;
+      color: var(--ink);
+    }
+    .player-bar input {
+      width: 104px;
+    }
+    .player-bar select {
+      min-width: 112px;
+      cursor: pointer;
     }
 
     @media (max-width: 680px) {
@@ -4661,47 +4669,194 @@
       ingLock = false;
     }
 
+    const QUIZ_EXTRA_INGS = {
+      Drinks: [
+        { en: "ginger beer", es: "cerveza de jengibre" },
+        { en: "brandy", es: "brandy" },
+        { en: "dark rum", es: "ron oscuro" },
+        { en: "orange peel", es: "cáscara de naranja" },
+        { en: "allspice berries", es: "pimienta de Jamaica" },
+        { en: "cranberry juice", es: "jugo de arándano" },
+        { en: "prosecco", es: "prosecco" },
+        { en: "maple syrup", es: "sirope de arce" },
+        { en: "cardamom pods", es: "vainas de cardamomo" },
+        { en: "vanilla bean", es: "vaina de vainilla" },
+        { en: "fresh mint", es: "menta fresca" },
+        { en: "ground cloves", es: "clavo molido" },
+        { en: "apple cider", es: "sidra de manzana" },
+        { en: "simple syrup", es: "almíbar simple" },
+        { en: "nutmeg", es: "nuez moscada" },
+        { en: "pomegranate juice", es: "jugo de granada" }
+      ],
+      Desserts: [
+        { en: "pecans", es: "nueces pecanas" },
+        { en: "brown butter", es: "mantequilla avellanada" },
+        { en: "almond extract", es: "extracto de almendra" },
+        { en: "cardamom", es: "cardamomo" },
+        { en: "heavy cream", es: "nata para montar" },
+        { en: "cream cheese", es: "queso crema" },
+        { en: "dark rum", es: "ron oscuro" },
+        { en: "orange zest", es: "ralladura de naranja" },
+        { en: "ground ginger", es: "jengibre molido" },
+        { en: "molasses", es: "melaza" },
+        { en: "powdered sugar", es: "azúcar glas" },
+        { en: "espresso powder", es: "café espresso en polvo" },
+        { en: "pistachios", es: "pistachos" },
+        { en: "cocoa powder", es: "cacao en polvo" },
+        { en: "marshmallows", es: "malvaviscos" }
+      ]
+    };
+
+    const QUIZ_EXTRA_ES_MAP = new Map();
+    Object.values(QUIZ_EXTRA_INGS).flat().forEach(x => QUIZ_EXTRA_ES_MAP.set(x.en.toLowerCase(), x.es));
+
+    const QUIZ_ADJ_RE = /\b(fresh|ground|dried|large|medium|small|whole|dark|sharp|aged|extra-virgin|smoked|kosher|sea|toasted|sliced|crushed|chilled|hot|dry|unfiltered|sweetened|refrigerated|frozen|tart|cooking|baby|flat-leaf|mixed|tender|classic|crispy|or)\b/g;
+    const QUIZ_CENTERPIECE_RE = /\b(beef fillet|tenderloin|pork loin|bone-in|fully cooked ham|whole salmon|chipolata|sausage meat|turkey|prosciutto|salami)\b/i;
+
+    function ingCanonWords(name) {
+      return String(name || "")
+        .toLowerCase()
+        .replace(/\([^)]*\)/g, " ")
+        .replace(/[^a-z0-9\s-]/g, " ")
+        .replace(QUIZ_ADJ_RE, " ")
+        .split(/\s+/)
+        .filter(w => w.length >= 3)
+        .map(w => w.replace(/(ies)$/i, "y").replace(/(es|s)$/i, ""));
+    }
+
+    function ingTooSimilar(a, b) {
+      const wa = ingCanonWords(a);
+      const wb = ingCanonWords(b);
+      if (!wa.length || !wb.length) return String(a).toLowerCase() === String(b).toLowerCase();
+      const setB = new Set(wb);
+      const overlap = wa.filter(w => setB.has(w));
+      if (overlap.length === 0) return false;
+      // Treat as duplicate/near-synonym if all words match or key noun overlaps heavily
+      const keyMatch = overlap.some(w => !["cheese", "oil", "vinegar", "sugar", "sauce", "juice", "zest", "peel", "powder", "extract", "seed", "flake", "leaf", "sprig", "stick", "pod", "cup", "milk", "cream", "butter", "wine", "water", "apple", "berry"].includes(w));
+      return keyMatch || (overlap.length === wa.length && overlap.length === wb.length);
+    }
+
+    function ingInTitle(ingName, recipe) {
+      const esTitle = (I18N_ES.recipes[recipe.id] && I18N_ES.recipes[recipe.id].title) || "";
+      const titleLow = (recipe.title + " " + esTitle).toLowerCase();
+      const words = ingCanonWords(ingName).filter(w => w.length >= 4 && !["cheese", "sauce", "salad", "butter", "sugar", "cream", "wine", "spice", "herb", "fresh", "sweet", "warm", "roast", "bake"].includes(w));
+      return words.some(w => titleLow.includes(w));
+    }
+
+    function quizDomain(course) {
+      if (course === "Drinks") return "Drinks";
+      if (course === "Desserts") return "Desserts";
+      return "Savory";
+    }
+
     function initQuizRound() {
+      const s = ui();
       const pool = galleryChefOnly ? RECIPES.filter(r => LITTLE_CHEFS.has(r.id)) : RECIPES;
       const chosen = shuffleArr(pool).slice(0, Math.min(8, pool.length));
       const allSigMap = new Map();
-      RECIPES.forEach(r => allSigMap.set(r.id, getSignatureIngredients(r, 8)));
+      RECIPES.forEach(r => allSigMap.set(r.id, getSignatureIngredients(r, 14)));
 
-      const pickDistractorIngs = (excludeRecipe, count) => {
-        const forbidden = new Set(excludeRecipe.ingredients.map(i => normalizeIngName(i.item).toLowerCase()));
-        const candidates = [];
-        const seen = new Set();
-        shuffleArr(RECIPES.filter(r => r.id !== excludeRecipe.id)).forEach(other => {
-          (allSigMap.get(other.id) || []).forEach(name => {
-            const low = name.toLowerCase();
-            if (!forbidden.has(low) && !seen.has(low)) {
-              seen.add(low);
-              candidates.push(name);
-            }
-          });
-        });
-        return candidates.slice(0, count);
-      };
-
-      const s = ui();
       const locIngFromClean = (cleanName) => {
         if (currentLang !== "es") return cleanName;
+        const extra = QUIZ_EXTRA_ES_MAP.get(String(cleanName).toLowerCase());
+        if (extra) return extra;
         for (const rec of RECIPES) {
           for (const ing of rec.ingredients) {
-            if (normalizeIngName(ing.item).toLowerCase() === cleanName.toLowerCase()) {
+            if (normalizeIngName(ing.item).toLowerCase() === String(cleanName).toLowerCase()) {
               return tIng(ing.item);
             }
           }
         }
         return tIng(cleanName);
       };
+
+      const isGoodQuizTarget = (name, recipe, allowCenterpiece = false) => {
+        if (!name || name.length < 3) return false;
+        if (GENERIC_ING_RE.test(name.toLowerCase())) return false;
+        if (!allowCenterpiece && QUIZ_CENTERPIECE_RE.test(name)) return false;
+        if (ingInTitle(name, recipe)) return false;
+        return true;
+      };
+
+      const pickDistractorIngs = (excludeRecipe, count, existingPicks = []) => {
+        const domain = quizDomain(excludeRecipe.course);
+        const forbidden = excludeRecipe.ingredients.map(i => normalizeIngName(i.item));
+        const chosenSoFar = existingPicks.slice();
+        const isSafe = (cand) => {
+          if (!cand) return false;
+          if (domain === "Savory" && QUIZ_CENTERPIECE_RE.test(cand)) return false;
+          if (forbidden.some(f => ingTooSimilar(cand, f))) return false;
+          if (chosenSoFar.some(c => ingTooSimilar(cand, c))) return false;
+          return true;
+        };
+
+        const out = [];
+        const addFromList = (list) => {
+          for (const name of shuffleArr(list)) {
+            if (out.length >= count) break;
+            if (isSafe(name)) {
+              out.push(name);
+              chosenSoFar.push(name);
+            }
+          }
+        };
+
+        // 1. Same exact course first (strongest, fairest distractors!)
+        const sameCoursePool = [];
+        RECIPES.filter(r => r.id !== excludeRecipe.id && r.course === excludeRecipe.course).forEach(other => {
+          (allSigMap.get(other.id) || []).forEach(n => sameCoursePool.push(n));
+        });
+        addFromList(sameCoursePool);
+
+        // 2. For Drinks & Desserts, use curated domain-authentic extras next (never savory meat/garlic!)
+        if (domain === "Drinks" || domain === "Desserts") {
+          addFromList((QUIZ_EXTRA_INGS[domain] || []).map(x => x.en));
+        } else {
+          // 3. For Savory dishes, draw from other savory courses ONLY (never Drinks or Desserts!)
+          const sameDomainPool = [];
+          RECIPES.filter(r => r.id !== excludeRecipe.id && r.course !== excludeRecipe.course && quizDomain(r.course) === "Savory").forEach(other => {
+            (allSigMap.get(other.id) || []).forEach(n => sameDomainPool.push(n));
+          });
+          addFromList(sameDomainPool);
+        }
+
+        // Last-resort safety fallback within same domain only
+        if (out.length < count) {
+          const fallbackPool = domain === "Drinks" ? ["orange peel", "ginger beer", "brandy", "maple syrup"]
+            : domain === "Desserts" ? ["pecans", "heavy cream", "cardamom", "cocoa powder"]
+            : ["fresh thyme", "paprika", "dijon mustard", "bay leaves", "fresh sage", "cumin"];
+          addFromList(fallbackPool);
+        }
+        return out.slice(0, count);
+      };
+
+      const ingFreq = new Map();
+      RECIPES.forEach(x => {
+        new Set(x.ingredients.map(i => normalizeIngName(i.item).toLowerCase())).forEach(low => {
+          ingFreq.set(low, (ingFreq.get(low) || 0) + 1);
+        });
+      });
+
       quizQuestions = chosen.map((r, idx) => {
         const dr = tRecipe(r);
-        const rSigs = shuffleArr(allSigMap.get(r.id) || []);
-        const kind = idx % 3 === 0 ? "belongs" : (idx % 3 === 1 && rSigs.length >= 3 ? "imposter" : "reverse");
+        const domain = quizDomain(r.course);
+        const rawSigs = shuffleArr(allSigMap.get(r.id) || []);
+        const cleverSigs = rawSigs.filter(n => isGoodQuizTarget(n, r, false));
+        const noCenterpiece = rawSigs.filter(n => !QUIZ_CENTERPIECE_RE.test(n));
+        const sigPool = cleverSigs.length >= 3
+          ? cleverSigs
+          : (noCenterpiece.length >= 3 ? noCenterpiece : rawSigs);
+
+        // Dedupe near-identical ingredients within the recipe's own choices
+        const distinctReals = [];
+        for (const cand of sigPool) {
+          if (!distinctReals.some(d => ingTooSimilar(cand, d))) distinctReals.push(cand);
+        }
+
+        const kind = idx % 3 === 0 ? "belongs" : (idx % 3 === 1 && distinctReals.length >= 3 ? "imposter" : "reverse");
         if (kind === "belongs") {
-          const correct = rSigs[0] || normalizeIngName(r.ingredients[0].item);
-          const wrongs = pickDistractorIngs(r, 3);
+          const correct = distinctReals[0] || normalizeIngName(r.ingredients[0].item);
+          const wrongs = pickDistractorIngs(r, 3, [correct]);
           const correctDisp = locIngFromClean(correct);
           const opts = shuffleArr([correct, ...wrongs]).map((raw, i) => ({
             id: `o${i}`, label: locIngFromClean(raw), correct: raw === correct
@@ -4712,8 +4867,8 @@
           };
         }
         if (kind === "imposter") {
-          const reals = rSigs.slice(0, 3);
-          const imposter = pickDistractorIngs(r, 1)[0] || "Marshmallows";
+          const reals = distinctReals.slice(0, 3);
+          const imposter = pickDistractorIngs(r, 1, reals)[0] || (domain === "Drinks" ? "ginger beer" : domain === "Desserts" ? "pecans" : "smoked paprika");
           const impDisp = locIngFromClean(imposter);
           const opts = shuffleArr([imposter, ...reals]).map((raw, i) => ({
             id: `o${i}`, label: locIngFromClean(raw), correct: raw === imposter
@@ -4723,17 +4878,35 @@
             recipe: r, showPhoto: true, options: opts, explanation: s.quizImposterExp(dr.title, impDisp)
           };
         }
-        const ingFreq = new Map();
-        RECIPES.forEach(x => {
-          new Set(x.ingredients.map(i => normalizeIngName(i.item).toLowerCase())).forEach(low => {
-            ingFreq.set(low, (ingFreq.get(low) || 0) + 1);
-          });
-        });
-        const rarePick = rSigs.find(sig => ingFreq.get(sig.toLowerCase()) === 1) || rSigs[0] || normalizeIngName(r.ingredients[0].item);
-        const rareDisp = locIngFromClean(rarePick);
-        const clueLow = rarePick.toLowerCase();
-        const wrongDishes = shuffleArr(pool.filter(x => x.id !== r.id && !x.ingredients.some(i => normalizeIngName(i.item).toLowerCase() === clueLow))).slice(0, 3);
-        const opts = shuffleArr([r, ...wrongDishes]).map((dish, i) => ({
+
+        // Reverse question: pick a non-giveaway rare ingredient and distract with same-course / same-domain dishes!
+        const nonGiveawayRare = distinctReals.find(sig => ingFreq.get(sig.toLowerCase()) === 1 && !ingInTitle(sig, r))
+          || distinctReals.find(sig => (ingFreq.get(sig.toLowerCase()) || 99) <= 2 && !ingInTitle(sig, r))
+          || distinctReals[0]
+          || normalizeIngName(r.ingredients[0].item);
+        const rareDisp = locIngFromClean(nonGiveawayRare);
+        const clueLow = nonGiveawayRare.toLowerCase();
+        const doesntHaveClue = (x) => x.id !== r.id && !x.ingredients.some(i => ingTooSimilar(normalizeIngName(i.item), nonGiveawayRare) || normalizeIngName(i.item).toLowerCase() === clueLow);
+
+        // Prefer same course, then same domain (Drinks/Desserts stay in family; Savory stays Savory!)
+        const wrongDishes = [];
+        const addDishes = (list) => {
+          for (const d of shuffleArr(list)) {
+            if (wrongDishes.length >= 3) break;
+            if (!wrongDishes.some(w => w.id === d.id)) wrongDishes.push(d);
+          }
+        };
+        addDishes(pool.filter(x => x.course === r.course && doesntHaveClue(x)));
+        if (wrongDishes.length < 3) addDishes(RECIPES.filter(x => x.course === r.course && doesntHaveClue(x)));
+        if (wrongDishes.length < 3 && (domain === "Drinks" || domain === "Desserts")) {
+          const altDomain = domain === "Drinks" ? "Desserts" : "Drinks";
+          addDishes(RECIPES.filter(x => (quizDomain(x.course) === altDomain || x.id === "cranberry-sauce" || x.id === "apple-puree") && doesntHaveClue(x)));
+        }
+        if (wrongDishes.length < 3) addDishes(pool.filter(x => quizDomain(x.course) === domain && doesntHaveClue(x)));
+        if (wrongDishes.length < 3) addDishes(RECIPES.filter(x => quizDomain(x.course) === domain && doesntHaveClue(x)));
+        if (wrongDishes.length < 3) addDishes(RECIPES.filter(doesntHaveClue));
+
+        const opts = shuffleArr([r, ...wrongDishes.slice(0, 3)]).map((dish, i) => ({
           id: `o${i}`, label: tRecipe(dish).title, dishId: dish.id, correct: dish.id === r.id
         }));
         return {
@@ -4836,9 +5009,12 @@
         }
         html += `
           <div class="word-bank">
-            <div class="word-bank-label">
+            <div class="word-bank-label" style="align-items:center; flex-wrap:wrap; gap:10px;">
               <span>${escapeHtml(s.matchPrompt)}</span>
-              <strong style="color:var(--pine);">${matchMatched.size} / ${matchItems.length} ${escapeHtml(s.matchCountSuffix)}</strong>
+              <span style="display:inline-flex; align-items:center; gap:12px; flex-wrap:wrap;">
+                ${window.renderPlayerSelect ? window.renderPlayerSelect("matchPlayerSelect") : ""}
+                <strong style="color:var(--pine);">${matchMatched.size} / ${matchItems.length} ${escapeHtml(s.matchCountSuffix)}</strong>
+              </span>
             </div>
             <div class="word-chips">
               ${matchWordOrder.map(r => `
@@ -4895,9 +5071,12 @@
         }
         html += `
           <div class="word-bank">
-            <div class="word-bank-label">
+            <div class="word-bank-label" style="align-items:center; flex-wrap:wrap; gap:10px;">
               <span>${escapeHtml(s.ingPrompt)}</span>
-              <strong style="color:var(--pine);">${ingMatched.size} / ${ingItems.length} ${escapeHtml(s.matchCountSuffix)}</strong>
+              <span style="display:inline-flex; align-items:center; gap:12px; flex-wrap:wrap;">
+                ${window.renderPlayerSelect ? window.renderPlayerSelect("ingPlayerSelect") : ""}
+                <strong style="color:var(--pine);">${ingMatched.size} / ${ingItems.length} ${escapeHtml(s.matchCountSuffix)}</strong>
+              </span>
             </div>
             <div class="ing-clue-chips">
               ${ingClueOrder.map(it => `
@@ -4953,9 +5132,12 @@
         const pickedObj = answered ? q.options.find(o => o.id === quizSelectedOpt) : null;
         container.innerHTML = `
           <div class="quiz-shell">
-            <div class="quiz-status-bar">
+            <div class="quiz-status-bar" style="align-items:center; flex-wrap:wrap; gap:10px;">
               <span>${s.quizQOf(quizIndex + 1, quizQuestions.length)}</span>
-              <span>${escapeHtml(s.quizScore)} <strong style="color:var(--pine);">${quizScore}</strong> · ${escapeHtml(s.quizStreak)} <strong>${quizStreak}</strong></span>
+              <span style="display:inline-flex; align-items:center; gap:12px; flex-wrap:wrap;">
+                ${window.renderPlayerSelect ? window.renderPlayerSelect("quizPlayerSelect") : ""}
+                <span>${escapeHtml(s.quizScore)} <strong style="color:var(--pine);">${quizScore}</strong> · ${escapeHtml(s.quizStreak)} <strong>${quizStreak}</strong></span>
+              </span>
             </div>
             <div class="quiz-card">
               <div class="quiz-header">
@@ -5009,9 +5191,12 @@
           `;
         } else {
           html += `
-            <div class="word-bank" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <div class="word-bank" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
               <span style="font-size:12.5px; color:var(--ink-secondary);">${escapeHtml(s.memPrompt)}</span>
-              <span style="font-size:12px; font-variant-numeric:tabular-nums;"><strong style="color:var(--pine);">${memMatched.size} / ${totalPairs}</strong> ${escapeHtml(s.memPairs)} · ${memMoves} ${escapeHtml(s.memMoves)}</span>
+              <span style="display:inline-flex; align-items:center; gap:12px; flex-wrap:wrap;">
+                ${window.renderPlayerSelect ? window.renderPlayerSelect("memPlayerSelect") : ""}
+                <span style="font-size:12px; font-variant-numeric:tabular-nums;"><strong style="color:var(--pine);">${memMatched.size} / ${totalPairs}</strong> ${escapeHtml(s.memPairs)} · ${memMoves} ${escapeHtml(s.memMoves)}</span>
+              </span>
             </div>
           `;
         }
@@ -6367,7 +6552,21 @@
     try { const pn = localStorage.getItem(PLAYER_KEY); if (pn) savedPlayerName = pn; } catch (e) {}
 
     const L = (en, es) => (currentLang === "es" ? es : en);
-    const getPlayerName = () => savedPlayerName || L("Family", "Familia");
+    const getPlayerName = () => {
+      const list = Array.isArray(state.helpers) ? state.helpers : [];
+      if (savedPlayerName && list.includes(savedPlayerName)) return savedPlayerName;
+      if (list.length) return list[0];
+      return savedPlayerName || L("Family", "Familia");
+    };
+
+    window.renderPlayerSelect = function (selectId) {
+      const list = Array.isArray(state.helpers) && state.helpers.length ? state.helpers : [L("Family", "Familia")];
+      const active = getPlayerName();
+      return `<label class="player-bar" for="${selectId}">
+        <span>${escapeHtml(L("Player:", "Jugador:"))}</span>
+        <select id="${selectId}" data-player-select="1">${list.map(h => `<option value="${escapeHtml(h)}" ${h === active ? "selected" : ""}>${escapeHtml(h)}</option>`).join("")}</select>
+      </label>`;
+    };
 
     // === #9 Unit Converter (US / Metric) ===
     const LIQUID_ITEM_RE = /\b(champagne|bourbon|wine|vino|tea|té|juice|jugo|water|agua|cider|sidra|stock|caldo|milk|leche|oil|aceite|vinegar|vinagre|sauce|salsa|syrup|sirope|maple|arce|honey|miel|extract|extracto|bitters|amargo)\b/i;
@@ -7341,10 +7540,7 @@
         <div>
           <div class="word-bank" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
             <span style="font-size:12.5px; color:var(--ink-secondary);">${escapeHtml(L("Play any game to save your best score automatically.", "Juega cualquier juego para guardar tu mejor marca."))}</span>
-            <label class="player-bar" for="lbPlayerInput">
-              <span>${escapeHtml(L("Player:", "Jugador:"))}</span>
-              <input type="text" id="lbPlayerInput" value="${escapeHtml(getPlayerName())}" />
-            </label>
+            ${window.renderPlayerSelect("lbPlayerSelect")}
           </div>
           <div class="lb-grid">
             ${section(L("Chef's Quiz", "Quiz del Chef"), gs.quiz || [], r => `${r.score}/${r.total} (🔥${r.streak})`)}
@@ -7584,6 +7780,18 @@
         renderMenu();
         return;
       }
+      const ps = e.target.closest("[data-player-select]");
+      if (ps) {
+        savedPlayerName = ps.value;
+        try {
+          if (savedPlayerName) localStorage.setItem(PLAYER_KEY, savedPlayerName);
+          else localStorage.removeItem(PLAYER_KEY);
+        } catch (err) {}
+        document.querySelectorAll("[data-player-select]").forEach(sel => {
+          if (sel.value !== savedPlayerName) sel.value = savedPlayerName;
+        });
+        return;
+      }
     });
 
     document.addEventListener("input", (e) => {
@@ -7595,13 +7803,6 @@
         saveState();
         if (window.menuSync) window.menuSync.queueNote(rid, nt.value);
         return;
-      }
-      if (e.target.id === "lbPlayerInput") {
-        savedPlayerName = e.target.value.trim();
-        try {
-          if (savedPlayerName) localStorage.setItem(PLAYER_KEY, savedPlayerName);
-          else localStorage.removeItem(PLAYER_KEY);
-        } catch (err) {}
       }
     });
 
@@ -7722,9 +7923,7 @@
         return;
       }
       if (galleryMode === "leaderboard") {
-        const lbDraft = captureInputDraft("lbPlayerInput");
         renderGallery();
-        restoreInputDraft("lbPlayerInput", lbDraft);
         return;
       }
       renderGallery();
