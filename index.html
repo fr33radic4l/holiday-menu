@@ -2245,7 +2245,7 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 8px 16px;
+      gap: 10px 18px;
     }
 
     .oven-temp, .mise-tag, .masthead-sketch, .rack-bar, .mise-time-badge, .assign-badge, .afternoon-badge {
@@ -2477,26 +2477,49 @@
       font-weight: 500;
       color: var(--ink);
     }
-    .dinner-time-ctrl input[type="time"] {
+    .time-picker-pill {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 26px;
+      padding: 0 8px;
       background: var(--bg);
       border: 1px solid var(--border-strong);
       border-radius: 2px;
-      height: 26px;
-      min-height: 0;
-      padding: 0 7px;
       font-size: 12.5px;
       line-height: 1;
       font-variant-numeric: tabular-nums;
-      -webkit-appearance: none;
-      appearance: none;
+      color: var(--ink);
+      cursor: pointer;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
-    .dinner-time-ctrl input[type="time"]::-webkit-datetime-edit,
-    .dinner-time-ctrl input[type="time"]::-webkit-datetime-edit-fields-wrapper {
-      padding: 0;
+    .time-picker-pill:hover {
+      border-color: var(--ink-secondary);
     }
-    .dinner-time-ctrl input[type="time"]::-webkit-calendar-picker-indicator {
+    .time-picker-pill:focus-within {
+      border-color: var(--pine);
+      box-shadow: 0 0 0 2px rgba(31, 58, 47, 0.18);
+    }
+    .time-picker-icon {
+      width: 12px;
+      height: 12px;
+      color: var(--ink-muted);
+      flex-shrink: 0;
+    }
+    .time-picker-pill input[type="time"] {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      margin: 0;
       padding: 0;
-      margin-left: 4px;
+      border: 0;
+      cursor: pointer;
+    }
+    .time-picker-pill input[type="time"]:focus-visible {
+      outline: none;
     }
     .helper-bar {
       display: flex;
@@ -7941,11 +7964,19 @@
           <div class="mise-time-controls">
             <label class="dinner-time-ctrl" for="afternoonTimeInput">
               <span>☀ ${escapeHtml(L("Afternoon pre-dinner:", "Pre-cena tarde:"))}</span>
-              <input type="time" id="afternoonTimeInput" value="${escapeHtml(state.afternoonTime || "14:30")}" />
+              <span class="time-picker-pill">
+                <span class="time-picker-val">${escapeHtml(fmtWallTime(afternoonMinutesFromMidnight()))}</span>
+                <svg class="time-picker-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 4.8V8l2.2 1.4"/></svg>
+                <input type="time" id="afternoonTimeInput" value="${escapeHtml(state.afternoonTime || "14:30")}" aria-label="${escapeHtml(L("Afternoon pre-dinner time", "Hora de pre-cena tarde"))}" />
+              </span>
             </label>
             <label class="dinner-time-ctrl" for="dinnerTimeInput">
               <span>⏱ ${escapeHtml(L("Serve dinner at:", "Servir la cena a las:"))}</span>
-              <input type="time" id="dinnerTimeInput" value="${escapeHtml(state.dinnerTime || "18:00")}" />
+              <span class="time-picker-pill">
+                <span class="time-picker-val">${escapeHtml(fmtWallTime(dinnerMinutesFromMidnight()))}</span>
+                <svg class="time-picker-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 4.8V8l2.2 1.4"/></svg>
+                <input type="time" id="dinnerTimeInput" value="${escapeHtml(state.dinnerTime || "18:00")}" aria-label="${escapeHtml(L("Serve dinner time", "Hora de servir la cena"))}" />
+              </span>
             </label>
           </div>
           <div class="helper-bar">
