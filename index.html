@@ -3229,11 +3229,426 @@
         display: none !important;
       }
     }
+
+    /* ===== EVENT SWITCHER & DUMPLINGS DAY ===== */
+    .event-switcher-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .event-switcher {
+      display: inline-flex;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .event-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      padding: 5px 12px;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .event-btn:hover { color: var(--ink); }
+    .event-btn.active {
+      background: var(--pine);
+      color: #f8f6f1;
+    }
+    .event-btn[data-event="dumplings"].active {
+      background: var(--oxblood);
+      color: #f8f6f1;
+    }
+    .event-tag {
+      font-size: 11px;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+    }
+
+    body:not(.mode-dumplings) #dumplingsMasthead,
+    body:not(.mode-dumplings) #dumplingsTabsWrap,
+    body:not(.mode-dumplings) #dumplingsApp {
+      display: none !important;
+    }
+    body.mode-dumplings #christmasMasthead,
+    body.mode-dumplings #tabsScrollWrap,
+    body.mode-dumplings #viewGallery,
+    body.mode-dumplings #viewMenu,
+    body.mode-dumplings #viewShopping,
+    body.mode-dumplings #viewMise,
+    body.mode-dumplings #menuCardBtn {
+      display: none !important;
+    }
+
+    .dmp-masthead {
+      border-bottom: 1.5px solid var(--ink);
+      padding: 16px 0 18px;
+      margin-bottom: 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .dmp-masthead .masthead-kicker {
+      color: var(--oxblood);
+      text-shadow: none;
+    }
+    .dmp-masthead h1 {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: clamp(32px, 5vw, 52px);
+      line-height: 1.05;
+      margin: 0;
+      letter-spacing: -0.015em;
+    }
+    .dmp-summary-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 14px;
+      width: 100%;
+      justify-content: space-between;
+    }
+    .dmp-meta {
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+    .dmp-meta strong { color: var(--ink); }
+    body.mode-dumplings .tab-btn.active {
+      border-bottom-color: var(--oxblood);
+    }
+    body.mode-dumplings .tab-count {
+      color: var(--oxblood);
+      background: var(--oxblood-soft);
+    }
+
+    .dmp-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+    .dmp-scaler {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .dmp-scaler-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      margin-right: 4px;
+    }
+    .dmp-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .dmp-stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 13px 15px;
+    }
+    .dmp-stat-kicker {
+      font-size: 10.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+    .dmp-stat-title {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 500;
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+    .dmp-stat-sub {
+      font-size: 12px;
+      color: var(--ink-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+    .dmp-shape-badge {
+      display: inline-block;
+      margin-top: 7px;
+      padding: 2px 7px;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      border-radius: 2px;
+      background: var(--surface-subtle);
+      color: var(--ink-secondary);
+      border: 1px solid var(--border);
+    }
+    .dmp-shape-badge.pork { background: var(--oxblood-soft); color: var(--oxblood); border-color: #e4cece; }
+    .dmp-shape-badge.lamb { background: var(--pine-soft); color: var(--pine); border-color: #cddbd2; }
+    .dmp-shape-badge.veg { background: #f3f0e4; color: #5b5122; border-color: #ded5b1; }
+
+    .dmp-recipe-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 18px 20px;
+      margin-bottom: 16px;
+    }
+    .dmp-recipe-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px 14px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+    .dmp-recipe-head h2 {
+      font-family: var(--serif);
+      font-size: 24px;
+      font-weight: 500;
+      margin: 0;
+    }
+    .dmp-recipe-meta {
+      font-size: 12px;
+      color: var(--ink-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+    .dmp-recipe-cols {
+      display: grid;
+      grid-template-columns: minmax(230px, 1fr) minmax(260px, 1.35fr);
+      gap: 18px 24px;
+    }
+    .dmp-subhead {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--ink-muted);
+      margin: 0 0 8px;
+    }
+    .dmp-ing-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .dmp-ing-list li {
+      padding: 5px 0;
+      border-bottom: 1px solid var(--surface-subtle);
+      font-size: 13px;
+      line-height: 1.4;
+      display: flex;
+      gap: 8px;
+      align-items: baseline;
+    }
+    .dmp-ing-list li:last-child { border-bottom: none; }
+    .dmp-ing-qty {
+      min-width: 82px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--pine);
+      flex-shrink: 0;
+    }
+    .dmp-step-list {
+      margin: 0;
+      padding-left: 18px;
+    }
+    .dmp-step-list li {
+      margin-bottom: 7px;
+      font-size: 13.5px;
+      line-height: 1.48;
+      color: var(--ink);
+    }
+    .dmp-callout {
+      margin-top: 12px;
+      padding: 9px 12px;
+      background: #fdf9f3;
+      border: 1px solid #dfd2bc;
+      border-left: 3px solid var(--oxblood);
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      line-height: 1.45;
+    }
+    .dmp-callout strong { color: var(--oxblood); }
+
+    .dmp-checklist-group {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+    .dmp-group-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 7px;
+      margin-bottom: 6px;
+    }
+    .dmp-group-head h3 {
+      font-family: var(--serif);
+      font-size: 19px;
+      font-weight: 500;
+      margin: 0;
+    }
+    .dmp-group-count {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .dmp-check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 7px 4px;
+      border-bottom: 1px solid var(--surface-subtle);
+      cursor: pointer;
+    }
+    .dmp-check-item:last-child { border-bottom: none; }
+    .dmp-check-item input[type="checkbox"] {
+      margin-top: 3px;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--pine);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .dmp-check-body {
+      flex: 1;
+      font-size: 13.5px;
+      line-height: 1.42;
+    }
+    .dmp-check-qty {
+      font-weight: 600;
+      color: var(--pine);
+      font-variant-numeric: tabular-nums;
+      margin-right: 4px;
+    }
+    .dmp-check-note {
+      display: block;
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      margin-top: 1px;
+    }
+    .dmp-check-item.checked .dmp-check-body {
+      text-decoration: line-through;
+      color: var(--ink-muted);
+    }
+    .dmp-check-item.checked .dmp-check-qty {
+      color: var(--ink-muted);
+    }
+    .dmp-del-btn {
+      background: none;
+      border: none;
+      color: var(--ink-muted);
+      font-size: 16px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 2px 6px;
+    }
+    .dmp-del-btn:hover { color: var(--oxblood); }
+
+    .dmp-add-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .dmp-add-form input,
+    .dmp-add-form select {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 2px;
+      padding: 7px 10px;
+      font-size: 13px;
+    }
+    .dmp-add-form input { flex: 1 1 200px; }
+
+    .dmp-cook-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .dmp-cook-card {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      padding: 13px 15px;
+    }
+    .dmp-cook-card h4 {
+      font-family: var(--serif);
+      font-size: 17px;
+      font-weight: 500;
+      margin: 0 0 6px;
+    }
+    .dmp-cook-card p {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.48;
+      color: var(--ink-secondary);
+    }
+    .dmp-ref-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .dmp-ref-links a {
+      color: var(--pine);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    @media (max-width: 680px) {
+      .dmp-recipe-cols { grid-template-columns: 1fr; }
+      .dmp-ing-qty { min-width: 68px; }
+    }
+    @media print {
+      .event-switcher-bar, .dmp-toolbar, .dmp-add-form, .dmp-del-btn {
+        display: none !important;
+      }
+      body.mode-dumplings .nav-bar {
+        display: none !important;
+      }
+      .dmp-recipe-card, .dmp-checklist-group, .dmp-cook-card {
+        break-inside: avoid;
+      }
+    }
   </style>
 </head>
 <body>
   <div class="container">
-    <header class="masthead">
+    <div class="event-switcher-bar" role="region" aria-label="Menu collection">
+      <div class="event-switcher" role="group" aria-label="Choose event">
+        <button class="event-btn active" id="evtChristmasBtn" type="button" data-event="christmas" aria-pressed="true">Christmas Menu</button>
+        <button class="event-btn" id="evtDumplingsBtn" type="button" data-event="dumplings" aria-pressed="false">Dumplings Day</button>
+      </div>
+      <span class="event-tag" id="eventSwitcherTag">Separate saved lists</span>
+    </div>
+
+    <header class="masthead" id="christmasMasthead">
       <button class="masthead-sketch-btn" id="headerSketchBtn" type="button" data-sketch-lightbox="1" aria-label="View full family sketch" title="View full family sketch">
         <img class="masthead-sketch" src="assets/header-sketch.jpg?v=1" alt="" />
       </button>
@@ -3252,7 +3667,30 @@
       </div>
     </header>
 
+    <header class="dmp-masthead" id="dumplingsMasthead">
+      <div class="masthead-kicker" id="dmpKicker">Hands-On Folding Session &amp; Market Ledger</div>
+      <h1 id="dmpTitle">Dumplings Day</h1>
+      <div class="dmp-summary-row">
+        <div class="dmp-meta" id="dmpHeaderSummary">Loading session…</div>
+        <button class="sync-pill" id="dmpSyncPill" type="button" data-sync="local" title="Dumplings Day storage status">
+          <span class="sync-dot" aria-hidden="true"></span>
+          <span id="dmpSyncLabel" role="status" aria-live="polite">Saved locally</span>
+        </button>
+      </div>
+    </header>
+
     <nav class="nav-bar" aria-label="Primary navigation">
+      <div class="tabs-scroll-wrap" id="dumplingsTabsWrap">
+        <div class="tabs" id="dumplingsTabs" role="tablist" aria-label="Dumplings Day views">
+          <button class="tab-btn active" id="dmpTabRecipes" type="button" role="tab" aria-selected="true" data-dtab="recipes">Fillings &amp; Sauce</button>
+          <button class="tab-btn" id="dmpTabShopping" type="button" role="tab" aria-selected="false" data-dtab="shopping">
+            Shopping List <span class="tab-count" id="dmpShoppingCount">0</span>
+          </button>
+          <button class="tab-btn" id="dmpTabSteps" type="button" role="tab" aria-selected="false" data-dtab="steps">
+            Instructions <span class="tab-count" id="dmpStepsCount">0</span>
+          </button>
+        </div>
+      </div>
       <div class="tabs-scroll-wrap" id="tabsScrollWrap">
         <div class="tabs" id="primaryTabs" role="tablist" aria-label="Menu views">
           <button class="tab-btn active" id="tabGallery" type="button" role="tab" aria-selected="true" aria-controls="viewGallery" data-view="gallery">Gallery &amp; Puzzle</button>
@@ -3396,6 +3834,9 @@
 
       <div id="miseContainer"></div>
     </section>
+
+    <!-- DUMPLINGS DAY APP (COMPLETELY SEPARATE FROM CHRISTMAS MENU) -->
+    <section id="dumplingsApp" aria-label="Dumplings Day planner"></section>
   </div>
 
   <!-- RECIPE MODAL -->
@@ -9858,6 +10299,990 @@
     // Fetch initial snapshot immediately + open live WebSocket
     fetchStateSnapshot(false);
     connectWS();
+  })();
+  </script>
+
+  <script>
+  (function() {
+    "use strict";
+
+    const EVENT_KEY = "holiday_active_event_v1";
+    const DMP_KEY = "dumplings_day_ledger_v1";
+    const SYNC_BASE = "https://holiday-menu-sync.d12017k.workers.dev/dumplings";
+    const WS_BASE = SYNC_BASE.replace(/^http/, "ws") + "/ws";
+
+    const DMP_AISLES = [
+      { id: "produce", en: "Produce & Fresh Herbs", es: "Frutas, Verduras y Hierbas" },
+      { id: "meat", en: "Meat, Seafood & Wrappers", es: "Carne, Mariscos y Obleas" },
+      { id: "pantry", en: "Pantry & Canned", es: "Despensa y Conservas" },
+      { id: "oils", en: "Oils, Vinegars & Sauces", es: "Aceites, Vinagres y Salsas" },
+      { id: "spices", en: "Spices & Dry Seasonings", es: "Especias y Condimentos" },
+      { id: "equipment", en: "Equipment Check", es: "Utensilios" }
+    ];
+
+    const DMP_SCALES = [0.5, 1, 1.5, 2];
+
+    const DMP_STR = {
+      en: {
+        christmasBtn: "Christmas Menu",
+        dumplingsBtn: "Dumplings Day",
+        eventTag: "Separate saved lists",
+        kicker: "Hands-On Folding Session & Market Ledger",
+        title: "Dumplings Day",
+        tabRecipes: "Fillings & Sauce",
+        tabShopping: "Shopping List",
+        tabSteps: "Instructions",
+        batchScale: "Batch Scale:",
+        baseLabel: "base",
+        estLabel: "est.",
+        dumplingsWord: "dumplings",
+        wrappersLabel: "wrapper packs",
+        hideChecked: "Hide Checked",
+        showAll: "Show All",
+        hideDone: "Hide Done",
+        clearChecks: "Clear Checks",
+        copyUnticked: "Copy Unticked",
+        copyList: "Copy List",
+        copyPlan: "Copy Plan",
+        addPh: "Add extra item or swap note…",
+        addBtn: "Add",
+        customAisle: "Extra / Swaps",
+        ingredients: "Ingredients",
+        method: "Method",
+        cookRefTitle: "Cooking & Dipping Quick Reference",
+        refsLabel: "Reference guides:",
+        savedLocal: "Saved locally",
+        syncLive: "Shared live",
+        syncing: "Syncing…",
+        confirmClearShop: "Clear all Dumplings Day shopping checkmarks?",
+        confirmClearSteps: "Clear all Dumplings Day instruction checkmarks?",
+        copiedShop: "Shopping list copied",
+        copiedUnticked: "Unticked items copied",
+        copiedPlan: "Instructions copied",
+        summaryTpl: (shopDone, shopTotal, stepDone, stepTotal, approx) =>
+          `<strong>${shopDone}/${shopTotal}</strong> shopping checked · <strong>${stepDone}/${stepTotal}</strong> steps done · ~<strong>${approx}</strong> dumplings`
+      },
+      es: {
+        christmasBtn: "Menú de Navidad",
+        dumplingsBtn: "Día de Dumplings",
+        eventTag: "Listas separadas",
+        kicker: "Sesión de Armado y Lista de Mercado",
+        title: "Día de Dumplings",
+        tabRecipes: "Rellenos y Salsa",
+        tabShopping: "Lista de Compras",
+        tabSteps: "Instrucciones",
+        batchScale: "Escala del lote:",
+        baseLabel: "base",
+        estLabel: "aprox.",
+        dumplingsWord: "dumplings",
+        wrappersLabel: "paquetes de obleas",
+        hideChecked: "Ocultar marcados",
+        showAll: "Mostrar todo",
+        hideDone: "Ocultar hechos",
+        clearChecks: "Limpiar marcas",
+        copyUnticked: "Copiar pendientes",
+        copyList: "Copiar lista",
+        copyPlan: "Copiar plan",
+        addPh: "Añadir artículo extra o cambio…",
+        addBtn: "Añadir",
+        customAisle: "Extras / Cambios",
+        ingredients: "Ingredientes",
+        method: "Preparación",
+        cookRefTitle: "Guía Rápida de Cocción y Salsa",
+        refsLabel: "Guías de referencia:",
+        savedLocal: "Guardado local",
+        syncLive: "En vivo",
+        syncing: "Sincronizando…",
+        confirmClearShop: "¿Borrar todas las marcas de compras de Dumplings?",
+        confirmClearSteps: "¿Borrar todas las marcas de instrucciones de Dumplings?",
+        copiedShop: "Lista de compras copiada",
+        copiedUnticked: "Pendientes copiados",
+        copiedPlan: "Instrucciones copiadas",
+        summaryTpl: (shopDone, shopTotal, stepDone, stepTotal, approx) =>
+          `<strong>${shopDone}/${shopTotal}</strong> compras marcadas · <strong>${stepDone}/${stepTotal}</strong> pasos hechos · ~<strong>${approx}</strong> dumplings`
+      }
+    };
+
+    const getLang = () => (document.getElementById("langEsBtn")?.classList.contains("active") ? "es" : "en");
+    const getUnits = () => (typeof window.getUnitSystem === "function" ? window.getUnitSystem() : "us");
+    const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+    function fmtNum(n) {
+      const r = Math.round(n * 100) / 100;
+      if (Math.abs(r - Math.round(r)) < 0.04) return String(Math.round(r));
+      const frac = r - Math.floor(r);
+      const whole = Math.floor(r);
+      const map = [[0.25, "¼"], [0.33, "⅓"], [0.5, "½"], [0.67, "⅔"], [0.75, "¾"]];
+      for (const [val, sym] of map) {
+        if (Math.abs(frac - val) < 0.06) return (whole > 0 ? whole + " " : "") + sym;
+      }
+      return r.toFixed(r < 10 ? 1 : 0);
+    }
+
+    function fmtQty(spec, scale) {
+      if (!spec) return "";
+      if (typeof spec === "string") return spec;
+      const es = getLang() === "es";
+      const metric = es || getUnits() === "metric";
+      const q = (spec.q || 0) * scale;
+      if (spec.kind === "kg") {
+        if (metric) return q >= 1 ? `${fmtNum(q)} kg` : `${Math.round(q * 1000)} g`;
+        return `${fmtNum(q * 2.20462)} lb`;
+      }
+      if (spec.kind === "g") {
+        if (metric) return q >= 1000 ? `${fmtNum(q / 1000)} kg` : `${Math.round(q / 5) * 5 || Math.round(q)} g`;
+        const oz = q / 28.3495;
+        return oz >= 16 ? `${fmtNum(oz / 16)} lb` : `${fmtNum(oz)} oz`;
+      }
+      if (spec.kind === "ml") {
+        if (metric) return q >= 1000 ? `${fmtNum(q / 1000)} L` : `${Math.round(q / 5) * 5 || Math.round(q)} ml`;
+        const cups = q / 236.588;
+        if (cups >= 0.45) return `${fmtNum(cups)} ${cups > 1.1 ? "cups" : "cup"}`;
+        return `${fmtNum(q / 14.787)} tbsp`;
+      }
+      if (spec.kind === "tbsp") {
+        if (metric) return `${Math.round(q * 15 / 5) * 5 || Math.round(q * 15)} ml`;
+        return `${fmtNum(q)} ${es ? "cda" : "tbsp"}`;
+      }
+      if (spec.kind === "tsp") {
+        return `${fmtNum(q)} ${es ? "cdta" : "tsp"}`;
+      }
+      if (spec.kind === "count") {
+        const u = es ? (q === 1 ? spec.es1 : spec.esN) : (q === 1 ? spec.en1 : spec.enN);
+        const val = spec.ceil ? Math.ceil(q) : q;
+        return `${fmtNum(val)} ${u || ""}`.trim();
+      }
+      if (spec.kind === "fixed") return es ? (spec.es || spec.en) : spec.en;
+      return "";
+    }
+
+    const DMP_SHOP_ITEMS = [
+      // Produce & Fresh Herbs
+      { id: "bok-choi", aisle: "produce", qty: { kind: "kg", q: 1.6 }, en: "baby bok choi", es: "bok choi baby", noteEn: "1.2 kg pork & prawn + 400 g veg (~12–16 heads; replaces Napa cabbage)", noteEs: "1,2 kg cerdo/gambas + 400 g veg (~12–16 piezas; reemplaza col china)" },
+      { id: "chinese-chives", aisle: "produce", qty: { kind: "g", q: 800 }, en: "Chinese chives (garlic chives)", es: "cebollín chino (garlic chives)", noteEn: "~3 generous bunches: 700 g lamb + 100 g veg", noteEs: "~3 manojos grandes: 700 g cordero + 100 g veg" },
+      { id: "shiitake", aisle: "produce", qty: { kind: "g", q: 300 }, en: "fresh shiitake mushrooms", es: "setas shiitake frescas", noteEn: "For veg filling (swap: cremini or chestnut mushrooms)", noteEs: "Para relleno veg (cambio: champiñones portobello/cremini)" },
+      { id: "carrots", aisle: "produce", qty: { kind: "g", q: 250 }, en: "carrots", es: "zanahorias", noteEn: "Finely shredded for veg filling", noteEs: "Ralladas finas para relleno veg" },
+      { id: "onion", aisle: "produce", qty: { kind: "count", q: 1, en1: "large", enN: "large", es1: "grande", esN: "grandes" }, en: "yellow onion (~200 g)", es: "cebolla amarilla (~200 g)", noteEn: "For veg filling", noteEs: "Para relleno veg" },
+      { id: "scallions", aisle: "produce", qty: { kind: "count", q: 3, en1: "bunch", enN: "bunches", es1: "manojo", esN: "manojos" }, en: "scallions / spring onions (~300 g)", es: "cebolletas / cebolla de verdeo (~300 g)", noteEn: "1 pork & prawn, 1 lamb, rest for infused water & dip bar", noteEs: "1 cerdo/gambas, 1 cordero, resto para infusión y salsas" },
+      { id: "ginger", aisle: "produce", qty: { kind: "g", q: 150 }, en: "fresh ginger", es: "jengibre fresco", noteEn: "1 large hand (~130 g peeled across all fillings + infused water)", noteEs: "1 raíz grande (~130 g pelado para rellenos e infusión)" },
+      { id: "garlic", aisle: "produce", qty: { kind: "count", q: 1, en1: "head", enN: "heads", es1: "cabeza", esN: "cabezas" }, en: "garlic", es: "ajo", noteEn: "For the dipping sauce bar", noteEs: "Para la barra de salsas" },
+      { id: "cilantro", aisle: "produce", qty: { kind: "fixed", en: "1 bunch (optional)", es: "1 manojo (opcional)" }, en: "fresh cilantro", es: "cilantro fresco", noteEn: "Optional dipping bar garnish", noteEs: "Opcional para decorar las salsas" },
+
+      // Meat, Seafood & Wrappers
+      { id: "ground-pork", aisle: "meat", qty: { kind: "kg", q: 1.0 }, en: "ground pork (20–30% fat)", es: "carne picada de cerdo (20–30% grasa)", noteEn: "Shoulder mince stays juicy (never extra-lean)", noteEs: "Paleta o aguja para que quede jugoso" },
+      { id: "prawns", aisle: "meat", qty: { kind: "g", q: 500 }, en: "raw peeled & deveined prawns", es: "gambas/langostinos crudos pelados", noteEn: "Or ~650 g shell-on; hand-chop for bouncy texture", noteEs: "O ~650 g con cáscara; picar a cuchillo" },
+      { id: "ground-lamb", aisle: "meat", qty: { kind: "kg", q: 1.5 }, en: "ground lamb (~20% fat)", es: "carne picada de cordero (~20% grasa)", noteEn: "Shoulder mince ideal", noteEs: "Ideal de paleta" },
+      { id: "wrappers", aisle: "meat", qty: { kind: "count", q: 6, ceil: true, en1: "pack", enN: "packs", es1: "paquete", esN: "paquetes" }, en: "round dumpling / potsticker wrappers", es: "obleas redondas para dumplings", noteEn: "50–60 per pack (~300–360 total); thicker jiaozi style for boiling", noteEs: "50–60 por paquete (~300–360 total); tipo jiaozi más gruesas para hervir" },
+      { id: "egg", aisle: "meat", qty: { kind: "count", q: 1, en1: "large", enN: "large", es1: "grande", esN: "grandes" }, en: "egg (optional white binder)", es: "huevo (clara opcional para ligar)", noteEn: "Adds extra bounce to pork & prawn", noteEs: "Da mejor textura al cerdo y gambas" },
+      { id: "tofu", aisle: "meat", qty: { kind: "g", q: 200 }, en: "extra-firm tofu (optional)", es: "tofu extrafirme (opcional)", noteEn: "Crumble & squeeze dry for extra body in veg filling", noteEs: "Desmenuzar y escurrir para dar cuerpo al relleno veg" },
+
+      // Pantry & Canned
+      { id: "water-chestnuts", aisle: "pantry", qty: { kind: "count", q: 1, ceil: true, en1: "can (225 g)", enN: "cans (225 g)", es1: "lata (225 g)", esN: "latas (225 g)" }, en: "whole water chestnuts (optional)", es: "castañas de agua (opcional)", noteEn: "Finely diced crunch for pork & prawn", noteEs: "Picadas finas para dar toque crujiente al cerdo y gambas" },
+      { id: "cornstarch", aisle: "pantry", qty: { kind: "fixed", en: "1 small box", es: "1 caja pequeña" }, en: "cornstarch or tapioca starch", es: "maicena o almidón de tapioca", noteEn: "Dusting parchment trays before freezing", noteEs: "Para espolvorear bandejas antes de congelar" },
+
+      // Oils, Vinegars & Sauces
+      { id: "light-soy", aisle: "oils", qty: { kind: "ml", q: 285 }, en: "light soy sauce", es: "salsa de soja ligera", noteEn: "195 ml fillings + ~90 ml dip bar (1 × 500 ml bottle)", noteEs: "195 ml rellenos + ~90 ml salsas (1 botella de 500 ml)" },
+      { id: "shaoxing", aisle: "oils", qty: { kind: "ml", q: 135 }, en: "Shaoxing rice wine (or dry sherry)", es: "vino de arroz Shaoxing (o jerez seco)", noteEn: "45 ml in each of the 3 fillings", noteEs: "45 ml en cada uno de los 3 rellenos" },
+      { id: "sesame-oil", aisle: "oils", qty: { kind: "ml", q: 115 }, en: "toasted sesame oil", es: "aceite de sésamo tostado", noteEn: "~97 ml fillings + dip bar", noteEs: "~97 ml rellenos + barra de salsas" },
+      { id: "neutral-oil", aisle: "oils", qty: { kind: "ml", q: 300 }, en: "neutral cooking oil", es: "aceite neutro de cocina", noteEn: "195 ml in fillings + pan-frying batches", noteEs: "195 ml rellenos + tandas a la plancha" },
+      { id: "black-vinegar", aisle: "oils", qty: { kind: "fixed", en: "1 bottle", es: "1 botella" }, en: "Chinkiang (Zhenjiang) black vinegar", es: "vinagre negro chino Chinkiang", noteEn: "Essential for dipping sauce bar (2:1 vinegar to soy)", noteEs: "Clave para las salsas (2:1 vinagre y soja)" },
+      { id: "chili-oil", aisle: "oils", qty: { kind: "fixed", en: "1–2 jars", es: "1–2 frascos" }, en: "chili oil / chili crisp", es: "aceite de chile / chili crisp", noteEn: "e.g., Lao Gan Ma for dipping bar", noteEs: "Ej. Lao Gan Ma para la barra de salsas" },
+      { id: "oyster-sauce", aisle: "oils", qty: { kind: "tbsp", q: 2 }, en: "oyster sauce (optional)", es: "salsa de ostras (opcional)", noteEn: "Umami boost for pork & prawn", noteEs: "Extra de umami para cerdo y gambas" },
+      { id: "dark-soy", aisle: "oils", qty: { kind: "tbsp", q: 1 }, en: "dark soy sauce (optional)", es: "salsa de soja oscura (opcional)", noteEn: "Color boost for lamb filling", noteEs: "Da color al relleno de cordero" },
+
+      // Spices & Dry Seasonings
+      { id: "white-pepper", aisle: "spices", qty: { kind: "tsp", q: 2.75 }, en: "ground white pepper", es: "pimienta blanca molida", noteEn: "Across all 3 fillings", noteEs: "Repartida en los 3 rellenos" },
+      { id: "sichuan-pepper", aisle: "spices", qty: { kind: "tbsp", q: 1 }, en: "whole Sichuan peppercorns", es: "pimienta de Sichuan entera", noteEn: "For lamb infused water", noteEs: "Para el agua infusionada del cordero" },
+      { id: "fine-salt", aisle: "spices", qty: { kind: "tsp", q: 7.5 }, en: "fine salt", es: "sal fina", noteEn: "Includes 2 tsp for salting baby bok choi", noteEs: "Incluye 2 cdta para salar el bok choi" },
+      { id: "sugar", aisle: "spices", qty: { kind: "tsp", q: 4.5 }, en: "sugar", es: "azúcar", noteEn: "Balances all 3 fillings", noteEs: "Equilibra los 3 rellenos" },
+      { id: "cumin", aisle: "spices", qty: { kind: "tsp", q: 1 }, en: "ground cumin (optional)", es: "comino molido (opcional)", noteEn: "Northern/Xi'an twist for lamb", noteEs: "Toque del norte/Xi'an para el cordero" },
+
+      // Equipment Check
+      { id: "eq-bowls", aisle: "equipment", qty: { kind: "fixed", en: "3 large", es: "3 grandes" }, en: "mixing bowls + chopsticks", es: "boles grandes + palillos", noteEn: "Best tool for one-direction whipping", noteEs: "Mejor para batir en una sola dirección" },
+      { id: "eq-towel", aisle: "equipment", qty: { kind: "fixed", en: "1 clean", es: "1 limpio" }, en: "kitchen towel or cheesecloth", es: "paño de cocina o gasa", noteEn: "Squeezing salted baby bok choi", noteEs: "Para escurrir el bok choi salado" },
+      { id: "eq-wrap-station", aisle: "equipment", qty: { kind: "fixed", en: "2–3", es: "2–3" }, en: "water bowls + damp towels", es: "cuencos con agua + paños húmedos", noteEn: "Keep wrapper edges from drying out", noteEs: "Para que los bordes de las obleas no se sequen" },
+      { id: "eq-trays", aisle: "equipment", qty: { kind: "fixed", en: "3–4", es: "3–4" }, en: "parchment-lined baking trays + freezer bags", es: "bandejas con papel horno + bolsas de congelar", noteEn: "Dust with cornstarch & label flavors", noteEs: "Espolvorear con maicena y etiquetar sabores" }
+    ];
+
+    const DMP_RECIPES = [
+      {
+        id: "pork-prawn",
+        badgeCls: "pork",
+        titleEn: "Pork & Prawn with Baby Bok Choi",
+        titleEs: "Cerdo y Gambas con Bok Choi Baby",
+        baseEn: (s) => `${fmtQty({ kind: "kg", q: 1.5 }, s)} base (${fmtQty({ kind: "kg", q: 1 }, s)} pork + ${fmtQty({ kind: "g", q: 500 }, s)} prawns)`,
+        baseEs: (s) => `${fmtQty({ kind: "kg", q: 1.5 }, s)} base (${fmtQty({ kind: "kg", q: 1 }, s)} cerdo + ${fmtQty({ kind: "g", q: 500 }, s)} gambas)`,
+        yieldFn: (s) => Math.round(125 * s),
+        shapeEn: "Shape: Classic pleated crescent",
+        shapeEs: "Forma: Media luna plisada clásica",
+        ings: [
+          [{ kind: "kg", q: 1.0 }, "ground pork (20–30% fat)", "carne picada de cerdo (20–30% grasa)"],
+          [{ kind: "g", q: 500 }, "raw prawns, peeled & hand-chopped", "gambas crudas peladas y picadas a cuchillo"],
+          [{ kind: "kg", q: 1.2 }, "baby bok choi (chopped, salted & squeezed)", "bok choi baby (picado, salado y escurrido)"],
+          [{ kind: "ml", q: 240 }, "cold water or ginger-scallion water", "agua fría o agua de jengibre y cebolleta"],
+          [{ kind: "tbsp", q: 5 }, "light soy sauce", "salsa de soja ligera"],
+          [{ kind: "tbsp", q: 2 }, "oyster sauce (optional)", "salsa de ostras (opcional)"],
+          [{ kind: "tbsp", q: 3 }, "Shaoxing rice wine", "vino de arroz Shaoxing"],
+          [{ kind: "tbsp", q: 3 }, "toasted sesame oil", "aceite de sésamo tostado"],
+          [{ kind: "tbsp", q: 3 }, "neutral oil (folded in last)", "aceite neutro (al final)"],
+          [{ kind: "g", q: 45 }, "fresh ginger, finely minced", "jengibre fresco picado fino"],
+          [{ kind: "count", q: 1, en1: "bunch", enN: "bunches", es1: "manojo", esN: "manojos" }, "scallions, finely sliced", "cebolletas en rodajas finas"],
+          [{ kind: "tsp", q: 2 }, "fine salt (+2 tsp for bok choi)", "sal fina (+2 cdta para salar bok choi)"],
+          [{ kind: "tsp", q: 1.5 }, "sugar", "azúcar"],
+          [{ kind: "tsp", q: 1 }, "ground white pepper", "pimienta blanca molida"],
+          [{ kind: "count", q: 1, en1: "egg white (opt.)", enN: "egg whites (opt.)", es1: "clara (opc.)", esN: "claras (opc.)" }, "optional binder for bounce", "opcional para dar textura elástica"],
+          [{ kind: "count", q: 1, ceil: true, en1: "can (opt.)", enN: "cans (opt.)", es1: "lata (opc.)", esN: "latas (opc.)" }, "diced water chestnuts (225 g drained)", "castañas de agua picadas (225 g escurridas)"]
+        ],
+        stepsEn: [
+          "Chop baby bok choi finely (stems and leaves). Toss with 2 tsp salt, rest 15–20 min, then squeeze firmly in a clean towel until barely damp.",
+          "Hand-chop prawns into pea-sized bits (avoid a food processor so they stay snappy).",
+          "Combine pork, prawns, soy, oyster sauce, wine, sesame oil, salt, sugar, white pepper, ginger, and optional egg white.",
+          "Stir vigorously in ONE direction (clockwise) with chopsticks, splashing in water in 3–4 additions until glossy, tacky, and absorbed.",
+          "Fold in squeezed baby bok choi, scallions, optional water chestnuts, and neutral oil gently right before wrapping."
+        ],
+        stepsEs: [
+          "Picar fino el bok choi baby (tallos y hojas). Mezclar con 2 cdta de sal, reposar 15–20 min y exprimir bien en un paño limpio.",
+          "Picar las gambas a cuchillo en trocitos pequeños (no usar procesador para mantener la textura firme).",
+          "Mezclar cerdo, gambas, soja, ostras, vino, sésamo, sal, azúcar, pimienta blanca, jengibre y clara opcional.",
+          "Remover con fuerza en UNA sola dirección (horario) con palillos, añadiendo el agua en 3–4 tandas hasta que quede brillante y pegajosa.",
+          "Incorporar suavemente el bok choi escurrido, cebolletas, castañas opcionales y aceite neutro justo antes de armar."
+        ]
+      },
+      {
+        id: "lamb-chives",
+        badgeCls: "lamb",
+        titleEn: "Lamb & Chinese Chives",
+        titleEs: "Cordero y Cebollín Chino",
+        baseEn: (s) => `${fmtQty({ kind: "kg", q: 1.5 }, s)} ground lamb base`,
+        baseEs: (s) => `${fmtQty({ kind: "kg", q: 1.5 }, s)} carne picada de cordero`,
+        yieldFn: (s) => Math.round(125 * s),
+        shapeEn: "Shape: Standing ingot / pinched belly (yuanbao)",
+        shapeEs: "Forma: Lingote de pie / panza pellizcada (yuanbao)",
+        ings: [
+          [{ kind: "kg", q: 1.5 }, "ground lamb (~20% fat)", "carne picada de cordero (~20% grasa)"],
+          [{ kind: "g", q: 700 }, "Chinese chives (washed & dried fully)", "cebollín chino (lavado y muy seco)"],
+          [{ kind: "ml", q: 300 }, "cooled ginger-scallion-Sichuan peppercorn water", "agua infusionada fría (jengibre, cebolleta, pimienta de Sichuan)"],
+          [{ kind: "tbsp", q: 5 }, "light soy sauce", "salsa de soja ligera"],
+          [{ kind: "tbsp", q: 1 }, "dark soy sauce (optional, color)", "salsa de soja oscura (opcional, color)"],
+          [{ kind: "tbsp", q: 3 }, "Shaoxing rice wine", "vino de arroz Shaoxing"],
+          [{ kind: "tbsp", q: 2 }, "toasted sesame oil", "aceite de sésamo tostado"],
+          [{ kind: "tbsp", q: 3 }, "neutral oil (to coat chopped chives)", "aceite neutro (para cubrir el cebollín)"],
+          [{ kind: "g", q: 40 }, "fresh ginger, finely minced", "jengibre fresco picado fino"],
+          [{ kind: "count", q: 1, en1: "bunch", enN: "bunches", es1: "manojo", esN: "manojos" }, "scallions, finely sliced", "cebolletas en rodajas finas"],
+          [{ kind: "tsp", q: 2.5 }, "fine salt", "sal fina"],
+          [{ kind: "tsp", q: 1.5 }, "sugar", "azúcar"],
+          [{ kind: "tsp", q: 1 }, "ground white pepper", "pimienta blanca molida"],
+          [{ kind: "tsp", q: 1 }, "ground cumin (optional)", "comino molido (opcional)"]
+        ],
+        stepsEn: [
+          "Steep 30 g sliced ginger, 3 bruised scallions, and 1 tbsp smashed Sichuan peppercorns in 350 ml boiling water. Cool completely and strain (~300 ml).",
+          "Do NOT salt the Chinese chives. Wash, dry thoroughly, chop finely, and toss with 3 tbsp neutral oil right before mixing so they don't weep green juice.",
+          "Season lamb with soy sauces, wine, sesame oil, salt, sugar, white pepper, optional cumin, and minced ginger.",
+          "Whip in ONE direction while gradually adding the cooled infused water until completely absorbed and sticky. Chill 15–20 min if warm.",
+          "Fold in the oil-coated Chinese chives and scallions right before wrapping."
+        ],
+        stepsEs: [
+          "Infusionar 30 g de jengibre en láminas, 3 cebolletas machacadas y 1 cda de pimienta de Sichuan aplastada en 350 ml de agua hirviendo. Enfriar por completo y colar (~300 ml).",
+          "NO salar el cebollín chino. Lavar, secar bien, picar fino y mezclar con 3 cdas de aceite neutro justo antes de unir para que no suelte agua verde.",
+          "Condimentar el cordero con sojas, vino, sésamo, sal, azúcar, pimienta blanca, comino opcional y jengibre picado.",
+          "Batir en UNA sola dirección incorporando poco a poco el agua infusionada fría hasta absorberla. Refrigerar 15–20 min si está tibia.",
+          "Incorporar el cebollín engrasado y la cebolleta justo antes de empezar a armar."
+        ]
+      },
+      {
+        id: "vegetarian",
+        badgeCls: "veg",
+        titleEn: "Vegetarian (Shiitake, Baby Bok Choi & Chives)",
+        titleEs: "Vegetariano (Shiitake, Bok Choi Baby y Cebollín)",
+        baseEn: (s) => `~${fmtQty({ kind: "kg", q: 1.0 }, s)} cooked filling (${fmtQty({ kind: "kg", q: 1.25 }, s)} raw)`,
+        baseEs: (s) => `~${fmtQty({ kind: "kg", q: 1.0 }, s)} relleno cocido (${fmtQty({ kind: "kg", q: 1.25 }, s)} crudo)`,
+        yieldFn: (s) => Math.round(48 * s),
+        shapeEn: "Shape: Flat-pressed braided / rope edge",
+        shapeEs: "Forma: Borde trenzado / plano",
+        ings: [
+          [{ kind: "g", q: 400 }, "baby bok choi, finely chopped", "bok choi baby picado fino"],
+          [{ kind: "g", q: 300 }, "fresh shiitake caps, finely chopped", "sombreros de shiitake frescos picados finos"],
+          [{ kind: "g", q: 250 }, "carrots, finely shredded", "zanahorias ralladas finas"],
+          [{ kind: "count", q: 1, en1: "large", enN: "large", es1: "grande", esN: "grandes" }, "yellow onion (~200 g), chopped", "cebolla amarilla (~200 g) picada"],
+          [{ kind: "g", q: 100 }, "Chinese chives, finely chopped (raw)", "cebollín chino picado fino (en crudo)"],
+          [{ kind: "g", q: 200 }, "extra-firm tofu, crumbled & squeezed (opt.)", "tofu extrafirme desmenuzado y escurrido (opc.)"],
+          [{ kind: "g", q: 15 }, "fresh ginger, minced", "jengibre fresco picado"],
+          [{ kind: "tbsp", q: 4 }, "neutral oil (for stir-frying)", "aceite neutro (para saltear)"],
+          [{ kind: "tbsp", q: 3 }, "neutral oil (stirred in cooled)", "aceite neutro (al final, ya frío)"],
+          [{ kind: "tbsp", q: 3 }, "Shaoxing wine (or dry sherry)", "vino de arroz Shaoxing (o jerez seco)"],
+          [{ kind: "tbsp", q: 3 }, "light soy sauce (or tamari)", "salsa de soja ligera (o tamari)"],
+          [{ kind: "tbsp", q: 1.5 }, "toasted sesame oil", "aceite de sésamo tostado"],
+          [{ kind: "tsp", q: 0.75 }, "ground white pepper", "pimienta blanca molida"],
+          [{ kind: "tsp", q: 1.5 }, "sugar", "azúcar"],
+          [{ kind: "tsp", q: 1 }, "fine salt (to taste)", "sal fina (al gusto)"]
+        ],
+        stepsEn: [
+          "Heat 4 tbsp neutral oil in a wok/skillet over medium-high heat. Stir-fry ginger 30 sec until fragrant, then onion until translucent.",
+          "Add chopped shiitake mushrooms and cook 3–5 min until all released liquid evaporates.",
+          "Add baby bok choi (stems first if thick) and shredded carrots (plus crumbled squeezed tofu if using); stir-fry ~2 min until tender and completely dry.",
+          "Transfer to a bowl and cool completely (warm filling tears wrappers).",
+          "Fold in raw Chinese chives, Shaoxing wine, soy sauce, sesame oil, white pepper, sugar, salt to taste, and the final 3 tbsp neutral oil for richness."
+        ],
+        stepsEs: [
+          "Calentar 4 cdas de aceite neutro en un wok/sartén a fuego medio-alto. Sofreír el jengibre 30 seg y luego la cebolla hasta transparentar.",
+          "Añadir los shiitake picados y cocinar 3–5 min hasta que se evapore todo el líquido.",
+          "Agregar el bok choi baby (primero los tallos si son gruesos) y la zanahoria rallada (más el tofu escurrido si se usa); saltear ~2 min hasta quedar tierno y bien seco.",
+          "Pasar a un bol y enfriar por completo (el relleno tibio rompe las obleas).",
+          "Incorporar el cebollín chino crudo, vino Shaoxing, soja, sésamo, pimienta blanca, azúcar, sal al gusto y las últimas 3 cdas de aceite neutro."
+        ]
+      }
+    ];
+
+    const DMP_PHASES = [
+      {
+        id: "p1",
+        en: "Phase 1 — Prep & Infusions (25–30 min)",
+        es: "Fase 1 — Preparación e Infusiones (25–30 min)",
+        tasks: [
+          { id: "t-infuse", en: "Steep lamb infused water: 30 g sliced ginger + 3 bruised scallions + 1 tbsp smashed Sichuan peppercorns in 350 ml boiling water. Cool & strain.", es: "Infusionar agua del cordero: 30 g jengibre + 3 cebolletas + 1 cda pimienta de Sichuan en 350 ml agua hirviendo. Enfriar y colar." },
+          { id: "t-bok-salt", en: "Finely chop 1.2 kg baby bok choi (for pork & prawn). Toss with 2 tsp salt, rest 15–20 min, squeeze very dry in a clean towel.", es: "Picar fino 1,2 kg de bok choi baby (cerdo y gambas). Mezclar con 2 cdta de sal, reposar 15–20 min y exprimir bien en un paño." },
+          { id: "t-chives", en: "Wash, air-dry completely, and finely chop 800 g Chinese chives (reserve 100 g for veg). Do NOT salt.", es: "Lavar, secar por completo y picar fino 800 g de cebollín chino (reservar 100 g para veg). NO salar." },
+          { id: "t-prawns", en: "Hand-chop 500 g peeled raw prawns into pea-sized chunks (no food processor). Dice optional water chestnuts and blot dry.", es: "Picar a cuchillo 500 g de gambas crudas en trozos pequeños. Picar y secar las castañas de agua opcionales." },
+          { id: "t-aromatics", en: "Mince ~100 g fresh ginger (45 g pork, 40 g lamb, 15 g veg) and thinly slice remaining scallions.", es: "Picar fino ~100 g de jengibre fresco (45 g cerdo, 40 g cordero, 15 g veg) y cortar en rodajas finas el resto de cebolletas." }
+        ]
+      },
+      {
+        id: "p2",
+        en: "Phase 2 — Mix the 3 Fillings (25–30 min)",
+        es: "Fase 2 — Mezclar los 3 Rellenos (25–30 min)",
+        tasks: [
+          { id: "t-mix-pork", en: "Pork & prawn: season pork + prawns, whip in ONE direction with chopsticks while adding ~240 ml cold/ginger water until tacky. Fold in squeezed baby bok choi, scallions & 3 tbsp neutral oil.", es: "Cerdo y gambas: aliñar, batir en UNA dirección con palillos añadiendo ~240 ml de agua hasta ligar. Incorporar bok choi escurrido, cebolletas y 3 cdas de aceite neutro." },
+          { id: "t-mix-lamb", en: "Lamb: season lamb, whip in ONE direction with ~300 ml cooled infused water until sticky. Chill 15–20 min if warm.", es: "Cordero: aliñar y batir en UNA dirección con ~300 ml de agua infusionada fría hasta ligar. Refrigerar 15–20 min si está tibia." },
+          { id: "t-oil-chives", en: "Toss 700 g chopped Chinese chives with 3 tbsp neutral oil to seal cut ends, then fold into chilled lamb with scallions right before wrapping.", es: "Cubrir 700 g de cebollín chino picado con 3 cdas de aceite neutro y mezclar con el cordero frío y las cebolletas justo antes de armar." },
+          { id: "t-cook-veg", en: "Veg filling: stir-fry ginger, onion, shiitake, 400 g baby bok choi & carrots dry in 4 tbsp oil. Cool completely, then mix in raw chives + seasonings + 3 tbsp oil.", es: "Relleno veg: saltear jengibre, cebolla, shiitake, 400 g de bok choi baby y zanahorias en 4 cdas de aceite hasta secar. Enfriar y mezclar con cebollín crudo + aliños + 3 cdas de aceite." }
+        ]
+      },
+      {
+        id: "p3",
+        en: "Phase 3 — Taste-Test & Wrap Assembly Line",
+        es: "Fase 3 — Prueba de Sabor y Armado",
+        tasks: [
+          { id: "t-taste", en: "MANDATORY: Cook a 1-tbsp mini patty of each filling (skillet or microwave) and taste! Adjust salt, soy, white pepper, or sesame oil before wrapping ~300 dumplings.", es: "OBLIGATORIO: Cocinar una mini hamburguesa de 1 cda de cada relleno y probar. Ajustar sal, soja, pimienta o sésamo antes de armar ~300 dumplings." },
+          { id: "t-station", en: "Set up folding station: keep store-bought wrapper stacks under damp towels (pull ~10 at a time), set out water bowls + parchment trays dusted with cornstarch.", es: "Preparar estación: mantener obleas bajo paños húmedos (sacar ~10 a la vez), cuencos de agua y bandejas con papel horno y maicena." },
+          { id: "t-shape-code", en: "Use 3 distinct shapes so flavors never mix: Crescent = Pork & Prawn · Standing ingot = Lamb & Chives · Flat rope/braid = Veg.", es: "Usar 3 formas distintas: Media luna = Cerdo y gambas · Lingote de pie = Cordero y cebollín · Borde plano/trenzado = Veg." },
+          { id: "t-dip-bar", en: "Set out dipping sauce bar bowls: Chinkiang black vinegar, light soy sauce (2:1 base), chili oil/crisp, toasted sesame oil, minced garlic & sliced scallions.", es: "Preparar barra de salsas: vinagre negro Chinkiang, soja ligera (base 2:1), aceite de chile, sésamo tostado, ajo picado y cebolleta." }
+        ]
+      },
+      {
+        id: "p4",
+        en: "Phase 4 — Cook & Flash-Freeze Extras",
+        es: "Fase 4 — Cocinar y Congelar los Extras",
+        tasks: [
+          { id: "t-cook", en: "Cook dinner batches using preferred method below (Boil 5–6 min, Pan-Fry 7–9 min, or Steam 8–10 min; veg needs ~2 min less).", es: "Cocinar las tandas del momento (Hervir 5–6 min, Plancha 7–9 min o Vapor 8–10 min; veg ~2 min menos)." },
+          { id: "t-freeze", en: "Space uncooked dumplings on cornstarch-dusted parchment trays without touching. Freeze 1–2 hrs until rock solid, then bag & label by flavor + date. Cook straight from frozen!", es: "Colocar los crudos separados en bandejas con papel horno y maicena. Congelar 1–2 h hasta endurecer, embolsar y etiquetar sabor y fecha. Cocinar directos del congelador." }
+        ]
+      }
+    ];
+
+    const DMP_COOK_CARDS = [
+      {
+        enTitle: "Boil (Shuǐjiǎo)",
+        esTitle: "Hervidos (Shuǐjiǎo)",
+        enBody: "Drop into boiling water and nudge gently so none stick. Once boiling again and floating, add 1 cup cold water; return to boil and repeat once more for meat fillings (veg needs 1 splash; ~5–6 min fresh, +2 min frozen).",
+        esBody: "Echar en agua hirviendo y mover suavemente. Cuando floten y hierva, añadir 1 taza de agua fría; repetir 1 vez más para carne (veg solo 1 vez; ~5–6 min frescos, +2 min congelados)."
+      },
+      {
+        enTitle: "Pan-Fry / Potstickers (Guōtiē)",
+        esTitle: "Plancha / Potstickers (Guōtiē)",
+        enBody: "Sear flat-side down in 1–2 tbsp neutral oil over medium-high until golden (~2 min). Pour in ~¼ cup (60 ml) water, cover tightly 5–7 min (4 min veg). Uncover 1–2 min to re-crisp bottoms.",
+        esBody: "Dorar por la base en 1–2 cdas de aceite a fuego medio-alto (~2 min). Verter ~60 ml de agua, tapar 5–7 min (4 min veg). Destapar 1–2 min hasta que vuelvan a estar crujientes."
+      },
+      {
+        enTitle: "Steam",
+        esTitle: "Al vapor",
+        enBody: "Line bamboo steamer with parchment or baby bok choi leaves. Arrange with space between dumplings and steam over boiling water 8–10 min (meat) or 6–7 min (veg).",
+        esBody: "Forrar vaporera de bambú con papel horno o hojas de bok choi. Separar ligeramente y cocinar al vapor sobre agua hirviendo 8–10 min (carne) o 6–7 min (veg)."
+      },
+      {
+        enTitle: "Classic Dipping Sauce (2:1)",
+        esTitle: "Salsa clásica (2:1)",
+        enBody: "Mix 2 parts Chinkiang black vinegar + 1 part light soy sauce + drizzle of toasted sesame oil. Customize with minced garlic, chili crisp/oil, scallions & optional cilantro.",
+        esBody: "Mezclar 2 partes de vinagre negro Chinkiang + 1 parte de soja ligera + chorrito de aceite de sésamo. Añadir ajo picado, aceite de chile, cebolleta y cilantro opcional."
+      }
+    ];
+
+    function defaultDmpState() {
+      return { scale: 1, checked: {}, miseChecked: {}, customItems: [] };
+    }
+
+    function loadDmpState() {
+      try {
+        const raw = localStorage.getItem(DMP_KEY);
+        if (raw) {
+          const p = JSON.parse(raw);
+          return {
+            scale: DMP_SCALES.includes(Number(p.scale)) ? Number(p.scale) : 1,
+            checked: p.checked && typeof p.checked === "object" ? p.checked : {},
+            miseChecked: p.miseChecked && typeof p.miseChecked === "object" ? p.miseChecked : {},
+            customItems: Array.isArray(p.customItems) ? p.customItems : []
+          };
+        }
+      } catch (e) {}
+      return defaultDmpState();
+    }
+
+    let dmpState = loadDmpState();
+    let dmpTab = "recipes";
+    let dmpHideChecked = false;
+    let dmpHideDone = false;
+    let activeEvent = "christmas";
+    try {
+      const qp = new URLSearchParams(location.search).get("event");
+      if (qp === "dumplings" || qp === "christmas") activeEvent = qp;
+      else if (localStorage.getItem(EVENT_KEY) === "dumplings") activeEvent = "dumplings";
+    } catch (e) {}
+
+    function saveDmpState() {
+      try { localStorage.setItem(DMP_KEY, JSON.stringify(dmpState)); } catch (e) {}
+    }
+
+    function toastMsg(txt) {
+      const el = document.getElementById("toast");
+      if (!el) return;
+      el.textContent = txt;
+      el.classList.add("show");
+      clearTimeout(toastMsg._t);
+      toastMsg._t = setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    function copyText(text, okMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => toastMsg(okMsg)).catch(() => fallbackCopy(text, okMsg));
+      } else fallbackCopy(text, okMsg);
+    }
+    function fallbackCopy(text, okMsg) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); toastMsg(okMsg); } catch (e) {}
+      ta.remove();
+    }
+
+    // Optional live sync to dedicated /dumplings Durable Object room (falls back silently to localStorage)
+    let dmpWs = null;
+    let dmpSyncAvail = null;
+    function setDmpSyncPill(mode, label) {
+      const pill = document.getElementById("dmpSyncPill");
+      const lbl = document.getElementById("dmpSyncLabel");
+      if (pill) pill.setAttribute("data-sync", mode);
+      if (lbl) lbl.textContent = label;
+    }
+
+    async function dmpSendOp(op) {
+      if (dmpSyncAvail === false) return;
+      try {
+        const res = await fetch(SYNC_BASE + "/op", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(op)
+        });
+        if (res.status === 404) {
+          dmpSyncAvail = false;
+          setDmpSyncPill("local", DMP_STR[getLang()].savedLocal);
+          return;
+        }
+        if (res.ok) dmpSyncAvail = true;
+      } catch (e) {}
+    }
+
+    function applyDmpSnapshot(snap) {
+      if (!snap || !snap.initialized || !snap.state) return;
+      const st = snap.state;
+      if (st.checked && typeof st.checked === "object") dmpState.checked = { ...st.checked };
+      if (st.miseChecked && typeof st.miseChecked === "object") dmpState.miseChecked = { ...st.miseChecked };
+      if (Array.isArray(st.customItems)) dmpState.customItems = st.customItems.slice();
+      if (st.servings && Number(st.servings.__dmpScale) && DMP_SCALES.includes(Number(st.servings.__dmpScale) / 2)) {
+        dmpState.scale = Number(st.servings.__dmpScale) / 2;
+      }
+      saveDmpState();
+      renderDumplings();
+    }
+
+    function applyDmpOp(op) {
+      if (!op) return;
+      if (op.type === "setMap" && op.map === "checked") {
+        if (op.value) dmpState.checked[op.key] = true; else delete dmpState.checked[op.key];
+      } else if (op.type === "setMap" && op.map === "miseChecked") {
+        if (op.value) dmpState.miseChecked[op.key] = true; else delete dmpState.miseChecked[op.key];
+      } else if (op.type === "setMap" && op.map === "servings" && op.key === "__dmpScale") {
+        const sc = Number(op.value) / 2;
+        if (DMP_SCALES.includes(sc)) dmpState.scale = sc;
+      } else if (op.type === "clearMap" && (op.map === "checked" || op.map === "miseChecked")) {
+        dmpState[op.map] = {};
+      } else if (op.type === "addCustomItem" && op.item) {
+        dmpState.customItems = dmpState.customItems.filter(x => x.id !== op.item.id);
+        dmpState.customItems.push(op.item);
+      } else if (op.type === "removeCustomItem" && op.id) {
+        dmpState.customItems = dmpState.customItems.filter(x => x.id !== op.id);
+        delete dmpState.checked["custom:" + op.id];
+      }
+      saveDmpState();
+      renderDumplings();
+    }
+
+    async function tryConnectDmpSync() {
+      const s = DMP_STR[getLang()];
+      try {
+        const res = await fetch(SYNC_BASE + "/state", { cache: "no-store" });
+        if (!res.ok) {
+          dmpSyncAvail = false;
+          setDmpSyncPill("local", s.savedLocal);
+          return;
+        }
+        dmpSyncAvail = true;
+        const snap = await res.json();
+        applyDmpSnapshot(snap);
+        if (dmpWs) return;
+        const sock = new WebSocket(WS_BASE);
+        dmpWs = sock;
+        sock.addEventListener("open", () => setDmpSyncPill("live", DMP_STR[getLang()].syncLive));
+        sock.addEventListener("message", (ev) => {
+          if (ev.data === "pong") return;
+          try {
+            const msg = JSON.parse(ev.data);
+            if (msg.type === "snapshot") applyDmpSnapshot(msg);
+            else if (msg.type === "op") applyDmpOp(msg.op);
+          } catch (e) {}
+        });
+        sock.addEventListener("close", () => {
+          dmpWs = null;
+          setDmpSyncPill("local", DMP_STR[getLang()].savedLocal);
+        });
+      } catch (e) {
+        setDmpSyncPill("local", s.savedLocal);
+      }
+    }
+
+    function allShopIds() {
+      return DMP_SHOP_ITEMS.map(x => x.id).concat(dmpState.customItems.map(c => "custom:" + c.id));
+    }
+    function allStepIds() {
+      return DMP_PHASES.flatMap(p => p.tasks.map(t => t.id));
+    }
+
+    function updateEventChrome() {
+      const es = getLang() === "es";
+      const s = DMP_STR[es ? "es" : "en"];
+      const isDmp = activeEvent === "dumplings";
+      document.body.classList.toggle("mode-dumplings", isDmp);
+      const cBtn = document.getElementById("evtChristmasBtn");
+      const dBtn = document.getElementById("evtDumplingsBtn");
+      if (cBtn) { cBtn.textContent = s.christmasBtn; cBtn.classList.toggle("active", !isDmp); cBtn.setAttribute("aria-pressed", String(!isDmp)); }
+      if (dBtn) { dBtn.textContent = s.dumplingsBtn; dBtn.classList.toggle("active", isDmp); dBtn.setAttribute("aria-pressed", String(isDmp)); }
+      const tag = document.getElementById("eventSwitcherTag");
+      if (tag) tag.textContent = s.eventTag;
+      const syncLbl = document.getElementById("dmpSyncLabel");
+      if (syncLbl) {
+        const isLive = dmpWs && dmpWs.readyState === WebSocket.OPEN;
+        syncLbl.textContent = isLive ? s.syncLive : s.savedLocal;
+      }
+      document.title = isDmp
+        ? (es ? "Día de Dumplings — Sesión y Lista" : "Dumplings Day — Folding Session & Market List")
+        : (es ? "Menú de Navidad — Mise en Place" : "Holiday Menu — Mise en Place & Market List");
+    }
+
+    function renderDumplings() {
+      const es = getLang() === "es";
+      const s = DMP_STR[es ? "es" : "en"];
+      const sc = dmpState.scale;
+      updateEventChrome();
+
+      const k = document.getElementById("dmpKicker");
+      const t = document.getElementById("dmpTitle");
+      if (k) k.textContent = s.kicker;
+      if (t) t.textContent = s.title;
+
+      const sIds = allShopIds();
+      const sDone = sIds.filter(id => dmpState.checked[id]).length;
+      const tIds = allStepIds();
+      const tDone = tIds.filter(id => dmpState.miseChecked[id]).length;
+      const approxTotal = Math.round(298 * sc);
+
+      const hdr = document.getElementById("dmpHeaderSummary");
+      if (hdr) hdr.innerHTML = s.summaryTpl(sDone, sIds.length, tDone, tIds.length, approxTotal);
+
+      const rTab = document.getElementById("dmpTabRecipes");
+      const shTab = document.getElementById("dmpTabShopping");
+      const stTab = document.getElementById("dmpTabSteps");
+      if (rTab) { rTab.textContent = s.tabRecipes; rTab.classList.toggle("active", dmpTab === "recipes"); rTab.setAttribute("aria-selected", String(dmpTab === "recipes")); }
+      if (shTab) {
+        shTab.innerHTML = `${esc(s.tabShopping)} <span class="tab-count" id="dmpShoppingCount">${sIds.length - sDone}</span>`;
+        shTab.classList.toggle("active", dmpTab === "shopping");
+        shTab.setAttribute("aria-selected", String(dmpTab === "shopping"));
+      }
+      if (stTab) {
+        stTab.innerHTML = `${esc(s.tabSteps)} <span class="tab-count" id="dmpStepsCount">${tIds.length - tDone}</span>`;
+        stTab.classList.toggle("active", dmpTab === "steps");
+        stTab.setAttribute("aria-selected", String(dmpTab === "steps"));
+      }
+
+      const app = document.getElementById("dumplingsApp");
+      if (!app) return;
+
+      const scalerHtml = `
+        <div class="dmp-scaler">
+          <span class="dmp-scaler-label">${esc(s.batchScale)}</span>
+          ${DMP_SCALES.map(val => `<button class="pill-btn ${sc === val ? "active" : ""}" type="button" data-dscale="${val}" aria-pressed="${sc === val}">${val}×</button>`).join("")}
+        </div>`;
+
+      if (dmpTab === "recipes") {
+        const wrapperPacks = Math.ceil(6 * sc);
+        app.innerHTML = `
+          <div class="dmp-toolbar">
+            ${scalerHtml}
+            <div style="font-size:12.5px; color:var(--ink-secondary); font-variant-numeric:tabular-nums;">
+              ${esc(es ? "Comprar" : "Buy")}: <strong>${wrapperPacks} ${esc(s.wrappersLabel)}</strong> · ~${approxTotal} ${esc(s.dumplingsWord)}
+            </div>
+          </div>
+
+          <div class="dmp-summary-grid">
+            ${DMP_RECIPES.map(r => `
+              <div class="dmp-stat-card">
+                <div class="dmp-stat-kicker">${esc(es ? r.baseEs(sc) : r.baseEn(sc))}</div>
+                <div class="dmp-stat-title">${esc(es ? r.titleEs : r.titleEn)}</div>
+                <div class="dmp-stat-sub">~${r.yieldFn(sc)} ${esc(s.dumplingsWord)}</div>
+                <span class="dmp-shape-badge ${r.badgeCls}">${esc(es ? r.shapeEs : r.shapeEn)}</span>
+              </div>
+            `).join("")}
+          </div>
+
+          ${DMP_RECIPES.map(r => `
+            <article class="dmp-recipe-card">
+              <div class="dmp-recipe-head">
+                <h2>${esc(es ? r.titleEs : r.titleEn)}</h2>
+                <div class="dmp-recipe-meta">${esc(es ? r.baseEs(sc) : r.baseEn(sc))} · ~${r.yieldFn(sc)} ${esc(s.dumplingsWord)}</div>
+              </div>
+              <div class="dmp-recipe-cols">
+                <div>
+                  <h3 class="dmp-subhead">${esc(s.ingredients)}</h3>
+                  <ul class="dmp-ing-list">
+                    ${r.ings.map(([qSpec, enTxt, esTxt]) => `
+                      <li>
+                        <span class="dmp-ing-qty">${esc(fmtQty(qSpec, sc))}</span>
+                        <span>${esc(es ? esTxt : enTxt)}</span>
+                      </li>
+                    `).join("")}
+                  </ul>
+                </div>
+                <div>
+                  <h3 class="dmp-subhead">${esc(s.method)}</h3>
+                  <ol class="dmp-step-list">
+                    ${(es ? r.stepsEs : r.stepsEn).map(st => `<li>${esc(st)}</li>`).join("")}
+                  </ol>
+                  ${r.id === "pork-prawn" ? `<div class="dmp-callout"><strong>${esc(es ? "Técnica Dǎshuǐ:" : "Dǎshuǐ technique:")}</strong> ${esc(es ? "Batir SIEMPRE en una sola dirección hace que la carne absorba el agua y quede jugosa en vez de seca." : "Stirring strictly in ONE direction traps the water inside the meat so fillings turn glossy, plump, and juicy.")}</div>` : ""}
+                  ${r.id === "lamb-chives" ? `<div class="dmp-callout"><strong>${esc(es ? "Clave con el cebollín:" : "Chive tip:")}</strong> ${esc(es ? "NO salar el cebollín chino. Cubrirlo con aceite neutro evita que suelte líquido verde." : "Do NOT salt Chinese chives. Toss dry chopped chives in neutral oil right before mixing so they don't weep green juice.")}</div>` : ""}
+                </div>
+              </div>
+            </article>
+          `).join("")}
+
+          <div class="dmp-callout" style="margin-bottom:14px;">
+            <strong>${esc(es ? "Paso obligatorio antes de armar:" : "Mandatory before wrapping:")}</strong>
+            ${esc(es ? "Cocinar una mini porción de 1 cda de cada relleno (en sartén o microondas) y probar la sal y pimienta antes de armar los ~" : "Pan-fry or microwave a 1-tbsp mini patty of each filling and taste! Adjust seasoning now before wrapping ~")}${approxTotal} ${esc(s.dumplingsWord)}.
+          </div>
+
+          <h3 class="dmp-subhead" style="margin-top:18px;">${esc(s.cookRefTitle)}</h3>
+          <div class="dmp-cook-grid">
+            ${DMP_COOK_CARDS.map(c => `
+              <div class="dmp-cook-card">
+                <h4>${esc(es ? c.esTitle : c.enTitle)}</h4>
+                <p>${esc(es ? c.esBody : c.enBody)}</p>
+              </div>
+            `).join("")}
+          </div>
+
+          <div class="dmp-ref-links">
+            <span>${esc(s.refsLabel)}</span>
+            <a href="https://thewoksoflife.com/dumpling-recipe-youll-ever-need/" target="_blank" rel="noopener">The Woks of Life — Master Guide</a>
+            <a href="https://thewoksoflife.com/vegetable-dumplings/" target="_blank" rel="noopener">The Woks of Life — Vegetable Dumplings</a>
+            <a href="https://redhousespice.com/best-chinese-dumplings/" target="_blank" rel="noopener">Red House Spice — Chinese Dumplings</a>
+          </div>
+        `;
+      } else if (dmpTab === "shopping") {
+        const aisleGroups = DMP_AISLES.map(a => {
+          const items = DMP_SHOP_ITEMS.filter(x => x.aisle === a.id);
+          const custom = dmpState.customItems.filter(c => c.aisle === a.id);
+          return { aisle: a, items, custom };
+        });
+        const extraCustom = dmpState.customItems.filter(c => !DMP_AISLES.some(a => a.id === c.aisle));
+        if (extraCustom.length) aisleGroups.push({ aisle: { id: "custom", en: "Extra / Swaps", es: "Extras / Cambios" }, items: [], custom: extraCustom });
+
+        app.innerHTML = `
+          <div class="dmp-toolbar">
+            ${scalerHtml}
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <button class="btn-outline" id="dmpHideCheckedBtn" type="button" aria-pressed="${dmpHideChecked}">${esc(dmpHideChecked ? s.showAll : s.hideChecked)}</button>
+              <button class="btn-outline" id="dmpClearShopBtn" type="button">${esc(s.clearChecks)}</button>
+              <button class="btn-outline" id="dmpCopyUntickedBtn" type="button">${esc(s.copyUnticked)}</button>
+              <button class="btn-primary" id="dmpCopyShopBtn" type="button">${esc(s.copyList)}</button>
+            </div>
+          </div>
+
+          <form class="dmp-add-form" id="dmpAddCustomForm">
+            <input id="dmpCustomInput" type="text" maxlength="160" placeholder="${esc(s.addPh)}" aria-label="${esc(s.addPh)}" />
+            <select id="dmpCustomAisle" aria-label="${esc(es ? "Sección" : "Aisle")}">
+              ${DMP_AISLES.map(a => `<option value="${a.id}">${esc(es ? a.es : a.en)}</option>`).join("")}
+            </select>
+            <button class="btn-primary" type="submit">${esc(s.addBtn)}</button>
+          </form>
+
+          ${aisleGroups.map(g => {
+            const totalIn = g.items.length + g.custom.length;
+            if (totalIn === 0) return "";
+            const doneIn = g.items.filter(x => dmpState.checked[x.id]).length + g.custom.filter(c => dmpState.checked["custom:" + c.id]).length;
+            const visibleItems = g.items.filter(x => !(dmpHideChecked && dmpState.checked[x.id]));
+            const visibleCustom = g.custom.filter(c => !(dmpHideChecked && dmpState.checked["custom:" + c.id]));
+            if (dmpHideChecked && visibleItems.length === 0 && visibleCustom.length === 0) return "";
+            return `
+              <div class="dmp-checklist-group">
+                <div class="dmp-group-head">
+                  <h3>${esc(es ? g.aisle.es : g.aisle.en)}</h3>
+                  <span class="dmp-group-count">${doneIn}/${totalIn}</span>
+                </div>
+                ${visibleItems.map(it => {
+                  const ck = !!dmpState.checked[it.id];
+                  const qtyStr = fmtQty(it.qty, sc);
+                  const note = es ? it.noteEs : it.noteEn;
+                  return `
+                    <label class="dmp-check-item ${ck ? "checked" : ""}">
+                      <input type="checkbox" data-dshop="${it.id}" ${ck ? "checked" : ""} />
+                      <span class="dmp-check-body">
+                        ${qtyStr ? `<span class="dmp-check-qty">${esc(qtyStr)}</span>` : ""}<span>${esc(es ? it.es : it.en)}</span>
+                        ${note ? `<span class="dmp-check-note">${esc(note)}</span>` : ""}
+                      </span>
+                    </label>`;
+                }).join("")}
+                ${visibleCustom.map(c => {
+                  const cid = "custom:" + c.id;
+                  const ck = !!dmpState.checked[cid];
+                  return `
+                    <div class="dmp-check-item ${ck ? "checked" : ""}">
+                      <input type="checkbox" data-dshop="${esc(cid)}" ${ck ? "checked" : ""} aria-label="${esc(c.text)}" />
+                      <span class="dmp-check-body" data-dtoggle="${esc(cid)}">${esc(c.text)}</span>
+                      <button class="dmp-del-btn" type="button" data-ddel="${esc(c.id)}" aria-label="${esc(es ? "Eliminar" : "Remove")}">&times;</button>
+                    </div>`;
+                }).join("")}
+              </div>`;
+          }).join("")}
+        `;
+      } else {
+        app.innerHTML = `
+          <div class="dmp-toolbar">
+            <div style="font-size:13px; color:var(--ink-secondary); font-variant-numeric:tabular-nums;">
+              <strong>${tDone}/${tIds.length}</strong> ${esc(es ? "pasos completados" : "steps completed")} · ${sc}× ${esc(s.baseLabel)}
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <button class="btn-outline" id="dmpHideDoneBtn" type="button" aria-pressed="${dmpHideDone}">${esc(dmpHideDone ? s.showAll : s.hideDone)}</button>
+              <button class="btn-outline" id="dmpClearStepsBtn" type="button">${esc(s.clearChecks)}</button>
+              <button class="btn-primary" id="dmpCopyPlanBtn" type="button">${esc(s.copyPlan)}</button>
+            </div>
+          </div>
+
+          ${DMP_PHASES.map(p => {
+            const doneP = p.tasks.filter(tk => dmpState.miseChecked[tk.id]).length;
+            const visible = p.tasks.filter(tk => !(dmpHideDone && dmpState.miseChecked[tk.id]));
+            if (dmpHideDone && visible.length === 0) return "";
+            return `
+              <div class="dmp-checklist-group">
+                <div class="dmp-group-head">
+                  <h3>${esc(es ? p.es : p.en)}</h3>
+                  <span class="dmp-group-count">${doneP}/${p.tasks.length}</span>
+                </div>
+                ${visible.map(tk => {
+                  const ck = !!dmpState.miseChecked[tk.id];
+                  return `
+                    <label class="dmp-check-item ${ck ? "checked" : ""}">
+                      <input type="checkbox" data-dstep="${tk.id}" ${ck ? "checked" : ""} />
+                      <span class="dmp-check-body">${esc(es ? tk.es : tk.en)}</span>
+                    </label>`;
+                }).join("")}
+              </div>`;
+          }).join("")}
+
+          <h3 class="dmp-subhead" style="margin-top:18px;">${esc(s.cookRefTitle)}</h3>
+          <div class="dmp-cook-grid">
+            ${DMP_COOK_CARDS.map(c => `
+              <div class="dmp-cook-card">
+                <h4>${esc(es ? c.esTitle : c.enTitle)}</h4>
+                <p>${esc(es ? c.esBody : c.enBody)}</p>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      }
+    }
+
+    function buildShopClipboard(untickedOnly) {
+      const es = getLang() === "es";
+      const sc = dmpState.scale;
+      const lines = [es ? `DÍA DE DUMPLINGS — LISTA DE COMPRAS (${sc}×)` : `DUMPLINGS DAY — SHOPPING LIST (${sc}×)`];
+      DMP_AISLES.forEach(a => {
+        const rows = [];
+        DMP_SHOP_ITEMS.filter(x => x.aisle === a.id).forEach(it => {
+          const ck = !!dmpState.checked[it.id];
+          if (untickedOnly && ck) return;
+          const q = fmtQty(it.qty, sc);
+          rows.push(`[${ck ? "x" : " "}] ${q ? q + " " : ""}${es ? it.es : it.en}`);
+        });
+        dmpState.customItems.filter(c => c.aisle === a.id).forEach(c => {
+          const ck = !!dmpState.checked["custom:" + c.id];
+          if (untickedOnly && ck) return;
+          rows.push(`[${ck ? "x" : " "}] ${c.text}`);
+        });
+        if (rows.length) {
+          lines.push("", (es ? a.es : a.en).toUpperCase(), ...rows);
+        }
+      });
+      return lines.join("\n");
+    }
+
+    function buildPlanClipboard() {
+      const es = getLang() === "es";
+      const lines = [es ? `DÍA DE DUMPLINGS — INSTRUCCIONES (${dmpState.scale}×)` : `DUMPLINGS DAY — INSTRUCTIONS (${dmpState.scale}×)`];
+      DMP_PHASES.forEach(p => {
+        lines.push("", (es ? p.es : p.en).toUpperCase());
+        p.tasks.forEach(tk => {
+          lines.push(`[${dmpState.miseChecked[tk.id] ? "x" : " "}] ${es ? tk.es : tk.en}`);
+        });
+      });
+      return lines.join("\n");
+    }
+
+    function setActiveEvent(evt) {
+      if (evt !== "christmas" && evt !== "dumplings") return;
+      activeEvent = evt;
+      try { localStorage.setItem(EVENT_KEY, evt); } catch (e) {}
+      if (evt === "dumplings") {
+        renderDumplings();
+        if (dmpSyncAvail === null) tryConnectDmpSync();
+      } else {
+        updateEventChrome();
+      }
+    }
+
+    document.getElementById("evtChristmasBtn")?.addEventListener("click", () => setActiveEvent("christmas"));
+    document.getElementById("evtDumplingsBtn")?.addEventListener("click", () => setActiveEvent("dumplings"));
+
+    document.getElementById("dumplingsTabs")?.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-dtab]");
+      if (!btn) return;
+      dmpTab = btn.dataset.dtab;
+      renderDumplings();
+    });
+
+    const appEl = document.getElementById("dumplingsApp");
+    appEl?.addEventListener("click", (e) => {
+      const scBtn = e.target.closest("[data-dscale]");
+      if (scBtn) {
+        const next = Number(scBtn.dataset.dscale);
+        if (DMP_SCALES.includes(next)) {
+          dmpState.scale = next;
+          saveDmpState();
+          dmpSendOp({ type: "setMap", map: "servings", key: "__dmpScale", value: Math.round(next * 2) });
+          renderDumplings();
+        }
+        return;
+      }
+      const delBtn = e.target.closest("[data-ddel]");
+      if (delBtn) {
+        const id = delBtn.dataset.ddel;
+        dmpState.customItems = dmpState.customItems.filter(x => x.id !== id);
+        delete dmpState.checked["custom:" + id];
+        saveDmpState();
+        dmpSendOp({ type: "removeCustomItem", id });
+        renderDumplings();
+        return;
+      }
+      const tog = e.target.closest("[data-dtoggle]");
+      if (tog) {
+        const k = tog.dataset.dtoggle;
+        const next = !dmpState.checked[k];
+        if (next) dmpState.checked[k] = true; else delete dmpState.checked[k];
+        saveDmpState();
+        dmpSendOp({ type: "setMap", map: "checked", key: k, value: next ? true : null });
+        renderDumplings();
+        return;
+      }
+      if (e.target.id === "dmpHideCheckedBtn") { dmpHideChecked = !dmpHideChecked; renderDumplings(); return; }
+      if (e.target.id === "dmpHideDoneBtn") { dmpHideDone = !dmpHideDone; renderDumplings(); return; }
+      if (e.target.id === "dmpClearShopBtn") {
+        if (!confirm(DMP_STR[getLang()].confirmClearShop)) return;
+        dmpState.checked = {};
+        saveDmpState();
+        dmpSendOp({ type: "clearMap", map: "checked" });
+        renderDumplings();
+        return;
+      }
+      if (e.target.id === "dmpClearStepsBtn") {
+        if (!confirm(DMP_STR[getLang()].confirmClearSteps)) return;
+        dmpState.miseChecked = {};
+        saveDmpState();
+        dmpSendOp({ type: "clearMap", map: "miseChecked" });
+        renderDumplings();
+        return;
+      }
+      if (e.target.id === "dmpCopyUntickedBtn") { copyText(buildShopClipboard(true), DMP_STR[getLang()].copiedUnticked); return; }
+      if (e.target.id === "dmpCopyShopBtn") { copyText(buildShopClipboard(false), DMP_STR[getLang()].copiedShop); return; }
+      if (e.target.id === "dmpCopyPlanBtn") { copyText(buildPlanClipboard(), DMP_STR[getLang()].copiedPlan); return; }
+    });
+
+    appEl?.addEventListener("change", (e) => {
+      if (e.target.dataset.dshop) {
+        const k = e.target.dataset.dshop;
+        const ck = !!e.target.checked;
+        if (ck) dmpState.checked[k] = true; else delete dmpState.checked[k];
+        saveDmpState();
+        dmpSendOp({ type: "setMap", map: "checked", key: k, value: ck ? true : null });
+        renderDumplings();
+      } else if (e.target.dataset.dstep) {
+        const k = e.target.dataset.dstep;
+        const ck = !!e.target.checked;
+        if (ck) dmpState.miseChecked[k] = true; else delete dmpState.miseChecked[k];
+        saveDmpState();
+        dmpSendOp({ type: "setMap", map: "miseChecked", key: k, value: ck ? true : null });
+        renderDumplings();
+      }
+    });
+
+    appEl?.addEventListener("submit", (e) => {
+      if (e.target.id !== "dmpAddCustomForm") return;
+      e.preventDefault();
+      const inp = document.getElementById("dmpCustomInput");
+      const sel = document.getElementById("dmpCustomAisle");
+      const text = (inp?.value || "").trim();
+      if (!text) return;
+      const item = { id: "d_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), text, aisle: sel?.value || "produce" };
+      dmpState.customItems.push(item);
+      saveDmpState();
+      dmpSendOp({ type: "addCustomItem", item });
+      renderDumplings();
+    });
+
+    document.getElementById("dmpSyncPill")?.addEventListener("click", () => {
+      if (dmpSyncAvail === false) dmpSyncAvail = null;
+      tryConnectDmpSync();
+    });
+
+    // React to shared top-bar EN/ES and US/g°C toggles
+    ["langEnBtn", "langEsBtn", "unitUsBtn", "unitMetricBtn"].forEach(id => {
+      document.getElementById(id)?.addEventListener("click", () => {
+        setTimeout(() => { updateEventChrome(); if (activeEvent === "dumplings") renderDumplings(); }, 0);
+      });
+    });
+
+    updateEventChrome();
+    if (activeEvent === "dumplings") {
+      renderDumplings();
+      tryConnectDmpSync();
+    }
   })();
   </script>
 </body>
