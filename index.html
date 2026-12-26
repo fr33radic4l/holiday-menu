@@ -10545,7 +10545,13 @@
         noteEs: (s) => `~${qStr({ kind: "g", q: 130 }, s)} pelado para rellenos e infusión del cordero`
       },
       { id: "garlic", aisle: "produce", qty: { kind: "count", q: 1, ceil: true, en1: "head", enN: "heads", es1: "cabeza", esN: "cabezas" }, en: "garlic", es: "ajo", noteEn: "For the dipping sauce bar", noteEs: "Para la barra de salsas" },
-      { id: "cilantro", aisle: "produce", qty: { kind: "fixed", en: "1 bunch (optional)", es: "1 manojo (opcional)" }, en: "fresh cilantro", es: "cilantro fresco", noteEn: "Optional dipping bar garnish", noteEs: "Opcional para decorar las salsas" },
+      {
+        id: "cilantro", aisle: "produce",
+        qty: { kind: "count", q: 1, ceil: true, en1: "bunch", enN: "bunches", es1: "manojo", esN: "manojos" },
+        en: "fresh coriander (cilantro)", es: "cilantro fresco",
+        noteEn: (s) => `~${qStr({ kind: "g", q: 40 }, s)} finely chopped for lamb filling (+ optional extra for dip bar)`,
+        noteEs: (s) => `~${qStr({ kind: "g", q: 40 }, s)} picado fino para el relleno de cordero (+ extra opcional para salsas)`
+      },
 
       // Meat, Seafood & Wrappers
       { id: "ground-pork", aisle: "meat", qty: { kind: "kg", q: 1.0 }, en: "ground pork (20–30% fat)", es: "carne picada de cerdo (20–30% grasa)", noteEn: "Shoulder mince stays juicy (never extra-lean)", noteEs: "Paleta o aguja para que quede jugoso" },
@@ -10679,6 +10685,7 @@
           [{ kind: "tbsp", q: 3 }, "neutral oil (to coat chopped chives)", "aceite neutro (para cubrir el cebollín)"],
           [{ kind: "g", q: 40 }, "fresh ginger, finely minced", "jengibre fresco picado fino"],
           [{ kind: "count", q: 1, en1: "bunch", enN: "bunches", es1: "manojo", esN: "manojos" }, "scallions, finely sliced", "cebolletas en rodajas finas"],
+          [{ kind: "count", q: 1, en1: "bunch", enN: "bunches", es1: "manojo", esN: "manojos" }, (s) => `fresh coriander (cilantro), finely chopped (~${qStr({ kind: "g", q: 40 }, s)})`, (s) => `cilantro fresco picado fino (~${qStr({ kind: "g", q: 40 }, s)})`],
           [{ kind: "tsp", q: 2.5 }, "fine salt", "sal fina"],
           [{ kind: "tsp", q: 1.5 }, "sugar", "azúcar"],
           [{ kind: "tsp", q: 1 }, "ground white pepper", "pimienta blanca molida"],
@@ -10689,14 +10696,14 @@
           (s) => `Do NOT salt the Chinese chives. Wash, dry thoroughly, chop finely, and toss with ${qStr({ kind: "tbsp", q: 3 }, s)} neutral oil right before mixing so they don't weep green juice.`,
           () => "Season lamb with soy sauces, wine, sesame oil, salt, sugar, white pepper, optional cumin, and minced ginger.",
           (s) => `Whip in ONE direction while gradually adding ~${qStr({ kind: "ml", q: 300 }, s)} cooled infused water until completely absorbed and sticky. Chill 15–20 min if warm.`,
-          () => "Fold in the oil-coated Chinese chives and scallions right before wrapping."
+          () => "Fold in the oil-coated Chinese chives, scallions, and finely chopped fresh coriander right before wrapping."
         ],
         stepsEs: [
           (s) => `Infusionar ${qStr({ kind: "g", q: 30 }, s)} de jengibre en láminas, ${qStr({ kind: "count", q: 3, es1: "tallo", esN: "tallos" }, s)} de cebolleta machacada y ${qStr({ kind: "tbsp", q: 1, dry: true }, s)} de pimienta de Sichuan aplastada en ${qStr({ kind: "ml", q: 350 }, s)} de agua hirviendo. Enfriar por completo y colar (~${qStr({ kind: "ml", q: 300 }, s)}).`,
           (s) => `NO salar el cebollín chino. Lavar, secar bien, picar fino y mezclar con ${qStr({ kind: "tbsp", q: 3 }, s)} de aceite neutro justo antes de unir para que no suelte agua verde.`,
           () => "Condimentar el cordero con sojas, vino, sésamo, sal, azúcar, pimienta blanca, comino opcional y jengibre picado.",
           (s) => `Batir en UNA sola dirección incorporando poco a poco ~${qStr({ kind: "ml", q: 300 }, s)} de agua infusionada fría hasta absorberla. Refrigerar 15–20 min si está tibia.`,
-          () => "Incorporar el cebollín engrasado y la cebolleta justo antes de empezar a armar."
+          () => "Incorporar el cebollín engrasado, la cebolleta y el cilantro fresco picado justo antes de empezar a armar."
         ]
       },
       {
@@ -10797,8 +10804,8 @@
           },
           {
             id: "t-oil-chives",
-            en: (s) => `Toss ${qStr({ kind: "g", q: 700 }, s)} chopped Chinese chives with ${qStr({ kind: "tbsp", q: 3 }, s)} neutral oil to seal cut ends, then fold into chilled lamb with scallions right before wrapping.`,
-            es: (s) => `Cubrir ${qStr({ kind: "g", q: 700 }, s)} de cebollín chino picado con ${qStr({ kind: "tbsp", q: 3 }, s)} de aceite neutro y mezclar con el cordero frío y las cebolletas justo antes de armar.`
+            en: (s) => `Toss ${qStr({ kind: "g", q: 700 }, s)} chopped Chinese chives with ${qStr({ kind: "tbsp", q: 3 }, s)} neutral oil to seal cut ends, then fold into chilled lamb with scallions & finely chopped fresh coriander (~${qStr({ kind: "g", q: 40 }, s)}) right before wrapping.`,
+            es: (s) => `Cubrir ${qStr({ kind: "g", q: 700 }, s)} de cebollín chino picado con ${qStr({ kind: "tbsp", q: 3 }, s)} de aceite neutro y mezclar con el cordero frío, las cebolletas y el cilantro fresco picado (~${qStr({ kind: "g", q: 40 }, s)}) justo antes de armar.`
           },
           {
             id: "t-cook-veg",
