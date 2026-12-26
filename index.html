@@ -10505,9 +10505,17 @@
     const DMP_SHOP_ITEMS = [
       // Produce & Fresh Herbs
       {
-        id: "bok-choi", aisle: "produce", qty: { kind: "kg", q: 1.6 }, en: "baby bok choi", es: "bok choi baby",
-        noteEn: (s) => `${qStr({ kind: "kg", q: 1.2 }, s)} pork & prawn + ${qStr({ kind: "g", q: 400 }, s)} veg (~${Math.round(12 * s)}–${Math.round(16 * s)} heads; replaces Napa cabbage)`,
-        noteEs: (s) => `${qStr({ kind: "kg", q: 1.2 }, s)} cerdo/gambas + ${qStr({ kind: "g", q: 400 }, s)} veg (~${Math.round(12 * s)}–${Math.round(16 * s)} piezas; reemplaza col china)`
+        id: "chestnut-mushrooms", aisle: "produce", qty: { kind: "g", q: 400 }, en: "chestnut mushrooms", es: "champiñones castaños (cremini)",
+        noteEn: "4 parts of the 4:4:1 veg filling base (finely chopped)", noteEs: "4 partes de la base veg 4:4:1 (picados finos)"
+      },
+      {
+        id: "baby-spinach", aisle: "produce", qty: { kind: "g", q: 100 }, en: "fresh baby spinach", es: "espinaca fresca baby",
+        noteEn: "1 part of the 4:4:1 veg filling base (wilted, squeezed & chopped)", noteEs: "1 parte de la base veg 4:4:1 (salteada, escurrida y picada)"
+      },
+      {
+        id: "bok-choi", aisle: "produce", qty: { kind: "kg", q: 1.3 }, en: "baby bok choi", es: "bok choi baby",
+        noteEn: (s) => `${qStr({ kind: "kg", q: 1.2 }, s)} pork & prawn + ${qStr({ kind: "g", q: 100 }, s)} veg flavor (~${Math.round(10 * s)}–${Math.round(13 * s)} heads; replaces Napa cabbage)`,
+        noteEs: (s) => `${qStr({ kind: "kg", q: 1.2 }, s)} cerdo/gambas + ${qStr({ kind: "g", q: 100 }, s)} sabor veg (~${Math.round(10 * s)}–${Math.round(13 * s)} piezas; reemplaza col china)`
       },
       {
         id: "chinese-chives", aisle: "produce", qty: { kind: "g", q: 800 }, en: "Chinese chives (garlic chives)", es: "cebollín chino (garlic chives)",
@@ -10515,16 +10523,16 @@
         noteEs: (s) => `~${Math.ceil(3 * s)} manojos: ${qStr({ kind: "g", q: 700 }, s)} cordero + ${qStr({ kind: "g", q: 100 }, s)} veg`
       },
       {
-        id: "shiitake", aisle: "produce", qty: { kind: "g", q: 350 }, en: "fresh shiitake mushrooms (whole)", es: "setas shiitake frescas (enteras)",
-        noteEn: (s) => `Yields ~${qStr({ kind: "g", q: 300 }, s)} chopped caps after removing stems (swap: cremini)`,
-        noteEs: (s) => `Rinde ~${qStr({ kind: "g", q: 300 }, s)} de sombreros sin tallo (cambio: cremini)`
+        id: "shiitake", aisle: "produce", qty: { kind: "g", q: 120 }, en: "fresh shiitake mushrooms (whole)", es: "setas shiitake frescas (enteras)",
+        noteEn: (s) => `Flavor boost: yields ~${qStr({ kind: "g", q: 100 }, s)} chopped caps after removing stems`,
+        noteEs: (s) => `Aporte de sabor: rinde ~${qStr({ kind: "g", q: 100 }, s)} de sombreros sin tallo`
       },
-      { id: "carrots", aisle: "produce", qty: { kind: "g", q: 250 }, en: "carrots", es: "zanahorias", noteEn: "Finely shredded for veg filling", noteEs: "Ralladas finas para relleno veg" },
+      { id: "carrots", aisle: "produce", qty: { kind: "g", q: 100 }, en: "carrots", es: "zanahorias", noteEn: "Finely shredded for veg flavor", noteEs: "Ralladas finas para sabor del relleno veg" },
       {
-        id: "onion", aisle: "produce", qty: { kind: "count", q: 1, en1: "large", enN: "large", es1: "grande", esN: "grandes" },
-        en: (s) => s > 1 ? "yellow onions (~200 g ea.)" : "yellow onion (~200 g)",
-        es: (s) => s > 1 ? "cebollas amarillas (~200 g c/u)" : "cebolla amarilla (~200 g)",
-        noteEn: "For veg filling", noteEs: "Para relleno veg"
+        id: "onion", aisle: "produce", qty: { kind: "count", q: 1, en1: "medium", enN: "medium", es1: "mediana", esN: "medianas" },
+        en: (s) => s > 1 ? "yellow onions (~130 g ea.)" : "yellow onion (~130 g)",
+        es: (s) => s > 1 ? "cebollas amarillas (~130 g c/u)" : "cebolla amarilla (~130 g)",
+        noteEn: "For veg filling flavor", noteEs: "Para sabor del relleno veg"
       },
       {
         id: "scallions", aisle: "produce", qty: { kind: "count", q: 3, ceil: true, en1: "bunch", enN: "bunches", es1: "manojo", esN: "manojos" }, en: "scallions / spring onions", es: "cebolletas / cebolla de verdeo",
@@ -10553,7 +10561,7 @@
         noteEs: (s) => { const pk = Math.ceil(6 * s); return `50–60 por paquete (~${pk * 50}–${pk * 60} obleas); tipo jiaozi más gruesas para hervir`; }
       },
       { id: "egg", aisle: "meat", qty: { kind: "count", q: 1, ceil: true, en1: "large", enN: "large", es1: "grande", esN: "grandes" }, en: (s) => Math.ceil(s) > 1 ? "eggs (optional white binder)" : "egg (optional white binder)", es: (s) => Math.ceil(s) > 1 ? "huevos (clara opcional para ligar)" : "huevo (clara opcional para ligar)", noteEn: "Adds extra bounce to pork & prawn", noteEs: "Da mejor textura al cerdo y gambas" },
-      { id: "tofu", aisle: "meat", qty: { kind: "g", q: 200 }, en: "extra-firm tofu (optional)", es: "tofu extrafirme (opcional)", noteEn: "Crumble & squeeze dry for extra body in veg filling", noteEs: "Desmenuzar y escurrir para dar cuerpo al relleno veg" },
+      { id: "tofu", aisle: "meat", qty: { kind: "g", q: 400 }, en: "extra-firm tofu", es: "tofu extrafirme", noteEn: "4 parts of the 4:4:1 veg filling base (crumbled & squeezed dry)", noteEs: "4 partes de la base veg 4:4:1 (desmenuzado y escurrido)" },
 
       // Pantry & Canned
       { id: "water-chestnuts", aisle: "pantry", qty: { kind: "count", q: 1, ceil: true, en1: "can (225 g)", enN: "cans (225 g)", es1: "lata (225 g)", esN: "latas (225 g)" }, en: "whole water chestnuts (optional)", es: "castañas de agua (opcional)", noteEn: "Finely diced crunch for pork & prawn", noteEs: "Picadas finas para dar toque crujiente al cerdo y gambas" },
@@ -10694,20 +10702,22 @@
       {
         id: "vegetarian",
         badgeCls: "veg",
-        titleEn: "Vegetarian (Shiitake, Baby Bok Choi & Chives)",
-        titleEs: "Vegetariano (Shiitake, Bok Choi Baby y Cebollín)",
-        baseEn: (s) => `~${qStr({ kind: "kg", q: 1.0 }, s)} cooked filling (${qStr({ kind: "kg", q: 1.25 }, s)} raw)`,
-        baseEs: (s) => `~${qStr({ kind: "kg", q: 1.0 }, s)} relleno cocido (${qStr({ kind: "kg", q: 1.25 }, s)} crudo)`,
-        yieldFn: (s) => Math.round(48 * s),
+        titleEn: "Vegetarian (4:4:1 Chestnut Mushroom, Tofu & Spinach)",
+        titleEs: "Vegetariano (4:4:1 Champiñón Castaño, Tofu y Espinaca)",
+        baseEn: (s) => `~${qStr({ kind: "kg", q: 1.05 }, s)} cooked filling (${qStr({ kind: "g", q: 900 }, s)} main 4:4:1 + flavorings)`,
+        baseEs: (s) => `~${qStr({ kind: "kg", q: 1.05 }, s)} relleno cocido (${qStr({ kind: "g", q: 900 }, s)} base 4:4:1 + sabor)`,
+        yieldFn: (s) => Math.round(50 * s),
         shapeEn: "Shape: Flat-pressed braided / rope edge",
         shapeEs: "Forma: Borde trenzado / plano",
         ings: [
-          [{ kind: "g", q: 400 }, "baby bok choi, finely chopped", "bok choi baby picado fino"],
-          [{ kind: "g", q: 300 }, "fresh shiitake caps, finely chopped (~350 g whole)", "sombreros de shiitake frescos picados (~350 g enteros)"],
-          [{ kind: "g", q: 250 }, "carrots, finely shredded", "zanahorias ralladas finas"],
-          [{ kind: "count", q: 1, en1: "large", enN: "large", es1: "grande", esN: "grandes" }, (s) => s > 1 ? "yellow onions (~200 g ea.), chopped" : "yellow onion (~200 g), chopped", (s) => s > 1 ? "cebollas amarillas (~200 g c/u) picadas" : "cebolla amarilla (~200 g) picada"],
+          [{ kind: "g", q: 400 }, "chestnut mushrooms, finely chopped (4 parts main)", "champiñones castaños (cremini) picados finos (4 partes base)"],
+          [{ kind: "g", q: 400 }, "extra-firm tofu, crumbled & squeezed dry (4 parts main)", "tofu extrafirme desmenuzado y escurrido (4 partes base)"],
+          [{ kind: "g", q: 100 }, "fresh baby spinach, wilted, squeezed & chopped (1 part main)", "espinaca fresca baby salteada, escurrida y picada (1 parte base)"],
+          [{ kind: "g", q: 100 }, "fresh shiitake caps, finely chopped (~120 g whole, for flavor)", "sombreros de shiitake frescos picados (~120 g enteros, sabor)"],
+          [{ kind: "g", q: 100 }, "baby bok choi, finely chopped (for flavor & crunch)", "bok choi baby picado fino (sabor y textura)"],
+          [{ kind: "g", q: 100 }, "carrots, finely shredded (for flavor)", "zanahorias ralladas finas (sabor)"],
+          [{ kind: "count", q: 1, en1: "medium", enN: "medium", es1: "mediana", esN: "medianas" }, (s) => s > 1 ? "yellow onions (~130 g ea.), chopped" : "yellow onion (~130 g), chopped", (s) => s > 1 ? "cebollas amarillas (~130 g c/u) picadas" : "cebolla amarilla (~130 g) picada"],
           [{ kind: "g", q: 100 }, "Chinese chives, finely chopped (raw)", "cebollín chino picado fino (en crudo)"],
-          [{ kind: "g", q: 200 }, "extra-firm tofu, crumbled & squeezed (opt.)", "tofu extrafirme desmenuzado y escurrido (opc.)"],
           [{ kind: "g", q: 15 }, "fresh ginger, minced", "jengibre fresco picado"],
           [{ kind: "tbsp", q: 4 }, "neutral oil (for stir-frying)", "aceite neutro (para saltear)"],
           [{ kind: "tbsp", q: 3 }, "neutral oil (stirred in cooled)", "aceite neutro (al final, ya frío)"],
@@ -10720,17 +10730,17 @@
         ],
         stepsEn: [
           (s) => `Heat ${qStr({ kind: "tbsp", q: 4 }, s)} neutral oil in a wok/skillet over medium-high heat. Stir-fry ginger 30 sec until fragrant, then onion until translucent.`,
-          () => "Add chopped shiitake mushrooms and cook 3–5 min until all released liquid evaporates.",
-          () => "Add baby bok choi (stems first if thick) and shredded carrots (plus crumbled squeezed tofu if using); stir-fry ~2 min until tender and completely dry.",
-          () => "Transfer to a bowl and cool completely (warm filling tears wrappers).",
-          (s) => `Fold in raw Chinese chives, Shaoxing wine, soy sauce, sesame oil, white pepper, sugar, salt to taste, and the final ${qStr({ kind: "tbsp", q: 3 }, s)} neutral oil for richness.`
+          (s) => `Add ${qStr({ kind: "g", q: 400 }, s)} chopped chestnut mushrooms and ${qStr({ kind: "g", q: 100 }, s)} chopped shiitake (flavor); cook 5–7 min until browned and all mushroom liquid evaporates.`,
+          (s) => `Add ${qStr({ kind: "g", q: 400 }, s)} crumbled squeezed tofu, ${qStr({ kind: "g", q: 100 }, s)} baby bok choi, and ${qStr({ kind: "g", q: 100 }, s)} shredded carrots; stir-fry 2–3 min until completely dry.`,
+          (s) => `Toss in ${qStr({ kind: "g", q: 100 }, s)} baby spinach just until wilted (~1 min), squeeze off any excess liquid once cooled enough to handle, then chop finely and mix back in.`,
+          (s) => `Once completely cool (warm filling tears wrappers), fold in raw Chinese chives, Shaoxing wine, soy sauce, sesame oil, white pepper, sugar, salt to taste, and the final ${qStr({ kind: "tbsp", q: 3 }, s)} neutral oil.`
         ],
         stepsEs: [
           (s) => `Calentar ${qStr({ kind: "tbsp", q: 4 }, s)} de aceite neutro en un wok/sartén a fuego medio-alto. Sofreír el jengibre 30 seg y luego la cebolla hasta transparentar.`,
-          () => "Añadir los shiitake picados y cocinar 3–5 min hasta que se evapore todo el líquido.",
-          () => "Agregar el bok choi baby (primero los tallos si son gruesos) y la zanahoria rallada (más el tofu escurrido si se usa); saltear ~2 min hasta quedar tierno y bien seco.",
-          () => "Pasar a un bol y enfriar por completo (el relleno tibio rompe las obleas).",
-          (s) => `Incorporar el cebollín chino crudo, vino Shaoxing, soja, sésamo, pimienta blanca, azúcar, sal al gusto y las últimas ${qStr({ kind: "tbsp", q: 3 }, s)} de aceite neutro.`
+          (s) => `Añadir ${qStr({ kind: "g", q: 400 }, s)} de champiñones castaños picados y ${qStr({ kind: "g", q: 100 }, s)} de shiitake (sabor); cocinar 5–7 min hasta dorar y evaporar todo el líquido.`,
+          (s) => `Agregar ${qStr({ kind: "g", q: 400 }, s)} de tofu escurrido y desmenuzado, ${qStr({ kind: "g", q: 100 }, s)} de bok choi baby y ${qStr({ kind: "g", q: 100 }, s)} de zanahoria rallada; saltear 2–3 min hasta quedar bien seco.`,
+          (s) => `Incorporar ${qStr({ kind: "g", q: 100 }, s)} de espinaca baby hasta marchitar (~1 min), exprimir el exceso de líquido cuando se pueda tocar, picar fino y reincorporar.`,
+          (s) => `Una vez frío por completo (el relleno tibio rompe las obleas), mezclar con el cebollín chino crudo, vino Shaoxing, soja, sésamo, pimienta blanca, azúcar, sal al gusto y las últimas ${qStr({ kind: "tbsp", q: 3 }, s)} de aceite neutro.`
         ]
       }
     ];
@@ -10792,8 +10802,8 @@
           },
           {
             id: "t-cook-veg",
-            en: (s) => `Veg filling: stir-fry ginger, onion, shiitake, ${qStr({ kind: "g", q: 400 }, s)} baby bok choi & carrots dry in ${qStr({ kind: "tbsp", q: 4 }, s)} oil. Cool completely, then mix in raw chives + seasonings + ${qStr({ kind: "tbsp", q: 3 }, s)} oil.`,
-            es: (s) => `Relleno veg: saltear jengibre, cebolla, shiitake, ${qStr({ kind: "g", q: 400 }, s)} de bok choi baby y zanahorias en ${qStr({ kind: "tbsp", q: 4 }, s)} de aceite hasta secar. Enfriar y mezclar con cebollín crudo + aliños + ${qStr({ kind: "tbsp", q: 3 }, s)} de aceite.`
+            en: (s) => `Veg filling (4:4:1 base): stir-fry ginger, onion, ${qStr({ kind: "g", q: 400 }, s)} chestnut mushrooms & ${qStr({ kind: "g", q: 100 }, s)} shiitake dry in ${qStr({ kind: "tbsp", q: 4 }, s)} oil. Add ${qStr({ kind: "g", q: 400 }, s)} crumbled squeezed tofu, ${qStr({ kind: "g", q: 100 }, s)} baby bok choi & ${qStr({ kind: "g", q: 100 }, s)} carrots; wilt & squeeze ${qStr({ kind: "g", q: 100 }, s)} spinach. Cool completely, then mix in raw chives + seasonings + ${qStr({ kind: "tbsp", q: 3 }, s)} oil.`,
+            es: (s) => `Relleno veg (base 4:4:1): saltear jengibre, cebolla, ${qStr({ kind: "g", q: 400 }, s)} champiñones castaños y ${qStr({ kind: "g", q: 100 }, s)} shiitake en ${qStr({ kind: "tbsp", q: 4 }, s)} de aceite hasta secar. Añadir ${qStr({ kind: "g", q: 400 }, s)} tofu escurrido, ${qStr({ kind: "g", q: 100 }, s)} bok choi y ${qStr({ kind: "g", q: 100 }, s)} zanahoria; marchitar y escurrir ${qStr({ kind: "g", q: 100 }, s)} espinaca. Enfriar y mezclar con cebollín crudo + aliños + ${qStr({ kind: "tbsp", q: 3 }, s)} aceite.`
           }
         ]
       },
