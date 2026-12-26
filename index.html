@@ -3233,12 +3233,17 @@
     /* ===== EVENT SWITCHER & DUMPLINGS DAY ===== */
     .event-switcher-bar {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px 10px;
       padding-bottom: 10px;
       margin-bottom: 10px;
       border-bottom: 1px solid var(--border);
+    }
+    .sync-pill[data-sync="local"] .sync-dot {
+      background: var(--ink-muted);
+      animation: none;
     }
     .event-switcher {
       display: inline-flex;
@@ -3560,10 +3565,15 @@
       background: none;
       border: none;
       color: var(--ink-muted);
-      font-size: 16px;
+      font-size: 18px;
       line-height: 1;
       cursor: pointer;
-      padding: 2px 6px;
+      min-width: 32px;
+      min-height: 32px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 2px;
     }
     .dmp-del-btn:hover { color: var(--oxblood); }
 
@@ -3632,16 +3642,26 @@
       body.mode-dumplings .nav-bar {
         display: none !important;
       }
-      .dmp-recipe-card, .dmp-checklist-group, .dmp-cook-card {
+      .dmp-recipe-card {
+        break-inside: auto;
+      }
+      .dmp-recipe-head {
+        break-after: avoid;
+      }
+      .dmp-checklist-group, .dmp-cook-card {
         break-inside: avoid;
+      }
+      .dmp-shape-badge, .dmp-callout {
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
       }
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <div class="event-switcher-bar" role="region" aria-label="Menu collection">
-      <div class="event-switcher" role="group" aria-label="Choose event">
+    <div class="event-switcher-bar" id="eventSwitcherBar" role="region" aria-label="Menu collection">
+      <div class="event-switcher" id="eventSwitcherGroup" role="group" aria-label="Choose event">
         <button class="event-btn active" id="evtChristmasBtn" type="button" data-event="christmas" aria-pressed="true">Christmas Menu</button>
         <button class="event-btn" id="evtDumplingsBtn" type="button" data-event="dumplings" aria-pressed="false">Dumplings Day</button>
       </div>
@@ -3682,11 +3702,11 @@
     <nav class="nav-bar" aria-label="Primary navigation">
       <div class="tabs-scroll-wrap" id="dumplingsTabsWrap">
         <div class="tabs" id="dumplingsTabs" role="tablist" aria-label="Dumplings Day views">
-          <button class="tab-btn active" id="dmpTabRecipes" type="button" role="tab" aria-selected="true" data-dtab="recipes">Fillings &amp; Sauce</button>
-          <button class="tab-btn" id="dmpTabShopping" type="button" role="tab" aria-selected="false" data-dtab="shopping">
+          <button class="tab-btn active" id="dmpTabRecipes" type="button" role="tab" aria-selected="true" aria-controls="dumplingsApp" data-dtab="recipes">Fillings &amp; Sauce</button>
+          <button class="tab-btn" id="dmpTabShopping" type="button" role="tab" aria-selected="false" aria-controls="dumplingsApp" data-dtab="shopping">
             Shopping List <span class="tab-count" id="dmpShoppingCount">0</span>
           </button>
-          <button class="tab-btn" id="dmpTabSteps" type="button" role="tab" aria-selected="false" data-dtab="steps">
+          <button class="tab-btn" id="dmpTabSteps" type="button" role="tab" aria-selected="false" aria-controls="dumplingsApp" data-dtab="steps">
             Instructions <span class="tab-count" id="dmpStepsCount">0</span>
           </button>
         </div>
@@ -3836,7 +3856,7 @@
     </section>
 
     <!-- DUMPLINGS DAY APP (COMPLETELY SEPARATE FROM CHRISTMAS MENU) -->
-    <section id="dumplingsApp" aria-label="Dumplings Day planner"></section>
+    <section id="dumplingsApp" role="tabpanel" aria-labelledby="dmpTabRecipes" aria-label="Dumplings Day planner"></section>
   </div>
 
   <!-- RECIPE MODAL -->
@@ -10308,6 +10328,7 @@
 
     const EVENT_KEY = "holiday_active_event_v1";
     const DMP_KEY = "dumplings_day_ledger_v1";
+    const DMP_PENDING_KEY = "dumplings_day_pending_v1";
     const SYNC_BASE = "https://holiday-menu-sync.d12017k.workers.dev/dumplings";
     const WS_BASE = SYNC_BASE.replace(/^http/, "ws") + "/ws";
 
@@ -10334,7 +10355,6 @@
         tabSteps: "Instructions",
         batchScale: "Batch Scale:",
         baseLabel: "base",
-        estLabel: "est.",
         dumplingsWord: "dumplings",
         wrappersLabel: "wrapper packs",
         hideChecked: "Hide Checked",
@@ -10346,7 +10366,6 @@
         copyPlan: "Copy Plan",
         addPh: "Add extra item or swap note…",
         addBtn: "Add",
-        customAisle: "Extra / Swaps",
         ingredients: "Ingredients",
         method: "Method",
         cookRefTitle: "Cooking & Dipping Quick Reference",
@@ -10354,13 +10373,19 @@
         savedLocal: "Saved locally",
         syncLive: "Shared live",
         syncing: "Syncing…",
+        syncOffline: "Offline · queued",
+        syncTitle: "Dumplings Day shared family sync status",
+        ariaCollection: "Menu collection",
+        ariaChooseEvent: "Choose event",
+        ariaTabs: "Dumplings Day views",
+        ariaPanel: "Dumplings Day planner",
         confirmClearShop: "Clear all Dumplings Day shopping checkmarks?",
         confirmClearSteps: "Clear all Dumplings Day instruction checkmarks?",
         copiedShop: "Shopping list copied",
         copiedUnticked: "Unticked items copied",
         copiedPlan: "Instructions copied",
-        summaryTpl: (shopDone, shopTotal, stepDone, stepTotal, approx) =>
-          `<strong>${shopDone}/${shopTotal}</strong> shopping checked · <strong>${stepDone}/${stepTotal}</strong> steps done · ~<strong>${approx}</strong> dumplings`
+        summaryTpl: (shopDone, shopTotal, stepDone, stepTotal, approx, sc) =>
+          `<strong>${shopDone}/${shopTotal}</strong> shopping checked · <strong>${stepDone}/${stepTotal}</strong> steps done · ~<strong>${approx}</strong> dumplings (${sc}×)`
       },
       es: {
         christmasBtn: "Menú de Navidad",
@@ -10373,7 +10398,6 @@
         tabSteps: "Instrucciones",
         batchScale: "Escala del lote:",
         baseLabel: "base",
-        estLabel: "aprox.",
         dumplingsWord: "dumplings",
         wrappersLabel: "paquetes de obleas",
         hideChecked: "Ocultar marcados",
@@ -10385,7 +10409,6 @@
         copyPlan: "Copiar plan",
         addPh: "Añadir artículo extra o cambio…",
         addBtn: "Añadir",
-        customAisle: "Extras / Cambios",
         ingredients: "Ingredientes",
         method: "Preparación",
         cookRefTitle: "Guía Rápida de Cocción y Salsa",
@@ -10393,13 +10416,19 @@
         savedLocal: "Guardado local",
         syncLive: "En vivo",
         syncing: "Sincronizando…",
+        syncOffline: "Sin conexión · en cola",
+        syncTitle: "Estado de sincronización de Día de Dumplings",
+        ariaCollection: "Colección de menús",
+        ariaChooseEvent: "Elegir evento",
+        ariaTabs: "Vistas de Día de Dumplings",
+        ariaPanel: "Planificador de Día de Dumplings",
         confirmClearShop: "¿Borrar todas las marcas de compras de Dumplings?",
         confirmClearSteps: "¿Borrar todas las marcas de instrucciones de Dumplings?",
         copiedShop: "Lista de compras copiada",
         copiedUnticked: "Pendientes copiados",
         copiedPlan: "Instrucciones copiadas",
-        summaryTpl: (shopDone, shopTotal, stepDone, stepTotal, approx) =>
-          `<strong>${shopDone}/${shopTotal}</strong> compras marcadas · <strong>${stepDone}/${stepTotal}</strong> pasos hechos · ~<strong>${approx}</strong> dumplings`
+        summaryTpl: (shopDone, shopTotal, stepDone, stepTotal, approx, sc) =>
+          `<strong>${shopDone}/${shopTotal}</strong> compras marcadas · <strong>${stepDone}/${stepTotal}</strong> pasos hechos · ~<strong>${approx}</strong> dumplings (${sc}×)`
       }
     };
 
@@ -10407,73 +10436,123 @@
     const getUnits = () => (typeof window.getUnitSystem === "function" ? window.getUnitSystem() : "us");
     const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-    function fmtNum(n) {
+    function fmtDecimal(n, maxDecimals = 2) {
+      return String(Number(n.toFixed(maxDecimals)));
+    }
+
+    function fmtFrac(n) {
       const r = Math.round(n * 100) / 100;
-      if (Math.abs(r - Math.round(r)) < 0.04) return String(Math.round(r));
-      const frac = r - Math.floor(r);
       const whole = Math.floor(r);
-      const map = [[0.25, "¼"], [0.33, "⅓"], [0.5, "½"], [0.67, "⅔"], [0.75, "¾"]];
-      for (const [val, sym] of map) {
-        if (Math.abs(frac - val) < 0.06) return (whole > 0 ? whole + " " : "") + sym;
+      const frac = r - whole;
+      const snaps = [[0, ""], [0.25, "¼"], [0.33, "⅓"], [0.5, "½"], [0.67, "⅔"], [0.75, "¾"], [1, ""]];
+      for (const [val, sym] of snaps) {
+        if (Math.abs(frac - val) <= 0.11) {
+          if (val === 1) return String(whole + 1);
+          if (val === 0) return String(whole);
+          return (whole > 0 ? whole + " " : "") + sym;
+        }
       }
-      return r.toFixed(r < 10 ? 1 : 0);
+      const rounded = Number(r.toFixed(1));
+      return Number.isInteger(rounded) ? String(rounded) : String(rounded);
     }
 
     function fmtQty(spec, scale) {
       if (!spec) return "";
       if (typeof spec === "string") return spec;
       const es = getLang() === "es";
-      const metric = es || getUnits() === "metric";
+      // Unit toggle (US vs g/°C) is strictly independent of language (matches Christmas Menu)
+      const metric = getUnits() === "metric";
       const q = (spec.q || 0) * scale;
       if (spec.kind === "kg") {
-        if (metric) return q >= 1 ? `${fmtNum(q)} kg` : `${Math.round(q * 1000)} g`;
-        return `${fmtNum(q * 2.20462)} lb`;
+        if (metric) return q >= 1 ? `${fmtDecimal(q, 2)} kg` : `${Math.round(q * 1000 / 5) * 5 || Math.round(q * 1000)} g`;
+        return `${fmtFrac(q * 2.20462)} lb`;
       }
       if (spec.kind === "g") {
-        if (metric) return q >= 1000 ? `${fmtNum(q / 1000)} kg` : `${Math.round(q / 5) * 5 || Math.round(q)} g`;
+        if (metric) return q >= 1000 ? `${fmtDecimal(q / 1000, 2)} kg` : `${Math.round(q / 5) * 5 || Math.round(q)} g`;
         const oz = q / 28.3495;
-        return oz >= 16 ? `${fmtNum(oz / 16)} lb` : `${fmtNum(oz)} oz`;
+        return oz >= 15.75 ? `${fmtFrac(oz / 16)} lb` : `${fmtFrac(oz)} oz`;
       }
       if (spec.kind === "ml") {
-        if (metric) return q >= 1000 ? `${fmtNum(q / 1000)} L` : `${Math.round(q / 5) * 5 || Math.round(q)} ml`;
+        if (metric) return q >= 1000 ? `${fmtDecimal(q / 1000, 2)} L` : `${Math.round(q / 5) * 5 || Math.round(q)} ml`;
         const cups = q / 236.588;
-        if (cups >= 0.45) return `${fmtNum(cups)} ${cups > 1.1 ? "cups" : "cup"}`;
-        return `${fmtNum(q / 14.787)} tbsp`;
+        if (cups >= 0.45) {
+          const val = fmtFrac(cups);
+          const plural = cups > 1.1;
+          return `${val} ${es ? (plural ? "tazas" : "taza") : (plural ? "cups" : "cup")}`;
+        }
+        return `${fmtFrac(q / 14.787)} ${es ? "cda" : "tbsp"}`;
       }
       if (spec.kind === "tbsp") {
-        if (metric) return `${Math.round(q * 15 / 5) * 5 || Math.round(q * 15)} ml`;
-        return `${fmtNum(q)} ${es ? "cda" : "tbsp"}`;
+        if (metric && !spec.dry) return `${Math.round(q * 15 / 5) * 5 || Math.round(q * 15)} ml`;
+        return `${fmtFrac(q)} ${es ? "cda" : "tbsp"}`;
       }
       if (spec.kind === "tsp") {
-        return `${fmtNum(q)} ${es ? "cdta" : "tsp"}`;
+        return `${fmtFrac(q)} ${es ? "cdta" : "tsp"}`;
       }
       if (spec.kind === "count") {
-        const u = es ? (q === 1 ? spec.es1 : spec.esN) : (q === 1 ? spec.en1 : spec.enN);
         const val = spec.ceil ? Math.ceil(q) : q;
-        return `${fmtNum(val)} ${u || ""}`.trim();
+        const isSingular = val <= 1;
+        const u = es ? (isSingular ? spec.es1 : spec.esN) : (isSingular ? spec.en1 : spec.enN);
+        const valStr = spec.ceil ? String(val) : fmtFrac(val);
+        return `${valStr} ${u || ""}`.trim();
       }
       if (spec.kind === "fixed") return es ? (spec.es || spec.en) : spec.en;
       return "";
     }
 
+    const qStr = (spec, s) => fmtQty(spec, s);
+
     const DMP_SHOP_ITEMS = [
       // Produce & Fresh Herbs
-      { id: "bok-choi", aisle: "produce", qty: { kind: "kg", q: 1.6 }, en: "baby bok choi", es: "bok choi baby", noteEn: "1.2 kg pork & prawn + 400 g veg (~12–16 heads; replaces Napa cabbage)", noteEs: "1,2 kg cerdo/gambas + 400 g veg (~12–16 piezas; reemplaza col china)" },
-      { id: "chinese-chives", aisle: "produce", qty: { kind: "g", q: 800 }, en: "Chinese chives (garlic chives)", es: "cebollín chino (garlic chives)", noteEn: "~3 generous bunches: 700 g lamb + 100 g veg", noteEs: "~3 manojos grandes: 700 g cordero + 100 g veg" },
-      { id: "shiitake", aisle: "produce", qty: { kind: "g", q: 300 }, en: "fresh shiitake mushrooms", es: "setas shiitake frescas", noteEn: "For veg filling (swap: cremini or chestnut mushrooms)", noteEs: "Para relleno veg (cambio: champiñones portobello/cremini)" },
+      {
+        id: "bok-choi", aisle: "produce", qty: { kind: "kg", q: 1.6 }, en: "baby bok choi", es: "bok choi baby",
+        noteEn: (s) => `${qStr({ kind: "kg", q: 1.2 }, s)} pork & prawn + ${qStr({ kind: "g", q: 400 }, s)} veg (~${Math.round(12 * s)}–${Math.round(16 * s)} heads; replaces Napa cabbage)`,
+        noteEs: (s) => `${qStr({ kind: "kg", q: 1.2 }, s)} cerdo/gambas + ${qStr({ kind: "g", q: 400 }, s)} veg (~${Math.round(12 * s)}–${Math.round(16 * s)} piezas; reemplaza col china)`
+      },
+      {
+        id: "chinese-chives", aisle: "produce", qty: { kind: "g", q: 800 }, en: "Chinese chives (garlic chives)", es: "cebollín chino (garlic chives)",
+        noteEn: (s) => `~${Math.ceil(3 * s)} bunches: ${qStr({ kind: "g", q: 700 }, s)} lamb + ${qStr({ kind: "g", q: 100 }, s)} veg`,
+        noteEs: (s) => `~${Math.ceil(3 * s)} manojos: ${qStr({ kind: "g", q: 700 }, s)} cordero + ${qStr({ kind: "g", q: 100 }, s)} veg`
+      },
+      {
+        id: "shiitake", aisle: "produce", qty: { kind: "g", q: 350 }, en: "fresh shiitake mushrooms (whole)", es: "setas shiitake frescas (enteras)",
+        noteEn: (s) => `Yields ~${qStr({ kind: "g", q: 300 }, s)} chopped caps after removing stems (swap: cremini)`,
+        noteEs: (s) => `Rinde ~${qStr({ kind: "g", q: 300 }, s)} de sombreros sin tallo (cambio: cremini)`
+      },
       { id: "carrots", aisle: "produce", qty: { kind: "g", q: 250 }, en: "carrots", es: "zanahorias", noteEn: "Finely shredded for veg filling", noteEs: "Ralladas finas para relleno veg" },
-      { id: "onion", aisle: "produce", qty: { kind: "count", q: 1, en1: "large", enN: "large", es1: "grande", esN: "grandes" }, en: "yellow onion (~200 g)", es: "cebolla amarilla (~200 g)", noteEn: "For veg filling", noteEs: "Para relleno veg" },
-      { id: "scallions", aisle: "produce", qty: { kind: "count", q: 3, en1: "bunch", enN: "bunches", es1: "manojo", esN: "manojos" }, en: "scallions / spring onions (~300 g)", es: "cebolletas / cebolla de verdeo (~300 g)", noteEn: "1 pork & prawn, 1 lamb, rest for infused water & dip bar", noteEs: "1 cerdo/gambas, 1 cordero, resto para infusión y salsas" },
-      { id: "ginger", aisle: "produce", qty: { kind: "g", q: 150 }, en: "fresh ginger", es: "jengibre fresco", noteEn: "1 large hand (~130 g peeled across all fillings + infused water)", noteEs: "1 raíz grande (~130 g pelado para rellenos e infusión)" },
-      { id: "garlic", aisle: "produce", qty: { kind: "count", q: 1, en1: "head", enN: "heads", es1: "cabeza", esN: "cabezas" }, en: "garlic", es: "ajo", noteEn: "For the dipping sauce bar", noteEs: "Para la barra de salsas" },
+      {
+        id: "onion", aisle: "produce", qty: { kind: "count", q: 1, en1: "large", enN: "large", es1: "grande", esN: "grandes" },
+        en: (s) => s > 1 ? "yellow onions (~200 g ea.)" : "yellow onion (~200 g)",
+        es: (s) => s > 1 ? "cebollas amarillas (~200 g c/u)" : "cebolla amarilla (~200 g)",
+        noteEn: "For veg filling", noteEs: "Para relleno veg"
+      },
+      {
+        id: "scallions", aisle: "produce", qty: { kind: "count", q: 3, ceil: true, en1: "bunch", enN: "bunches", es1: "manojo", esN: "manojos" }, en: "scallions / spring onions", es: "cebolletas / cebolla de verdeo",
+        noteEn: (s) => `${qStr({ kind: "count", q: 1, en1: "bunch", enN: "bunches" }, s)} pork & prawn, ${qStr({ kind: "count", q: 1, en1: "bunch", enN: "bunches" }, s)} lamb, rest for infused water & dip bar`,
+        noteEs: (s) => `${qStr({ kind: "count", q: 1, es1: "manojo", esN: "manojos" }, s)} cerdo/gambas, ${qStr({ kind: "count", q: 1, es1: "manojo", esN: "manojos" }, s)} cordero, resto para infusión y salsas`
+      },
+      {
+        id: "ginger", aisle: "produce", qty: { kind: "g", q: 150 }, en: "fresh ginger", es: "jengibre fresco",
+        noteEn: (s) => `~${qStr({ kind: "g", q: 130 }, s)} peeled across fillings + lamb infused water`,
+        noteEs: (s) => `~${qStr({ kind: "g", q: 130 }, s)} pelado para rellenos e infusión del cordero`
+      },
+      { id: "garlic", aisle: "produce", qty: { kind: "count", q: 1, ceil: true, en1: "head", enN: "heads", es1: "cabeza", esN: "cabezas" }, en: "garlic", es: "ajo", noteEn: "For the dipping sauce bar", noteEs: "Para la barra de salsas" },
       { id: "cilantro", aisle: "produce", qty: { kind: "fixed", en: "1 bunch (optional)", es: "1 manojo (opcional)" }, en: "fresh cilantro", es: "cilantro fresco", noteEn: "Optional dipping bar garnish", noteEs: "Opcional para decorar las salsas" },
 
       // Meat, Seafood & Wrappers
       { id: "ground-pork", aisle: "meat", qty: { kind: "kg", q: 1.0 }, en: "ground pork (20–30% fat)", es: "carne picada de cerdo (20–30% grasa)", noteEn: "Shoulder mince stays juicy (never extra-lean)", noteEs: "Paleta o aguja para que quede jugoso" },
-      { id: "prawns", aisle: "meat", qty: { kind: "g", q: 500 }, en: "raw peeled & deveined prawns", es: "gambas/langostinos crudos pelados", noteEn: "Or ~650 g shell-on; hand-chop for bouncy texture", noteEs: "O ~650 g con cáscara; picar a cuchillo" },
+      {
+        id: "prawns", aisle: "meat", qty: { kind: "g", q: 500 }, en: "raw peeled & deveined prawns", es: "gambas/langostinos crudos pelados",
+        noteEn: (s) => `Or ~${qStr({ kind: "g", q: 650 }, s)} shell-on; hand-chop for bouncy texture`,
+        noteEs: (s) => `O ~${qStr({ kind: "g", q: 650 }, s)} con cáscara; picar a cuchillo`
+      },
       { id: "ground-lamb", aisle: "meat", qty: { kind: "kg", q: 1.5 }, en: "ground lamb (~20% fat)", es: "carne picada de cordero (~20% grasa)", noteEn: "Shoulder mince ideal", noteEs: "Ideal de paleta" },
-      { id: "wrappers", aisle: "meat", qty: { kind: "count", q: 6, ceil: true, en1: "pack", enN: "packs", es1: "paquete", esN: "paquetes" }, en: "round dumpling / potsticker wrappers", es: "obleas redondas para dumplings", noteEn: "50–60 per pack (~300–360 total); thicker jiaozi style for boiling", noteEs: "50–60 por paquete (~300–360 total); tipo jiaozi más gruesas para hervir" },
-      { id: "egg", aisle: "meat", qty: { kind: "count", q: 1, en1: "large", enN: "large", es1: "grande", esN: "grandes" }, en: "egg (optional white binder)", es: "huevo (clara opcional para ligar)", noteEn: "Adds extra bounce to pork & prawn", noteEs: "Da mejor textura al cerdo y gambas" },
+      {
+        id: "wrappers", aisle: "meat", qty: { kind: "count", q: 6, ceil: true, en1: "pack", enN: "packs", es1: "paquete", esN: "paquetes" }, en: "round dumpling / potsticker wrappers", es: "obleas redondas para dumplings",
+        noteEn: (s) => { const pk = Math.ceil(6 * s); return `50–60 per pack (~${pk * 50}–${pk * 60} wrappers); thicker jiaozi style for boiling`; },
+        noteEs: (s) => { const pk = Math.ceil(6 * s); return `50–60 por paquete (~${pk * 50}–${pk * 60} obleas); tipo jiaozi más gruesas para hervir`; }
+      },
+      { id: "egg", aisle: "meat", qty: { kind: "count", q: 1, ceil: true, en1: "large", enN: "large", es1: "grande", esN: "grandes" }, en: (s) => Math.ceil(s) > 1 ? "eggs (optional white binder)" : "egg (optional white binder)", es: (s) => Math.ceil(s) > 1 ? "huevos (clara opcional para ligar)" : "huevo (clara opcional para ligar)", noteEn: "Adds extra bounce to pork & prawn", noteEs: "Da mejor textura al cerdo y gambas" },
       { id: "tofu", aisle: "meat", qty: { kind: "g", q: 200 }, en: "extra-firm tofu (optional)", es: "tofu extrafirme (opcional)", noteEn: "Crumble & squeeze dry for extra body in veg filling", noteEs: "Desmenuzar y escurrir para dar cuerpo al relleno veg" },
 
       // Pantry & Canned
@@ -10481,10 +10560,26 @@
       { id: "cornstarch", aisle: "pantry", qty: { kind: "fixed", en: "1 small box", es: "1 caja pequeña" }, en: "cornstarch or tapioca starch", es: "maicena o almidón de tapioca", noteEn: "Dusting parchment trays before freezing", noteEs: "Para espolvorear bandejas antes de congelar" },
 
       // Oils, Vinegars & Sauces
-      { id: "light-soy", aisle: "oils", qty: { kind: "ml", q: 285 }, en: "light soy sauce", es: "salsa de soja ligera", noteEn: "195 ml fillings + ~90 ml dip bar (1 × 500 ml bottle)", noteEs: "195 ml rellenos + ~90 ml salsas (1 botella de 500 ml)" },
-      { id: "shaoxing", aisle: "oils", qty: { kind: "ml", q: 135 }, en: "Shaoxing rice wine (or dry sherry)", es: "vino de arroz Shaoxing (o jerez seco)", noteEn: "45 ml in each of the 3 fillings", noteEs: "45 ml en cada uno de los 3 rellenos" },
-      { id: "sesame-oil", aisle: "oils", qty: { kind: "ml", q: 115 }, en: "toasted sesame oil", es: "aceite de sésamo tostado", noteEn: "~97 ml fillings + dip bar", noteEs: "~97 ml rellenos + barra de salsas" },
-      { id: "neutral-oil", aisle: "oils", qty: { kind: "ml", q: 300 }, en: "neutral cooking oil", es: "aceite neutro de cocina", noteEn: "195 ml in fillings + pan-frying batches", noteEs: "195 ml rellenos + tandas a la plancha" },
+      {
+        id: "light-soy", aisle: "oils", qty: { kind: "ml", q: 285 }, en: "light soy sauce", es: "salsa de soja ligera",
+        noteEn: (s) => `${qStr({ kind: "ml", q: 195 }, s)} fillings + ~${qStr({ kind: "ml", q: 90 }, s)} dip bar (${Math.ceil((285 * s) / 500)} × 500 ml bottle${Math.ceil((285 * s) / 500) > 1 ? "s" : ""})`,
+        noteEs: (s) => `${qStr({ kind: "ml", q: 195 }, s)} rellenos + ~${qStr({ kind: "ml", q: 90 }, s)} salsas (${Math.ceil((285 * s) / 500)} botella${Math.ceil((285 * s) / 500) > 1 ? "s" : ""} de 500 ml)`
+      },
+      {
+        id: "shaoxing", aisle: "oils", qty: { kind: "ml", q: 135 }, en: "Shaoxing rice wine (or dry sherry)", es: "vino de arroz Shaoxing (o jerez seco)",
+        noteEn: (s) => `${qStr({ kind: "ml", q: 45 }, s)} in each of the 3 fillings`,
+        noteEs: (s) => `${qStr({ kind: "ml", q: 45 }, s)} en cada uno de los 3 rellenos`
+      },
+      {
+        id: "sesame-oil", aisle: "oils", qty: { kind: "ml", q: 115 }, en: "toasted sesame oil", es: "aceite de sésamo tostado",
+        noteEn: (s) => `~${qStr({ kind: "ml", q: 97.5 }, s)} fillings + dip bar`,
+        noteEs: (s) => `~${qStr({ kind: "ml", q: 97.5 }, s)} rellenos + barra de salsas`
+      },
+      {
+        id: "neutral-oil", aisle: "oils", qty: { kind: "ml", q: 300 }, en: "neutral cooking oil", es: "aceite neutro de cocina",
+        noteEn: (s) => `${qStr({ kind: "ml", q: 195 }, s)} in fillings + pan-frying batches`,
+        noteEs: (s) => `${qStr({ kind: "ml", q: 195 }, s)} rellenos + tandas a la plancha`
+      },
       { id: "black-vinegar", aisle: "oils", qty: { kind: "fixed", en: "1 bottle", es: "1 botella" }, en: "Chinkiang (Zhenjiang) black vinegar", es: "vinagre negro chino Chinkiang", noteEn: "Essential for dipping sauce bar (2:1 vinegar to soy)", noteEs: "Clave para las salsas (2:1 vinagre y soja)" },
       { id: "chili-oil", aisle: "oils", qty: { kind: "fixed", en: "1–2 jars", es: "1–2 frascos" }, en: "chili oil / chili crisp", es: "aceite de chile / chili crisp", noteEn: "e.g., Lao Gan Ma for dipping bar", noteEs: "Ej. Lao Gan Ma para la barra de salsas" },
       { id: "oyster-sauce", aisle: "oils", qty: { kind: "tbsp", q: 2 }, en: "oyster sauce (optional)", es: "salsa de ostras (opcional)", noteEn: "Umami boost for pork & prawn", noteEs: "Extra de umami para cerdo y gambas" },
@@ -10492,8 +10587,12 @@
 
       // Spices & Dry Seasonings
       { id: "white-pepper", aisle: "spices", qty: { kind: "tsp", q: 2.75 }, en: "ground white pepper", es: "pimienta blanca molida", noteEn: "Across all 3 fillings", noteEs: "Repartida en los 3 rellenos" },
-      { id: "sichuan-pepper", aisle: "spices", qty: { kind: "tbsp", q: 1 }, en: "whole Sichuan peppercorns", es: "pimienta de Sichuan entera", noteEn: "For lamb infused water", noteEs: "Para el agua infusionada del cordero" },
-      { id: "fine-salt", aisle: "spices", qty: { kind: "tsp", q: 7.5 }, en: "fine salt", es: "sal fina", noteEn: "Includes 2 tsp for salting baby bok choi", noteEs: "Incluye 2 cdta para salar el bok choi" },
+      { id: "sichuan-pepper", aisle: "spices", qty: { kind: "tbsp", q: 1, dry: true }, en: "whole Sichuan peppercorns", es: "pimienta de Sichuan entera", noteEn: "For lamb infused water", noteEs: "Para el agua infusionada del cordero" },
+      {
+        id: "fine-salt", aisle: "spices", qty: { kind: "tsp", q: 7.5 }, en: "fine salt", es: "sal fina",
+        noteEn: (s) => `Includes ${qStr({ kind: "tsp", q: 2 }, s)} for salting baby bok choi`,
+        noteEs: (s) => `Incluye ${qStr({ kind: "tsp", q: 2 }, s)} para salar el bok choi`
+      },
       { id: "sugar", aisle: "spices", qty: { kind: "tsp", q: 4.5 }, en: "sugar", es: "azúcar", noteEn: "Balances all 3 fillings", noteEs: "Equilibra los 3 rellenos" },
       { id: "cumin", aisle: "spices", qty: { kind: "tsp", q: 1 }, en: "ground cumin (optional)", es: "comino molido (opcional)", noteEn: "Northern/Xi'an twist for lamb", noteEs: "Toque del norte/Xi'an para el cordero" },
 
@@ -10510,8 +10609,8 @@
         badgeCls: "pork",
         titleEn: "Pork & Prawn with Baby Bok Choi",
         titleEs: "Cerdo y Gambas con Bok Choi Baby",
-        baseEn: (s) => `${fmtQty({ kind: "kg", q: 1.5 }, s)} base (${fmtQty({ kind: "kg", q: 1 }, s)} pork + ${fmtQty({ kind: "g", q: 500 }, s)} prawns)`,
-        baseEs: (s) => `${fmtQty({ kind: "kg", q: 1.5 }, s)} base (${fmtQty({ kind: "kg", q: 1 }, s)} cerdo + ${fmtQty({ kind: "g", q: 500 }, s)} gambas)`,
+        baseEn: (s) => `${qStr({ kind: "kg", q: 1.5 }, s)} base (${qStr({ kind: "kg", q: 1 }, s)} pork + ${qStr({ kind: "g", q: 500 }, s)} prawns)`,
+        baseEs: (s) => `${qStr({ kind: "kg", q: 1.5 }, s)} base (${qStr({ kind: "kg", q: 1 }, s)} cerdo + ${qStr({ kind: "g", q: 500 }, s)} gambas)`,
         yieldFn: (s) => Math.round(125 * s),
         shapeEn: "Shape: Classic pleated crescent",
         shapeEs: "Forma: Media luna plisada clásica",
@@ -10527,25 +10626,25 @@
           [{ kind: "tbsp", q: 3 }, "neutral oil (folded in last)", "aceite neutro (al final)"],
           [{ kind: "g", q: 45 }, "fresh ginger, finely minced", "jengibre fresco picado fino"],
           [{ kind: "count", q: 1, en1: "bunch", enN: "bunches", es1: "manojo", esN: "manojos" }, "scallions, finely sliced", "cebolletas en rodajas finas"],
-          [{ kind: "tsp", q: 2 }, "fine salt (+2 tsp for bok choi)", "sal fina (+2 cdta para salar bok choi)"],
+          [{ kind: "tsp", q: 2 }, (s) => `fine salt (+${qStr({ kind: "tsp", q: 2 }, s)} for bok choi)`, (s) => `sal fina (+${qStr({ kind: "tsp", q: 2 }, s)} para salar bok choi)`],
           [{ kind: "tsp", q: 1.5 }, "sugar", "azúcar"],
           [{ kind: "tsp", q: 1 }, "ground white pepper", "pimienta blanca molida"],
-          [{ kind: "count", q: 1, en1: "egg white (opt.)", enN: "egg whites (opt.)", es1: "clara (opc.)", esN: "claras (opc.)" }, "optional binder for bounce", "opcional para dar textura elástica"],
-          [{ kind: "count", q: 1, ceil: true, en1: "can (opt.)", enN: "cans (opt.)", es1: "lata (opc.)", esN: "latas (opc.)" }, "diced water chestnuts (225 g drained)", "castañas de agua picadas (225 g escurridas)"]
+          [{ kind: "count", q: 1, ceil: true, en1: "egg white (opt.)", enN: "egg whites (opt.)", es1: "clara (opc.)", esN: "claras (opc.)" }, "optional binder for bounce", "opcional para dar textura elástica"],
+          [{ kind: "count", q: 1, ceil: true, en1: "can (opt.)", enN: "cans (opt.)", es1: "lata (opc.)", esN: "latas (opc.)" }, "diced water chestnuts (225 g drained ea.)", "castañas de agua picadas (225 g escurridas c/u)"]
         ],
         stepsEn: [
-          "Chop baby bok choi finely (stems and leaves). Toss with 2 tsp salt, rest 15–20 min, then squeeze firmly in a clean towel until barely damp.",
-          "Hand-chop prawns into pea-sized bits (avoid a food processor so they stay snappy).",
-          "Combine pork, prawns, soy, oyster sauce, wine, sesame oil, salt, sugar, white pepper, ginger, and optional egg white.",
-          "Stir vigorously in ONE direction (clockwise) with chopsticks, splashing in water in 3–4 additions until glossy, tacky, and absorbed.",
-          "Fold in squeezed baby bok choi, scallions, optional water chestnuts, and neutral oil gently right before wrapping."
+          (s) => `Chop ${qStr({ kind: "kg", q: 1.2 }, s)} baby bok choi finely (stems and leaves). Toss with ${qStr({ kind: "tsp", q: 2 }, s)} salt, rest 15–20 min, then squeeze firmly in a clean towel until barely damp.`,
+          () => "Hand-chop prawns into pea-sized bits (avoid a food processor so they stay snappy).",
+          () => "Combine pork, prawns, soy, oyster sauce, wine, sesame oil, salt, sugar, white pepper, ginger, and optional egg white.",
+          (s) => `Stir vigorously in ONE direction (clockwise) with chopsticks, splashing in ${qStr({ kind: "ml", q: 240 }, s)} water in 3–4 additions until glossy, tacky, and absorbed.`,
+          (s) => `Fold in squeezed baby bok choi, scallions, optional water chestnuts, and ${qStr({ kind: "tbsp", q: 3 }, s)} neutral oil gently right before wrapping.`
         ],
         stepsEs: [
-          "Picar fino el bok choi baby (tallos y hojas). Mezclar con 2 cdta de sal, reposar 15–20 min y exprimir bien en un paño limpio.",
-          "Picar las gambas a cuchillo en trocitos pequeños (no usar procesador para mantener la textura firme).",
-          "Mezclar cerdo, gambas, soja, ostras, vino, sésamo, sal, azúcar, pimienta blanca, jengibre y clara opcional.",
-          "Remover con fuerza en UNA sola dirección (horario) con palillos, añadiendo el agua en 3–4 tandas hasta que quede brillante y pegajosa.",
-          "Incorporar suavemente el bok choi escurrido, cebolletas, castañas opcionales y aceite neutro justo antes de armar."
+          (s) => `Picar fino ${qStr({ kind: "kg", q: 1.2 }, s)} de bok choi baby (tallos y hojas). Mezclar con ${qStr({ kind: "tsp", q: 2 }, s)} de sal, reposar 15–20 min y exprimir bien en un paño limpio.`,
+          () => "Picar las gambas a cuchillo en trocitos pequeños (no usar procesador para mantener la textura firme).",
+          () => "Mezclar cerdo, gambas, soja, ostras, vino, sésamo, sal, azúcar, pimienta blanca, jengibre y clara opcional.",
+          (s) => `Remover con fuerza en UNA sola dirección (horario) con palillos, añadiendo ${qStr({ kind: "ml", q: 240 }, s)} de agua en 3–4 tandas hasta que quede brillante y pegajosa.`,
+          (s) => `Incorporar suavemente el bok choi escurrido, cebolletas, castañas opcionales y ${qStr({ kind: "tbsp", q: 3 }, s)} de aceite neutro justo antes de armar.`
         ]
       },
       {
@@ -10553,15 +10652,18 @@
         badgeCls: "lamb",
         titleEn: "Lamb & Chinese Chives",
         titleEs: "Cordero y Cebollín Chino",
-        baseEn: (s) => `${fmtQty({ kind: "kg", q: 1.5 }, s)} ground lamb base`,
-        baseEs: (s) => `${fmtQty({ kind: "kg", q: 1.5 }, s)} carne picada de cordero`,
+        baseEn: (s) => `${qStr({ kind: "kg", q: 1.5 }, s)} ground lamb base`,
+        baseEs: (s) => `${qStr({ kind: "kg", q: 1.5 }, s)} carne picada de cordero`,
         yieldFn: (s) => Math.round(125 * s),
         shapeEn: "Shape: Standing ingot / pinched belly (yuanbao)",
         shapeEs: "Forma: Lingote de pie / panza pellizcada (yuanbao)",
         ings: [
           [{ kind: "kg", q: 1.5 }, "ground lamb (~20% fat)", "carne picada de cordero (~20% grasa)"],
           [{ kind: "g", q: 700 }, "Chinese chives (washed & dried fully)", "cebollín chino (lavado y muy seco)"],
-          [{ kind: "ml", q: 300 }, "cooled ginger-scallion-Sichuan peppercorn water", "agua infusionada fría (jengibre, cebolleta, pimienta de Sichuan)"],
+          [{ kind: "ml", q: 350 }, "boiling water (yields ~300 ml base infusion)", "agua hirviendo (para infusión)"],
+          [{ kind: "g", q: 30 }, "fresh ginger, sliced (for infusion)", "jengibre fresco en láminas (para infusión)"],
+          [{ kind: "count", q: 3, en1: "stalk", enN: "stalks", es1: "tallo", esN: "tallos" }, "scallions, bruised (for infusion)", "cebolletas machacadas (para infusión)"],
+          [{ kind: "tbsp", q: 1, dry: true }, "whole Sichuan peppercorns (smashed, for infusion)", "pimienta de Sichuan entera aplastada (para infusión)"],
           [{ kind: "tbsp", q: 5 }, "light soy sauce", "salsa de soja ligera"],
           [{ kind: "tbsp", q: 1 }, "dark soy sauce (optional, color)", "salsa de soja oscura (opcional, color)"],
           [{ kind: "tbsp", q: 3 }, "Shaoxing rice wine", "vino de arroz Shaoxing"],
@@ -10575,18 +10677,18 @@
           [{ kind: "tsp", q: 1 }, "ground cumin (optional)", "comino molido (opcional)"]
         ],
         stepsEn: [
-          "Steep 30 g sliced ginger, 3 bruised scallions, and 1 tbsp smashed Sichuan peppercorns in 350 ml boiling water. Cool completely and strain (~300 ml).",
-          "Do NOT salt the Chinese chives. Wash, dry thoroughly, chop finely, and toss with 3 tbsp neutral oil right before mixing so they don't weep green juice.",
-          "Season lamb with soy sauces, wine, sesame oil, salt, sugar, white pepper, optional cumin, and minced ginger.",
-          "Whip in ONE direction while gradually adding the cooled infused water until completely absorbed and sticky. Chill 15–20 min if warm.",
-          "Fold in the oil-coated Chinese chives and scallions right before wrapping."
+          (s) => `Steep ${qStr({ kind: "g", q: 30 }, s)} sliced ginger, ${qStr({ kind: "count", q: 3, en1: "stalk", enN: "stalks" }, s)} bruised scallions, and ${qStr({ kind: "tbsp", q: 1, dry: true }, s)} smashed Sichuan peppercorns in ${qStr({ kind: "ml", q: 350 }, s)} boiling water. Cool completely and strain (~${qStr({ kind: "ml", q: 300 }, s)}).`,
+          (s) => `Do NOT salt the Chinese chives. Wash, dry thoroughly, chop finely, and toss with ${qStr({ kind: "tbsp", q: 3 }, s)} neutral oil right before mixing so they don't weep green juice.`,
+          () => "Season lamb with soy sauces, wine, sesame oil, salt, sugar, white pepper, optional cumin, and minced ginger.",
+          (s) => `Whip in ONE direction while gradually adding ~${qStr({ kind: "ml", q: 300 }, s)} cooled infused water until completely absorbed and sticky. Chill 15–20 min if warm.`,
+          () => "Fold in the oil-coated Chinese chives and scallions right before wrapping."
         ],
         stepsEs: [
-          "Infusionar 30 g de jengibre en láminas, 3 cebolletas machacadas y 1 cda de pimienta de Sichuan aplastada en 350 ml de agua hirviendo. Enfriar por completo y colar (~300 ml).",
-          "NO salar el cebollín chino. Lavar, secar bien, picar fino y mezclar con 3 cdas de aceite neutro justo antes de unir para que no suelte agua verde.",
-          "Condimentar el cordero con sojas, vino, sésamo, sal, azúcar, pimienta blanca, comino opcional y jengibre picado.",
-          "Batir en UNA sola dirección incorporando poco a poco el agua infusionada fría hasta absorberla. Refrigerar 15–20 min si está tibia.",
-          "Incorporar el cebollín engrasado y la cebolleta justo antes de empezar a armar."
+          (s) => `Infusionar ${qStr({ kind: "g", q: 30 }, s)} de jengibre en láminas, ${qStr({ kind: "count", q: 3, es1: "tallo", esN: "tallos" }, s)} de cebolleta machacada y ${qStr({ kind: "tbsp", q: 1, dry: true }, s)} de pimienta de Sichuan aplastada en ${qStr({ kind: "ml", q: 350 }, s)} de agua hirviendo. Enfriar por completo y colar (~${qStr({ kind: "ml", q: 300 }, s)}).`,
+          (s) => `NO salar el cebollín chino. Lavar, secar bien, picar fino y mezclar con ${qStr({ kind: "tbsp", q: 3 }, s)} de aceite neutro justo antes de unir para que no suelte agua verde.`,
+          () => "Condimentar el cordero con sojas, vino, sésamo, sal, azúcar, pimienta blanca, comino opcional y jengibre picado.",
+          (s) => `Batir en UNA sola dirección incorporando poco a poco ~${qStr({ kind: "ml", q: 300 }, s)} de agua infusionada fría hasta absorberla. Refrigerar 15–20 min si está tibia.`,
+          () => "Incorporar el cebollín engrasado y la cebolleta justo antes de empezar a armar."
         ]
       },
       {
@@ -10594,16 +10696,16 @@
         badgeCls: "veg",
         titleEn: "Vegetarian (Shiitake, Baby Bok Choi & Chives)",
         titleEs: "Vegetariano (Shiitake, Bok Choi Baby y Cebollín)",
-        baseEn: (s) => `~${fmtQty({ kind: "kg", q: 1.0 }, s)} cooked filling (${fmtQty({ kind: "kg", q: 1.25 }, s)} raw)`,
-        baseEs: (s) => `~${fmtQty({ kind: "kg", q: 1.0 }, s)} relleno cocido (${fmtQty({ kind: "kg", q: 1.25 }, s)} crudo)`,
+        baseEn: (s) => `~${qStr({ kind: "kg", q: 1.0 }, s)} cooked filling (${qStr({ kind: "kg", q: 1.25 }, s)} raw)`,
+        baseEs: (s) => `~${qStr({ kind: "kg", q: 1.0 }, s)} relleno cocido (${qStr({ kind: "kg", q: 1.25 }, s)} crudo)`,
         yieldFn: (s) => Math.round(48 * s),
         shapeEn: "Shape: Flat-pressed braided / rope edge",
         shapeEs: "Forma: Borde trenzado / plano",
         ings: [
           [{ kind: "g", q: 400 }, "baby bok choi, finely chopped", "bok choi baby picado fino"],
-          [{ kind: "g", q: 300 }, "fresh shiitake caps, finely chopped", "sombreros de shiitake frescos picados finos"],
+          [{ kind: "g", q: 300 }, "fresh shiitake caps, finely chopped (~350 g whole)", "sombreros de shiitake frescos picados (~350 g enteros)"],
           [{ kind: "g", q: 250 }, "carrots, finely shredded", "zanahorias ralladas finas"],
-          [{ kind: "count", q: 1, en1: "large", enN: "large", es1: "grande", esN: "grandes" }, "yellow onion (~200 g), chopped", "cebolla amarilla (~200 g) picada"],
+          [{ kind: "count", q: 1, en1: "large", enN: "large", es1: "grande", esN: "grandes" }, (s) => s > 1 ? "yellow onions (~200 g ea.), chopped" : "yellow onion (~200 g), chopped", (s) => s > 1 ? "cebollas amarillas (~200 g c/u) picadas" : "cebolla amarilla (~200 g) picada"],
           [{ kind: "g", q: 100 }, "Chinese chives, finely chopped (raw)", "cebollín chino picado fino (en crudo)"],
           [{ kind: "g", q: 200 }, "extra-firm tofu, crumbled & squeezed (opt.)", "tofu extrafirme desmenuzado y escurrido (opc.)"],
           [{ kind: "g", q: 15 }, "fresh ginger, minced", "jengibre fresco picado"],
@@ -10617,21 +10719,23 @@
           [{ kind: "tsp", q: 1 }, "fine salt (to taste)", "sal fina (al gusto)"]
         ],
         stepsEn: [
-          "Heat 4 tbsp neutral oil in a wok/skillet over medium-high heat. Stir-fry ginger 30 sec until fragrant, then onion until translucent.",
-          "Add chopped shiitake mushrooms and cook 3–5 min until all released liquid evaporates.",
-          "Add baby bok choi (stems first if thick) and shredded carrots (plus crumbled squeezed tofu if using); stir-fry ~2 min until tender and completely dry.",
-          "Transfer to a bowl and cool completely (warm filling tears wrappers).",
-          "Fold in raw Chinese chives, Shaoxing wine, soy sauce, sesame oil, white pepper, sugar, salt to taste, and the final 3 tbsp neutral oil for richness."
+          (s) => `Heat ${qStr({ kind: "tbsp", q: 4 }, s)} neutral oil in a wok/skillet over medium-high heat. Stir-fry ginger 30 sec until fragrant, then onion until translucent.`,
+          () => "Add chopped shiitake mushrooms and cook 3–5 min until all released liquid evaporates.",
+          () => "Add baby bok choi (stems first if thick) and shredded carrots (plus crumbled squeezed tofu if using); stir-fry ~2 min until tender and completely dry.",
+          () => "Transfer to a bowl and cool completely (warm filling tears wrappers).",
+          (s) => `Fold in raw Chinese chives, Shaoxing wine, soy sauce, sesame oil, white pepper, sugar, salt to taste, and the final ${qStr({ kind: "tbsp", q: 3 }, s)} neutral oil for richness.`
         ],
         stepsEs: [
-          "Calentar 4 cdas de aceite neutro en un wok/sartén a fuego medio-alto. Sofreír el jengibre 30 seg y luego la cebolla hasta transparentar.",
-          "Añadir los shiitake picados y cocinar 3–5 min hasta que se evapore todo el líquido.",
-          "Agregar el bok choi baby (primero los tallos si son gruesos) y la zanahoria rallada (más el tofu escurrido si se usa); saltear ~2 min hasta quedar tierno y bien seco.",
-          "Pasar a un bol y enfriar por completo (el relleno tibio rompe las obleas).",
-          "Incorporar el cebollín chino crudo, vino Shaoxing, soja, sésamo, pimienta blanca, azúcar, sal al gusto y las últimas 3 cdas de aceite neutro."
+          (s) => `Calentar ${qStr({ kind: "tbsp", q: 4 }, s)} de aceite neutro en un wok/sartén a fuego medio-alto. Sofreír el jengibre 30 seg y luego la cebolla hasta transparentar.`,
+          () => "Añadir los shiitake picados y cocinar 3–5 min hasta que se evapore todo el líquido.",
+          () => "Agregar el bok choi baby (primero los tallos si son gruesos) y la zanahoria rallada (más el tofu escurrido si se usa); saltear ~2 min hasta quedar tierno y bien seco.",
+          () => "Pasar a un bol y enfriar por completo (el relleno tibio rompe las obleas).",
+          (s) => `Incorporar el cebollín chino crudo, vino Shaoxing, soja, sésamo, pimienta blanca, azúcar, sal al gusto y las últimas ${qStr({ kind: "tbsp", q: 3 }, s)} de aceite neutro.`
         ]
       }
     ];
+
+    const totalYield = (sc) => DMP_RECIPES.reduce((sum, r) => sum + r.yieldFn(sc), 0);
 
     const DMP_PHASES = [
       {
@@ -10639,11 +10743,31 @@
         en: "Phase 1 — Prep & Infusions (25–30 min)",
         es: "Fase 1 — Preparación e Infusiones (25–30 min)",
         tasks: [
-          { id: "t-infuse", en: "Steep lamb infused water: 30 g sliced ginger + 3 bruised scallions + 1 tbsp smashed Sichuan peppercorns in 350 ml boiling water. Cool & strain.", es: "Infusionar agua del cordero: 30 g jengibre + 3 cebolletas + 1 cda pimienta de Sichuan en 350 ml agua hirviendo. Enfriar y colar." },
-          { id: "t-bok-salt", en: "Finely chop 1.2 kg baby bok choi (for pork & prawn). Toss with 2 tsp salt, rest 15–20 min, squeeze very dry in a clean towel.", es: "Picar fino 1,2 kg de bok choi baby (cerdo y gambas). Mezclar con 2 cdta de sal, reposar 15–20 min y exprimir bien en un paño." },
-          { id: "t-chives", en: "Wash, air-dry completely, and finely chop 800 g Chinese chives (reserve 100 g for veg). Do NOT salt.", es: "Lavar, secar por completo y picar fino 800 g de cebollín chino (reservar 100 g para veg). NO salar." },
-          { id: "t-prawns", en: "Hand-chop 500 g peeled raw prawns into pea-sized chunks (no food processor). Dice optional water chestnuts and blot dry.", es: "Picar a cuchillo 500 g de gambas crudas en trozos pequeños. Picar y secar las castañas de agua opcionales." },
-          { id: "t-aromatics", en: "Mince ~100 g fresh ginger (45 g pork, 40 g lamb, 15 g veg) and thinly slice remaining scallions.", es: "Picar fino ~100 g de jengibre fresco (45 g cerdo, 40 g cordero, 15 g veg) y cortar en rodajas finas el resto de cebolletas." }
+          {
+            id: "t-infuse",
+            en: (s) => `Steep lamb infused water: ${qStr({ kind: "g", q: 30 }, s)} sliced ginger + ${qStr({ kind: "count", q: 3, en1: "stalk", enN: "stalks" }, s)} bruised scallions + ${qStr({ kind: "tbsp", q: 1, dry: true }, s)} smashed Sichuan peppercorns in ${qStr({ kind: "ml", q: 350 }, s)} boiling water. Cool & strain.`,
+            es: (s) => `Infusionar agua del cordero: ${qStr({ kind: "g", q: 30 }, s)} jengibre + ${qStr({ kind: "count", q: 3, es1: "tallo", esN: "tallos" }, s)} cebolleta + ${qStr({ kind: "tbsp", q: 1, dry: true }, s)} pimienta de Sichuan en ${qStr({ kind: "ml", q: 350 }, s)} agua hirviendo. Enfriar y colar.`
+          },
+          {
+            id: "t-bok-salt",
+            en: (s) => `Finely chop ${qStr({ kind: "kg", q: 1.2 }, s)} baby bok choi (for pork & prawn). Toss with ${qStr({ kind: "tsp", q: 2 }, s)} salt, rest 15–20 min, squeeze very dry in a clean towel.`,
+            es: (s) => `Picar fino ${qStr({ kind: "kg", q: 1.2 }, s)} de bok choi baby (cerdo y gambas). Mezclar con ${qStr({ kind: "tsp", q: 2 }, s)} de sal, reposar 15–20 min y exprimir bien en un paño.`
+          },
+          {
+            id: "t-chives",
+            en: (s) => `Wash, air-dry completely, and finely chop ${qStr({ kind: "g", q: 800 }, s)} Chinese chives (reserve ${qStr({ kind: "g", q: 100 }, s)} for veg). Do NOT salt.`,
+            es: (s) => `Lavar, secar por completo y picar fino ${qStr({ kind: "g", q: 800 }, s)} de cebollín chino (reservar ${qStr({ kind: "g", q: 100 }, s)} para veg). NO salar.`
+          },
+          {
+            id: "t-prawns",
+            en: (s) => `Hand-chop ${qStr({ kind: "g", q: 500 }, s)} peeled raw prawns into pea-sized chunks (no food processor). Dice optional water chestnuts and blot dry.`,
+            es: (s) => `Picar a cuchillo ${qStr({ kind: "g", q: 500 }, s)} de gambas crudas en trozos pequeños. Picar y secar las castañas de agua opcionales.`
+          },
+          {
+            id: "t-aromatics",
+            en: (s) => `Mince ~${qStr({ kind: "g", q: 100 }, s)} fresh ginger (${qStr({ kind: "g", q: 45 }, s)} pork, ${qStr({ kind: "g", q: 40 }, s)} lamb, ${qStr({ kind: "g", q: 15 }, s)} veg) and thinly slice remaining scallions.`,
+            es: (s) => `Picar fino ~${qStr({ kind: "g", q: 100 }, s)} de jengibre fresco (${qStr({ kind: "g", q: 45 }, s)} cerdo, ${qStr({ kind: "g", q: 40 }, s)} cordero, ${qStr({ kind: "g", q: 15 }, s)} veg) y cortar en rodajas finas el resto de cebolletas.`
+          }
         ]
       },
       {
@@ -10651,10 +10775,26 @@
         en: "Phase 2 — Mix the 3 Fillings (25–30 min)",
         es: "Fase 2 — Mezclar los 3 Rellenos (25–30 min)",
         tasks: [
-          { id: "t-mix-pork", en: "Pork & prawn: season pork + prawns, whip in ONE direction with chopsticks while adding ~240 ml cold/ginger water until tacky. Fold in squeezed baby bok choi, scallions & 3 tbsp neutral oil.", es: "Cerdo y gambas: aliñar, batir en UNA dirección con palillos añadiendo ~240 ml de agua hasta ligar. Incorporar bok choi escurrido, cebolletas y 3 cdas de aceite neutro." },
-          { id: "t-mix-lamb", en: "Lamb: season lamb, whip in ONE direction with ~300 ml cooled infused water until sticky. Chill 15–20 min if warm.", es: "Cordero: aliñar y batir en UNA dirección con ~300 ml de agua infusionada fría hasta ligar. Refrigerar 15–20 min si está tibia." },
-          { id: "t-oil-chives", en: "Toss 700 g chopped Chinese chives with 3 tbsp neutral oil to seal cut ends, then fold into chilled lamb with scallions right before wrapping.", es: "Cubrir 700 g de cebollín chino picado con 3 cdas de aceite neutro y mezclar con el cordero frío y las cebolletas justo antes de armar." },
-          { id: "t-cook-veg", en: "Veg filling: stir-fry ginger, onion, shiitake, 400 g baby bok choi & carrots dry in 4 tbsp oil. Cool completely, then mix in raw chives + seasonings + 3 tbsp oil.", es: "Relleno veg: saltear jengibre, cebolla, shiitake, 400 g de bok choi baby y zanahorias en 4 cdas de aceite hasta secar. Enfriar y mezclar con cebollín crudo + aliños + 3 cdas de aceite." }
+          {
+            id: "t-mix-pork",
+            en: (s) => `Pork & prawn: season pork + prawns, whip in ONE direction with chopsticks while adding ~${qStr({ kind: "ml", q: 240 }, s)} cold/ginger water until tacky. Fold in squeezed baby bok choi, scallions & ${qStr({ kind: "tbsp", q: 3 }, s)} neutral oil.`,
+            es: (s) => `Cerdo y gambas: aliñar, batir en UNA dirección con palillos añadiendo ~${qStr({ kind: "ml", q: 240 }, s)} de agua hasta ligar. Incorporar bok choi escurrido, cebolletas y ${qStr({ kind: "tbsp", q: 3 }, s)} de aceite neutro.`
+          },
+          {
+            id: "t-mix-lamb",
+            en: (s) => `Lamb: season lamb, whip in ONE direction with ~${qStr({ kind: "ml", q: 300 }, s)} cooled infused water until sticky. Chill 15–20 min if warm.`,
+            es: (s) => `Cordero: aliñar y batir en UNA dirección con ~${qStr({ kind: "ml", q: 300 }, s)} de agua infusionada fría hasta ligar. Refrigerar 15–20 min si está tibia.`
+          },
+          {
+            id: "t-oil-chives",
+            en: (s) => `Toss ${qStr({ kind: "g", q: 700 }, s)} chopped Chinese chives with ${qStr({ kind: "tbsp", q: 3 }, s)} neutral oil to seal cut ends, then fold into chilled lamb with scallions right before wrapping.`,
+            es: (s) => `Cubrir ${qStr({ kind: "g", q: 700 }, s)} de cebollín chino picado con ${qStr({ kind: "tbsp", q: 3 }, s)} de aceite neutro y mezclar con el cordero frío y las cebolletas justo antes de armar.`
+          },
+          {
+            id: "t-cook-veg",
+            en: (s) => `Veg filling: stir-fry ginger, onion, shiitake, ${qStr({ kind: "g", q: 400 }, s)} baby bok choi & carrots dry in ${qStr({ kind: "tbsp", q: 4 }, s)} oil. Cool completely, then mix in raw chives + seasonings + ${qStr({ kind: "tbsp", q: 3 }, s)} oil.`,
+            es: (s) => `Relleno veg: saltear jengibre, cebolla, shiitake, ${qStr({ kind: "g", q: 400 }, s)} de bok choi baby y zanahorias en ${qStr({ kind: "tbsp", q: 4 }, s)} de aceite hasta secar. Enfriar y mezclar con cebollín crudo + aliños + ${qStr({ kind: "tbsp", q: 3 }, s)} de aceite.`
+          }
         ]
       },
       {
@@ -10662,10 +10802,26 @@
         en: "Phase 3 — Taste-Test & Wrap Assembly Line",
         es: "Fase 3 — Prueba de Sabor y Armado",
         tasks: [
-          { id: "t-taste", en: "MANDATORY: Cook a 1-tbsp mini patty of each filling (skillet or microwave) and taste! Adjust salt, soy, white pepper, or sesame oil before wrapping ~300 dumplings.", es: "OBLIGATORIO: Cocinar una mini hamburguesa de 1 cda de cada relleno y probar. Ajustar sal, soja, pimienta o sésamo antes de armar ~300 dumplings." },
-          { id: "t-station", en: "Set up folding station: keep store-bought wrapper stacks under damp towels (pull ~10 at a time), set out water bowls + parchment trays dusted with cornstarch.", es: "Preparar estación: mantener obleas bajo paños húmedos (sacar ~10 a la vez), cuencos de agua y bandejas con papel horno y maicena." },
-          { id: "t-shape-code", en: "Use 3 distinct shapes so flavors never mix: Crescent = Pork & Prawn · Standing ingot = Lamb & Chives · Flat rope/braid = Veg.", es: "Usar 3 formas distintas: Media luna = Cerdo y gambas · Lingote de pie = Cordero y cebollín · Borde plano/trenzado = Veg." },
-          { id: "t-dip-bar", en: "Set out dipping sauce bar bowls: Chinkiang black vinegar, light soy sauce (2:1 base), chili oil/crisp, toasted sesame oil, minced garlic & sliced scallions.", es: "Preparar barra de salsas: vinagre negro Chinkiang, soja ligera (base 2:1), aceite de chile, sésamo tostado, ajo picado y cebolleta." }
+          {
+            id: "t-taste",
+            en: (s) => `MANDATORY: Cook a 1-tbsp mini patty of each filling (skillet or microwave) and taste! Adjust salt, soy, white pepper, or sesame oil before wrapping ~${totalYield(s)} dumplings.`,
+            es: (s) => `OBLIGATORIO: Cocinar una mini hamburguesa de 1 cda de cada relleno y probar. Ajustar sal, soja, pimienta o sésamo antes de armar ~${totalYield(s)} dumplings.`
+          },
+          {
+            id: "t-station",
+            en: () => "Set up folding station: keep store-bought wrapper stacks under damp towels (pull ~10 at a time), set out water bowls + parchment trays dusted with cornstarch.",
+            es: () => "Preparar estación: mantener obleas bajo paños húmedos (sacar ~10 a la vez), cuencos de agua y bandejas con papel horno y maicena."
+          },
+          {
+            id: "t-shape-code",
+            en: () => "Use 3 distinct shapes so flavors never mix: Crescent = Pork & Prawn · Standing ingot = Lamb & Chives · Flat rope/braid = Veg.",
+            es: () => "Usar 3 formas distintas: Media luna = Cerdo y gambas · Lingote de pie = Cordero y cebollín · Borde plano/trenzado = Veg."
+          },
+          {
+            id: "t-dip-bar",
+            en: () => "Set out dipping sauce bar bowls: Chinkiang black vinegar, light soy sauce (2:1 base), chili oil/crisp, toasted sesame oil, minced garlic & sliced scallions.",
+            es: () => "Preparar barra de salsas: vinagre negro Chinkiang, soja ligera (base 2:1), aceite de chile, sésamo tostado, ajo picado y cebolleta."
+          }
         ]
       },
       {
@@ -10673,8 +10829,16 @@
         en: "Phase 4 — Cook & Flash-Freeze Extras",
         es: "Fase 4 — Cocinar y Congelar los Extras",
         tasks: [
-          { id: "t-cook", en: "Cook dinner batches using preferred method below (Boil 5–6 min, Pan-Fry 7–9 min, or Steam 8–10 min; veg needs ~2 min less).", es: "Cocinar las tandas del momento (Hervir 5–6 min, Plancha 7–9 min o Vapor 8–10 min; veg ~2 min menos)." },
-          { id: "t-freeze", en: "Space uncooked dumplings on cornstarch-dusted parchment trays without touching. Freeze 1–2 hrs until rock solid, then bag & label by flavor + date. Cook straight from frozen!", es: "Colocar los crudos separados en bandejas con papel horno y maicena. Congelar 1–2 h hasta endurecer, embolsar y etiquetar sabor y fecha. Cocinar directos del congelador." }
+          {
+            id: "t-cook",
+            en: () => "Cook dinner batches using preferred method below (Boil 5–6 min, Pan-Fry 7–9 min, or Steam 8–10 min; veg needs ~2 min less).",
+            es: () => "Cocinar las tandas del momento (Hervir 5–6 min, Plancha 7–9 min o Vapor 8–10 min; veg ~2 min menos)."
+          },
+          {
+            id: "t-freeze",
+            en: () => "Space uncooked dumplings on cornstarch-dusted parchment trays without touching. Freeze 1–2 hrs until rock solid, then bag & label by flavor + date. Cook straight from frozen!",
+            es: () => "Colocar los crudos separados en bandejas con papel horno y maicena. Congelar 1–2 h hasta endurecer, embolsar y etiquetar sabor y fecha. Cocinar directos del congelador."
+          }
         ]
       }
     ];
@@ -10683,28 +10847,30 @@
       {
         enTitle: "Boil (Shuǐjiǎo)",
         esTitle: "Hervidos (Shuǐjiǎo)",
-        enBody: "Drop into boiling water and nudge gently so none stick. Once boiling again and floating, add 1 cup cold water; return to boil and repeat once more for meat fillings (veg needs 1 splash; ~5–6 min fresh, +2 min frozen).",
-        esBody: "Echar en agua hirviendo y mover suavemente. Cuando floten y hierva, añadir 1 taza de agua fría; repetir 1 vez más para carne (veg solo 1 vez; ~5–6 min frescos, +2 min congelados)."
+        enBody: () => `Drop into boiling water and nudge gently so none stick. Once boiling again and floating, add ${qStr({ kind: "ml", q: 240 }, 1)} cold water; return to boil and repeat once more for meat fillings (veg needs 1 splash; ~5–6 min fresh, +2 min frozen).`,
+        esBody: () => `Echar en agua hirviendo y mover suavemente. Cuando floten y hierva, añadir ${qStr({ kind: "ml", q: 240 }, 1)} de agua fría; repetir 1 vez más para carne (veg solo 1 vez; ~5–6 min frescos, +2 min congelados).`
       },
       {
         enTitle: "Pan-Fry / Potstickers (Guōtiē)",
         esTitle: "Plancha / Potstickers (Guōtiē)",
-        enBody: "Sear flat-side down in 1–2 tbsp neutral oil over medium-high until golden (~2 min). Pour in ~¼ cup (60 ml) water, cover tightly 5–7 min (4 min veg). Uncover 1–2 min to re-crisp bottoms.",
-        esBody: "Dorar por la base en 1–2 cdas de aceite a fuego medio-alto (~2 min). Verter ~60 ml de agua, tapar 5–7 min (4 min veg). Destapar 1–2 min hasta que vuelvan a estar crujientes."
+        enBody: () => `Sear flat-side down in ${qStr({ kind: "tbsp", q: 2 }, 1)} neutral oil over medium-high until golden (~2 min). Pour in ~${qStr({ kind: "ml", q: 60 }, 1)} water, cover tightly 5–7 min (4 min veg). Uncover 1–2 min to re-crisp bottoms.`,
+        esBody: () => `Dorar por la base en ${qStr({ kind: "tbsp", q: 2 }, 1)} de aceite a fuego medio-alto (~2 min). Verter ~${qStr({ kind: "ml", q: 60 }, 1)} de agua, tapar 5–7 min (4 min veg). Destapar 1–2 min hasta que vuelvan a estar crujientes.`
       },
       {
         enTitle: "Steam",
         esTitle: "Al vapor",
-        enBody: "Line bamboo steamer with parchment or baby bok choi leaves. Arrange with space between dumplings and steam over boiling water 8–10 min (meat) or 6–7 min (veg).",
-        esBody: "Forrar vaporera de bambú con papel horno o hojas de bok choi. Separar ligeramente y cocinar al vapor sobre agua hirviendo 8–10 min (carne) o 6–7 min (veg)."
+        enBody: () => "Line bamboo steamer with parchment or baby bok choi leaves. Arrange with space between dumplings and steam over boiling water 8–10 min (meat) or 6–7 min (veg).",
+        esBody: () => "Forrar vaporera de bambú con papel horno o hojas de bok choi. Separar ligeramente y cocinar al vapor sobre agua hirviendo 8–10 min (carne) o 6–7 min (veg)."
       },
       {
         enTitle: "Classic Dipping Sauce (2:1)",
         esTitle: "Salsa clásica (2:1)",
-        enBody: "Mix 2 parts Chinkiang black vinegar + 1 part light soy sauce + drizzle of toasted sesame oil. Customize with minced garlic, chili crisp/oil, scallions & optional cilantro.",
-        esBody: "Mezclar 2 partes de vinagre negro Chinkiang + 1 parte de soja ligera + chorrito de aceite de sésamo. Añadir ajo picado, aceite de chile, cebolleta y cilantro opcional."
+        enBody: () => "Mix 2 parts Chinkiang black vinegar + 1 part light soy sauce + drizzle of toasted sesame oil. Customize with minced garlic, chili crisp/oil, scallions & optional cilantro.",
+        esBody: () => "Mezclar 2 partes de vinagre negro Chinkiang + 1 parte de soja ligera + chorrito de aceite de sésamo. Añadir ajo picado, aceite de chile, cebolleta y cilantro opcional."
       }
     ];
+
+    const evalTxt = (v, s) => (typeof v === "function" ? v(s) : (v || ""));
 
     function defaultDmpState() {
       return { scale: 1, checked: {}, miseChecked: {}, customItems: [] };
@@ -10715,9 +10881,16 @@
         const raw = localStorage.getItem(DMP_KEY);
         if (raw) {
           const p = JSON.parse(raw);
+          const rawChecked = p.checked && typeof p.checked === "object" ? p.checked : {};
+          const checked = {};
+          for (const [k, v] of Object.entries(rawChecked)) {
+            if (!v) continue;
+            const normKey = k.startsWith("custom:") && !k.startsWith("custom::") ? "custom::" + k.slice(7) : k;
+            checked[normKey] = true;
+          }
           return {
             scale: DMP_SCALES.includes(Number(p.scale)) ? Number(p.scale) : 1,
-            checked: p.checked && typeof p.checked === "object" ? p.checked : {},
+            checked,
             miseChecked: p.miseChecked && typeof p.miseChecked === "object" ? p.miseChecked : {},
             customItems: Array.isArray(p.customItems) ? p.customItems : []
           };
@@ -10726,7 +10899,18 @@
       return defaultDmpState();
     }
 
+    function loadPendingOps() {
+      try {
+        const raw = localStorage.getItem(DMP_PENDING_KEY);
+        const arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr.slice(-100) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
     let dmpState = loadDmpState();
+    let dmpPendingOps = loadPendingOps();
     let dmpTab = "recipes";
     let dmpHideChecked = false;
     let dmpHideDone = false;
@@ -10739,6 +10923,9 @@
 
     function saveDmpState() {
       try { localStorage.setItem(DMP_KEY, JSON.stringify(dmpState)); } catch (e) {}
+    }
+    function savePendingOps() {
+      try { localStorage.setItem(DMP_PENDING_KEY, JSON.stringify(dmpPendingOps)); } catch (e) {}
     }
 
     function toastMsg(txt) {
@@ -10766,42 +10953,138 @@
       ta.remove();
     }
 
-    // Optional live sync to dedicated /dumplings Durable Object room (falls back silently to localStorage)
+    // Cross-device live sync to dedicated /dumplings Durable Object room (with offline op queue)
+    const dmpClientId = "dc_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 8);
     let dmpWs = null;
     let dmpSyncAvail = null;
-    function setDmpSyncPill(mode, label) {
+    let dmpReconnectTimer = null;
+    let dmpHeartbeatTimer = null;
+    let dmpReconnectDelay = 1000;
+    let dmpSyncMode = "connecting"; // "connecting" | "live" | "local" | "offline"
+    let dmpFlushing = false;
+
+    function syncLabelForMode(mode) {
+      const s = DMP_STR[getLang()];
+      if (mode === "live") return s.syncLive;
+      if (mode === "connecting") return s.syncing;
+      if (mode === "offline") return dmpPendingOps.length > 0 ? s.syncOffline : s.savedLocal;
+      return s.savedLocal;
+    }
+
+    function setDmpSyncPill(mode) {
+      dmpSyncMode = mode;
       const pill = document.getElementById("dmpSyncPill");
       const lbl = document.getElementById("dmpSyncLabel");
       if (pill) pill.setAttribute("data-sync", mode);
-      if (lbl) lbl.textContent = label;
+      if (lbl) lbl.textContent = syncLabelForMode(mode);
+    }
+
+    function clearDmpSyncTimers() {
+      if (dmpReconnectTimer) { clearTimeout(dmpReconnectTimer); dmpReconnectTimer = null; }
+      if (dmpHeartbeatTimer) { clearInterval(dmpHeartbeatTimer); dmpHeartbeatTimer = null; }
+    }
+
+    function scheduleDmpReconnect() {
+      if (dmpReconnectTimer || activeEvent !== "dumplings" || dmpSyncAvail === false) return;
+      const delay = dmpReconnectDelay;
+      dmpReconnectDelay = Math.min(15000, dmpReconnectDelay * 2);
+      dmpReconnectTimer = setTimeout(() => {
+        dmpReconnectTimer = null;
+        if (activeEvent === "dumplings") tryConnectDmpSync();
+      }, delay);
+    }
+
+    function queuePendingOp(payload) {
+      if (payload.type === "init") return;
+      dmpPendingOps.push(payload);
+      if (dmpPendingOps.length > 100) dmpPendingOps = dmpPendingOps.slice(-100);
+      savePendingOps();
+    }
+
+    async function flushPendingOps() {
+      if (dmpFlushing || dmpPendingOps.length === 0 || dmpSyncAvail === false) return true;
+      dmpFlushing = true;
+      try {
+        while (dmpPendingOps.length > 0) {
+          const next = dmpPendingOps[0];
+          const res = await fetch(SYNC_BASE + "/op", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(next)
+          });
+          if (res.status === 404) {
+            dmpSyncAvail = false;
+            setDmpSyncPill("local");
+            return false;
+          }
+          if (!res.ok) return false;
+          dmpPendingOps.shift();
+          savePendingOps();
+        }
+        return true;
+      } catch (e) {
+        return false;
+      } finally {
+        dmpFlushing = false;
+      }
     }
 
     async function dmpSendOp(op) {
       if (dmpSyncAvail === false) return;
+      const payload = { ...op, senderId: dmpClientId };
+      if (dmpPendingOps.length === 0 && dmpWs && dmpWs.readyState === WebSocket.OPEN) {
+        try {
+          dmpWs.send(JSON.stringify(payload));
+          return;
+        } catch (e) {}
+      }
       try {
+        if (dmpPendingOps.length > 0) {
+          const flushed = await flushPendingOps();
+          if (!flushed) {
+            queuePendingOp(payload);
+            setDmpSyncPill("offline");
+            return;
+          }
+        }
         const res = await fetch(SYNC_BASE + "/op", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(op)
+          body: JSON.stringify(payload)
         });
         if (res.status === 404) {
           dmpSyncAvail = false;
-          setDmpSyncPill("local", DMP_STR[getLang()].savedLocal);
+          setDmpSyncPill("local");
           return;
         }
-        if (res.ok) dmpSyncAvail = true;
-      } catch (e) {}
+        if (!res.ok) {
+          queuePendingOp(payload);
+          setDmpSyncPill("offline");
+          return;
+        }
+        dmpSyncAvail = true;
+      } catch (e) {
+        queuePendingOp(payload);
+        setDmpSyncPill("offline");
+        scheduleDmpReconnect();
+      }
+    }
+
+    function hasLocalDmpData() {
+      return Object.keys(dmpState.checked).length > 0 ||
+        Object.keys(dmpState.miseChecked).length > 0 ||
+        dmpState.customItems.length > 0 ||
+        dmpState.scale !== 1;
     }
 
     function applyDmpSnapshot(snap) {
       if (!snap || !snap.initialized || !snap.state) return;
       const st = snap.state;
-      if (st.checked && typeof st.checked === "object") dmpState.checked = { ...st.checked };
-      if (st.miseChecked && typeof st.miseChecked === "object") dmpState.miseChecked = { ...st.miseChecked };
-      if (Array.isArray(st.customItems)) dmpState.customItems = st.customItems.slice();
-      if (st.servings && Number(st.servings.__dmpScale) && DMP_SCALES.includes(Number(st.servings.__dmpScale) / 2)) {
-        dmpState.scale = Number(st.servings.__dmpScale) / 2;
-      }
+      dmpState.checked = st.checked && typeof st.checked === "object" ? { ...st.checked } : {};
+      dmpState.miseChecked = st.miseChecked && typeof st.miseChecked === "object" ? { ...st.miseChecked } : {};
+      dmpState.customItems = Array.isArray(st.customItems) ? st.customItems.slice() : [];
+      const rawScale = st.servings && Number(st.servings.__dmpScale);
+      dmpState.scale = rawScale && DMP_SCALES.includes(rawScale / 2) ? rawScale / 2 : 1;
       saveDmpState();
       renderDumplings();
     }
@@ -10822,50 +11105,131 @@
         dmpState.customItems.push(op.item);
       } else if (op.type === "removeCustomItem" && op.id) {
         dmpState.customItems = dmpState.customItems.filter(x => x.id !== op.id);
-        delete dmpState.checked["custom:" + op.id];
+        delete dmpState.checked["custom::" + op.id];
       }
       saveDmpState();
       renderDumplings();
     }
 
-    async function tryConnectDmpSync() {
-      const s = DMP_STR[getLang()];
+    function connectDmpWS() {
+      if (activeEvent !== "dumplings" || dmpSyncAvail === false) return;
+      if (dmpWs && dmpWs.readyState === WebSocket.OPEN) {
+        setDmpSyncPill("live");
+        return;
+      }
+      if (dmpWs && dmpWs.readyState === WebSocket.CONNECTING) return;
+      clearDmpSyncTimers();
+      setDmpSyncPill("connecting");
+      let sock;
       try {
-        const res = await fetch(SYNC_BASE + "/state", { cache: "no-store" });
-        if (!res.ok) {
-          dmpSyncAvail = false;
-          setDmpSyncPill("local", s.savedLocal);
+        sock = new WebSocket(WS_BASE);
+      } catch (e) {
+        setDmpSyncPill("local");
+        scheduleDmpReconnect();
+        return;
+      }
+      dmpWs = sock;
+      sock.addEventListener("open", () => {
+        if (dmpWs !== sock) return;
+        dmpReconnectDelay = 1000;
+        dmpSyncAvail = true;
+        setDmpSyncPill("live");
+        dmpHeartbeatTimer = setInterval(() => {
+          if (dmpWs && dmpWs.readyState === WebSocket.OPEN) {
+            try { dmpWs.send("ping"); } catch (e) {}
+          }
+        }, 25000);
+      });
+      sock.addEventListener("message", (ev) => {
+        if (ev.data === "pong") return;
+        try {
+          const msg = JSON.parse(ev.data);
+          if (msg.type === "snapshot") {
+            if (!msg.initialized && hasLocalDmpData()) {
+              dmpSendOp({
+                type: "init",
+                state: {
+                  checked: dmpState.checked,
+                  miseChecked: dmpState.miseChecked,
+                  customItems: dmpState.customItems,
+                  servings: { __dmpScale: Math.round(dmpState.scale * 2) }
+                }
+              });
+            } else if (dmpPendingOps.length === 0) {
+              applyDmpSnapshot(msg);
+            }
+          } else if (msg.type === "op") {
+            if (msg.senderId && msg.senderId === dmpClientId) return;
+            applyDmpOp(msg.op);
+          }
+        } catch (e) {}
+      });
+      sock.addEventListener("close", () => {
+        if (dmpWs !== sock) return;
+        dmpWs = null;
+        if (dmpHeartbeatTimer) { clearInterval(dmpHeartbeatTimer); dmpHeartbeatTimer = null; }
+        setDmpSyncPill("offline");
+        scheduleDmpReconnect();
+      });
+      sock.addEventListener("error", () => {
+        try { sock.close(); } catch (e) {}
+      });
+    }
+
+    async function tryConnectDmpSync() {
+      if (activeEvent !== "dumplings") return;
+      try {
+        setDmpSyncPill("connecting");
+        // Flush any queued offline ops first so server snapshot includes them
+        const flushed = await flushPendingOps();
+        if (!flushed) {
+          if (dmpSyncAvail === false) return;
+          setDmpSyncPill("offline");
+          scheduleDmpReconnect();
           return;
         }
+        const res = await fetch(SYNC_BASE + "/state", { cache: "no-store" });
+        if (!res.ok) {
+          if (res.status === 404) dmpSyncAvail = false;
+          setDmpSyncPill("local");
+          return;
+        }
+        if (activeEvent !== "dumplings") return;
         dmpSyncAvail = true;
         const snap = await res.json();
-        applyDmpSnapshot(snap);
-        if (dmpWs) return;
-        const sock = new WebSocket(WS_BASE);
-        dmpWs = sock;
-        sock.addEventListener("open", () => setDmpSyncPill("live", DMP_STR[getLang()].syncLive));
-        sock.addEventListener("message", (ev) => {
-          if (ev.data === "pong") return;
-          try {
-            const msg = JSON.parse(ev.data);
-            if (msg.type === "snapshot") applyDmpSnapshot(msg);
-            else if (msg.type === "op") applyDmpOp(msg.op);
-          } catch (e) {}
-        });
-        sock.addEventListener("close", () => {
-          dmpWs = null;
-          setDmpSyncPill("local", DMP_STR[getLang()].savedLocal);
-        });
+        if (!snap.initialized && hasLocalDmpData()) {
+          await dmpSendOp({
+            type: "init",
+            state: {
+              checked: dmpState.checked,
+              miseChecked: dmpState.miseChecked,
+              customItems: dmpState.customItems,
+              servings: { __dmpScale: Math.round(dmpState.scale * 2) }
+            }
+          });
+        } else {
+          applyDmpSnapshot(snap);
+        }
+        connectDmpWS();
       } catch (e) {
-        setDmpSyncPill("local", s.savedLocal);
+        setDmpSyncPill(dmpSyncAvail === true ? "offline" : "local");
+        if (dmpSyncAvail === true) scheduleDmpReconnect();
       }
     }
 
     function allShopIds() {
-      return DMP_SHOP_ITEMS.map(x => x.id).concat(dmpState.customItems.map(c => "custom:" + c.id));
+      return DMP_SHOP_ITEMS.map(x => x.id).concat(dmpState.customItems.map(c => "custom::" + c.id));
     }
     function allStepIds() {
       return DMP_PHASES.flatMap(p => p.tasks.map(t => t.id));
+    }
+
+    function updateDmpTabsOverflow() {
+      const wrap = document.getElementById("dumplingsTabsWrap");
+      const tabs = document.getElementById("dumplingsTabs");
+      if (!wrap || !tabs) return;
+      const hasMore = tabs.scrollWidth > tabs.clientWidth + 4 && tabs.scrollLeft + tabs.clientWidth < tabs.scrollWidth - 4;
+      wrap.classList.toggle("has-overflow-right", hasMore);
     }
 
     function updateEventChrome() {
@@ -10879,14 +11243,55 @@
       if (dBtn) { dBtn.textContent = s.dumplingsBtn; dBtn.classList.toggle("active", isDmp); dBtn.setAttribute("aria-pressed", String(isDmp)); }
       const tag = document.getElementById("eventSwitcherTag");
       if (tag) tag.textContent = s.eventTag;
+      const bar = document.getElementById("eventSwitcherBar");
+      const grp = document.getElementById("eventSwitcherGroup");
+      const dTabs = document.getElementById("dumplingsTabs");
+      const app = document.getElementById("dumplingsApp");
+      const syncPill = document.getElementById("dmpSyncPill");
+      if (bar) bar.setAttribute("aria-label", s.ariaCollection);
+      if (grp) grp.setAttribute("aria-label", s.ariaChooseEvent);
+      if (dTabs) dTabs.setAttribute("aria-label", s.ariaTabs);
+      if (app) app.setAttribute("aria-label", s.ariaPanel);
+      if (syncPill) syncPill.setAttribute("title", s.syncTitle);
       const syncLbl = document.getElementById("dmpSyncLabel");
-      if (syncLbl) {
-        const isLive = dmpWs && dmpWs.readyState === WebSocket.OPEN;
-        syncLbl.textContent = isLive ? s.syncLive : s.savedLocal;
-      }
+      if (syncLbl) syncLbl.textContent = syncLabelForMode(dmpSyncMode);
       document.title = isDmp
         ? (es ? "Día de Dumplings — Sesión y Lista" : "Dumplings Day — Folding Session & Market List")
-        : (es ? "Menú de Navidad — Mise en Place" : "Holiday Menu — Mise en Place & Market List");
+        : (es ? "Menú Navideño — Mise en Place y Lista de Compras" : "Holiday Menu — Mise en Place & Market List");
+    }
+
+    function captureDmpFocusAndDraft() {
+      const inp = document.getElementById("dmpCustomInput");
+      const sel = document.getElementById("dmpCustomAisle");
+      const active = document.activeElement;
+      const draft = inp ? { value: inp.value, aisle: sel ? sel.value : "produce", start: inp.selectionStart, end: inp.selectionEnd } : null;
+      let focusSel = null;
+      if (active && active.id) focusSel = `#${active.id}`;
+      else if (active && active.dataset) {
+        if (active.dataset.dshop) focusSel = `[data-dshop="${CSS && CSS.escape ? CSS.escape(active.dataset.dshop) : active.dataset.dshop}"]`;
+        else if (active.dataset.dstep) focusSel = `[data-dstep="${active.dataset.dstep}"]`;
+        else if (active.dataset.dscale) focusSel = `[data-dscale="${active.dataset.dscale}"]`;
+      }
+      return { draft, focusSel };
+    }
+
+    function restoreDmpFocusAndDraft(snap) {
+      if (!snap) return;
+      if (snap.draft) {
+        const inp = document.getElementById("dmpCustomInput");
+        const sel = document.getElementById("dmpCustomAisle");
+        if (inp && snap.draft.value) inp.value = snap.draft.value;
+        if (sel && snap.draft.aisle) sel.value = snap.draft.aisle;
+      }
+      if (snap.focusSel) {
+        const el = document.querySelector(snap.focusSel);
+        if (el && typeof el.focus === "function") {
+          el.focus({ preventScroll: true });
+          if (snap.focusSel === "#dmpCustomInput" && snap.draft && typeof el.setSelectionRange === "function" && snap.draft.start !== null) {
+            try { el.setSelectionRange(snap.draft.start, snap.draft.end); } catch (e) {}
+          }
+        }
+      }
     }
 
     function renderDumplings() {
@@ -10904,11 +11309,12 @@
       const sDone = sIds.filter(id => dmpState.checked[id]).length;
       const tIds = allStepIds();
       const tDone = tIds.filter(id => dmpState.miseChecked[id]).length;
-      const approxTotal = Math.round(298 * sc);
+      const approxTotal = totalYield(sc);
 
       const hdr = document.getElementById("dmpHeaderSummary");
-      if (hdr) hdr.innerHTML = s.summaryTpl(sDone, sIds.length, tDone, tIds.length, approxTotal);
+      if (hdr) hdr.innerHTML = s.summaryTpl(sDone, sIds.length, tDone, tIds.length, approxTotal, sc);
 
+      const tabMap = { recipes: "dmpTabRecipes", shopping: "dmpTabShopping", steps: "dmpTabSteps" };
       const rTab = document.getElementById("dmpTabRecipes");
       const shTab = document.getElementById("dmpTabShopping");
       const stTab = document.getElementById("dmpTabSteps");
@@ -10926,6 +11332,8 @@
 
       const app = document.getElementById("dumplingsApp");
       if (!app) return;
+      app.setAttribute("aria-labelledby", tabMap[dmpTab] || "dmpTabRecipes");
+      const focusSnap = captureDmpFocusAndDraft();
 
       const scalerHtml = `
         <div class="dmp-scaler">
@@ -10967,7 +11375,7 @@
                     ${r.ings.map(([qSpec, enTxt, esTxt]) => `
                       <li>
                         <span class="dmp-ing-qty">${esc(fmtQty(qSpec, sc))}</span>
-                        <span>${esc(es ? esTxt : enTxt)}</span>
+                        <span>${esc(evalTxt(es ? esTxt : enTxt, sc))}</span>
                       </li>
                     `).join("")}
                   </ul>
@@ -10975,7 +11383,7 @@
                 <div>
                   <h3 class="dmp-subhead">${esc(s.method)}</h3>
                   <ol class="dmp-step-list">
-                    ${(es ? r.stepsEs : r.stepsEn).map(st => `<li>${esc(st)}</li>`).join("")}
+                    ${(es ? r.stepsEs : r.stepsEn).map(st => `<li>${esc(evalTxt(st, sc))}</li>`).join("")}
                   </ol>
                   ${r.id === "pork-prawn" ? `<div class="dmp-callout"><strong>${esc(es ? "Técnica Dǎshuǐ:" : "Dǎshuǐ technique:")}</strong> ${esc(es ? "Batir SIEMPRE en una sola dirección hace que la carne absorba el agua y quede jugosa en vez de seca." : "Stirring strictly in ONE direction traps the water inside the meat so fillings turn glossy, plump, and juicy.")}</div>` : ""}
                   ${r.id === "lamb-chives" ? `<div class="dmp-callout"><strong>${esc(es ? "Clave con el cebollín:" : "Chive tip:")}</strong> ${esc(es ? "NO salar el cebollín chino. Cubrirlo con aceite neutro evita que suelte líquido verde." : "Do NOT salt Chinese chives. Toss dry chopped chives in neutral oil right before mixing so they don't weep green juice.")}</div>` : ""}
@@ -10994,7 +11402,7 @@
             ${DMP_COOK_CARDS.map(c => `
               <div class="dmp-cook-card">
                 <h4>${esc(es ? c.esTitle : c.enTitle)}</h4>
-                <p>${esc(es ? c.esBody : c.enBody)}</p>
+                <p>${esc(evalTxt(es ? c.esBody : c.enBody, sc))}</p>
               </div>
             `).join("")}
           </div>
@@ -11037,9 +11445,9 @@
           ${aisleGroups.map(g => {
             const totalIn = g.items.length + g.custom.length;
             if (totalIn === 0) return "";
-            const doneIn = g.items.filter(x => dmpState.checked[x.id]).length + g.custom.filter(c => dmpState.checked["custom:" + c.id]).length;
+            const doneIn = g.items.filter(x => dmpState.checked[x.id]).length + g.custom.filter(c => dmpState.checked["custom::" + c.id]).length;
             const visibleItems = g.items.filter(x => !(dmpHideChecked && dmpState.checked[x.id]));
-            const visibleCustom = g.custom.filter(c => !(dmpHideChecked && dmpState.checked["custom:" + c.id]));
+            const visibleCustom = g.custom.filter(c => !(dmpHideChecked && dmpState.checked["custom::" + c.id]));
             if (dmpHideChecked && visibleItems.length === 0 && visibleCustom.length === 0) return "";
             return `
               <div class="dmp-checklist-group">
@@ -11050,18 +11458,19 @@
                 ${visibleItems.map(it => {
                   const ck = !!dmpState.checked[it.id];
                   const qtyStr = fmtQty(it.qty, sc);
-                  const note = es ? it.noteEs : it.noteEn;
+                  const note = evalTxt(es ? it.noteEs : it.noteEn, sc);
+                  const label = evalTxt(es ? it.es : it.en, sc);
                   return `
                     <label class="dmp-check-item ${ck ? "checked" : ""}">
                       <input type="checkbox" data-dshop="${it.id}" ${ck ? "checked" : ""} />
                       <span class="dmp-check-body">
-                        ${qtyStr ? `<span class="dmp-check-qty">${esc(qtyStr)}</span>` : ""}<span>${esc(es ? it.es : it.en)}</span>
+                        ${qtyStr ? `<span class="dmp-check-qty">${esc(qtyStr)}</span>` : ""}<span>${esc(label)}</span>
                         ${note ? `<span class="dmp-check-note">${esc(note)}</span>` : ""}
                       </span>
                     </label>`;
                 }).join("")}
                 ${visibleCustom.map(c => {
-                  const cid = "custom:" + c.id;
+                  const cid = "custom::" + c.id;
                   const ck = !!dmpState.checked[cid];
                   return `
                     <div class="dmp-check-item ${ck ? "checked" : ""}">
@@ -11101,7 +11510,7 @@
                   return `
                     <label class="dmp-check-item ${ck ? "checked" : ""}">
                       <input type="checkbox" data-dstep="${tk.id}" ${ck ? "checked" : ""} />
-                      <span class="dmp-check-body">${esc(es ? tk.es : tk.en)}</span>
+                      <span class="dmp-check-body">${esc(evalTxt(es ? tk.es : tk.en, sc))}</span>
                     </label>`;
                 }).join("")}
               </div>`;
@@ -11112,12 +11521,15 @@
             ${DMP_COOK_CARDS.map(c => `
               <div class="dmp-cook-card">
                 <h4>${esc(es ? c.esTitle : c.enTitle)}</h4>
-                <p>${esc(es ? c.esBody : c.enBody)}</p>
+                <p>${esc(evalTxt(es ? c.esBody : c.enBody, sc))}</p>
               </div>
             `).join("")}
           </div>
         `;
       }
+
+      restoreDmpFocusAndDraft(focusSnap);
+      updateDmpTabsOverflow();
     }
 
     function buildShopClipboard(untickedOnly) {
@@ -11130,27 +11542,31 @@
           const ck = !!dmpState.checked[it.id];
           if (untickedOnly && ck) return;
           const q = fmtQty(it.qty, sc);
-          rows.push(`[${ck ? "x" : " "}] ${q ? q + " " : ""}${es ? it.es : it.en}`);
+          rows.push(`[${ck ? "x" : " "}] ${q ? q + " " : ""}${evalTxt(es ? it.es : it.en, sc)}`);
         });
         dmpState.customItems.filter(c => c.aisle === a.id).forEach(c => {
-          const ck = !!dmpState.checked["custom:" + c.id];
+          const ck = !!dmpState.checked["custom::" + c.id];
           if (untickedOnly && ck) return;
           rows.push(`[${ck ? "x" : " "}] ${c.text}`);
         });
-        if (rows.length) {
-          lines.push("", (es ? a.es : a.en).toUpperCase(), ...rows);
-        }
+        if (rows.length) lines.push("", (es ? a.es : a.en).toUpperCase(), ...rows);
       });
+      const extraRows = dmpState.customItems
+        .filter(c => !DMP_AISLES.some(a => a.id === c.aisle))
+        .filter(c => !(untickedOnly && dmpState.checked["custom::" + c.id]))
+        .map(c => `[${dmpState.checked["custom::" + c.id] ? "x" : " "}] ${c.text}`);
+      if (extraRows.length) lines.push("", es ? "EXTRAS / CAMBIOS" : "EXTRA / SWAPS", ...extraRows);
       return lines.join("\n");
     }
 
     function buildPlanClipboard() {
       const es = getLang() === "es";
-      const lines = [es ? `DÍA DE DUMPLINGS — INSTRUCCIONES (${dmpState.scale}×)` : `DUMPLINGS DAY — INSTRUCTIONS (${dmpState.scale}×)`];
+      const sc = dmpState.scale;
+      const lines = [es ? `DÍA DE DUMPLINGS — INSTRUCCIONES (${sc}×)` : `DUMPLINGS DAY — INSTRUCTIONS (${sc}×)`];
       DMP_PHASES.forEach(p => {
         lines.push("", (es ? p.es : p.en).toUpperCase());
         p.tasks.forEach(tk => {
-          lines.push(`[${dmpState.miseChecked[tk.id] ? "x" : " "}] ${es ? tk.es : tk.en}`);
+          lines.push(`[${dmpState.miseChecked[tk.id] ? "x" : " "}] ${evalTxt(es ? tk.es : tk.en, sc)}`);
         });
       });
       return lines.join("\n");
@@ -11162,7 +11578,10 @@
       try { localStorage.setItem(EVENT_KEY, evt); } catch (e) {}
       if (evt === "dumplings") {
         renderDumplings();
-        if (dmpSyncAvail === null) tryConnectDmpSync();
+        if (dmpSyncAvail === null || !dmpWs || dmpWs.readyState !== WebSocket.OPEN) {
+          dmpReconnectDelay = 1000;
+          tryConnectDmpSync();
+        }
       } else {
         updateEventChrome();
       }
@@ -11171,12 +11590,27 @@
     document.getElementById("evtChristmasBtn")?.addEventListener("click", () => setActiveEvent("christmas"));
     document.getElementById("evtDumplingsBtn")?.addEventListener("click", () => setActiveEvent("dumplings"));
 
-    document.getElementById("dumplingsTabs")?.addEventListener("click", (e) => {
+    const dmpTabsEl = document.getElementById("dumplingsTabs");
+    dmpTabsEl?.addEventListener("click", (e) => {
       const btn = e.target.closest("[data-dtab]");
       if (!btn) return;
       dmpTab = btn.dataset.dtab;
       renderDumplings();
     });
+    dmpTabsEl?.addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      const order = ["recipes", "shopping", "steps"];
+      const idx = order.indexOf(dmpTab);
+      if (idx === -1) return;
+      e.preventDefault();
+      const next = order[(idx + (e.key === "ArrowRight" ? 1 : -1) + order.length) % order.length];
+      dmpTab = next;
+      renderDumplings();
+      const nextBtn = dmpTabsEl.querySelector(`[data-dtab="${next}"]`);
+      if (nextBtn) nextBtn.focus();
+    });
+    dmpTabsEl?.addEventListener("scroll", updateDmpTabsOverflow);
+    window.addEventListener("resize", updateDmpTabsOverflow);
 
     const appEl = document.getElementById("dumplingsApp");
     appEl?.addEventListener("click", (e) => {
@@ -11195,7 +11629,7 @@
       if (delBtn) {
         const id = delBtn.dataset.ddel;
         dmpState.customItems = dmpState.customItems.filter(x => x.id !== id);
-        delete dmpState.checked["custom:" + id];
+        delete dmpState.checked["custom::" + id];
         saveDmpState();
         dmpSendOp({ type: "removeCustomItem", id });
         renderDumplings();
@@ -11261,14 +11695,33 @@
       if (!text) return;
       const item = { id: "d_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), text, aisle: sel?.value || "produce" };
       dmpState.customItems.push(item);
+      inp.value = "";
       saveDmpState();
       dmpSendOp({ type: "addCustomItem", item });
       renderDumplings();
     });
 
     document.getElementById("dmpSyncPill")?.addEventListener("click", () => {
-      if (dmpSyncAvail === false) dmpSyncAvail = null;
+      dmpSyncAvail = null;
+      dmpReconnectDelay = 1000;
       tryConnectDmpSync();
+    });
+
+    window.addEventListener("online", () => {
+      if (activeEvent !== "dumplings") return;
+      dmpReconnectDelay = 1000;
+      tryConnectDmpSync();
+    });
+    window.addEventListener("offline", () => {
+      if (activeEvent === "dumplings" && dmpSyncAvail === true) setDmpSyncPill("offline");
+    });
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible" && activeEvent === "dumplings") {
+        if (!dmpWs || dmpWs.readyState !== WebSocket.OPEN) {
+          dmpReconnectDelay = 1000;
+          tryConnectDmpSync();
+        }
+      }
     });
 
     // React to shared top-bar EN/ES and US/g°C toggles
