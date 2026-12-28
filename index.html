@@ -3676,7 +3676,8 @@
     body.mode-roster #dumplingsMasthead,
     body.mode-roster #dumplingsTabsWrap,
     body.mode-roster #dumplingsApp,
-    body.mode-roster #menuCardBtn {
+    body.mode-roster #menuCardBtn,
+    body.mode-roster #unitToggleGroup {
       display: none !important;
     }
     body.mode-roster .tab-btn.active {
@@ -4043,25 +4044,65 @@
       border: 1px dashed var(--border-strong);
       font-size: 13.5px;
     }
+    .rst-print-assignee.is-unassigned {
+      background: transparent;
+      color: var(--ink-muted);
+      border-style: dashed;
+      border-color: var(--border-strong);
+      font-weight: 500;
+    }
+    .rst-all-done-cta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: var(--pine-soft);
+      border: 1px solid #b9cfc0;
+      border-left: 3px solid var(--pine);
+      font-size: 13px;
+      color: var(--pine);
+      font-weight: 500;
+    }
     @media (max-width: 680px) {
       .rst-grid { grid-template-columns: 1fr; }
       .rst-task-row { flex-wrap: wrap; gap: 6px 8px; }
       .rst-modal-sheet { padding: 18px 16px 16px; }
+      .rst-helper-wrap { height: 34px; }
+      .rst-helper-btn { padding: 0 12px; font-size: 12.5px; }
+      .rst-helper-del { width: 32px; font-size: 15px; }
+      .rst-add-helper-form input,
+      .rst-add-helper-form button { height: 34px; font-size: 12.5px; }
     }
     @media print {
-      .rst-toolbar, .rst-helpers-bar, .rst-modal-backdrop {
+      .rst-toolbar, .rst-helpers-bar, .rst-modal-backdrop, .rst-tap-hint {
         display: none !important;
       }
       body.mode-roster .nav-bar {
         display: none !important;
+      }
+      body.mode-roster .rst-masthead {
+        padding: 6px 0 8px !important;
+        margin-bottom: 12px !important;
+      }
+      body.mode-roster .rst-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      body.mode-roster .rst-card {
+        padding: 10px 12px;
+        break-inside: avoid;
       }
       body.mode-roster .rst-print-assignee {
         display: inline-block !important;
         print-color-adjust: exact;
         -webkit-print-color-adjust: exact;
       }
-      .rst-card {
-        break-inside: avoid;
+      .rst-crit-pill.complete {
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
       }
     }
   </style>
@@ -4155,7 +4196,7 @@
           <button class="lang-btn active" id="langEnBtn" type="button" data-lang="en" aria-pressed="true">EN</button>
           <button class="lang-btn" id="langEsBtn" type="button" data-lang="es" aria-pressed="false">ES</button>
         </div>
-        <div class="lang-toggle" role="group" aria-label="Units / Unidades">
+        <div class="lang-toggle" id="unitToggleGroup" role="group" aria-label="Units / Unidades">
           <button class="lang-btn active" id="unitUsBtn" type="button" data-unit="us" aria-pressed="true">US</button>
           <button class="lang-btn" id="unitMetricBtn" type="button" data-unit="metric" aria-pressed="false">g/°C</button>
         </div>
@@ -8453,6 +8494,7 @@
       }
     });
     window.addEventListener("popstate", () => {
+      if (window.handleRosterModalPopState && window.handleRosterModalPopState()) return;
       if (window.handleMenuCardPopState && window.handleMenuCardPopState()) return;
       if (activeLightboxId) {
         lightboxHistoryPushed = false;
@@ -10734,7 +10776,7 @@
     // Keyboard focus trap for open modal/lightbox/menu-card dialogs
     document.addEventListener("keydown", (e) => {
       if (e.key !== "Tab") return;
-      const openDialog = document.querySelector("#playWarnOverlay.open, #imageLightbox.open, #menuCardOverlay.open, #recipeModal.open");
+      const openDialog = document.querySelector("#playWarnOverlay.open, #imageLightbox.open, #menuCardOverlay.open, #recipeModal.open, #rosterModal.open");
       if (!openDialog) return;
       const focusable = Array.from(openDialog.querySelectorAll('button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'))
         .filter(el => el.offsetParent !== null);
@@ -12226,8 +12268,8 @@
         id: "vacuuming",
         en: "Vacuuming",
         es: "Aspirar",
-        defEn: "Clear loose items (shoes, cables, small toys, bath mats/light stools) off the floor first. Vacuum the entire floor using slow overlapping passes, then switch to the crevice/edge tool along baseboards, corners, stairs, and under furniture edges.",
-        defEs: "Retira primero los objetos sueltos del suelo (zapatos, cables, juguetes pequeños, taburetes ligeros). Aspira todo el suelo con pasadas lentas y superpuestas; después usa la boquilla estrecha en zócalos, esquinas, escalones y debajo de los bordes de los muebles.",
+        defEn: "Clear loose items (shoes, cables, small toys, small rugs/light stools) off the floor first. Vacuum the entire floor using slow overlapping passes, then switch to the crevice/edge tool along baseboards, corners, stairs, and under furniture edges.",
+        defEs: "Retira primero los objetos sueltos del suelo (zapatos, cables, juguetes pequeños, alfombrillas o taburetes ligeros). Aspira todo el suelo con pasadas lentas y superpuestas; después usa la boquilla estrecha en zócalos, esquinas, escalones y debajo de los bordes de los muebles.",
         criteriaEn: [
           "All loose floor items picked up before vacuuming (nothing vacuumed around or pushed into corners).",
           "Slow overlapping lines cover the whole floor — zero crumbs, hair, lint, or grit left visible.",
@@ -12240,7 +12282,7 @@
           "Pasadas lentas superpuestas cubren todo el suelo — sin migas, pelos, pelusa ni tierra visible.",
           "Boquilla estrecha usada en zócalos, marcos de puertas y todas las esquinas.",
           "Bordes debajo de muebles (sofá, camas, sillas, armarios) aspirados hasta donde llegue la boquilla.",
-          "Todo lo movido vuelve a su sitio ordenado y el depósito/cable del aspirador queda recogido."
+          "Todo lo movido vuelve a su sitio ordenado, el depósito revisado y el cable recogido."
         ]
       },
       {
@@ -12266,7 +12308,6 @@
       }
     ];
 
-    // Zone-specific common misses shown inside the criteria modal so kids know what parents check
     const ZONE_MISSES = {
       "living-room::vacuuming": {
         en: "Crumbs tucked under the sofa skirt/edge, rug fringes, behind floor lamps, and corners beside the TV stand.",
@@ -12281,8 +12322,8 @@
         es: "Migas junto a los zócalos de los muebles, borde del cubo de basura y nevera, bajo los taburetes y esquina de la despensa."
       },
       "kitchen::dusting": {
-        en: "Lift toaster, kettle & jars to wipe underneath; check windowsill, top edge of cabinet doors/trim, and light-switch plates.",
-        es: "Levanta tostadora, hervidor y botes para limpiar debajo; revisa alféizar, borde superior de puertas/molduras e interruptores."
+        en: "Make sure toaster & kettle are cool/unplugged, then lift them and jars to wipe underneath; check windowsill, top edge of cabinet doors/trim, and light-switch plates.",
+        es: "Asegúrate de que tostadora y hervidor estén fríos/desenchufados; levántalos junto con los botes para limpiar debajo y revisa alféizar, molduras e interruptores."
       },
       "basement::vacuuming": {
         en: "Basement stairs & risers, dust bunnies around storage bins, behind the door, and corners where the wall meets shelving.",
@@ -12298,7 +12339,7 @@
       },
       "bedroom-main::dusting": {
         en: "Lift nightstand lamps, chargers & books; wipe headboard top ledge, dresser corners (around trays), window sill & mirror frame.",
-        es: "Levanta lámparas, cargadores y libros de las mesitas; limpia borde del cabecero, cómoda, alféizar y marco del espejo."
+        es: "Levanta lámparas, cargadores y libros de las mesitas; limpia borde del cabecero, esquinas de la cómoda (alrededor de bandejas), alféizar y marco del espejo."
       },
       "bedroom-secondary::vacuuming": {
         en: "Under bed edges, around desk chair wheels, behind the door, and closet corners where socks/lint collect.",
@@ -12306,7 +12347,7 @@
       },
       "bedroom-secondary::dusting": {
         en: "Lift desk/nightstand items (pens, lamps, water bottles, decor); check windowsill, blinds slats, and top of dresser/bookshelf.",
-        es: "Levanta objetos del escritorio/mesita (lápices, lámparas, botellas, adornos); revisa alféizar, persianas y parte superior de la cómoda."
+        es: "Levanta objetos del escritorio/mesita (lápices, lámparas, botellas, adornos); revisa alféizar, persianas y parte superior de la cómoda/estantería."
       },
       "bedroom-basement::vacuuming": {
         en: "Around bed legs & edges, near vent/dehumidifier/heater base, behind door, and corners of closet or storage area.",
@@ -12337,6 +12378,7 @@
         all: "All",
         unassigned: "Unassigned",
         addPh: "+ Name",
+        addAria: "Add person name",
         addBtn: "Add",
         hideDone: "Hide Done",
         showAll: "Show All",
@@ -12349,6 +12391,7 @@
         tapCriteria: "Tap for definition & criteria",
         whatToDo: "What To Do (Task Definition)",
         successCriteria: "Criteria for Success — Check Every Box",
+        allCritDone: (total) => `All ${total}/${total} criteria checked!`,
         watchOut: "Watch Out For (Common Misses):",
         closeAria: "Close task criteria",
         savedLocal: "Saved locally",
@@ -12360,8 +12403,8 @@
         confirmClearAssign: "Clear all person assignments in the Cleaner Roster?",
         confirmRemoveHelper: (n) => `Remove ${n} from the Cleaner Roster? Their current assignments will become unassigned.`,
         emptyMsg: "No chores match this filter.",
-        summaryTpl: (done, total, assigned) =>
-          `<strong>${done}/${total}</strong> tasks done · <strong>${assigned}/${total}</strong> assigned · Tap any task for criteria`,
+        summaryTpl: (done, total, assigned, filterTag) =>
+          `<strong>${done}/${total}</strong> tasks done · <strong>${assigned}/${total}</strong> assigned${filterTag ? ` · <strong>${filterTag}</strong>` : ""}<span class="rst-tap-hint"> · Tap any task for criteria</span>`,
         criteriaCount: (done, total) => `${done}/${total} criteria`,
         ariaTabs: "Cleaner Roster views",
         ariaPanel: "Cleaner Roster"
@@ -12376,8 +12419,9 @@
         all: "Todos",
         unassigned: "Sin asignar",
         addPh: "+ Nombre",
+        addAria: "Añadir nombre",
         addBtn: "Añadir",
-        hideDone: "Ocultar hechos",
+        hideDone: "Ocultar hechas",
         showAll: "Mostrar todo",
         clearDone: "Limpiar marcas",
         clearAssign: "Quitar asignaciones",
@@ -12388,6 +12432,7 @@
         tapCriteria: "Toca para ver definición y criterios",
         whatToDo: "Qué Hacer (Definición)",
         successCriteria: "Criterios de Éxito — Marca Cada Punto",
+        allCritDone: (total) => `¡Todos los ${total}/${total} criterios marcados!`,
         watchOut: "Ojo con (Zonas Olvidadas):",
         closeAria: "Cerrar criterios de la tarea",
         savedLocal: "Guardado local",
@@ -12399,8 +12444,8 @@
         confirmClearAssign: "¿Quitar todas las asignaciones de personas en Turnos de Limpieza?",
         confirmRemoveHelper: (n) => `¿Eliminar a ${n} de Turnos de Limpieza? Sus tareas quedarán sin asignar.`,
         emptyMsg: "No hay tareas que coincidan con este filtro.",
-        summaryTpl: (done, total, assigned) =>
-          `<strong>${done}/${total}</strong> tareas hechas · <strong>${assigned}/${total}</strong> asignadas · Toca una tarea para ver criterios`,
+        summaryTpl: (done, total, assigned, filterTag) =>
+          `<strong>${done}/${total}</strong> tareas hechas · <strong>${assigned}/${total}</strong> asignadas${filterTag ? ` · <strong>${filterTag}</strong>` : ""}<span class="rst-tap-hint"> · Toca una tarea para ver criterios</span>`,
         criteriaCount: (done, total) => `${done}/${total} criterios`,
         ariaTabs: "Vistas de Turnos de Limpieza",
         ariaPanel: "Turnos de Limpieza"
@@ -12409,6 +12454,7 @@
 
     const getLang = () => (document.getElementById("langEsBtn")?.classList.contains("active") ? "es" : "en");
     const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const cssEsc = (s) => (typeof CSS !== "undefined" && CSS.escape ? CSS.escape(s) : String(s).replace(/["\\]/g, "\\$&"));
     const taskKey = (zId, tId) => `${zId}::${tId}`;
     const subKey = (zId, tId, idx) => `sub::${zId}::${tId}::${idx}`;
 
@@ -12427,7 +12473,7 @@
         if (raw) {
           const p = JSON.parse(raw);
           return {
-            helpers: Array.isArray(p.helpers) && p.helpers.length ? p.helpers.slice() : DEFAULT_PEOPLE.slice(),
+            helpers: Array.isArray(p.helpers) ? p.helpers.slice(0, 40) : DEFAULT_PEOPLE.slice(),
             taskAssign: p.taskAssign && typeof p.taskAssign === "object" ? p.taskAssign : {},
             miseChecked: p.miseChecked && typeof p.miseChecked === "object" ? p.miseChecked : {},
             checked: p.checked && typeof p.checked === "object" ? p.checked : {}
@@ -12450,8 +12496,9 @@
     let rTab = "zones";
     let rPersonFilter = "All"; // "All" | "Unassigned" | helper name
     let rHideDone = false;
-    let openModalKey = null; // "zoneId::taskId"
+    let openModalKey = null;
     let lastFocusBeforeModal = null;
+    let modalHistoryPushed = false;
     let activeRoster = false;
     try {
       const qp = new URLSearchParams(location.search).get("event");
@@ -12462,15 +12509,24 @@
     function saveState() { try { localStorage.setItem(RST_KEY, JSON.stringify(rState)); } catch (e) {} }
     function savePending() { try { localStorage.setItem(RST_PENDING_KEY, JSON.stringify(rPending)); } catch (e) {} }
 
-    // Cross-device sync to isolated /roster Durable Object room
+    function hasLocalRosterData() {
+      const defaultSet = JSON.stringify(DEFAULT_PEOPLE);
+      return Object.keys(rState.taskAssign).length > 0 ||
+        Object.keys(rState.miseChecked).length > 0 ||
+        Object.keys(rState.checked).length > 0 ||
+        JSON.stringify(rState.helpers) !== defaultSet;
+    }
+
+    // Cross-device sync to isolated /roster Durable Object room (with shared flushPromise & pong watchdog)
     const rClientId = "rc_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 8);
     let rWs = null;
     let rSyncAvail = null;
     let rReconnectTimer = null;
     let rHeartbeatTimer = null;
+    let rPongTimer = null;
     let rReconnectDelay = 1000;
-    let rSyncMode = "connecting";
-    let rFlushing = false;
+    let rSyncMode = "local";
+    let rFlushPromise = null;
 
     function syncLabelForMode(mode) {
       const s = STR[getLang()];
@@ -12491,6 +12547,17 @@
     function clearTimers() {
       if (rReconnectTimer) { clearTimeout(rReconnectTimer); rReconnectTimer = null; }
       if (rHeartbeatTimer) { clearInterval(rHeartbeatTimer); rHeartbeatTimer = null; }
+      if (rPongTimer) { clearTimeout(rPongTimer); rPongTimer = null; }
+    }
+
+    function closeSocketQuietly() {
+      if (rHeartbeatTimer) { clearInterval(rHeartbeatTimer); rHeartbeatTimer = null; }
+      if (rPongTimer) { clearTimeout(rPongTimer); rPongTimer = null; }
+      if (rWs) {
+        const old = rWs;
+        rWs = null;
+        try { old.close(); } catch (e) {}
+      }
     }
 
     function scheduleReconnect() {
@@ -12510,57 +12577,64 @@
       savePending();
     }
 
-    async function flushPending() {
-      if (rFlushing || rPending.length === 0 || rSyncAvail === false) return true;
-      rFlushing = true;
-      try {
-        while (rPending.length > 0) {
-          const res = await fetch(SYNC_BASE + "/op", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(rPending[0])
-          });
-          if (res.status === 404) { rSyncAvail = false; setSyncPill("local"); return false; }
-          if (!res.ok) return false;
-          rPending.shift();
-          savePending();
+    function flushPending() {
+      if (rFlushPromise) return rFlushPromise;
+      if (rPending.length === 0 || rSyncAvail === false) return Promise.resolve(true);
+      rFlushPromise = (async () => {
+        try {
+          while (rPending.length > 0) {
+            const res = await fetch(SYNC_BASE + "/op", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(rPending[0])
+            });
+            if (res.status === 404) { rSyncAvail = false; setSyncPill("local"); return false; }
+            if (!res.ok) return false;
+            rPending.shift();
+            savePending();
+          }
+          return true;
+        } catch (e) {
+          return false;
+        } finally {
+          rFlushPromise = null;
         }
-        return true;
-      } catch (e) {
-        return false;
-      } finally { rFlushing = false; }
+      })();
+      return rFlushPromise;
     }
 
     async function sendOp(op) {
-      if (rSyncAvail === false) return;
+      if (rSyncAvail === false) return null;
       const payload = { ...op, senderId: rClientId };
-      if (rPending.length === 0 && rWs && rWs.readyState === WebSocket.OPEN) {
-        try { rWs.send(JSON.stringify(payload)); return; } catch (e) {}
+      if (rPending.length === 0 && !rFlushPromise && rWs && rWs.readyState === WebSocket.OPEN) {
+        try { rWs.send(JSON.stringify(payload)); return { ok: true }; } catch (e) {}
       }
       try {
-        if (rPending.length > 0) {
+        if (rPending.length > 0 || rFlushPromise) {
           const ok = await flushPending();
-          if (!ok) { queuePending(payload); setSyncPill("offline"); return; }
+          if (!ok) { queuePending(payload); setSyncPill("offline"); return null; }
         }
         const res = await fetch(SYNC_BASE + "/op", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload)
         });
-        if (res.status === 404) { rSyncAvail = false; setSyncPill("local"); return; }
-        if (!res.ok) { queuePending(payload); setSyncPill("offline"); return; }
+        if (res.status === 404) { rSyncAvail = false; setSyncPill("local"); return null; }
+        if (!res.ok) { queuePending(payload); setSyncPill("offline"); return null; }
         rSyncAvail = true;
+        return await res.json();
       } catch (e) {
         queuePending(payload);
         setSyncPill("offline");
         scheduleReconnect();
+        return null;
       }
     }
 
     function applySnapshot(snap) {
       if (!snap || !snap.initialized || !snap.state) return;
       const st = snap.state;
-      rState.helpers = Array.isArray(st.helpers) && st.helpers.length ? st.helpers.slice() : DEFAULT_PEOPLE.slice();
+      rState.helpers = Array.isArray(st.helpers) ? st.helpers.slice(0, 40) : DEFAULT_PEOPLE.slice();
       rState.taskAssign = st.taskAssign && typeof st.taskAssign === "object" ? { ...st.taskAssign } : {};
       rState.miseChecked = st.miseChecked && typeof st.miseChecked === "object" ? { ...st.miseChecked } : {};
       rState.checked = st.checked && typeof st.checked === "object" ? { ...st.checked } : {};
@@ -12574,10 +12648,10 @@
       if (op.type === "setMap" && (op.map === "taskAssign" || op.map === "miseChecked" || op.map === "checked")) {
         if (op.value === null || op.value === undefined) delete rState[op.map][op.key];
         else rState[op.map][op.key] = op.value;
-      } else if (op.type === "clearMap" && (op.map === "miseChecked" || op.map === "checked")) {
+      } else if (op.type === "clearMap" && (op.map === "miseChecked" || op.map === "checked" || op.map === "taskAssign")) {
         rState[op.map] = {};
       } else if (op.type === "addHelper" && op.name) {
-        if (!rState.helpers.includes(op.name)) rState.helpers.push(op.name);
+        if (!rState.helpers.includes(op.name) && rState.helpers.length < 40) rState.helpers.push(op.name);
       } else if (op.type === "removeHelper" && op.name) {
         rState.helpers = rState.helpers.filter(x => x !== op.name);
         for (const k of Object.keys(rState.taskAssign)) { if (rState.taskAssign[k] === op.name) delete rState.taskAssign[k]; }
@@ -12602,15 +12676,24 @@
         rSyncAvail = true;
         setSyncPill("live");
         rHeartbeatTimer = setInterval(() => {
-          if (rWs && rWs.readyState === WebSocket.OPEN) { try { rWs.send("ping"); } catch (e) {} }
+          if (rWs !== sock || sock.readyState !== WebSocket.OPEN) return;
+          try { sock.send("ping"); } catch (e) { return; }
+          if (rPongTimer) clearTimeout(rPongTimer);
+          rPongTimer = setTimeout(() => {
+            rPongTimer = null;
+            if (rWs === sock) { try { sock.close(); } catch (e) {} }
+          }, 10000);
         }, 25000);
       });
       sock.addEventListener("message", (ev) => {
-        if (ev.data === "pong") return;
+        if (ev.data === "pong") {
+          if (rPongTimer) { clearTimeout(rPongTimer); rPongTimer = null; }
+          return;
+        }
         try {
           const msg = JSON.parse(ev.data);
           if (msg.type === "snapshot") {
-            if (!msg.initialized) {
+            if (!msg.initialized && hasLocalRosterData()) {
               sendOp({ type: "init", state: { helpers: rState.helpers, taskAssign: rState.taskAssign, miseChecked: rState.miseChecked, checked: rState.checked } });
             } else if (rPending.length === 0) {
               applySnapshot(msg);
@@ -12625,6 +12708,7 @@
         if (rWs !== sock) return;
         rWs = null;
         if (rHeartbeatTimer) { clearInterval(rHeartbeatTimer); rHeartbeatTimer = null; }
+        if (rPongTimer) { clearTimeout(rPongTimer); rPongTimer = null; }
         setSyncPill("offline");
         scheduleReconnect();
       });
@@ -12651,9 +12735,12 @@
         if (!activeRoster) return;
         rSyncAvail = true;
         const snap = await res.json();
-        if (!snap.initialized) {
-          await sendOp({ type: "init", state: { helpers: rState.helpers, taskAssign: rState.taskAssign, miseChecked: rState.miseChecked, checked: rState.checked } });
-        } else {
+        if (!snap.initialized && hasLocalRosterData()) {
+          const initRes = await sendOp({ type: "init", state: { helpers: rState.helpers, taskAssign: rState.taskAssign, miseChecked: rState.miseChecked, checked: rState.checked } });
+          if (initRes && initRes.applied === false && initRes.snapshot && rPending.length === 0) {
+            applySnapshot(initRes.snapshot);
+          }
+        } else if (rPending.length === 0) {
           applySnapshot(snap);
         }
         connectWS();
@@ -12688,9 +12775,48 @@
       const mClose = document.getElementById("rstModalCloseBtn");
       if (tabsEl) tabsEl.setAttribute("aria-label", s.ariaTabs);
       if (appEl) appEl.setAttribute("aria-label", s.ariaPanel);
-      if (pill) pill.setAttribute("title", s.syncTitle);
+      if (pill) {
+        pill.setAttribute("title", s.syncTitle);
+        pill.setAttribute("data-sync", rSyncMode);
+      }
       if (lbl) lbl.textContent = syncLabelForMode(rSyncMode);
       if (mClose) mClose.setAttribute("aria-label", s.closeAria);
+    }
+
+    function captureFocus(container) {
+      if (!container) return null;
+      const active = document.activeElement;
+      const draftInp = container.querySelector("#rstAddHelperInput");
+      const draft = draftInp ? { value: draftInp.value, start: draftInp.selectionStart, end: draftInp.selectionEnd } : null;
+      let focusSel = null;
+      if (active && container.contains(active)) {
+        if (active.id) focusSel = `#${active.id}`;
+        else if (active.dataset) {
+          if (active.dataset.rdone) focusSel = `[data-rdone="${cssEsc(active.dataset.rdone)}"]`;
+          else if (active.dataset.rassign) focusSel = `[data-rassign="${cssEsc(active.dataset.rassign)}"]`;
+          else if (active.dataset.ropen) focusSel = `[data-ropen="${cssEsc(active.dataset.ropen)}"]`;
+          else if (active.dataset.rsub) focusSel = `[data-rsub="${cssEsc(active.dataset.rsub)}"]`;
+          else if (active.dataset.rfilter) focusSel = `[data-rfilter="${cssEsc(active.dataset.rfilter)}"]`;
+        }
+      }
+      return { draft, focusSel };
+    }
+
+    function restoreFocus(container, snap) {
+      if (!container || !snap) return;
+      if (snap.draft) {
+        const inp = container.querySelector("#rstAddHelperInput");
+        if (inp && snap.draft.value) inp.value = snap.draft.value;
+      }
+      if (snap.focusSel) {
+        const el = container.querySelector(snap.focusSel);
+        if (el && typeof el.focus === "function") {
+          el.focus({ preventScroll: true });
+          if (snap.focusSel === "#rstAddHelperInput" && snap.draft && typeof el.setSelectionRange === "function" && snap.draft.start !== null) {
+            try { el.setSelectionRange(snap.draft.start, snap.draft.end); } catch (e) {}
+          }
+        }
+      }
     }
 
     function matchesFilter(zId, tId) {
@@ -12703,20 +12829,22 @@
     }
 
     function criteriaProgress(zId, t) {
-      const list = t.criteriaEn;
       let done = 0;
-      for (let i = 0; i < list.length; i++) if (rState.checked[subKey(zId, t.id, i)]) done++;
-      return { done, total: list.length };
+      for (let i = 0; i < t.criteriaEn.length; i++) if (rState.checked[subKey(zId, t.id, i)]) done++;
+      return { done, total: t.criteriaEn.length };
     }
 
-    function renderAssignSelect(zId, tId, inModal) {
+    function renderAssignSelect(zone, task, inModal) {
       const es = getLang() === "es";
       const s = STR[es ? "es" : "en"];
-      const k = taskKey(zId, tId);
+      const k = taskKey(zone.id, task.id);
       const cur = rState.taskAssign[k] || "";
+      const names = rState.helpers.slice();
+      if (cur && !names.includes(cur)) names.push(cur);
+      const aria = `${s.assignedTo} ${es ? zone.es : zone.en} · ${es ? task.es : task.en}`;
       const opts = [`<option value="">${esc(s.unassignedOpt)}</option>`]
-        .concat(rState.helpers.map(h => `<option value="${esc(h)}" ${cur === h ? "selected" : ""}>${esc(h)}</option>`));
-      return `<select class="assign-select" data-rassign="${esc(k)}" aria-label="${esc(s.assignedTo)} ${esc(k)}"${inModal ? ' style="font-size:13px; padding:4px 8px;"' : ""}>${opts.join("")}</select>`;
+        .concat(names.map(h => `<option value="${esc(h)}" ${cur === h ? "selected" : ""}>${esc(h)}</option>`));
+      return `<select class="assign-select" data-rassign="${esc(k)}" aria-label="${esc(aria)}"${inModal ? ' style="font-size:13px; padding:4px 8px;"' : ""}>${opts.join("")}</select>`;
     }
 
     function renderRow(zone, task, labelText) {
@@ -12733,11 +12861,11 @@
             <span class="rst-task-title">${esc(labelText)}</span>
             <span class="rst-task-sub">
               <span class="rst-crit-pill ${prog.done === prog.total ? "complete" : ""}">${esc(s.criteriaCount(prog.done, prog.total))}</span>
-              <span>${esc(s.tapCriteria)}</span>
+              <span class="rst-tap-hint">${esc(s.tapCriteria)}</span>
             </span>
           </button>
-          ${renderAssignSelect(zone.id, task.id, false)}
-          ${who ? `<span class="rst-print-assignee">${esc(who)}</span>` : ""}
+          ${renderAssignSelect(zone, task, false)}
+          <span class="rst-print-assignee${who ? "" : " is-unassigned"}">${esc(who || s.unassignedOpt)}</span>
         </div>`;
     }
 
@@ -12761,8 +12889,9 @@
           if (rState.taskAssign[k]) assignedCount++;
         }
       }
+      const filterTag = rPersonFilter === "All" ? "" : (rPersonFilter === "Unassigned" ? s.unassigned : rPersonFilter);
       const hdr = document.getElementById("rstHeaderSummary");
-      if (hdr) hdr.innerHTML = s.summaryTpl(doneCount, total, assignedCount);
+      if (hdr) hdr.innerHTML = s.summaryTpl(doneCount, total, assignedCount, esc(filterTag));
 
       const zTab = document.getElementById("rstTabZones");
       const tkTab = document.getElementById("rstTabTasks");
@@ -12780,9 +12909,7 @@
       const app = document.getElementById("rosterApp");
       if (!app) return;
       app.setAttribute("aria-labelledby", rTab === "zones" ? "rstTabZones" : "rstTabTasks");
-
-      const draftInp = document.getElementById("rstAddHelperInput");
-      const draftVal = draftInp ? draftInp.value : "";
+      const focusSnap = captureFocus(app);
 
       const peopleBar = `
         <div class="rst-helpers-bar">
@@ -12800,7 +12927,7 @@
             </span>
           `).join("")}
           <form class="rst-add-helper-form" id="rstAddHelperForm">
-            <input id="rstAddHelperInput" type="text" maxlength="24" placeholder="${esc(s.addPh)}" aria-label="${esc(s.addPh)}" value="${esc(draftVal)}" />
+            <input id="rstAddHelperInput" type="text" maxlength="24" placeholder="${esc(s.addPh)}" aria-label="${esc(s.addAria)}" />
             <button class="btn-outline" type="submit">${esc(s.addBtn)}</button>
           </form>
         </div>`;
@@ -12851,25 +12978,56 @@
       }
 
       app.innerHTML = toolbar + peopleBar + cardsHtml;
+      restoreFocus(app, focusSnap);
     }
 
     function openModal(key) {
       openModalKey = key;
       lastFocusBeforeModal = document.activeElement;
+      document.body.style.overflow = "hidden";
+      if (!modalHistoryPushed) {
+        try {
+          history.pushState({ rosterModal: key }, "");
+          modalHistoryPushed = true;
+        } catch (e) {}
+      }
       renderModal();
       const bd = document.getElementById("rosterModal");
-      if (bd) { bd.classList.add("open"); }
+      if (bd) bd.classList.add("open");
       document.getElementById("rstModalCloseBtn")?.focus();
     }
 
-    function closeModal() {
+    function finalizeCloseModal() {
+      const prevKey = openModalKey;
       openModalKey = null;
       document.getElementById("rosterModal")?.classList.remove("open");
-      if (lastFocusBeforeModal && typeof lastFocusBeforeModal.focus === "function") {
-        lastFocusBeforeModal.focus({ preventScroll: true });
+      document.body.style.overflow = "";
+      let target = lastFocusBeforeModal;
+      if ((!target || !target.isConnected) && prevKey) {
+        target = document.querySelector(`#rosterApp [data-ropen="${cssEsc(prevKey)}"]`);
       }
+      if (target && typeof target.focus === "function") target.focus({ preventScroll: true });
       lastFocusBeforeModal = null;
     }
+
+    function closeModal(fromPopState = false) {
+      if (!openModalKey) return;
+      if (modalHistoryPushed && !fromPopState) {
+        modalHistoryPushed = false;
+        finalizeCloseModal();
+        try { history.back(); } catch (e) {}
+        return;
+      }
+      modalHistoryPushed = false;
+      finalizeCloseModal();
+    }
+
+    window.handleRosterModalPopState = function() {
+      if (!openModalKey) return false;
+      modalHistoryPushed = false;
+      finalizeCloseModal();
+      return true;
+    };
 
     function renderModal() {
       const body = document.getElementById("rstModalBody");
@@ -12882,7 +13040,9 @@
       const s = STR[es ? "es" : "en"];
       const done = !!rState.miseChecked[openModalKey];
       const crit = es ? task.criteriaEs : task.criteriaEn;
+      const prog = criteriaProgress(zone.id, task);
       const miss = ZONE_MISSES[openModalKey];
+      const focusSnap = captureFocus(body);
 
       body.innerHTML = `
         <span class="rst-task-tag ${task.id === "dusting" ? "dusting" : ""}">${esc(es ? task.es : task.en)}</span>
@@ -12890,7 +13050,7 @@
         <div class="rst-modal-controls">
           <label style="display:inline-flex; align-items:center; gap:6px; font-size:13px;">
             <span>${esc(s.assignedTo)}</span>
-            ${renderAssignSelect(zone.id, task.id, true)}
+            ${renderAssignSelect(zone, task, true)}
           </label>
           <label style="display:inline-flex; align-items:center; gap:7px; font-size:13px; font-weight:600; cursor:pointer; margin-left:auto;">
             <input type="checkbox" data-rdone="${esc(openModalKey)}" ${done ? "checked" : ""} style="width:17px; height:17px; accent-color:#27496d;" />
@@ -12914,9 +13074,15 @@
                 </label>`;
             }).join("")}
           </div>
+          ${prog.done === prog.total && !done ? `
+            <div class="rst-all-done-cta">
+              <span>${esc(s.allCritDone(prog.total))}</span>
+              <button class="btn-primary" type="button" id="rstModalMarkDoneBtn">${esc(s.markDone)}</button>
+            </div>` : ""}
         </div>
         ${miss ? `<div class="rst-miss-callout"><strong>${esc(s.watchOut)}</strong> ${esc(es ? miss.es : miss.en)}</div>` : ""}
       `;
+      restoreFocus(body, focusSnap);
     }
 
     function activateRoster(on) {
@@ -12928,7 +13094,9 @@
           tryConnectSync();
         }
       } else {
-        closeModal();
+        closeModal(true);
+        clearTimers();
+        closeSocketQuietly();
         updateChrome();
       }
     }
@@ -12937,11 +13105,19 @@
     document.getElementById("evtChristmasBtn")?.addEventListener("click", () => activateRoster(false));
     document.getElementById("evtDumplingsBtn")?.addEventListener("click", () => activateRoster(false));
 
-    document.getElementById("rosterTabs")?.addEventListener("click", (e) => {
+    const rTabsEl = document.getElementById("rosterTabs");
+    rTabsEl?.addEventListener("click", (e) => {
       const btn = e.target.closest("[data-rtab]");
       if (!btn) return;
       rTab = btn.dataset.rtab;
       renderRoster();
+    });
+    rTabsEl?.addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      e.preventDefault();
+      rTab = rTab === "zones" ? "tasks" : "zones";
+      renderRoster();
+      rTabsEl.querySelector(`[data-rtab="${rTab}"]`)?.focus();
     });
 
     function handleAssignChange(el) {
@@ -12965,7 +13141,7 @@
     }
 
     const appEl = document.getElementById("rosterApp");
-    appEl?.addEventListener("click", (e) => {
+    appEl?.addEventListener("click", async (e) => {
       const openBtn = e.target.closest("[data-ropen]");
       if (openBtn) { openModal(openBtn.dataset.ropen); return; }
       const flt = e.target.closest("[data-rfilter]");
@@ -12988,18 +13164,17 @@
         rState.miseChecked = {};
         rState.checked = {};
         saveState();
-        sendOp({ type: "clearMap", map: "miseChecked" });
-        sendOp({ type: "clearMap", map: "checked" });
         renderRoster();
+        await sendOp({ type: "clearMap", map: "miseChecked" });
+        await sendOp({ type: "clearMap", map: "checked" });
         return;
       }
       if (e.target.id === "rstClearAssignBtn") {
         if (!confirm(STR[getLang()].confirmClearAssign)) return;
-        const keys = Object.keys(rState.taskAssign);
         rState.taskAssign = {};
         saveState();
-        keys.forEach(k => sendOp({ type: "setMap", map: "taskAssign", key: k, value: null }));
         renderRoster();
+        await sendOp({ type: "clearMap", map: "taskAssign" });
         return;
       }
     });
@@ -13013,7 +13188,7 @@
       const inp = document.getElementById("rstAddHelperInput");
       const name = (inp?.value || "").trim().slice(0, 24);
       if (!name) return;
-      if (!rState.helpers.includes(name)) rState.helpers.push(name);
+      if (!rState.helpers.includes(name) && rState.helpers.length < 40) rState.helpers.push(name);
       inp.value = "";
       saveState();
       sendOp({ type: "addHelper", name });
@@ -13022,7 +13197,14 @@
 
     const modalEl = document.getElementById("rosterModal");
     modalEl?.addEventListener("click", (e) => {
-      if (e.target === modalEl) closeModal();
+      if (e.target === modalEl) { closeModal(); return; }
+      if (e.target.id === "rstModalMarkDoneBtn" && openModalKey) {
+        rState.miseChecked[openModalKey] = true;
+        saveState();
+        sendOp({ type: "setMap", map: "miseChecked", key: openModalKey, value: true });
+        renderRoster();
+        renderModal();
+      }
     });
     modalEl?.addEventListener("change", (e) => {
       if (e.target.dataset.rassign) handleAssignChange(e.target);
@@ -13037,7 +13219,7 @@
         renderModal();
       }
     });
-    document.getElementById("rstModalCloseBtn")?.addEventListener("click", closeModal);
+    document.getElementById("rstModalCloseBtn")?.addEventListener("click", () => closeModal());
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && openModalKey) closeModal();
     });
@@ -13045,6 +13227,8 @@
     document.getElementById("rstSyncPill")?.addEventListener("click", () => {
       rSyncAvail = null;
       rReconnectDelay = 1000;
+      clearTimers();
+      closeSocketQuietly();
       tryConnectSync();
     });
 
