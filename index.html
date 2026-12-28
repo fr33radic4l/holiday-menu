@@ -3272,13 +3272,195 @@
       color: #f8f6f1;
     }
     .event-btn[data-event="dumplings"].active {
-      background: var(--oxblood);
-      color: #f8f6f1;
+      background: #8c2623;
+      color: #fcf5f3;
+    }
+    .event-btn[data-event="roster"].active {
+      background: #1f4b6e;
+      color: #f7fafd;
     }
     .event-tag {
       font-size: 11px;
       color: var(--ink-muted);
       letter-spacing: 0.04em;
+    }
+
+    /* ===== SECTION THEMES (Christmas :root stays untouched!) ===== */
+    html, body {
+      transition: background-color 0.22s ease, color 0.22s ease;
+    }
+
+    /* Dumplings Day — Muted Chinese Lacquer Red & Warm Blush Silk */
+    body.mode-dumplings {
+      --bg: #f4e4e0;
+      --surface: #fcf5f3;
+      --surface-subtle: #ebd6d1;
+      --border: #d8bbb4;
+      --border-strong: #bf9a91;
+      --ink: #241614;
+      --ink-secondary: #5a3c37;
+      --ink-muted: #70504a;
+      --oxblood: #8c2623;
+      --oxblood-soft: #f2dcd9;
+      --pine: #2a5244;
+      --pine-soft: #dfebe5;
+      background-color: var(--bg);
+      color: var(--ink);
+    }
+    body.mode-dumplings #dumplingsMasthead {
+      border-bottom-color: var(--oxblood);
+    }
+    body.mode-dumplings .dmp-callout {
+      background: #fbf0ec;
+      border-color: #d9b5ad;
+      border-left-color: var(--oxblood);
+    }
+    body.mode-dumplings .dmp-shape-badge.veg {
+      background: #f4ecdc;
+      color: #6a5422;
+      border-color: #dfd0ab;
+    }
+    body.mode-dumplings .dmp-shape-badge.pork {
+      border-color: #d8b5b2;
+    }
+    body.mode-dumplings .dmp-shape-badge.lamb {
+      border-color: #b7cfc5;
+    }
+    body.mode-dumplings .dmp-check-item.checked .dmp-check-label {
+      color: #7c5c56;
+    }
+    body.mode-dumplings .event-switcher-bar {
+      border-bottom-color: var(--border);
+    }
+
+    /* Cleaner Roster — Airy Muted Coastal Linen & Slate Blue */
+    body.mode-roster {
+      --bg: #e9f1f7;
+      --surface: #f7fafd;
+      --surface-subtle: #dce7f0;
+      --border: #c2d4e3;
+      --border-strong: #9cb6cb;
+      --ink: #172736;
+      --ink-secondary: #3f586e;
+      --ink-muted: #526c82;
+      --pine: #1f4b6e;
+      --pine-soft: #dce8f2;
+      --oxblood: #8a3a3a;
+      --oxblood-soft: #f6eaea;
+      background-color: var(--bg);
+      color: var(--ink);
+    }
+    body.mode-roster #rosterMasthead {
+      border-bottom-color: #1f4b6e;
+    }
+    body.mode-roster .rst-rules-body,
+    body.mode-roster .rst-floor-body {
+      background: #f1f6fa;
+    }
+    body.mode-roster .rst-miss-callout {
+      background: #edf4f9;
+      border-color: #bdd1e0;
+      border-left-color: #1f4b6e;
+    }
+    body.mode-roster .rst-rule-card.is-warn,
+    body.mode-roster .rst-modal-safety {
+      background: #f8efef;
+      border-color: #dfc4c4;
+      border-left-color: #8a3a3a;
+      color: #5b2626;
+    }
+    body.mode-roster .rst-rules-strip {
+      border-left-color: #2b676e;
+    }
+    body.mode-roster .rst-rules-title {
+      color: #2b676e;
+    }
+    body.mode-roster .rst-modal-method {
+      border-left-color: #2b676e;
+      background: #edf4f8;
+    }
+    body.mode-roster .rst-prod-card.is-suggested,
+    body.mode-roster .rst-kit-chip.is-suggested {
+      background: #eef5fa;
+      border-color: #93b3cc;
+    }
+    body.mode-roster .rst-suggest-tag {
+      background: #dfecf5;
+      border-color: #b7cde0;
+      color: #1f4b6e;
+    }
+    body.mode-roster .rst-crit-pill.complete {
+      background: #ddeee9;
+      color: #21575e;
+      border-color: #b4d4d0;
+    }
+    body.mode-roster .rst-task-tag.dusting {
+      background: #e5eef5;
+      color: #35526b;
+      border-color: #c2d4e3;
+    }
+    body.mode-roster .rst-tl-bar.res-mop {
+      background: #2b676e;
+    }
+    body.mode-roster .rst-tl-bar.res-vac {
+      background: #1f4b6e;
+    }
+    body.mode-roster .rst-tl-bar.res-tidy {
+      background: #536b80;
+    }
+    body.mode-roster .rst-tl-bar.res-glass {
+      background: #2c748a;
+    }
+    body.mode-roster .rst-tl-bar.res-dust {
+      background: #56738c;
+    }
+    body.mode-roster .rst-tl-bar.res-bath-ceramic {
+      background: #8a3a3a;
+    }
+    body.mode-roster .rst-cloth-dot.pad {
+      background: #2b676e;
+    }
+    body.mode-roster .wheel-spin-btn {
+      background: #1f4b6e;
+      border-color: #14334d;
+      box-shadow: 0 3px 0 #102a40;
+      color: #f7fafd;
+    }
+    body.mode-roster .wheel-spin-btn:active:not(:disabled) {
+      box-shadow: 0 1px 0 #102a40;
+    }
+    body.mode-roster .wheel-result {
+      background: #edf4f9;
+      border-color: #9ebbd1;
+      border-left-color: #2b676e;
+    }
+    body.mode-roster .wheel-result-title {
+      color: #1f4b6e;
+    }
+    body.mode-roster .wheel-player-pill.on {
+      background: #1f4b6e;
+      border-color: #1f4b6e;
+      color: #f7fafd;
+    }
+    body.mode-roster .wheel-fairness-bar {
+      background: var(--surface-subtle);
+    }
+    body.mode-roster .wheel-fairness-fill {
+      background: #2b676e;
+    }
+    body.mode-roster .rst-floor-panel {
+      border-left-color: #1f4b6e;
+    }
+    body.mode-roster .rst-floor-title {
+      color: #1f4b6e;
+    }
+    @media print {
+      body.mode-dumplings,
+      body.mode-roster {
+        --bg: #ffffff;
+        --surface: #ffffff;
+        background-color: #ffffff !important;
+      }
     }
 
     body:not(.mode-dumplings) #dumplingsMasthead,
@@ -13405,7 +13587,7 @@
     const DEFAULT_PEOPLE = ["Simon", "Jahaida", "Yang", "Nandeep", "Karim", "Charo", "Emelie", "Ryan", "AJ"];
     const DEFAULT_START = "09:30";
     const R_IMG = (name) => `assets/roster/${name}`;
-    const WHEEL_COLORS = ["#1f3a2f", "#7a2e2e", "#27496d", "#6b5322", "#2d6a78", "#8a4b58", "#4b6f5b", "#966b20", "#5a564f", "#3d5a80"];
+    const WHEEL_COLORS = ["#1f4b6e", "#2b676e", "#3d6a89", "#536b80", "#2c748a", "#5f839c", "#345973", "#49797f", "#668299", "#285870"];
 
     const PRODUCTS = [
       { id: "soap-water", img: "prod-soap-water.jpg", en: "Warm Water + 2 Drops Dish Soap (Stone-Safe)", es: "Agua Tibia + 2 Gotas Jabón Suave (Mármol)", okEn: "ALL natural marble (Ensuite & 2nd Floor vanities, shower walls, mosaic/herringbone floors & coffee table)", okEs: "TODO el mármol natural (Suite, 2ª Planta, paredes ducha, suelos y mesa del salón)", noEn: "Don't soak wood floors; rinse/buff dry for shine", noEs: "No encharcar madera; secar bien para dar brillo", tipEn: "Safest everyday cleaner in the house — zero acid, zero etching!", tipEs: "El limpiador más seguro — cero ácidos, cero daños." },
@@ -13635,13 +13817,13 @@
     };
 
     const RESOURCES = [
-      { id: "tidy", cls: "res-tidy", color: "#5a564f", en: "Tidy & Baskets", es: "Orden y Cestos", subEn: "Clear floors first", subEs: "Despejar suelos" },
-      { id: "dust", cls: "res-dust", color: "#6b5322", en: "Dusting Kit", es: "Kit de Polvo", subEn: "Swiffer, Pledge, Method", subEs: "Swiffer, Pledge, Method" },
-      { id: "glass", cls: "res-glass", color: "#2d6a78", en: "Glass Kit", es: "Kit Cristales", subEn: "Windex + paper towel", subEs: "Windex + papel" },
-      { id: "vac", cls: "res-vac", color: "#27496d", en: "Shark Vacuum / Broom", es: "Shark / Escoba", subEn: "Slow edge passes", subEs: "Pasadas lentas" },
-      { id: "mop", cls: "res-mop", color: "#1f3a2f", en: "Floor Mops", es: "Mopas / Fregona", subEn: "Bona / Shark / Bucket", subEs: "Bona / Shark / Cubo" },
+      { id: "tidy", cls: "res-tidy", color: "#536b80", en: "Tidy & Baskets", es: "Orden y Cestos", subEn: "Clear floors first", subEs: "Despejar suelos" },
+      { id: "dust", cls: "res-dust", color: "#56738c", en: "Dusting Kit", es: "Kit de Polvo", subEn: "Swiffer, Pledge, Method", subEs: "Swiffer, Pledge, Method" },
+      { id: "glass", cls: "res-glass", color: "#2c748a", en: "Glass Kit", es: "Kit Cristales", subEn: "Windex + paper towel", subEs: "Windex + papel" },
+      { id: "vac", cls: "res-vac", color: "#1f4b6e", en: "Shark Vacuum / Broom", es: "Shark / Escoba", subEn: "Slow edge passes", subEs: "Pasadas lentas" },
+      { id: "mop", cls: "res-mop", color: "#2b676e", en: "Floor Mops", es: "Mopas / Fregona", subEn: "Bona / Shark / Bucket", subEs: "Bona / Shark / Cubo" },
       { id: "bath-marble", cls: "res-bath-marble", color: "#8a4b58", en: "Marble Bath Kit", es: "Kit Baño Mármol", subEn: "Soap + water ONLY", subEs: "SOLO agua y jabón" },
-      { id: "bath-ceramic", cls: "res-bath-ceramic", color: "#7a2e2e", en: "Ceramic Bath Kit", es: "Kit Baño Cerámico", subEn: "Scrub.Bubbles / CLR / Vim", subEs: "Sprays / CLR / Vim" }
+      { id: "bath-ceramic", cls: "res-bath-ceramic", color: "#8a3a3a", en: "Ceramic Bath Kit", es: "Kit Baño Cerámico", subEn: "Scrub.Bubbles / CLR / Vim", subEs: "Sprays / CLR / Vim" }
     ];
 
     // P0 #3 FIX: landing.tidy set to 0 so 54 === allChorePairs().length === sch.allBars.length!
