@@ -4547,15 +4547,216 @@
       border: 1px solid var(--border);
       padding: 12px 16px;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 10px 18px;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px 18px;
     }
     .rst-suggest-item {
       font-size: 12.5px;
       line-height: 1.42;
       color: var(--ink-secondary);
     }
+    .rst-suggest-item.has-thumb {
+      display: grid;
+      grid-template-columns: 52px 1fr;
+      gap: 10px;
+      align-items: start;
+    }
+    .rst-suggest-thumb {
+      width: 52px;
+      height: 52px;
+      object-fit: contain;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 2px;
+    }
     .rst-suggest-item strong { color: var(--ink); display: block; margin-bottom: 1px; }
+    .rst-suggest-tag {
+      display: inline-block;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #27496d;
+      background: #e8f0f7;
+      border: 1px solid #c5d6e6;
+      padding: 0 5px;
+      border-radius: 2px;
+      margin-left: 5px;
+      vertical-align: middle;
+    }
+    .rst-kit-chip.is-suggested {
+      border-style: dashed;
+      border-color: #9cb4c9;
+      background: #f5f8fb;
+    }
+    .rst-prod-card.is-suggested {
+      border-style: dashed;
+      border-color: #9cb4c9;
+      background: #f7fafc;
+    }
+
+    /* Core Rules & Color-Coded Cloth System */
+    .rst-rules-strip {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-left: 3px solid var(--pine);
+      margin-bottom: 14px;
+      border-radius: 2px;
+    }
+    .rst-rules-summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 9px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .rst-rules-summary::-webkit-details-marker { display: none; }
+    .rst-rules-summary-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 10px;
+    }
+    .rst-rules-title {
+      font-family: var(--serif);
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--pine);
+    }
+    .rst-rules-caret {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+    .rst-rules-strip[open] .rst-rules-caret::after { content: " ▲"; }
+    .rst-rules-strip:not([open]) .rst-rules-caret::after { content: " ▼"; }
+    .rst-cloth-swatches {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .rst-cloth-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10.5px;
+      font-weight: 600;
+      line-height: 1.2;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      color: var(--ink-secondary);
+      white-space: nowrap;
+    }
+    .rst-cloth-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .rst-cloth-dot.red { background: #b91c1c; }
+    .rst-cloth-dot.blue { background: #2563eb; }
+    .rst-cloth-dot.yellow { background: #ca8a04; }
+    .rst-cloth-dot.green { background: #16a34a; }
+    .rst-cloth-dot.dry { background: #5a564f; }
+    .rst-cloth-dot.pad { background: #1f3a2f; }
+    .rst-rules-body {
+      padding: 10px 12px 12px;
+      border-top: 1px solid var(--border);
+      background: #fbfaf6;
+    }
+    .rst-rules-photos {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .rst-rules-photo-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 10px 6px 6px;
+      border-radius: 2px;
+      flex: 1 1 260px;
+      min-width: 0;
+    }
+    .rst-rules-photo-card img {
+      width: 72px;
+      height: 54px;
+      object-fit: contain;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 2px;
+    }
+    .rst-rules-photo-card strong {
+      display: block;
+      font-size: 12px;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+    .rst-rules-photo-card span {
+      display: block;
+      font-size: 11.5px;
+      line-height: 1.35;
+      color: var(--ink-secondary);
+    }
+    .rst-rules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 8px;
+    }
+    .rst-rule-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      font-size: 12px;
+      line-height: 1.38;
+      color: var(--ink-secondary);
+      border-radius: 2px;
+    }
+    .rst-rule-card strong {
+      display: block;
+      color: var(--ink);
+      font-size: 12px;
+      margin-bottom: 2px;
+    }
+    .rst-rule-card.is-warn {
+      border-left: 3px solid var(--oxblood);
+      background: #fcf6f6;
+    }
+    .rst-modal-method {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 10px;
+      padding: 7px 10px;
+      margin-bottom: 12px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--pine);
+      font-size: 12px;
+      line-height: 1.38;
+      color: var(--ink-secondary);
+    }
+    .rst-modal-method strong { color: var(--ink); }
+    @media print {
+      .rst-rules-strip, .rst-cloth-dot, .rst-cloth-pill, .rst-suggest-tag { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    }
 
     /* Dual Schedule Switcher & Resource Colors */
     .rst-sched-mode {
@@ -13080,36 +13281,77 @@
     const WHEEL_COLORS = ["#1f3a2f", "#7a2e2e", "#27496d", "#6b5322", "#2d6a78", "#8a4b58", "#4b6f5b", "#966b20", "#5a564f", "#3d5a80"];
 
     const PRODUCTS = [
-      { id: "soap-water", icon: "🧼", en: "Warm Water + 2 Drops Dish Soap (Stone-Safe)", es: "Agua Tibia + 2 Gotas Jabón Suave (Mármol)", okEn: "ALL natural marble (Ensuite & 2nd Floor vanities, shower walls, mosaic/herringbone floors & coffee table)", okEs: "TODO el mármol natural (Suite, 2ª Planta, paredes ducha, suelos y mesa del salón)", noEn: "Don't soak wood floors; rinse/buff dry for shine", noEs: "No encharcar madera; secar bien para dar brillo", tipEn: "Safest everyday cleaner in the house — zero acid, zero etching!", tipEs: "El limpiador más seguro — cero ácidos, cero daños." },
-      { id: "windex", img: "prod-windex.jpg", en: "Windex Original", es: "Windex Original", okEn: "Mirrors, front door glass, shower glass (clear side), glass nightstand", okEs: "Espejos, cristal de puerta, mampara de ducha, mesita de cristal", noEn: "NATURAL MARBLE, stone, TV/monitor screens (ammonia etches marble & clouds screens)", noEs: "MÁRMOL NATURAL, piedra, pantallas de TV/monitor (el amoníaco daña mármol y pantallas)", tipEn: "Spray onto a folded paper towel — NEVER straight onto frames or near marble.", tipEs: "Rocía en papel doblado — NUNCA directo al marco ni cerca del mármol." },
+      { id: "soap-water", img: "prod-soap-water.jpg", en: "Warm Water + 2 Drops Dish Soap (Stone-Safe)", es: "Agua Tibia + 2 Gotas Jabón Suave (Mármol)", okEn: "ALL natural marble (Ensuite & 2nd Floor vanities, shower walls, mosaic/herringbone floors & coffee table)", okEs: "TODO el mármol natural (Suite, 2ª Planta, paredes ducha, suelos y mesa del salón)", noEn: "Don't soak wood floors; rinse/buff dry for shine", noEs: "No encharcar madera; secar bien para dar brillo", tipEn: "Safest everyday cleaner in the house — zero acid, zero etching!", tipEs: "El limpiador más seguro — cero ácidos, cero daños." },
+      { id: "microfibers", img: "tool-microfibers.jpg", suggested: true, en: "Color-Coded Microfiber Cloths (4-Color System)", es: "Paños Microfibra por Colores (Sistema 4 Colores)", okEn: "Red = Toilet ONLY · Blue = Glass/Mirrors · Yellow = Dust & Stone · Green = Kitchen & Pantry", okEs: "Rojo = SOLO WC · Azul = Cristales/Espejos · Amarillo = Polvo y Mármol · Verde = Cocina y Despensa", noEn: "NEVER mix toilet cloths with sinks, counters, or mirrors! Wash WITHOUT fabric softener.", noEs: "¡NUNCA mezcles paños del WC con lavabo, encimera o espejo! Lavar SIN suavizante.", tipEn: "Fold each cloth in quarters so you get 8 fresh clean faces before rinsing.", tipEs: "Dobla el paño en cuartos para tener 8 caras limpias antes de enjuagar." },
+      { id: "bath-kit", img: "tool-bath-kit.jpg", suggested: true, en: "Shower Squeegee, Nitrile Gloves & Detail Brush", es: "Escobilla Mampara, Guantes Nitrilo y Cepillo Fino", okEn: "Squeegee glass doors after rinsing; gloves for CLR/toilets; soft brush for faucet bases, shower tracks & drain rings", okEs: "Escobilla para mamparas; guantes con CLR/WC; cepillo fino para bases de grifos, carriles y desagües", noEn: "Don't press hard with bristles on polished chrome, matte-black taps, or soft marble", noEs: "No presiones fuerte sobre cromados, grifo negro mate o mármol pulido", tipEn: "20 seconds with a squeegee stops hard-water haze from building up!", tipEs: "¡20 segundos con la escobilla evitan que se acumule la cal!" },
+      { id: "windex", img: "prod-windex.jpg", en: "Windex Original", es: "Windex Original", okEn: "Mirrors, front door glass, shower glass (clear side), glass nightstand", okEs: "Espejos, cristal de puerta, mampara de ducha, mesita de cristal", noEn: "NATURAL MARBLE, stone, TV/monitor screens (ammonia etches marble & clouds screens)", noEs: "MÁRMOL NATURAL, piedra, pantallas de TV/monitor (el amoníaco daña mármol y pantallas)", tipEn: "Spray onto a folded paper towel or blue cloth — NEVER straight onto frames or near marble.", tipEs: "Rocía en papel doblado o paño azul — NUNCA directo al marco ni cerca del mármol." },
       { id: "scrubbing-bubbles", img: "prod-scrubbing-bubbles.jpg", en: "Scrubbing Bubbles Free-Pur", es: "Scrubbing Bubbles Free-Pur", okEn: "Ceramic shower tiles, porcelain sinks, acrylic/porcelain tubs, soap scum", okEs: "Azulejos cerámicos, lavabos de porcelana, bañeras acrílicas/porcelana, jabón", noEn: "NATURAL MARBLE (Ensuite & 2nd Floor floors/vanity/shower walls)", noEs: "MÁRMOL NATURAL (suelos/encimera/paredes de Suite y 2ª Planta)", tipEn: "Spray, wait 3–5 min so foam loosens scum, scrub gently, rinse well & dry.", tipEs: "Rocía, espera 3–5 min, frota suave, enjuaga bien y seca." },
-      { id: "vim-bath", img: "prod-vim-bath.jpg", en: "Vim Bathroom Spray", es: "Vim Spray de Baño", okEn: "Porcelain toilets (exterior), ceramic/acrylic tubs, Basement bathroom sink", okEs: "Inodoros (exterior), bañeras acrílicas/cerámicas, lavabo del baño del sótano", noEn: "NATURAL MARBLE (never!). Avoid spraying directly on matte-black faucet (rinse & dry immediately if splashed).", noEs: "MÁRMOL NATURAL (¡nunca!). Evitar spray directo en grifo negro mate (enjuagar y secar rápido).", tipEn: "Keep a separate cloth for the toilet — never mix with sink cloth!", tipEs: "Paño exclusivo para el inodoro — ¡nunca mezclar con el lavabo!" },
-      { id: "vim-pureboost", img: "prod-vim-pureboost.jpg", en: "Vim Pureboost Spray", es: "Vim Pureboost Spray", okEn: "Kitchen/pantry counters, porcelain sinks, ceramic bathroom surfaces", okEs: "Encimeras de cocina/despensa, fregaderos, cerámica", noEn: "Natural marble, raw wood, screens", noEs: "Mármol natural, madera sin sellar, pantallas", tipEn: "Check label before mixing — wipe clean with a damp microfiber cloth.", tipEs: "Lee la etiqueta antes de usar — repasa con microfibra húmeda." },
+      { id: "vim-bath", img: "prod-vim-bath.jpg", en: "Vim Bathroom Spray", es: "Vim Spray de Baño", okEn: "Porcelain toilets (exterior), ceramic/acrylic tubs, Basement bathroom sink", okEs: "Inodoros (exterior), bañeras acrílicas/cerámicas, lavabo del baño del sótano", noEn: "NATURAL MARBLE (never!). Avoid spraying directly on matte-black faucet (rinse & dry immediately if splashed).", noEs: "MÁRMOL NATURAL (¡nunca!). Evitar spray directo en grifo negro mate (enjuagar y secar rápido).", tipEn: "Keep a dedicated RED cloth for the toilet — never mix with sink cloth!", tipEs: "Paño ROJO exclusivo para el inodoro — ¡nunca mezclar con el lavabo!" },
+      { id: "vim-pureboost", img: "prod-vim-pureboost.jpg", en: "Vim Pureboost Spray", es: "Vim Pureboost Spray", okEn: "Kitchen/pantry counters, porcelain sinks, ceramic bathroom surfaces", okEs: "Encimeras de cocina/despensa, fregaderos, cerámica", noEn: "Natural marble, raw wood, screens", noEs: "Mármol natural, madera sin sellar, pantallas", tipEn: "Check label before mixing — wipe clean with a damp green microfiber cloth.", tipEs: "Lee la etiqueta antes de usar — repasa con microfibra verde húmeda." },
       { id: "vim-cream", img: "prod-vim-cream.jpg", en: "Vim Cream Cleanser", es: "Vim Crema Abrasiva", okEn: "Stained porcelain sinks, toilet bowl interior, tough grease on enamel", okEs: "Lavabos de porcelana manchados, interior del inodoro, grasa difícil", noEn: "MARBLE, glass, matte-black taps, chrome & acrylic tubs (micro-abrasives scratch/dull!)", noEs: "MÁRMOL, cristal, grifos negros mate, cromo y bañeras acrílicas (¡raya el brillo!)", tipEn: "Tiny pea-sized squeeze on a soft sponge, then rinse thoroughly.", tipEs: "Usa muy poca cantidad en esponja suave y enjuaga muy bien." },
-      { id: "clr-bath", img: "prod-clr-bath.jpg", en: "CLR Brilliant Bath (Yellow)", es: "CLR Brilliant Bath (Amarillo)", okEn: "Chrome faucets (limescale), ceramic tile, porcelain toilets/tubs, shower glass hard-water spots", okEs: "Grifos cromados (cal), cerámica, bañeras/inodoros, cal en mamparas", noEn: "NATURAL MARBLE & NEVER MIX WITH BLEACH/LYSOL/CLR MOLD!", noEs: "MÁRMOL NATURAL y ¡NUNCA mezclar con lejía/Lysol/CLR Moho!", tipEn: "Wear gloves; rinse within 2–3 min to protect caulk/grout.", tipEs: "Usa guantes; enjuaga en 2–3 min para proteger juntas." },
-      { id: "clr-mold", img: "prod-clr-mold.jpg", en: "CLR Mold & Mildew (Grey)", es: "CLR Moho y Humedad (Gris)", okEn: "Ceramic grout lines & bathroom caulk with dark mildew spots", okEs: "Juntas cerámicas y silicona con manchas oscuras de moho", noEn: "NATURAL MARBLE, fabric, clothing, colored rugs. NEVER mix with CLR Brilliant Bath / acids / bleach!", noEs: "MÁRMOL NATURAL, tejidos, ropa, alfombras. ¡NUNCA mezclar con CLR Amarillo/ácidos/lejía!", tipEn: "Turn fan ON, spray lightly, wait 5 min, scrub with small brush & rinse well.", tipEs: "Enciende el extractor, rocía poco, espera 5 min, cepilla y enjuaga bien." },
-      { id: "pledge", img: "prod-pledge.jpg", en: "Pledge (Yellow Can)", es: "Pledge (Bote Amarillo)", okEn: "Sealed wooden furniture (study desk, console tables, bed frame wood, wooden handrail)", okEs: "Muebles de madera sellada (escritorio, consolas, barandilla de madera)", noEn: "FLOORS (slippery hazard!), glass/mirrors, marble, TV/monitors", noEs: "SUELOS (¡resbaladizo!), cristal/espejos, mármol, pantallas", tipEn: "Light mist onto a microfiber cloth — buff with the wood grain.", tipEs: "Aplica un toque en el paño — repasa siguiendo la veta." },
-      { id: "method", img: "prod-method.jpg", en: "Method Spray (Clear/Amber)", es: "Method Spray (Madera/Multiuso)", okEn: "Verify label first: sealed wood surfaces & finished furniture", okEs: "Confirmar etiqueta: madera sellada y muebles barnizados", noEn: "Natural marble unless label specifically says Stone/Granite", noEs: "Mármol natural salvo que la etiqueta indique Piedra/Granito", tipEn: "Mist lightly onto cloth for wood dressers & study desk top.", tipEs: "Aplica en el paño para cómodas y escritorio de madera." },
+      { id: "clr-bath", img: "prod-clr-bath.jpg", en: "CLR Brilliant Bath (Yellow)", es: "CLR Brilliant Bath (Amarillo)", okEn: "Chrome faucets (limescale), ceramic tile, porcelain toilets/tubs, shower glass hard-water spots", okEs: "Grifos cromados (cal), cerámica, bañeras/inodoros, cal en mamparas", noEn: "NATURAL MARBLE & NEVER MIX WITH BLEACH/LYSOL/CLR MOLD!", noEs: "MÁRMOL NATURAL y ¡NUNCA mezclar con lejía/Lysol/CLR Moho!", tipEn: "Wear nitrile gloves; rinse within 2–3 min to protect caulk/grout.", tipEs: "Usa guantes de nitrilo; enjuaga en 2–3 min para proteger juntas." },
+      { id: "clr-mold", img: "prod-clr-mold.jpg", en: "CLR Mold & Mildew (Grey)", es: "CLR Moho y Humedad (Gris)", okEn: "Ceramic grout lines & bathroom caulk with dark mildew spots", okEs: "Juntas cerámicas y silicona con manchas oscuras de moho", noEn: "NATURAL MARBLE, fabric, clothing, colored rugs. NEVER mix with CLR Brilliant Bath / acids / bleach!", noEs: "MÁRMOL NATURAL, tejidos, ropa, alfombras. ¡NUNCA mezclar con CLR Amarillo/ácidos/lejía!", tipEn: "Turn fan ON, wear gloves, spray lightly, wait 5 min, scrub with detail brush & rinse well.", tipEs: "Enciende extractor, ponte guantes, espera 5 min, cepilla y enjuaga bien." },
+      { id: "pledge", img: "prod-pledge.jpg", en: "Pledge (Yellow Can)", es: "Pledge (Bote Amarillo)", okEn: "Sealed wooden furniture (study desk, console tables, bed frame wood, wooden handrail)", okEs: "Muebles de madera sellada (escritorio, consolas, barandilla de madera)", noEn: "FLOORS (slippery hazard!), glass/mirrors, marble, TV/monitors", noEs: "SUELOS (¡resbaladizo!), cristal/espejos, mármol, pantallas", tipEn: "Light mist onto a yellow microfiber cloth — buff with the wood grain.", tipEs: "Aplica un toque en el paño amarillo — repasa siguiendo la veta." },
+      { id: "method", img: "prod-method.jpg", en: "Method Spray (Clear/Amber)", es: "Method Spray (Madera/Multiuso)", okEn: "Verify label first: sealed wood surfaces & finished furniture", okEs: "Confirmar etiqueta: madera sellada y muebles barnizados", noEn: "Natural marble unless label specifically says Stone/Granite", noEs: "Mármol natural salvo que la etiqueta indique Piedra/Granito", tipEn: "Mist lightly onto yellow cloth for wood dressers & study desk top.", tipEs: "Aplica en el paño amarillo para cómodas y escritorio de madera." },
       { id: "lysol-wipes", img: "prod-lysol-wipes.jpg", en: "Lysol Disinfecting Wipes", es: "Toallitas Desinfectantes Lysol", okEn: "Toilet seat/lid/handle, light switches, door handles, kitchen bin lid", okEs: "Tapa/asiento/cisterna del inodoro, interruptores, manillas, tapa de basura", noEn: "Natural marble, unsealed wood, food-cutting boards (rinse food counters)", noEs: "Mármol natural, madera sin sellar, tablas de cortar", tipEn: "Throw in TRASH — NEVER flush wipes down the toilet!", tipEs: "Tirar a la BASURA — ¡NUNCA tirar toallitas por el inodoro!" },
       { id: "lysol-spray", img: "prod-lysol-spray.jpg", en: "Lysol Disinfectant Spray", es: "Lysol Spray Desinfectante", okEn: "Bins, soft-touch handles, shoe-rack refresh", okEs: "Papeleras, manillas, refrescar zapatero", noEn: "Screens, marble, near food or pets while wet", noEs: "Pantallas, mármol, cerca de comida o mascotas", tipEn: "Spray lightly from 6–8 in away and let air-dry.", tipEs: "Rocía a 15–20 cm y deja secar al aire." },
       { id: "hdx-apc", img: "prod-hdx-apc.jpg", en: "HDX All-Purpose Cleaner (3.78 L)", es: "HDX Limpiador Multiuso (3,78 L)", okEn: "Diluted in red bucket for Basement/tile floors, garbage bins, laundry surfaces", okEs: "Diluido en cubo rojo para suelos cerámicos/sótano, papeleras, lavadero", noEn: "Do NOT pour straight onto marble or hardwood floors", noEs: "NO usar sin diluir en mármol ni madera", tipEn: "Follow bottle dilution in red bucket — a small splash goes a long way!", tipEs: "Diluye en el cubo rojo — ¡un chorrito pequeño basta!" },
-      { id: "shark-vac", icon: "⚡", en: "Shark Vacuum", es: "Aspirador Shark", okEn: "All wood floors, area rugs, stairs, bedroom edges, entryway mat", okEs: "Suelos de madera, alfombras, escaleras, bordes y felpudo", noEn: "Wet bathroom floors, loose charging cables, Lego bricks/coins", noEs: "Suelos mojados, cables sueltos, piezas de Lego/monedas", tipEn: "Hard Floor mode off rugs; crevice tool along baseboards & corners.", tipEs: "Modo Suelo Duro fuera de alfombras; boquilla estrecha en zócalos." },
-      { id: "broom", icon: "🧹", en: "Broom & Dustpan", es: "Escoba y Recogedor", okEn: "Pre-sweep entryway grit, kitchen crumbs under kickboards, basement dust", okEs: "Barrer arena de entrada, migas bajo zócalos, polvo del sótano", noEn: "Wet puddles or rugs", noEs: "Charcos húmedos ni alfombras", tipEn: "Quickly sweep edges & tight spots BEFORE mopping.", tipEs: "Barre esquinas y huecos ANTES de fregar." },
-      { id: "shark-mop", icon: "♨", en: "Shark Floor Mop", es: "Mopa / Fregona Shark", okEn: "Kitchen tile/wood, Basement hex-tile bathroom, sealed floors", okEs: "Cocina, baño de azulejos hexagonales, suelos sellados", noEn: "Never soak hardwood; if steam model, use distilled water only & avoid unsealed wood", noEs: "No empapar madera; si es vapor, usar agua destilada y evitar madera sin sellar", tipEn: "Start with a fresh clean pad — swap pads if visibly dirty!", tipEs: "Empieza con mopa limpia — cámbiala si se ensucia." },
-      { id: "bona-mop", icon: "🪣", en: "Bona Flat Mop (Blue)", es: "Mopa Plana Bona (Azul)", okEn: "Everyday light-mist mopping on hardwood floors (living, landing, bedrooms, study, basement)", okEs: "Limpieza suave diaria en madera (salón, rellano, dormitorios, estudio, sótano)", noEn: "Never flood wood with water; wash pad WITHOUT fabric softener", noEs: "Nunca encharcar madera; lavar paño SIN suavizante", tipEn: "Mist a small 3×3 ft patch and glide WITH the wood grain.", tipEs: "Rocía una zona pequeña y pasa siguiendo la veta." },
-      { id: "swiffer", icon: "✨", en: "Swiffer Duster & Sweeper (Green)", es: "Swiffer Plumero y Mopa Seca (Verde)", okEn: "Blinds, baseboards, handrails/spindles, tall shelves, lamps, picture frames", okEs: "Persianas, zócalos, barandilla/barrotes, estantes altos, lámparas, cuadros", noEn: "Wet surfaces or heavy grease", noEs: "Superficies húmedas o grasa pesada", tipEn: "Fluff the blue duster head before use; swap pad once gray & full.", tipEs: "Ahueca el plumero azul antes de usar; cámbialo cuando esté gris." }
+      { id: "shark-vac", img: "tool-shark-vac.jpg", en: "Shark Vacuum", es: "Aspirador Shark", okEn: "All wood floors, area rugs, stairs, bedroom edges, entryway mat", okEs: "Suelos de madera, alfombras, escaleras, bordes y felpudo", noEn: "Wet bathroom floors, loose charging cables, Lego bricks/coins", noEs: "Suelos mojados, cables sueltos, piezas de Lego/monedas", tipEn: "Hard Floor mode off rugs; crevice tool along baseboards & corners.", tipEs: "Modo Suelo Duro fuera de alfombras; boquilla estrecha en zócalos." },
+      { id: "broom", img: "tool-broom.jpg", en: "Broom & Dustpan", es: "Escoba y Recogedor", okEn: "Pre-sweep entryway grit, kitchen crumbs under kickboards, basement dust", okEs: "Barrer arena de entrada, migas bajo zócalos, polvo del sótano", noEn: "Wet puddles or rugs", noEs: "Charcos húmedos ni alfombras", tipEn: "Quickly sweep edges & tight spots BEFORE mopping.", tipEs: "Barre esquinas y huecos ANTES de fregar." },
+      { id: "shark-mop", img: "tool-shark-mop.jpg", en: "Shark Floor Mop", es: "Mopa / Fregona Shark", okEn: "Kitchen tile/wood, Basement hex-tile bathroom, sealed floors", okEs: "Cocina, baño de azulejos hexagonales, suelos sellados", noEn: "Never soak hardwood; if steam model, use distilled water only & avoid unsealed wood", noEs: "No empapar madera; si es vapor, usar agua destilada y evitar madera sin sellar", tipEn: "Start with a fresh clean pad — wash pads WITHOUT fabric softener!", tipEs: "Empieza con mopa limpia — ¡lavar SIN suavizante!" },
+      { id: "bona-mop", img: "tool-bona-mop.jpg", en: "Bona Flat Mop (Blue)", es: "Mopa Plana Bona (Azul)", okEn: "Everyday light-mist mopping on hardwood floors (living, landing, bedrooms, study, basement)", okEs: "Limpieza suave diaria en madera (salón, rellano, dormitorios, estudio, sótano)", noEn: "Never flood wood with water; wash pad WITHOUT fabric softener", noEs: "Nunca encharcar madera; lavar paño SIN suavizante", tipEn: "Mist a small 3×3 ft patch and glide WITH the wood grain.", tipEs: "Rocía una zona pequeña y pasa siguiendo la veta." },
+      { id: "swiffer", img: "tool-swiffer.jpg", en: "Swiffer Duster & Sweeper (Green)", es: "Swiffer Plumero y Mopa Seca (Verde)", okEn: "Blinds, baseboards, handrails/spindles, tall shelves, lamps, picture frames", okEs: "Persianas, zócalos, barandilla/barrotes, estantes altos, lámparas, cuadros", noEn: "Wet surfaces or heavy grease", noEs: "Superficies húmedas o grasa pesada", tipEn: "Fluff the blue duster head before use; swap pad once gray & full.", tipEs: "Ahueca el plumero azul antes de usar; cámbialo cuando esté gris." }
     ];
     const PROD_MAP = Object.fromEntries(PRODUCTS.map(p => [p.id, p]));
 
     const SUGGESTED_BUYS = [
-      { en: "pH-Neutral Stone / Marble Cleaner (e.g. Granite Gold or Simple Green Stone)", es: "Limpiador neutro para mármol/piedra (ej. Granite Gold)", whyEn: "CRITICAL for Ensuite & 2nd Floor marble floors, marble vanities, marble shower walls & coffee table — CLR/Vim/Windex can permanently etch marble.", whyEs: "ESENCIAL para el mármol de Suite, 2ª Planta y mesa de centro — CLR/Vim/Windex dañan el mármol." },
-      { en: "Plastic Shower Squeegee", es: "Escobilla de goma para mamparas", whyEn: "Pulls water off the frameless glass doors in Ensuite & 2nd Floor in 20 seconds so hard-water spots never build up.", whyEs: "Quita el agua de las mamparas en 20 s y evita marcas de cal." },
-      { en: "Color-Coded Microfiber Cloth Pack", es: "Pack de paños microfibra por colores", whyEn: "Red = Toilet ONLY, Blue = Glass/Mirrors, Yellow = Dust, Green = Kitchen. Eliminates cross-contamination!", whyEs: "Rojo = SOLO inodoro, Azul = cristales, Amarillo = polvo, Verde = cocina." },
-      { en: "Gentle Blue Dish Soap (e.g. Dawn)", es: "Lavavajillas suave (tipo Dawn/Fairy)", whyEn: "2 drops in warm water safely cleans marble vanities, marble floors & greasy pantry shelves.", whyEs: "2 gotas en agua tibia limpian mármol y estantes sin dañarlos." },
-      { en: "Disposable Nitrile Gloves", es: "Guantes desechables de nitrilo", whyEn: "Protects hands & kids' skin when using CLR Mold & Mildew, CLR Brilliant Bath, or cleaning toilets.", whyEs: "Protege las manos al usar CLR o limpiar inodoros." },
-      { en: "Soft Grout / Detail Toothbrush", es: "Cepillo fino de juntas", whyEn: "Reaches around chrome faucet bases, shower door tracks & matte-black drain rings without scratching.", whyEs: "Llega a la base de grifos, carriles y desagües sin rayar." },
-      { en: "Distilled Water (1 jug)", es: "Agua destilada (1 garrafa)", whyEn: "Prevents mineral clog inside your Shark floor/steam mop nozzles.", whyEs: "Evita la cal en las boquillas de la mopa Shark." },
-      { en: "Extendable Cobweb / Vent Duster", es: "Plumero extensible para techos/rejillas", whyEn: "Safely reaches ceiling vents & high corners without standing on chairs.", whyEs: "Alcanza rejillas y esquinas altas sin subirse a sillas." }
+      { img: "prod-soap-water.jpg", en: "pH-Neutral Stone / Marble Cleaner (e.g. Granite Gold or Simple Green Stone)", es: "Limpiador neutro para mármol/piedra (ej. Granite Gold)", whyEn: "CRITICAL for Ensuite & 2nd Floor marble floors, marble vanities, marble shower walls & coffee table — CLR/Vim/Windex can permanently etch marble.", whyEs: "ESENCIAL para el mármol de Suite, 2ª Planta y mesa de centro — CLR/Vim/Windex dañan el mármol." },
+      { img: "tool-microfibers.jpg", en: "Color-Coded Microfiber Cloth Pack", es: "Pack de paños microfibra por colores", whyEn: "Red = Toilet ONLY, Blue = Glass/Mirrors, Yellow = Dust & Stone, Green = Kitchen. Eliminates cross-contamination!", whyEs: "Rojo = SOLO inodoro, Azul = cristales, Amarillo = polvo y mármol, Verde = cocina." },
+      { img: "tool-bath-kit.jpg", en: "Shower Squeegee, Nitrile Gloves & Detail Toothbrush", es: "Escobilla de mampara, guantes nitrilo y cepillo fino", whyEn: "Squeegee stops hard-water marks in 20 s; gloves protect skin from CLR/toilets; soft brush cleans faucet bases & shower tracks.", whyEs: "La escobilla evita marcas de cal; los guantes protegen de CLR/WC; el cepillo limpia juntas y desagües." },
+      { img: "prod-soap-water.jpg", en: "Gentle Blue Dish Soap (e.g. Dawn)", es: "Lavavajillas suave (tipo Dawn/Fairy)", whyEn: "2 drops in warm water safely cleans marble vanities, marble floors & greasy pantry shelves.", whyEs: "2 gotas en agua tibia limpian mármol y estantes sin dañarlos." },
+      { img: "tool-shark-mop.jpg", en: "Distilled Water (1 jug)", es: "Agua destilada (1 garrafa)", whyEn: "Prevents mineral clog inside your Shark floor/steam mop nozzles.", whyEs: "Evita la cal en las boquillas de la mopa Shark." },
+      { img: "tool-swiffer.jpg", en: "Extendable Cobweb / Vent Duster", es: "Plumero extensible para techos/rejillas", whyEn: "Safely reaches ceiling vents & high corners without standing on chairs.", whyEs: "Alcanza rejillas y esquinas altas sin subirse a sillas." }
+    ];
+
+    const CLOTH_META = {
+      red:    { dot: "red",    en: "Red cloth (Toilet ONLY)",       es: "Paño rojo (SOLO WC)" },
+      blue:   { dot: "blue",   en: "Blue cloth (Glass/Mirrors)",      es: "Paño azul (Cristales)" },
+      yellow: { dot: "yellow", en: "Yellow cloth (Dust & Stone)",     es: "Paño amarillo (Polvo/Mármol)" },
+      green:  { dot: "green",  en: "Green cloth (Kitchen)",           es: "Paño verde (Cocina)" },
+      dry:    { dot: "dry",    en: "Dry pass first (Vac/Broom)",      es: "En seco primero (Aspirar/Barrer)" },
+      pad:    { dot: "pad",    en: "Clean mop pad (No softener)",     es: "Mopa limpia (Sin suavizante)" }
+    };
+
+    const TASK_CLOTH = {
+      "tidy":        { cloth: "yellow", noteEn: "Reset first before dusting. Trash ALL wipes — never flush!", noteEs: "Ordena antes de desempolvar. Tira las toallitas a la basura — ¡nunca al WC!" },
+      "dusting":     { cloth: "yellow", noteEn: "Top → bottom, lift every object. Dry cloth ONLY on TV/monitors!", noteEs: "Arriba → abajo, levanta cada objeto. ¡Paño seco en TV/monitores!" },
+      "glass":       { cloth: "blue",   noteEn: "Spray onto blue cloth or paper towel — NEVER straight onto marble/wood.", noteEs: "Rocía en paño azul o papel — NUNCA directo en mármol o madera." },
+      "vacuuming":   { cloth: "dry",    noteEn: "Sweep/vacuum dry BEFORE any mopping. Watch cords & Lego!", noteEs: "Aspira en seco ANTES de fregar. ¡Ojo con cables y Lego!" },
+      "mopping":     { cloth: "pad",    noteEn: "Clean pad, work backward to door, damp only on wood. Distilled water for steam!", noteEs: "Mopa limpia, sal hacia la puerta, apenas húmeda en madera. Agua destilada si es vapor." },
+      "bath-vanity": { cloth: "blue",   noteEn: "Blue cloth for mirror; separate yellow/soap cloth for marble counter. ZERO toilet cloth!", noteEs: "Paño azul en espejo; amarillo suave en encimera. ¡CERO paño del WC!" },
+      "bath-shower": { cloth: "yellow", noteEn: "Gloves for CLR/mold + detail brush for tracks + squeegee glass dry after rinsing!", noteEs: "Guantes con CLR/moho + cepillo fino + escobilla tras enjuagar." },
+      "bath-tub":    { cloth: "yellow", noteEn: "Gloves on; spray low inside tub so ZERO drops land on marble floor.", noteEs: "Con guantes; rocía bajo para no gotear al suelo de mármol." },
+      "bath-toilet": { cloth: "red",    noteEn: "RED cloth ONLY + gloves! NEVER reuse on sink/vanity. Trash all wipes — NEVER flush!", noteEs: "¡Paño ROJO exclusivo + guantes! NUNCA usar en lavabo. ¡CERO toallitas al WC!" },
+      "bath-floor":  { cloth: "pad",    noteEn: "Mats/bin out → vacuum hair first → mop backward toward door.", noteEs: "Retira alfombrillas → aspira pelos → friega saliendo hacia la puerta." }
+    };
+
+    const ZONE_CLOTH = {
+      "kitchen::tidy":   { cloth: "green", noteEn: "Clear pantry & kitchen counters before wiping with green cloth.", noteEs: "Despeja cocina y despensa antes de limpiar con paño verde." },
+      "kitchen::dusting":{ cloth: "green", noteEn: "Green cloth for counters/appliances; rinse food-prep zones after sprays!", noteEs: "Paño verde en encimeras/electrodomésticos; enjuaga zonas de comida." },
+      "bath-ensuite::bath-vanity": { cloth: "yellow", noteEn: "Blue cloth/paper for gold mirror; YELLOW cloth + soap water for MARBLE vanity!", noteEs: "Azul/papel para espejo; paño AMARILLO + agua con jabón en MÁRMOL." },
+      "bath-ensuite::bath-shower": { cloth: "yellow", noteEn: "YELLOW cloth + soap water ONLY on marble walls + squeegee glass dry!", noteEs: "Paño AMARILLO + agua y jabón en mármol + escobilla en mampara." },
+      "bath-ensuite::bath-floor":  { cloth: "pad",    noteEn: "Dedicated clean pad + warm water & 2 drops dish soap ONLY (NO HDX/CLR on marble!).", noteEs: "Mopa limpia + SOLO agua tibia y 2 gotas jabón (¡SIN HDX/CLR en mármol!)." },
+      "bath-second::bath-vanity":  { cloth: "yellow", noteEn: "Blue cloth/paper for mirror; YELLOW cloth + soap water for MARBLE counter!", noteEs: "Azul/papel en espejo; paño AMARILLO + agua con jabón en MÁRMOL." },
+      "bath-second::bath-floor":   { cloth: "pad",    noteEn: "Dedicated clean pad + warm water & 2 drops dish soap ONLY (NO HDX/CLR on marble!).", noteEs: "Mopa limpia + SOLO agua tibia y 2 gotas jabón (¡SIN HDX/CLR en mármol!)." }
+    };
+
+    const CORE_RULES = [
+      { warn: false, enT: "1. 4-Color Cloth Separation", enB: "Red = Toilet ONLY · Blue = Glass/Mirrors · Yellow = Dust & Marble · Green = Kitchen. Fold in quarters for 8 clean sides!", esT: "1. Separación por 4 Colores", esB: "Rojo = SOLO WC · Azul = Cristales · Amarillo = Polvo y Mármol · Verde = Cocina. ¡Dobla en 4 para 8 caras limpias!" },
+      { warn: false, enT: "2. Top → Bottom, Dry → Wet", enB: "Tidy → high shelves & dust (lift every object!) → glass → Shark vacuum → damp mop last, backing toward the door.", esT: "2. Arriba → Abajo, Seco → Húmedo", esB: "Recoger → polvo (¡levantar todo!) → cristales → aspirar Shark → fregar saliendo hacia la puerta." },
+      { warn: true,  enT: "3. Natural Marble Rule", enB: "Ensuite, 2nd Floor Bath & Living coffee table = real MARBLE. ZERO CLR, Vim, Scrubbing Bubbles, vinegar or Windex! Warm water + 2 drops dish soap ONLY.", esT: "3. Regla del Mármol Natural", esB: "Suite, Baño 2ª Planta y mesa del salón = MÁRMOL. ¡CERO CLR, Vim, vinagre o Windex! Solo agua tibia + 2 gotas jabón suave." },
+      { warn: true,  enT: "4. Never Mix Sprays + Gloves", enB: "NEVER mix CLR, bleach, or Lysol (toxic fumes!). Turn bath fan ON, wear nitrile gloves for CLR/toilets & rinse within 2–3 min.", esT: "4. No Mezclar + Guantes", esB: "NUNCA mezcles CLR, lejía o Lysol (gases tóxicos). Enciende extractor, usa guantes con CLR/WC y enjuaga en 2–3 min." },
+      { warn: false, enT: "5. Squeegee & Detail Brush", enB: "Pull shower glass dry with a squeegee in 20 s to prevent hard-water haze. Use a soft detail brush on faucet bases & shower tracks.", esT: "5. Escobilla y Cepillo Fino", esB: "Seca la mampara con escobilla en 20 s para evitar cal. Usa cepillo suave en bases de grifos y carriles." },
+      { warn: true,  enT: "6. No Flush Wipes & Pad Care", enB: "Put ALL Lysol wipes & paper towels in TRASH (never flush!). Use distilled water in steam mops & wash microfibers/pads WITHOUT fabric softener.", esT: "6. Toallitas a Basura y Mopas", esB: "Tira TODAS las toallitas a la basura (¡nunca al WC!). Usa agua destilada en vapor y lava paños SIN suavizante." }
     ];
 
     const ZONES = [
@@ -13135,13 +13377,13 @@
         criteriaEn: ["Floor is 100% clear so vacuuming & mopping can cover wall to wall.", "No clothes, bags, or loose items piled on chairs, beds, or counters.", "Throws folded, pillows fluffed, and shoes lined up neatly.", "Room trash emptied / checked and bag replaced if full."],
         criteriaEs: ["Suelo 100% despejado para aspirar y fregar de pared a pared.", "Sin ropa, bolsas ni objetos sueltos amontonados en sillas o camas.", "Mantas dobladas, cojines colocados y zapatos alineados.", "Papelera vaciada/revisada y con bolsa limpia."]
       },
-      { id: "dusting", en: "Dusting & Surfaces", es: "Polvo y Superficies", shortEn: "Dust", shortEs: "Polvo", res: "dust", products: ["swiffer", "pledge", "method"],
+      { id: "dusting", en: "Dusting & Surfaces", es: "Polvo y Superficies", shortEn: "Dust", shortEs: "Polvo", res: "dust", products: ["swiffer", "pledge", "method", "microfibers"],
         stepsEn: ["Work TOP to BOTTOM (tallest shelves/frames first, low ledges/baseboards last) so falling dust lands on uncleaned areas.", "LIFT every single object off shelves, tables, dressers & windowsills — dust underneath, behind, and on top of each item.", "Use Swiffer Duster (fluffed first) for blinds, lamps, frames, spindles & delicate items; dry microfiber for electronics/TV/monitors.", "For sealed wood furniture only, mist a touch of Pledge or Method onto the cloth (NOT onto glass/marble) and wipe with the grain."],
         stepsEs: ["Trabaja de ARRIBA hacia ABAJO (estantes altos primero, zócalos al final) para que el polvo caiga en zonas sin limpiar.", "LEVANTA todos los objetos de estantes, mesas y alféizares — limpia debajo, detrás y encima.", "Usa plumero Swiffer en persianas, lámparas, cuadros, barrotes y adornos; microfibra seca en pantallas.", "Solo en madera sellada, aplica un toque de Pledge/Method en el paño (NO en cristal/mármol) siguiendo la veta."],
         criteriaEn: ["ALL objects lifted off surfaces — dusted underneath & behind, never wiped around.", "Clean-finger / white-cloth test passes: zero loose dust in corners, edges, or behind items.", "Blinds, picture-frame tops, lamp bases, switches & window sills wiped cleanly.", "Zero streaks on wood & zero Pledge spray near marble or glass; items placed back neatly."],
         criteriaEs: ["TODOS los objetos levantados — limpio debajo y detrás, nunca bordeado.", "Supera prueba del dedo/paño: cero polvo en esquinas, bordes o detrás.", "Persianas, marcos, bases de lámparas, interruptores y alféizares limpios.", "Sin marcas en madera ni Pledge sobre mármol/cristal; todo vuelto a su sitio."]
       },
-      { id: "glass", en: "Glass & Mirrors", es: "Cristales y Espejos", shortEn: "Glass", shortEs: "Cristal", res: "glass", products: ["windex"],
+      { id: "glass", en: "Glass & Mirrors", es: "Cristales y Espejos", shortEn: "Glass", shortEs: "Cristal", res: "glass", products: ["windex", "microfibers"],
         stepsEn: ["Spray Windex Original directly onto a folded paper towel or blue glass microfiber (NEVER spray directly near wood, stone, or marble!).", "Wipe in a gentle S-pattern or horizontal-then-vertical passes covering corners & edges.", "Buff immediately with a second DRY paper towel or dry cloth edge until crystal clear.", "Step back and look from an angle against the light to catch any missed smudges or fingerprints."],
         stepsEs: ["Rocía Windex Original sobre papel doblado o microfibra azul (¡NUNCA directo cerca de madera o mármol!).", "Limpia en forma de S o pasadas horizontales y luego verticales llegando a las esquinas.", "Repasa al instante con un segundo papel SECO hasta dejarlo sin marcas.", "Mira de lado a contraluz para detectar huellas o rayas."],
         criteriaEn: ["Zero fingerprints, smudges, splashes, or dust along corners & edges.", "No hazy streaks visible when viewed at an angle toward the light.", "No Windex drips left on wood frames, trim, or natural marble below.", "Used paper towels thrown in trash; Windex bottle returned upright."],
@@ -13159,25 +13401,25 @@
         criteriaEn: ["Whole floor evenly clean — zero sticky spots, shoe marks, or muddy streaks.", "Hardwood is damp-mopped lightly (no puddles left sitting).", "Edges, corners & behind doors reached cleanly.", "Dirty pad placed for wash (NO fabric softener!) & mop returned upright."],
         criteriaEs: ["Todo el suelo uniforme — sin manchas pegajosas ni marcas de pisadas.", "Madera apenas húmeda (sin charcos).", "Bordes, esquinas y detrás de puertas limpios.", "Mopa sucia para lavar (¡SIN suavizante!) y herramientas guardadas."]
       },
-      { id: "bath-vanity", en: "Vanity, Mirror & Shelves", es: "Lavabo, Espejo y Estantes", shortEn: "Vanity", shortEs: "Lavabo", res: "bath-ceramic", products: ["windex", "vim-bath", "lysol-wipes"],
+      { id: "bath-vanity", en: "Vanity, Mirror & Shelves", es: "Lavabo, Espejo y Estantes", shortEn: "Vanity", shortEs: "Lavabo", res: "bath-ceramic", products: ["windex", "vim-bath", "lysol-wipes", "microfibers"],
         stepsEn: ["LIFT EVERYTHING off the vanity counter & shelves (soaps, perfumes, skincare, Listerine, toothbrush holders, trays, plants) into a dry corner/towel.", "Spray Windex onto a paper towel (NOT directly near marble!) and polish the mirror streak-free with a second dry towel.", "Wipe vanity counter & sink basin: ⚠️ on MARBLE (Ensuite & 2nd Floor) use warm water + 2 drops dish soap ONLY — NO CLR/Vim/acid! On ceramic/basement sink, use Vim Bathroom.", "Wipe faucet/handles dry & shiny, wipe light switches/cabinet pulls with Lysol wipe, wipe underneath every lifted bottle, and replace neatly."],
         stepsEs: ["LEVANTA TODO de la encimera y estantes (jabones, perfumes, cremas, Listerine, vasos, bandejas, plantas).", "Rocía Windex en papel (¡NO cerca del mármol!) y saca brillo al espejo con otro papel seco.", "Limpia encimera y lavabo: ⚠️ en MÁRMOL (Suite y 2ª Planta) solo agua tibia + 2 gotas jabón suave — ¡SIN CLR/Vim/ácidos! En cerámica/sótano usa Vim Baño.", "Seca grifos/tiradores sin manchas, pasa toallita Lysol en interruptores, limpia bajo cada bote y recoloca todo."],
         criteriaEn: ["Every perfume, skincare bottle, soap, tray & plant lifted — wiped under & behind.", "Mirror is 100% streak-free from edge to edge with zero toothpaste dots.", "Sink basin, overflow & faucet buffed dry — no water spots or sticky soap rings.", "Safe product respected (ZERO acid/CLR/Windex on marble!). Items neatly reset."],
         criteriaEs: ["Cada perfume, crema, jabón, bandeja y planta levantado — limpio debajo y detrás.", "Espejo 100% sin rayas ni salpicaduras de pasta.", "Lavabo, rebosadero y grifo secos y brillantes sin manchas de cal o jabón.", "Producto seguro respetado (¡CERO ácidos/CLR/Windex en mármol!). Todo en orden."]
       },
-      { id: "bath-shower", en: "Shower, Tub & Glass", es: "Ducha, Bañera y Mampara", shortEn: "Shower", shortEs: "Ducha", res: "bath-ceramic", products: ["scrubbing-bubbles", "clr-bath", "clr-mold", "windex"],
+      { id: "bath-shower", en: "Shower, Tub & Glass", es: "Ducha, Bañera y Mampara", shortEn: "Shower", shortEs: "Ducha", res: "bath-ceramic", products: ["scrubbing-bubbles", "clr-bath", "clr-mold", "windex", "bath-kit", "microfibers"],
         stepsEn: ["Clear ALL shampoo bottles, razors, plants & sponges out of niches, window ledge & tub rim. Turn exhaust fan ON.", "⚠️ Check surface FIRST: On MARBLE walls/floors (Ensuite!) use ONLY warm water + gentle dish soap (NO CLR/Scrubbing Bubbles!). On ceramic tile/glass/tub, apply Scrubbing Bubbles (wait 5 min) or CLR Mold on dark grout.", "Scrub walls top-to-bottom, niches/window ledge, showerhead/taps & drain (remove trapped hair into trash!).", "Rinse thoroughly with warm water; clean glass door (Windex on dry outer glass only) and dry glass & chrome with clean microfiber."],
         stepsEs: ["Saca TODOS los botes, cuchillas, plantas y esponjas de hornacinas, repisa de ventana y bañera. Enciende el extractor.", "⚠️ Revisa la superficie: en MÁRMOL (Suite) solo agua tibia + jabón suave (¡SIN CLR/Scrubbing Bubbles!). En cerámica aplica Scrubbing Bubbles (espera 5 min) o CLR Moho en juntas.", "Frota de arriba abajo: paredes, hornacinas/repisa, grifos y desagüe (quita pelos a la basura).", "Enjuaga bien; limpia la mampara y seca cristal y cromados con microfibra limpia."],
         criteriaEn: ["Every bottle/plant lifted out of niches & window ledge — shelf wiped dry & replaced neatly.", "Drain clear of hair; grout & bottom glass track free of soap scum & pink/black grime.", "Shower glass & chrome dry and free of hard-water spots/streaks.", "Safe chemistry followed (ZERO acid/CLR/bleach on marble & NEVER mixed!). Fan run to air dry."],
         criteriaEs: ["Todos los botes/plantas sacados de hornacinas y ventana — repisa seca y ordenada.", "Desagüe sin pelos; juntas y carril sin jabón ni moho.", "Mampara y grifería secas y sin marcas de cal.", "Seguridad respetada (¡CERO ácidos/CLR en mármol y NUNCA mezclar productos!)."]
       },
-      { id: "bath-tub", en: "Freestanding Soaking Tub", es: "Bañera Exenta", shortEn: "Tub", shortEs: "Bañera", res: "bath-marble", products: ["soap-water", "scrubbing-bubbles"],
+      { id: "bath-tub", en: "Freestanding Soaking Tub", es: "Bañera Exenta", shortEn: "Tub", shortEs: "Bañera", res: "bath-marble", products: ["soap-water", "scrubbing-bubbles", "bath-kit", "microfibers"],
         stepsEn: ["Remove bath towels draped over the tub edge & take out pink soap, sponge & drain items.", "Tub interior is acrylic/porcelain (NOT marble), so light Scrubbing Bubbles inside is OK — spray LOW & carefully so ZERO droplets land on the surrounding MARBLE mosaic floor!", "Wait 3 min, scrub interior walls, bottom & chrome tap gently with a soft sponge, then rinse thoroughly with warm water.", "Wipe outside curved tub sides & rim dry with microfiber (warm water + dish soap on any outside spots); fold dry towels neatly back over edge."],
         stepsEs: ["Retira las toallas del borde y saca jabón, esponja y objetos del interior.", "El interior es acrílico/porcelana (NO mármol), así que puedes usar Scrubbing Bubbles dentro — rocía BAJO para que CERO gotas caigan al suelo de MÁRMOL.", "Espera 3 min, frota paredes, fondo y grifo cromado con esponja suave y enjuaga con agua tibia.", "Seca el exterior curvo y borde con microfibra; recoloca las toallas secas en orden."],
         criteriaEn: ["Interior completely free of soap ring, hair & residue (drain clear).", "Chrome faucet & overflow plate dry and shiny.", "Exterior curved tub walls wiped dust-free; zero spray drips left on marble floor.", "Towels straightened neatly & no wet sponges left sitting inside."],
         criteriaEs: ["Interior sin cerco de jabón ni pelos (desagüe limpio).", "Grifo cromado y rebosadero secos y brillantes.", "Exterior curvo sin polvo ni gotas sobre el suelo de mármol.", "Toallas recolocadas en orden."]
       },
-      { id: "bath-toilet", en: "Toilet & Base", es: "Inodoro y Base", shortEn: "Toilet", shortEs: "WC", res: "bath-ceramic", products: ["vim-cream", "lysol-wipes"],
+      { id: "bath-toilet", en: "Toilet & Base", es: "Inodoro y Base", shortEn: "Toilet", shortEs: "WC", res: "bath-ceramic", products: ["vim-cream", "lysol-wipes", "bath-kit", "microfibers"],
         stepsEn: ["Put on gloves if available & grab a DEDICATED toilet cloth/paper towels — NEVER use this cloth on the sink, vanity, or mirror!", "Squeeze Vim Cream / bowl cleaner under the inside rim of the bowl & let sit 3–5 min while you wipe the outside.", "Wipe top-to-bottom with Lysol wipes (keep drips OFF marble floor!): flush handle → tank top/sides → seat lid → seat top & underside → hinges → outer bowl → bottom base & behind toilet.", "Scrub inside the bowl & under the rim with the toilet brush, flush, rinse brush, and throw ALL wipes/paper in the TRASH (never flush wipes!)."],
         stepsEs: ["Usa guantes si hay y un paño/papel EXCLUSIVO para el inodoro — ¡NUNCA lo uses en lavabo o espejo!", "Aplica Vim Crema/limpiador bajo el borde interior y deja actuar 3–5 min mientras limpias el exterior.", "Limpia de arriba abajo con toallitas Lysol (sin gotear en mármol): pulsador → cisterna → tapa → asiento arriba y abajo → bisagras → exterior → base y detrás.", "Cepilla el interior y bajo el borde con la escobilla, tira de la cadena y tira TODAS las toallitas a la BASURA."],
         criteriaEn: ["Dedicated cloth/paper used ONLY on the toilet (zero cross-contamination).", "Under-rim, bowl, seat underside, hinges & flush handle completely clean.", "Outer porcelain sides, floor bolts & area BEHIND the toilet wiped dust-free.", "ALL disinfecting wipes placed in the trash (ZERO flushed!)."],
@@ -13193,14 +13435,18 @@
 
     // P0 #2 FIX: Zone-specific supply chips so MARBLE zones NEVER tell kids to grab CLR/HDX/Scrubbing Bubbles!
     const ZONE_PRODUCTS = {
-      "living-room::dusting": ["swiffer", "soap-water", "pledge"],
-      "bath-ensuite::bath-vanity": ["soap-water", "windex"],
-      "bath-ensuite::bath-shower": ["soap-water", "windex"],
-      "bath-ensuite::bath-floor": ["broom", "shark-vac", "soap-water"],
-      "bath-second::bath-vanity": ["soap-water", "windex"],
-      "bath-second::bath-floor": ["broom", "shark-vac", "soap-water"],
-      "bath-downstairs::bath-vanity": ["vim-bath", "windex", "lysol-wipes"],
-      "bath-downstairs::bath-shower": ["scrubbing-bubbles", "clr-mold", "clr-bath", "windex"]
+      "living-room::dusting": ["swiffer", "soap-water", "pledge", "microfibers"],
+      "kitchen::dusting": ["vim-pureboost", "swiffer", "microfibers"],
+      "bath-ensuite::bath-vanity": ["soap-water", "windex", "microfibers"],
+      "bath-ensuite::bath-shower": ["soap-water", "windex", "bath-kit", "microfibers"],
+      "bath-ensuite::bath-tub": ["soap-water", "scrubbing-bubbles", "bath-kit", "microfibers"],
+      "bath-ensuite::bath-toilet": ["vim-cream", "lysol-wipes", "bath-kit", "microfibers"],
+      "bath-ensuite::bath-floor": ["broom", "shark-vac", "soap-water", "microfibers"],
+      "bath-second::bath-vanity": ["soap-water", "windex", "microfibers"],
+      "bath-second::bath-shower": ["scrubbing-bubbles", "clr-bath", "clr-mold", "windex", "bath-kit", "microfibers"],
+      "bath-second::bath-floor": ["broom", "shark-vac", "soap-water", "microfibers"],
+      "bath-downstairs::bath-vanity": ["vim-bath", "windex", "lysol-wipes", "microfibers"],
+      "bath-downstairs::bath-shower": ["scrubbing-bubbles", "clr-mold", "clr-bath", "windex", "bath-kit", "microfibers"]
     };
 
     // P2 #11 FIX: 100% coverage (54/54 chores have tailored room-specific tips!)
@@ -13384,6 +13630,8 @@
         supOverviewTools: "Your Utility Closet Floor Tools (plus Broom, Shark Vac & Shark Mop)",
         supOwnedHead: "Your Cleaning Products & Floor Tools", supSuggestHead: "Recommended Extra Supplies to Buy",
         supUseOn: "Use for:", supNoOn: "DO NOT use on:",
+        suggestedBadge: "Suggested", rulesTitle: "Cleaning Rules & Color-Coded Cloths", rulesToggleShow: "Rules & Methods", rulesToggleHide: "Hide Rules",
+        clothMethodLabel: "Cloth & Method:",
         wheelSpin: "Spin the Wheel!", wheelSpinning: "Spinning…", wheelKeep: "Keep & Next", wheelRespin: "Re-spin",
         wheelAuto: "Auto-Draft Rest", wheelPlayersHead: "Who's Playing Today?", wheelPoolHead: "What Are We Spinning For?",
         wheelFairHead: "Fairness Scoreboard", wheelDoneTitle: "All selected chores are assigned!",
@@ -13425,6 +13673,8 @@
         supOverviewTools: "Tus Herramientas de Suelo (más Escoba, Aspirador Shark y Mopa Shark)",
         supOwnedHead: "Tus Productos de Limpieza y Herramientas", supSuggestHead: "Productos Extra Recomendados para Comprar",
         supUseOn: "Usar en:", supNoOn: "NO usar en:",
+        suggestedBadge: "Sugerido", rulesTitle: "Reglas y Paños por Colores", rulesToggleShow: "Reglas y Métodos", rulesToggleHide: "Ocultar",
+        clothMethodLabel: "Paño y Método:",
         wheelSpin: "¡Girar la Ruleta!", wheelSpinning: "Girando…", wheelKeep: "Guardar y Siguiente", wheelRespin: "Volver a girar",
         wheelAuto: "Repartir el resto", wheelPlayersHead: "¿Quién Juega Hoy?", wheelPoolHead: "¿Qué Vamos a Sortear?",
         wheelFairHead: "Marcador de Equidad", wheelDoneTitle: "¡Todas las tareas están asignadas!",
@@ -13486,6 +13736,7 @@
     let rSchedMode = "resource";
     let rPersonFilter = "All";
     let rHideDone = false;
+    let rRulesOpen = false;
     let openModalKey = null;
     let lastFocusBeforeModal = null;
     let modalHistoryPushed = false;
@@ -13756,9 +14007,57 @@
       return `<select class="assign-select" data-rassign="${esc(k)}" aria-label="${esc(aria)}"${inModal ? ' style="font-size:13px; padding:4px 8px;"' : ""}><option value="">${esc(s.unassignedOpt)}</option>${names.map(h => `<option value="${esc(h)}" ${cur === h ? "selected" : ""}>${esc(h)}</option>`).join("")}</select>`;
     }
 
+    function renderRulesStrip(forceOpen = false) {
+      const es = getLang() === "es", s = STR[es ? "es" : "en"];
+      const isOpen = forceOpen || rRulesOpen;
+      const swatchKeys = ["red", "blue", "yellow", "green"];
+      return `
+        <details class="rst-rules-strip"${isOpen ? " open" : ""} data-rst-rules="${forceOpen ? "sup" : "main"}">
+          <summary class="rst-rules-summary">
+            <span class="rst-rules-summary-left">
+              <span class="rst-rules-title">${esc(s.rulesTitle)}</span>
+              <span class="rst-cloth-swatches">
+                ${swatchKeys.map(ck => `<span class="rst-cloth-pill"><span class="rst-cloth-dot ${ck}" aria-hidden="true"></span>${esc(es ? CLOTH_META[ck].es.replace("Paño ", "") : CLOTH_META[ck].en.replace(" cloth", ""))}</span>`).join("")}
+              </span>
+            </span>
+            <span class="rst-rules-caret">${esc(isOpen ? s.rulesToggleHide : s.rulesToggleShow)}</span>
+          </summary>
+          <div class="rst-rules-body">
+            <div class="rst-rules-photos">
+              <div class="rst-rules-photo-card">
+                <button type="button" class="rst-zoom-btn" data-rst-zoom="${R_IMG("tool-microfibers.jpg")}" data-rst-cap="${esc(es ? PROD_MAP.microfibers.es : PROD_MAP.microfibers.en)}"><img src="${R_IMG("tool-microfibers.jpg")}" alt="" /></button>
+                <div>
+                  <strong>${esc(es ? "Sistema de 4 Paños de Microfibra" : "4-Color Microfiber Cloth System")}<span class="rst-suggest-tag">${esc(s.suggestedBadge)}</span></strong>
+                  <span>${esc(es ? "Rojo = SOLO inodoro · Azul = cristales/espejos · Amarillo = polvo/mármol · Verde = cocina. Lavar sin suavizante." : "Red = Toilet ONLY · Blue = glass/mirrors · Yellow = dust/marble · Green = kitchen. Wash without fabric softener.")}</span>
+                </div>
+              </div>
+              <div class="rst-rules-photo-card">
+                <button type="button" class="rst-zoom-btn" data-rst-zoom="${R_IMG("tool-bath-kit.jpg")}" data-rst-cap="${esc(es ? PROD_MAP["bath-kit"].es : PROD_MAP["bath-kit"].en)}"><img src="${R_IMG("tool-bath-kit.jpg")}" alt="" /></button>
+                <div>
+                  <strong>${esc(es ? "Kit de Baño: Escobilla, Guantes y Cepillo" : "Bath Kit: Squeegee, Gloves & Brush")}<span class="rst-suggest-tag">${esc(s.suggestedBadge)}</span></strong>
+                  <span>${esc(es ? "Escobilla en mampara tras aclarar (20 s). Guantes de nitrilo con CLR/WC. Cepillo fino para juntas y bases de grifos." : "Squeegee shower glass dry (20 s). Nitrile gloves for CLR/toilets. Soft brush for grout, tracks & faucet bases.")}</span>
+                </div>
+              </div>
+            </div>
+            <div class="rst-rules-grid">
+              ${CORE_RULES.map(r => `<div class="rst-rule-card${r.warn ? " is-warn" : ""}"><strong>${esc(es ? r.esT : r.enT)}</strong><span>${esc(es ? r.esB : r.enB)}</span></div>`).join("")}
+            </div>
+          </div>
+        </details>`;
+    }
+
+    function getClothInfo(zId, tId) {
+      const k = taskKey(zId, tId);
+      const base = ZONE_CLOTH[k] || TASK_CLOTH[tId];
+      if (!base) return null;
+      return { ...base, meta: CLOTH_META[base.cloth] };
+    }
+
     function renderRow(zone, task, labelText) {
       const es = getLang() === "es", s = STR[es ? "es" : "en"], k = taskKey(zone.id, task.id);
       const done = !!rState.miseChecked[k], who = rState.taskAssign[k] || "", prog = criteriaProgress(zone.id, task);
+      const ci = getClothInfo(zone.id, task.id);
+      const clothBadge = ci && ci.meta ? `<span class="rst-cloth-pill"><span class="rst-cloth-dot ${ci.meta.dot}" aria-hidden="true"></span>${esc(es ? ci.meta.es.split(" (")[0] : ci.meta.en.split(" (")[0])}</span>` : "";
       return `
         <div class="rst-task-row ${done ? "done" : ""}">
           <input type="checkbox" data-rdone="${esc(k)}" ${done ? "checked" : ""} aria-label="${esc(labelText)}" />
@@ -13766,6 +14065,7 @@
             <span class="rst-task-title">${esc(labelText)}</span>
             <span class="rst-task-sub">
               <span class="rst-crit-pill ${prog.done === prog.total ? "complete" : ""}">${esc(s.criteriaCount(prog.done, prog.total))}</span>
+              ${clothBadge}
               <span class="rst-tap-hint">${esc(s.tapCriteria)}</span>
             </span>
           </button>
@@ -14120,9 +14420,7 @@
     function renderSuppliesView() {
       const es = getLang() === "es", s = STR[es ? "es" : "en"];
       return `
-        <div class="rst-modal-safety" style="font-size:13px; padding:12px 14px; margin-bottom:16px;">
-          <strong>${esc(s.supSafetyTitle)}:</strong> ${esc(s.supSafetyBody)}
-        </div>
+        ${renderRulesStrip(true)}
         <div class="rst-sup-overview">
           <figure><button type="button" class="rst-zoom-btn" style="width:100%;" data-rst-zoom="${R_IMG("supplies-shelf.jpg")}" data-rst-cap="${esc(s.supOverviewShelf)}"><img src="${R_IMG("supplies-shelf.jpg")}" alt="${esc(s.supOverviewShelf)}" /></button><figcaption>${esc(s.supOverviewShelf)}</figcaption></figure>
           <figure><button type="button" class="rst-zoom-btn" style="width:100%;" data-rst-zoom="${R_IMG("supplies-tools.jpg")}" data-rst-cap="${esc(s.supOverviewTools)}"><img src="${R_IMG("supplies-tools.jpg")}" alt="${esc(s.supOverviewTools)}" /></button><figcaption>${esc(s.supOverviewTools)}</figcaption></figure>
@@ -14130,10 +14428,10 @@
         <div class="rst-zone-group-label">${esc(s.supOwnedHead)}</div>
         <div class="rst-prod-grid">
           ${PRODUCTS.map(p => `
-            <div class="rst-prod-card">
-              ${p.img ? `<button type="button" class="rst-zoom-btn" data-rst-zoom="${R_IMG(p.img)}" data-rst-cap="${esc(es ? p.es : p.en)}"><img class="rst-prod-img" src="${R_IMG(p.img)}" alt="" /></button>` : `<div class="rst-prod-icon" aria-hidden="true">${p.icon || "🧴"}</div>`}
+            <div class="rst-prod-card${p.suggested ? " is-suggested" : ""}">
+              <button type="button" class="rst-zoom-btn" data-rst-zoom="${R_IMG(p.img)}" data-rst-cap="${esc(es ? p.es : p.en)}"><img class="rst-prod-img" src="${R_IMG(p.img)}" alt="" /></button>
               <div>
-                <h3 class="rst-prod-name">${esc(es ? p.es : p.en)}</h3>
+                <h3 class="rst-prod-name">${esc(es ? p.es : p.en)}${p.suggested ? `<span class="rst-suggest-tag">${esc(s.suggestedBadge)}</span>` : ""}</h3>
                 <p class="rst-prod-line"><strong class="ok">${esc(s.supUseOn)}</strong> ${esc(es ? p.okEs : p.okEn)}</p>
                 <p class="rst-prod-line"><strong class="no">${esc(s.supNoOn)}</strong> ${esc(es ? p.noEs : p.noEn)}</p>
                 <p class="rst-prod-line" style="font-style:italic;">${esc(es ? p.tipEs : p.tipEn)}</p>
@@ -14142,7 +14440,7 @@
         </div>
         <div class="rst-zone-group-label">${esc(s.supSuggestHead)}</div>
         <div class="rst-suggest-list">
-          ${SUGGESTED_BUYS.map(it => `<div class="rst-suggest-item"><strong>+ ${esc(es ? it.es : it.en)}</strong><span>${esc(es ? it.whyEs : it.whyEn)}</span></div>`).join("")}
+          ${SUGGESTED_BUYS.map(it => it.img ? `<div class="rst-suggest-item has-thumb"><button type="button" class="rst-zoom-btn" data-rst-zoom="${R_IMG(it.img)}" data-rst-cap="${esc(es ? it.es : it.en)}"><img class="rst-suggest-thumb" src="${R_IMG(it.img)}" alt="" /></button><div><strong>+ ${esc(es ? it.es : it.en)}</strong><span>${esc(es ? it.whyEs : it.whyEn)}</span></div></div>` : `<div class="rst-suggest-item"><strong>+ ${esc(es ? it.es : it.en)}</strong><span>${esc(es ? it.whyEs : it.whyEn)}</span></div>`).join("")}
         </div>`;
     }
 
@@ -14252,7 +14550,7 @@
         contentHtml = renderScheduleView();
       }
 
-      app.innerHTML = toolbar + peopleBar + contentHtml;
+      app.innerHTML = toolbar + peopleBar + renderRulesStrip(false) + contentHtml;
       restoreFocus(app, focusSnap);
       updateRosterTabsOverflow();
     }
@@ -14314,7 +14612,8 @@
           </div>
         </div>
         ${zone.marble ? `<div class="rst-modal-safety"><strong>⚠ ${esc(es ? "AVISO MÁRMOL:" : "MARBLE WARNING:")}</strong> ${esc(es ? zone.marbleNoteEs : zone.marbleNoteEn)}</div>` : ""}
-        ${prods.length ? `<div class="rst-modal-section"><h4>${esc(s.grabLabel)}</h4><div class="rst-kit-strip">${prods.map(p => p.img ? `<button type="button" class="rst-kit-chip rst-zoom-btn" style="padding:4px 8px 4px 4px;" data-rst-zoom="${R_IMG(p.img)}" data-rst-cap="${esc(es ? p.es : p.en)}"><img src="${R_IMG(p.img)}" alt="" /><span>${esc(es ? p.es : p.en)}</span></button>` : `<span class="rst-kit-chip"><span>${p.icon || "🧴"}</span><span>${esc(es ? p.es : p.en)}</span></span>`).join("")}</div></div>` : ""}
+        ${(() => { const ci = getClothInfo(zone.id, task.id); return ci && ci.meta ? `<div class="rst-modal-method"><span class="rst-cloth-pill"><span class="rst-cloth-dot ${ci.meta.dot}" aria-hidden="true"></span>${esc(es ? ci.meta.es : ci.meta.en)}</span><span><strong>${esc(s.clothMethodLabel)}</strong> ${esc(es ? ci.noteEs : ci.noteEn)}</span></div>` : ""; })()}
+        ${prods.length ? `<div class="rst-modal-section"><h4>${esc(s.grabLabel)}</h4><div class="rst-kit-strip">${prods.map(p => `<button type="button" class="rst-kit-chip rst-zoom-btn${p.suggested ? " is-suggested" : ""}" style="padding:4px 8px 4px 4px;" data-rst-zoom="${R_IMG(p.img)}" data-rst-cap="${esc(es ? p.es : p.en)}"><img src="${R_IMG(p.img)}" alt="" /><span>${esc(es ? p.es : p.en)}${p.suggested ? `<span class="rst-suggest-tag">${esc(s.suggestedBadge)}</span>` : ""}</span></button>`).join("")}</div></div>` : ""}
         ${tip ? `<div class="rst-miss-callout" style="margin-bottom:14px;"><strong>${esc(s.watchOut)}</strong> ${esc(es ? tip.es : tip.en)}</div>` : ""}
         <div class="rst-modal-section"><h4>${esc(s.whatToDo)}</h4><ol class="rst-modal-steps">${steps.map(st => `<li>${esc(st)}</li>`).join("")}</ol></div>
         <div class="rst-modal-section">
@@ -14424,6 +14723,15 @@
         await sendOp({ type: "clearMap", map: "taskAssign" }); return;
       }
     });
+    appEl?.addEventListener("toggle", (e) => {
+      const det = e.target;
+      if (det && det.dataset && det.dataset.rstRules === "main") {
+        rRulesOpen = !!det.open;
+        const caret = det.querySelector(".rst-rules-caret");
+        const s = STR[getLang()];
+        if (caret) caret.textContent = rRulesOpen ? s.rulesToggleHide : s.rulesToggleShow;
+      }
+    }, true);
     appEl?.addEventListener("change", (e) => {
       if (e.target.id === "wheelModeSel") { wMode = e.target.value; wCurrentItemId = null; wWinner = null; renderRoster(); return; }
       if (e.target.id === "wheelPoolSel") { wPool = e.target.value; wCurrentItemId = null; wWinner = null; renderRoster(); return; }
