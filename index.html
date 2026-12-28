@@ -4584,6 +4584,8 @@
     }
     .rst-tl-bar.res-tidy { background: #5a564f; }
     .rst-tl-bar.res-glass { background: #2d6a78; }
+    .rst-tl-bar.res-bath-marble { background: #8a4b58; }
+    .rst-tl-bar.res-bath-ceramic { background: #7a2e2e; }
     .rst-tl-bar.res-conflict {
       outline: 2px solid #b91c1c;
       outline-offset: -1px;
@@ -4668,7 +4670,7 @@
         <div class="tabs" id="rosterTabs" role="tablist" aria-label="Cleaner Roster views">
           <button class="tab-btn active" id="rstTabZones" type="button" role="tab" aria-selected="true" aria-controls="rosterApp" data-rtab="zones">By Zone <span class="tab-count" id="rstZonesCount">11</span></button>
           <button class="tab-btn" id="rstTabTasks" type="button" role="tab" aria-selected="false" aria-controls="rosterApp" data-rtab="tasks">By Task <span class="tab-count" id="rstTasksCount">3</span></button>
-          <button class="tab-btn" id="rstTabSchedule" type="button" role="tab" aria-selected="false" aria-controls="rosterApp" data-rtab="schedule">Schedule <span class="tab-count" id="rstSchedCount">6</span></button>
+          <button class="tab-btn" id="rstTabSchedule" type="button" role="tab" aria-selected="false" aria-controls="rosterApp" data-rtab="schedule">Schedule <span class="tab-count" id="rstSchedCount">7</span></button>
           <button class="tab-btn" id="rstTabSupplies" type="button" role="tab" aria-selected="false" aria-controls="rosterApp" data-rtab="supplies">Supplies <span class="tab-count" id="rstSupCount">17</span></button>
         </div>
       </div>
@@ -12802,11 +12804,11 @@
       { id: "bedroom-secondary", group: "rooms", img: "room-bed-secondary.jpg", en: "Secondary Bedroom", es: "Dormitorio Secundario", shortEn: "2nd Bed", shortEs: "Dorm. 2º", tasks: ["tidy", "dusting", "vacuuming", "mopping"] },
       { id: "study", group: "rooms", img: "room-study.jpg", en: "Study / Guest Room", es: "Estudio / Invitados", shortEn: "Study", shortEs: "Estudio", tasks: ["tidy", "dusting", "vacuuming", "mopping"] },
       { id: "bedroom-basement", group: "rooms", img: "room-bed-basement.jpg", en: "Basement Bedroom", es: "Dormitorio del Sótano", shortEn: "Bsmt Bed", shortEs: "Dorm. Sót.", tasks: ["tidy", "dusting", "vacuuming", "mopping"] },
-      { id: "basement", group: "rooms", img: "supplies-tools.jpg", en: "Basement & Utility", es: "Sótano y Cuarto Técnico", shortEn: "Basement", shortEs: "Sótano", tasks: ["tidy", "dusting", "vacuuming", "mopping"] },
+      { id: "basement", group: "rooms", img: "room-basement.jpg", img2: "supplies-tools.jpg", en: "Basement & Utility", es: "Sótano y Cuarto Técnico", shortEn: "Basement", shortEs: "Sótano", tasks: ["tidy", "dusting", "vacuuming", "mopping"] },
       { id: "bath-downstairs", group: "baths", img: "room-bath-down.jpg", en: "Basement Bathroom & Laundry", es: "Baño del Sótano y Lavadero", shortEn: "Bsmt Bath", shortEs: "B. Sótano", tasks: ["bath-vanity", "bath-shower", "bath-toilet", "bath-floor"] },
       { id: "bath-living", group: "baths", img: "room-bar.jpg", en: "Living Room Bathroom", es: "Baño del Salón (Aseo)", shortEn: "Living Bath", shortEs: "Aseo Salón", tasks: ["bath-vanity", "bath-toilet", "bath-floor"] },
       { id: "bath-second", group: "baths", img: "room-bath-second.jpg", marble: true, marbleNoteEn: "NATURAL MARBLE vanity top & herringbone floor — NO CLR, NO Vim cream, NO Windex on stone! Warm water + dish soap on marble only.", marbleNoteEs: "MÁRMOL NATURAL en encimera y suelo — ¡SIN CLR, SIN Vim crema, SIN Windex en piedra!", en: "Second Floor Bathroom", es: "Baño Segunda Planta", shortEn: "2nd Bath", shortEs: "B. 2ª Pl.", tasks: ["bath-vanity", "bath-shower", "bath-toilet", "bath-floor"] },
-      { id: "bath-ensuite", group: "baths", img: "room-bath-ensuite.jpg", marble: true, marbleNoteEn: "NATURAL MARBLE double vanity, shower walls & mosaic floor — NO CLR/acid/Vim on marble! Spray Windex onto paper towel for gold mirror only.", marbleNoteEs: "MÁRMOL NATURAL en lavabo doble, paredes ducha y suelo mosaico — ¡NO usar CLR/ácidos/Vim en el mármol!", en: "Ensuite Main Bathroom", es: "Baño Principal (Suite)", shortEn: "Ensuite", shortEs: "Suite", tasks: ["bath-vanity", "bath-shower", "bath-toilet", "bath-floor"] }
+      { id: "bath-ensuite", group: "baths", img: "room-bath-ensuite.jpg", marble: true, marbleNoteEn: "NATURAL MARBLE double vanity, shower walls & mosaic floor — NO CLR/acid/Vim on marble! Spray Windex onto paper towel for gold mirror only.", marbleNoteEs: "MÁRMOL NATURAL en lavabo doble, paredes ducha y suelo mosaico — ¡NO usar CLR/ácidos/Vim en el mármol!", en: "Ensuite Main Bathroom", es: "Baño Principal (Suite)", shortEn: "Ensuite", shortEs: "Suite", tasks: ["bath-vanity", "bath-shower", "bath-tub", "bath-toilet", "bath-floor"] }
     ];
 
     const TASKS = [
@@ -12852,6 +12854,12 @@
         criteriaEn: ["Every bottle/plant lifted out of niches & window ledge — shelf wiped dry & replaced neatly.", "Drain clear of hair; grout & bottom glass track free of soap scum & pink/black grime.", "Shower glass & chrome dry and free of hard-water spots/streaks.", "Safe chemistry followed (ZERO acid/CLR/bleach on marble & NEVER mixed!). Fan run to air dry."],
         criteriaEs: ["Todos los botes/plantas sacados de hornacinas y ventana — repisa seca y ordenada.", "Desagüe sin pelos; juntas y carril sin jabón ni moho.", "Mampara y grifería secas y sin marcas de cal.", "Seguridad respetada (¡CERO ácidos/CLR en mármol y NUNCA mezclar productos!)."]
       },
+      { id: "bath-tub", en: "Freestanding Soaking Tub", es: "Bañera Exenta", res: "bath-marble", products: ["scrubbing-bubbles", "vim-bath"],
+        stepsEn: ["Remove bath towels draped over the tub edge & take out pink soap, sponge & drain items.", "Spray acrylic/porcelain tub interior lightly with Scrubbing Bubbles (avoid dripping onto the surrounding MARBLE mosaic floor!).", "Wait 3 min, scrub interior walls, bottom & chrome tap gently with a soft sponge, then rinse thoroughly with warm water.", "Wipe outside curved tub sides & rim dry with microfiber so no water spots remain; fold dry towels neatly back over edge."],
+        stepsEs: ["Retira las toallas del borde y saca jabón, esponja y objetos del interior.", "Rocía suavemente el interior con Scrubbing Bubbles (¡sin gotear sobre el suelo de MÁRMOL mosaico!).", "Espera 3 min, frota paredes, fondo y grifo cromado con esponja suave y enjuaga con agua tibia.", "Seca el exterior curvo y borde con microfibra; recoloca las toallas secas en orden."],
+        criteriaEn: ["Interior completely free of soap ring, hair & residue (drain clear).", "Chrome faucet & overflow plate dry and shiny.", "Exterior curved tub walls wiped dust-free; zero spray drips left on marble floor.", "Towels straightened neatly & no wet sponges left sitting inside."],
+        criteriaEs: ["Interior sin cerco de jabón ni pelos (desagüe limpio).", "Grifo cromado y rebosadero secos y brillantes.", "Exterior curvo sin polvo ni gotas sobre el suelo de mármol.", "Toallas recolocadas en orden."]
+      },
       { id: "bath-toilet", en: "Toilet & Base", es: "Inodoro y Base", res: "toilet", products: ["vim-bath", "vim-cream", "lysol-wipes"],
         stepsEn: ["Put on gloves if available & grab a DEDICATED toilet cloth/paper towels — NEVER use this cloth on the sink, vanity, or mirror!", "Squeeze Vim Cream / toilet cleaner under the inside rim of the bowl & let sit 3–5 min while you wipe the outside.", "Wipe top-to-bottom with Lysol wipes (or Vim Bathroom + paper towel): flush handle → tank top/sides → seat lid → seat top & underside → hinges → outer bowl → bottom base & behind the toilet.", "Scrub inside the bowl & under the rim with the toilet brush, flush, rinse brush, and throw ALL wipes/paper in the TRASH (never flush wipes!)."],
         stepsEs: ["Usa guantes si hay y un paño/papel EXCLUSIVO para el inodoro — ¡NUNCA lo uses en lavabo o espejo!", "Aplica Vim Crema/limpiador bajo el borde interior y deja actuar 3–5 min mientras limpias el exterior.", "Limpia de arriba abajo con toallitas Lysol (o Vim Baño + papel): pulsador → cisterna → tapa → asiento arriba y abajo → bisagras → exterior → base y detrás.", "Cepilla el interior y bajo el borde con la escobilla, tira de la cadena y tira TODAS las toallitas a la BASURA."],
@@ -12872,8 +12880,8 @@
       "living-room::dusting": { en: "Fireplace mantel: lift white potted plants, round clock, gnomes & red stocking! Coffee table: lift vase/candles/books (marble top — damp soap cloth ONLY!). Gold bar cart: lift bottles & glasses tier by tier. Dust white stair spindles & blinds.", es: "Chimenea: levanta macetas, reloj, gnomos y calcetín. Mesa de centro (mármol: ¡solo paño húmedo!). Carrito bar: levanta botellas y copas. Desempolva barrotes y persianas." },
       "living-room::glass": { en: "Arched mirror behind the gold bar cart + front glass panes of bar bottles/frames. Spray Windex onto paper towel so nothing drips on wood/gold finish.", es: "Espejo arqueado detrás del carrito bar y marcos. Rocía Windex en papel para no gotear sobre madera/dorado." },
       "living-room::vacuuming": { en: "Lift/move dog bed & round coffee table edge, vacuum large patterned area rug + small blue-chair rug thoroughly for dog hair, hit fireplace hearth edge & stairs.", es: "Aparta cama del perro, aspira ambas alfombras a fondo por pelos de mascota, bordes de la chimenea y escalones." },
-      "kitchen::tidy": { en: "Clear pantry counter (snack boxes, cans, whisks, bottles), line up glass containers & spice jars on open white shelves, wipe dog-food bag corner & move blue floor bin to sweep behind.", es: "Despeja encimera de despensa (latas, snacks, botellas), ordena botes/tápers en estantes y mueve la caja azul del suelo para limpiar detrás." },
-      "kitchen::dusting": { en: "Pantry shelves: lift glass jars, lids & containers (watch the open torch/glass bottles up high — use caution!). Wipe microwave front & keypad with Lysol/Vim Pureboost on cloth, cabinet fronts & dining chairs.", es: "Despensa: levanta frascos, tapas y botes. Limpia frente del microondas, puertas de armarios y sillas (cuidado con botellas altas)." },
+      "kitchen::tidy": { en: "Full kitchen + pantry: clear dishes/clutter off main counters, island & table; clear pantry counter (snack boxes, cans, whisks, bottles); straighten open shelves & move blue bin/dog-food bag to sweep.", es: "Cocina completa + despensa: despeja platos/cosas de encimeras, isla y mesa; ordena encimera y estantes de la despensa; aparta caja azul y saco del perro." },
+      "kitchen::dusting": { en: "Full kitchen + pantry wipe-down (~35m): wipe stovetop, island, counters, sink & faucet, fridge/dishwasher fronts, microwave inside & out, cabinet pulls, dining chairs, PLUS lift jars/containers on pantry shelves (caution with tall glass bottles!).", es: "Cocina completa + despensa (~35m): limpia fogones, isla, encimeras, fregadero/grifo, frente nevera/lavavajillas, microondas dentro y fuera, tiradores, sillas Y levanta frascos en la despensa." },
       "kitchen::vacuuming": { en: "Broom/crevice tool right under white pantry kickboards, around the dog-food bag corner, kitchen island stools & fridge edge.", es: "Escoba/boquilla estrecha bajo zócalos de despensa, esquina de comida del perro, taburetes de la isla y nevera." },
       "entryway::tidy": { en: "Line up ALL boots/shoes on the black rack & under white console; shake out the long brown coir runner mat outside; hang/put away the teal towel on rack.", es: "Ordena TODOS los zapatos en el zapatero y bajo la consola blanca; sacude el felpudo marrón fuera; recoge la toalla." },
       "entryway::dusting": { en: "White console table: lift wooden figures, tray, easel card & yellow duck — wipe underneath & dust lower shelf around box/scarves! Wipe thermostat & light switch with a Lysol wipe.", es: "Consola blanca: levanta figuras, bandeja, tarjeta y patito — limpia debajo y balda inferior. Limpia termostato e interruptores con toallita Lysol." },
@@ -12896,7 +12904,12 @@
       "bath-second::bath-shower": { en: "Frameless glass shower with WINDOW LEDGE: lift ALL bottles & potted plant off window sill, wipe sill dry! Scrub grey ceramic tile & chrome rain shower; pull hair from square drain.", es: "Ducha con REPISA DE VENTANA: levanta TODOS los botes y la planta, seca bien. Azulejo gris cerámico y ducha cromada; desagüe sin pelos." },
       "bath-second::bath-floor": { en: "Lift dark fluffy bath mat. ⚠️ Herringbone MARBLE floor: sweep/Shark vacuum first, then damp-mop with warm water + 2 drops gentle dish soap ONLY (NO CLR/HDX!).", es: "Levanta alfombrilla oscura. ⚠️ Suelo de MÁRMOL espiga: aspira y friega SOLO con agua tibia + 2 gotas de jabón suave (¡SIN CLR/HDX!)." },
       "bath-ensuite::bath-vanity": { en: "BIG JOB: Lift perfumes, skincare, makeup trays, Listerine & soap tray off BOTH the double MARBLE vanity AND the black wire shelf beside it! Oval gold mirror: Windex on paper towel only — NO drips on marble!", es: "TAREA GRANDE: Levanta perfumes, cremas, bandejas, Listerine y jabones del lavabo doble de MÁRMOL y del estante negro. Espejo ovalado dorado: Windex solo en papel." },
-      "bath-ensuite::bath-shower": { en: "Freestanding white soaking tub + huge MARBLE walk-in shower with 4 built-in niches! Clear EVERY bottle/loofah out of all 4 niches; ⚠️ NO CLR/Scrubbing Bubbles on marble walls/floor (warm water + dish soap ONLY!). Squeegee/buff glass dry.", es: "Bañera exenta + gran ducha de MÁRMOL con 4 hornacinas. Saca TODOS los botes/esponjas; ⚠️ ¡SIN CLR/Scrubbing Bubbles en mármol (solo agua tibia y jabón suave!). Seca mampara." },
+      "basement::tidy": { en: "Guest nook behind black 3-panel screen: make bed & smooth dark faux-fur throw. Move flip-flops & folded cloth off mini-trampoline/mat. Straighten red chairs, cognac sofa cushions & blanket.", es: "Zona de cama tras el biombo negro: haz la cama y estira la manta. Quita chanclas y toalla del trampolín. Acomoda sillas rojas, sofá y manta." },
+      "basement::dusting": { en: "Black TV console (dry cloth ONLY on TV screen!), small black side table, 2 high artwork edges, black 3-panel folding screen frame, deep right-wall window wells, white stair spindles & wall-heater ledges.", es: "Mueble negro de TV (¡paño SECO en pantalla!), mesita lateral, marcos de cuadros, biombo negro, repisas de ventanas derechas, barrotes de escalera y bordes de calefactores." },
+      "basement::vacuuming": { en: "Large open floor (~25m): lift flip-flops & check edges under trampoline gym mat, red chair legs, folding-screen feet, under cognac sofa edge, stair treads & utility closet doorway.", es: "Suelo amplio (~25m): aparta chanclas, aspira alrededor/bajo alfombrilla del trampolín, sillas rojas, biombo, sofá, escalones y entrada del cuarto técnico." },
+      "basement::mopping": { en: "Large wood-look expanse (~20m): light damp Bona passes WITH the grain from the TV wall backward toward the stairs — don't leave standing water.", es: "Superficie amplia (~20m): pasadas suaves de Bona siguiendo la veta desde la TV hacia la escalera — sin charcos." },
+      "bath-ensuite::bath-shower": { en: "HUGE frameless MARBLE walk-in shower with 4 built-in niches! Clear EVERY bottle/loofah out of all 4 niches; ⚠️ NO CLR/Scrubbing Bubbles on marble walls/floor (warm water + dish soap ONLY!). Buff rain shower & glass dry.", es: "GRAN ducha de MÁRMOL con 4 hornacinas. Saca TODOS los botes/esponjas; ⚠️ ¡SIN CLR/Scrubbing Bubbles en mármol (solo agua tibia y jabón suave!). Seca alcachofa y mampara." },
+      "bath-ensuite::bath-tub": { en: "Freestanding white soaking tub beside the window: remove bath towels draped on the rim & pink soap/sponge inside. Scrub tub interior & chrome tap gently, rinse well, wipe outer curved sides dry & re-hang dry towels neatly.", es: "Bañera exenta blanca: retira toallas del borde y jabón/esponja del interior. Limpia interior y grifo cromado, enjuaga bien, seca los lados exteriores y recoloca toallas secas." },
       "bath-ensuite::bath-toilet": { en: "Tucked beside the black over-toilet towel rack — lift/move basket behind base so you can wipe full porcelain base & floor behind.", es: "Junto al estante negro sobre el inodoro — aparta cestas para limpiar bien la base y detrás del WC." },
       "bath-ensuite::bath-floor": { en: "Lift BOTH beige bath mats + grey woven laundry hamper! ⚠️ Small grey/white MOSAIC MARBLE floor: vacuum hair first, then damp-mop gently with warm water + 2 drops dish soap ONLY.", es: "Levanta AMBAS alfombrillas beige y el cesto gris. ⚠️ Suelo de MÁRMOL mosaico: aspira y friega suave con agua tibia + 2 gotas de jabón neutro." },
       "bath-living::bath-vanity": { en: "Dark-walled powder room off the bar-cart lounge — wipe soap/sink/mirror carefully so no white residue shows on dark walls!", es: "Aseo oscuro junto al bar — limpia lavabo y espejo con cuidado para no dejar marcas blancas en las paredes oscuras." }
@@ -12909,26 +12922,30 @@
       { id: "glass", cls: "res-glass", color: "#2d6a78", en: "Glass Kit", es: "Kit Cristales", subEn: "Windex + paper towel", subEs: "Windex + papel" },
       { id: "vac", cls: "res-vac", color: "#27496d", en: "Shark Vacuum / Broom", es: "Shark / Escoba", subEn: "Slow edge passes", subEs: "Pasadas lentas" },
       { id: "mop", cls: "res-mop", color: "#1f3a2f", en: "Floor Mops", es: "Mopas / Fregona", subEn: "Bona / Shark / Bucket", subEs: "Bona / Shark / Cubo" },
-      { id: "bath", cls: "res-bath", color: "#7a2e2e", en: "Bathroom Kit", es: "Kit de Baño", subEn: "Safe sprays & cloths", subEs: "Sprays y paños" }
+      { id: "bath-marble", cls: "res-bath-marble", color: "#8a4b58", en: "Marble Bath Kit", es: "Kit Baño Mármol", subEn: "Soap + water ONLY", subEs: "SOLO agua y jabón" },
+      { id: "bath-ceramic", cls: "res-bath-ceramic", color: "#7a2e2e", en: "Ceramic Bath Kit", es: "Kit Baño Cerámico", subEn: "Scrub.Bubbles / CLR / Vim", subEs: "Sprays / CLR / Vim" }
     ];
 
+    // Recalibrated beginner/kids pace based on all 18 room photos:
+    //   Full Kitchen + Pantry = 82m | Living + Bar = 92m | Basement = 73m | Study = 57m | Bsmt Bed = 62m
+    //   Ensuite = 82m (split Shower 23m + Freestanding Tub 12m) | 2nd Bath = 52m | Bsmt Bath = 50m | Powder = 22m
     const ROOM_SCHED = [
-      { id: "study",             tidy: 8,  dust: 15, glass: 0, vac: 12, mop: 10 },
-      { id: "bedroom-main",      tidy: 10, dust: 12, glass: 5, vac: 15, mop: 10 },
-      { id: "bedroom-secondary", tidy: 10, dust: 12, glass: 0, vac: 12, mop: 8  },
-      { id: "landing",           tidy: 0,  dust: 15, glass: 0, vac: 12, mop: 8  },
-      { id: "living-room",       tidy: 12, dust: 20, glass: 8, vac: 20, mop: 12 },
-      { id: "entryway",          tidy: 8,  dust: 8,  glass: 10, vac: 8, mop: 6  },
-      { id: "kitchen",           tidy: 12, dust: 15, glass: 0, vac: 12, mop: 12 },
-      { id: "bedroom-basement",  tidy: 12, dust: 15, glass: 0, vac: 12, mop: 8  },
-      { id: "basement",          tidy: 10, dust: 12, glass: 0, vac: 15, mop: 10 }
+      { id: "study",             tidy: 10, dust: 25, glass: 0,  vac: 12, mop: 10 },
+      { id: "bedroom-main",      tidy: 8,  dust: 10, glass: 5,  vac: 15, mop: 10 },
+      { id: "bedroom-secondary", tidy: 12, dust: 12, glass: 0,  vac: 10, mop: 8  },
+      { id: "landing",           tidy: 3,  dust: 15, glass: 0,  vac: 15, mop: 8  },
+      { id: "living-room",       tidy: 12, dust: 30, glass: 10, vac: 25, mop: 15 },
+      { id: "entryway",          tidy: 10, dust: 8,  glass: 12, vac: 8,  mop: 6  },
+      { id: "kitchen",           tidy: 15, dust: 35, glass: 0,  vac: 15, mop: 17 },
+      { id: "bedroom-basement",  tidy: 20, dust: 22, glass: 0,  vac: 12, mop: 8  },
+      { id: "basement",          tidy: 10, dust: 18, glass: 0,  vac: 25, mop: 20 }
     ];
 
     const BATH_SCHED = [
-      { id: "bath-ensuite",    vanity: 15, shower: 20, toilet: 10, floor: 10 },
-      { id: "bath-second",     vanity: 10, shower: 18, toilet: 8,  floor: 8  },
-      { id: "bath-downstairs", vanity: 10, shower: 15, toilet: 8,  floor: 10 },
-      { id: "bath-living",     vanity: 8,  shower: 0,  toilet: 8,  floor: 6  }
+      { id: "bath-ensuite",    kit: "bath-marble",  vanity: 25, shower: 23, tub: 12, toilet: 10, floor: 12 },
+      { id: "bath-second",     kit: "bath-marble",  vanity: 12, shower: 22, tub: 0,  toilet: 8,  floor: 10 },
+      { id: "bath-downstairs", kit: "bath-ceramic", vanity: 12, shower: 18, tub: 0,  toilet: 8,  floor: 12 },
+      { id: "bath-living",     kit: "bath-ceramic", vanity: 8,  shower: 0,  tub: 0,  toilet: 8,  floor: 6  }
     ];
 
     function parseHM(hm) {
@@ -12942,9 +12959,10 @@
 
     function computeSchedule(startHM) {
       const t0 = parseHM(startHM);
-      const lanes = { tidy: [], dust: [], glass: [], vac: [], mop: [], bath: [] };
+      const lanes = { tidy: [], dust: [], glass: [], vac: [], mop: [], "bath-marble": [], "bath-ceramic": [] };
       const allBars = [];
-      let tidyEnd = t0, dustEnd = t0, glassEnd = t0, vacEnd = t0, mopEnd = t0, bathEnd = t0;
+      let tidyEnd = t0, dustEnd = t0, glassEnd = t0, vacEnd = t0, mopEnd = t0;
+      const bathEnd = { "bath-marble": t0, "bath-ceramic": t0 };
 
       for (const r of ROOM_SCHED) {
         let readyForDust = t0;
@@ -12972,16 +12990,21 @@
       }
 
       for (const bt of BATH_SCHED) {
-        const vanBar = { res: "bath", zoneId: bt.id, taskId: "bath-vanity", start: bathEnd, end: bathEnd + bt.vanity, dur: bt.vanity };
-        lanes.bath.push(vanBar); allBars.push(vanBar); bathEnd = vanBar.end;
+        const k = bt.kit;
+        const vanBar = { res: k, zoneId: bt.id, taskId: "bath-vanity", start: bathEnd[k], end: bathEnd[k] + bt.vanity, dur: bt.vanity };
+        lanes[k].push(vanBar); allBars.push(vanBar); bathEnd[k] = vanBar.end;
 
         let lastBath = vanBar.end;
         if (bt.shower > 0) {
-          const shBar = { res: "bath", zoneId: bt.id, taskId: "bath-shower", start: bathEnd, end: bathEnd + bt.shower, dur: bt.shower };
-          lanes.bath.push(shBar); allBars.push(shBar); bathEnd = shBar.end; lastBath = shBar.end;
+          const shBar = { res: k, zoneId: bt.id, taskId: "bath-shower", start: bathEnd[k], end: bathEnd[k] + bt.shower, dur: bt.shower };
+          lanes[k].push(shBar); allBars.push(shBar); bathEnd[k] = shBar.end; lastBath = shBar.end;
         }
-        const tlBar = { res: "bath", zoneId: bt.id, taskId: "bath-toilet", start: bathEnd, end: bathEnd + bt.toilet, dur: bt.toilet };
-        lanes.bath.push(tlBar); allBars.push(tlBar); bathEnd = tlBar.end; lastBath = tlBar.end;
+        if (bt.tub > 0) {
+          const tbBar = { res: k, zoneId: bt.id, taskId: "bath-tub", start: bathEnd[k], end: bathEnd[k] + bt.tub, dur: bt.tub };
+          lanes[k].push(tbBar); allBars.push(tbBar); bathEnd[k] = tbBar.end; lastBath = tbBar.end;
+        }
+        const tlBar = { res: k, zoneId: bt.id, taskId: "bath-toilet", start: bathEnd[k], end: bathEnd[k] + bt.toilet, dur: bt.toilet };
+        lanes[k].push(tlBar); allBars.push(tlBar); bathEnd[k] = tlBar.end; lastBath = tlBar.end;
 
         const fStart = Math.max(mopEnd, lastBath);
         const fBar = { res: "mop", zoneId: bt.id, taskId: "bath-floor", start: fStart, end: fStart + bt.floor, dur: bt.floor };
@@ -13007,7 +13030,7 @@
         startLabel: "Start time:", modeResource: "By Resource", modePerson: "By Person",
         schedTitleRes: "Shared Resource Timeline", schedTitlePer: "Personal Timeline (By Person)",
         schedSub: (s, e, m) => `${s} → ${e} (${Math.floor(m / 60)}h ${m % 60}m total) · zero double-booked tools`,
-        schedHint: "Top-down order: Tidy → Dust → Glass → Shark Vac → Mop. Tap any bar for room photo, exact bottle & checklist.",
+        schedHint: "Top-down: Tidy → Dust → Glass → Shark Vac → Mop. Marble Bath & Ceramic Bath run in parallel (separate kits!). Tap any bar for photo & guide.",
         routeHeading: "Handover Route by Shared Tool", routeHeadingPer: "Individual Chore Lists",
         conflictWarn: (list) => `⚠️ Double-booked person overlap detected for: ${list}. Reassign one task so nobody needs to be in two rooms at once!`,
         supSafetyTitle: "Safety Rules — Read Before Spraying Anything",
@@ -13040,7 +13063,7 @@
         startLabel: "Hora inicio:", modeResource: "Por Recurso", modePerson: "Por Persona",
         schedTitleRes: "Cronograma de Recursos Compartidos", schedTitlePer: "Horario Individual (Por Persona)",
         schedSub: (s, e, m) => `${s} → ${e} (${Math.floor(m / 60)}h ${m % 60}m total) · sin solapes de herramientas`,
-        schedHint: "Orden profesional: Recoger → Polvo → Cristales → Shark → Fregar. Toca un bloque para ver foto y guía.",
+        schedHint: "Orden profesional: Recoger → Polvo → Cristales → Shark → Fregar. Mármol y Cerámica van en paralelo (¡kits separados!). Toca un bloque.",
         routeHeading: "Ruta de Entrega por Herramienta", routeHeadingPer: "Listas Individuales",
         conflictWarn: (list) => `⚠️ Solape de horario para: ${list}. Reasigna una tarea para no estar en dos sitios a la vez.`,
         supSafetyTitle: "Reglas de Seguridad — Leer Antes de Empezar",
