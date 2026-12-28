@@ -4756,6 +4756,133 @@
     .rst-modal-method strong { color: var(--ink); }
     @media print {
       .rst-rules-strip, .rst-cloth-dot, .rst-cloth-pill, .rst-suggest-tag { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .rst-floor-panel { display: none !important; }
+    }
+
+    /* Mass Assign by Floor panel */
+    .rst-floor-panel {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-left: 3px solid #27496d;
+      border-radius: 2px;
+      margin-bottom: 14px;
+    }
+    .rst-floor-summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 8px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .rst-floor-summary::-webkit-details-marker { display: none; }
+    .rst-floor-title {
+      font-family: var(--serif);
+      font-size: 15px;
+      font-weight: 500;
+      color: #27496d;
+    }
+    .rst-floor-sub {
+      font-size: 11.5px;
+      font-weight: 400;
+      color: var(--ink-muted);
+    }
+    .rst-floor-caret {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+    .rst-floor-panel[open] .rst-floor-caret::after { content: " ▲"; }
+    .rst-floor-panel:not([open]) .rst-floor-caret::after { content: " ▼"; }
+    .rst-floor-body {
+      padding: 10px 12px 12px;
+      border-top: 1px solid var(--border);
+      background: #fbfaf6;
+    }
+    .rst-floor-opts {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 9px;
+      font-size: 12px;
+      color: var(--ink-secondary);
+    }
+    .rst-floor-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      font-weight: 500;
+      color: var(--ink);
+    }
+    .rst-floor-toggle input { width: 15px; height: 15px; accent-color: #27496d; }
+    .rst-floor-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 9px;
+    }
+    .rst-floor-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 9px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .rst-floor-card-head strong {
+      font-family: var(--serif);
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--ink);
+      display: block;
+      line-height: 1.2;
+    }
+    .rst-floor-rooms {
+      font-size: 11px;
+      color: var(--ink-muted);
+      line-height: 1.3;
+      margin-top: 2px;
+    }
+    .rst-floor-act-row {
+      display: grid;
+      grid-template-columns: minmax(90px, 1fr) auto;
+      gap: 8px;
+      align-items: center;
+      padding-top: 6px;
+      border-top: 1px dashed var(--border);
+    }
+    .rst-floor-act-meta {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+    .rst-floor-act-meta span {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 400;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .rst-floor-select {
+      min-width: 118px;
+      font-size: 12px;
+      padding: 4px 6px;
+    }
+    .rst-floor-select.is-mixed {
+      border-style: dashed;
+      border-color: #9cb4c9;
+      color: #27496d;
     }
 
     /* Dual Schedule Switcher & Resource Colors */
@@ -13607,6 +13734,12 @@
       return { startMin: t0, endMin, axisEnd: t0 + spanMin, spanMin, lanes, allBars };
     }
 
+    const FLOORS = [
+      { id: "basement", en: "Basement", es: "Sótano", zones: ["basement", "bedroom-basement"], bathZones: ["bath-downstairs"] },
+      { id: "living",   en: "Living (Main Floor)", es: "Salón (Planta Baja)", zones: ["living-room", "kitchen", "entryway"], bathZones: ["bath-living"] },
+      { id: "level-1",  en: "Level 1 (Bedrooms & Study)", es: "Nivel 1 (Dorms. y Estudio)", zones: ["landing", "bedroom-main", "bedroom-secondary", "study"], bathZones: ["bath-second", "bath-ensuite"] }
+    ];
+
     const STR = {
       en: {
         btn: "Cleaner Roster", kicker: "House Standards, Supplies & Chore Wheel", title: "Cleaner Roster",
@@ -13632,6 +13765,12 @@
         supUseOn: "Use for:", supNoOn: "DO NOT use on:",
         suggestedBadge: "Suggested", rulesTitle: "Cleaning Rules & Color-Coded Cloths", rulesToggleShow: "Rules & Methods", rulesToggleHide: "Hide Rules",
         clothMethodLabel: "Cloth & Method:",
+        floorTitle: "Quick Assign by Floor", floorSub: "Vacuum & Floor Mopping",
+        floorToggleShow: "Assign Floors", floorToggleHide: "Hide",
+        floorInclBaths: "Include bathroom floors in mopping",
+        floorMarbleNote: "Level 1 baths have marble (soap + water only).",
+        floorVacLabel: "Vacuum", floorMopLabel: "Floor Mopping", floorMixed: "— Mixed —",
+        floorClearOpt: "Unassigned", floorToast: (f, a, w, n) => `${f} · ${a} (${n} rooms) → ${w}`,
         wheelSpin: "Spin the Wheel!", wheelSpinning: "Spinning…", wheelKeep: "Keep & Next", wheelRespin: "Re-spin",
         wheelAuto: "Auto-Draft Rest", wheelPlayersHead: "Who's Playing Today?", wheelPoolHead: "What Are We Spinning For?",
         wheelFairHead: "Fairness Scoreboard", wheelDoneTitle: "All selected chores are assigned!",
@@ -13675,6 +13814,12 @@
         supUseOn: "Usar en:", supNoOn: "NO usar en:",
         suggestedBadge: "Sugerido", rulesTitle: "Reglas y Paños por Colores", rulesToggleShow: "Reglas y Métodos", rulesToggleHide: "Ocultar",
         clothMethodLabel: "Paño y Método:",
+        floorTitle: "Asignación Rápida por Planta", floorSub: "Aspirar y Fregar Suelos",
+        floorToggleShow: "Por Planta", floorToggleHide: "Ocultar",
+        floorInclBaths: "Incluir suelos de baño al fregar",
+        floorMarbleNote: "Los baños de Nivel 1 son de mármol (solo agua + jabón).",
+        floorVacLabel: "Aspirar", floorMopLabel: "Fregar Suelos", floorMixed: "— Mixto —",
+        floorClearOpt: "Sin asignar", floorToast: (f, a, w, n) => `${f} · ${a} (${n} zonas) → ${w}`,
         wheelSpin: "¡Girar la Ruleta!", wheelSpinning: "Girando…", wheelKeep: "Guardar y Siguiente", wheelRespin: "Volver a girar",
         wheelAuto: "Repartir el resto", wheelPlayersHead: "¿Quién Juega Hoy?", wheelPoolHead: "¿Qué Vamos a Sortear?",
         wheelFairHead: "Marcador de Equidad", wheelDoneTitle: "¡Todas las tareas están asignadas!",
@@ -13737,6 +13882,8 @@
     let rPersonFilter = "All";
     let rHideDone = false;
     let rRulesOpen = false;
+    let rFloorOpen = true;
+    let rFloorInclBaths = false;
     let openModalKey = null;
     let lastFocusBeforeModal = null;
     let modalHistoryPushed = false;
@@ -13970,7 +14117,11 @@
       if (active && container.contains(active)) {
         if (active.id) focusSel = `#${active.id}`;
         else if (active.dataset) {
-          for (const k of ["rdone", "rassign", "ropen", "rsub", "rfilter", "rsmode"]) if (active.dataset[k]) { focusSel = `[data-${k}="${cssEsc(active.dataset[k])}"]`; break; }
+          for (const k of ["rdone", "rassign", "ropen", "rsub", "rfilter", "rsmode", "rfloorAssign"]) if (active.dataset[k]) {
+            const attr = k === "rfloorAssign" ? "rfloor-assign" : k;
+            focusSel = `[data-${attr}="${cssEsc(active.dataset[k])}"]`;
+            break;
+          }
         }
       }
       return { draft, focusSel };
@@ -14005,6 +14156,88 @@
       const names = rState.helpers.slice(); if (cur && !names.includes(cur)) names.push(cur);
       const aria = `${s.assignedTo} ${es ? zone.es : zone.en} · ${es ? task.es : task.en}`;
       return `<select class="assign-select" data-rassign="${esc(k)}" aria-label="${esc(aria)}"${inModal ? ' style="font-size:13px; padding:4px 8px;"' : ""}><option value="">${esc(s.unassignedOpt)}</option>${names.map(h => `<option value="${esc(h)}" ${cur === h ? "selected" : ""}>${esc(h)}</option>`).join("")}</select>`;
+    }
+
+    function getFloorKeys(floor, actId, includeBaths = rFloorInclBaths) {
+      const keys = [];
+      for (const zid of floor.zones) {
+        const z = findZone(zid);
+        if (z && z.tasks.includes(actId)) keys.push(taskKey(zid, actId));
+      }
+      if (actId === "mopping" && includeBaths) {
+        for (const zid of floor.bathZones) {
+          const z = findZone(zid);
+          if (z && z.tasks.includes("bath-floor")) keys.push(taskKey(zid, "bath-floor"));
+        }
+      }
+      return keys;
+    }
+
+    function getKeysAssignSummary(keys) {
+      if (!keys.length) return { value: "", mixed: false };
+      const vals = keys.map(k => rState.taskAssign[k] || "");
+      const first = vals[0];
+      const allSame = vals.every(v => v === first);
+      return allSame ? { value: first, mixed: false } : { value: "__mixed__", mixed: true };
+    }
+
+    function renderFloorAssignPanel() {
+      const es = getLang() === "es", s = STR[es ? "es" : "en"];
+      const durMap = getDurMap();
+      const acts = [
+        { id: "vacuuming", label: s.floorVacLabel },
+        { id: "mopping", label: s.floorMopLabel }
+      ];
+      const cards = FLOORS.map(fl => {
+        const zNames = fl.zones.concat(rFloorInclBaths ? fl.bathZones : [])
+          .map(zid => findZone(zid))
+          .filter(Boolean)
+          .map(z => es ? z.shortEs : z.shortEn)
+          .join(", ");
+        const actRows = acts.map(act => {
+          const keys = getFloorKeys(fl, act.id, rFloorInclBaths);
+          const mins = keys.reduce((sum, k) => sum + (durMap[k] || 0), 0);
+          const st = getKeysAssignSummary(keys);
+          const names = rState.helpers.slice();
+          if (!st.mixed && st.value && !names.includes(st.value)) names.push(st.value);
+          const selKey = `${fl.id}::${act.id}`;
+          const aria = `${es ? fl.es : fl.en} · ${act.label}`;
+          return `
+            <div class="rst-floor-act-row">
+              <div class="rst-floor-act-meta">${esc(act.label)}<span>${keys.length} ${esc(es ? "zonas" : "rooms")} · ${mins}m</span></div>
+              <select class="assign-select rst-floor-select${st.mixed ? " is-mixed" : ""}" data-rfloor-assign="${esc(selKey)}" aria-label="${esc(aria)}">
+                ${st.mixed ? `<option value="__mixed__" selected disabled>${esc(s.floorMixed)}</option>` : ""}
+                <option value="" ${!st.mixed && st.value === "" ? "selected" : ""}>${esc(s.floorClearOpt)}</option>
+                ${names.map(h => `<option value="${esc(h)}" ${!st.mixed && st.value === h ? "selected" : ""}>${esc(h)}</option>`).join("")}
+              </select>
+            </div>`;
+        }).join("");
+        return `
+          <div class="rst-floor-card">
+            <div class="rst-floor-card-head">
+              <strong>${esc(es ? fl.es : fl.en)}</strong>
+              <div class="rst-floor-rooms">${esc(zNames)}</div>
+            </div>
+            ${actRows}
+          </div>`;
+      }).join("");
+      return `
+        <details class="rst-floor-panel"${rFloorOpen ? " open" : ""} data-rst-floor="1">
+          <summary class="rst-floor-summary">
+            <span style="display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 10px;">
+              <span class="rst-floor-title">${esc(s.floorTitle)}</span>
+              <span class="rst-floor-sub">${esc(s.floorSub)}</span>
+            </span>
+            <span class="rst-floor-caret">${esc(rFloorOpen ? s.floorToggleHide : s.floorToggleShow)}</span>
+          </summary>
+          <div class="rst-floor-body">
+            <div class="rst-floor-opts">
+              <label class="rst-floor-toggle"><input type="checkbox" id="rstFloorInclBaths" ${rFloorInclBaths ? "checked" : ""} /><span>${esc(s.floorInclBaths)}</span></label>
+              ${rFloorInclBaths ? `<span style="font-size:11px; color:var(--oxblood); font-weight:600;">⚠ ${esc(s.floorMarbleNote)}</span>` : ""}
+            </div>
+            <div class="rst-floor-grid">${cards}</div>
+          </div>
+        </details>`;
     }
 
     function renderRulesStrip(forceOpen = false) {
@@ -14550,7 +14783,7 @@
         contentHtml = renderScheduleView();
       }
 
-      app.innerHTML = toolbar + peopleBar + renderRulesStrip(false) + contentHtml;
+      app.innerHTML = toolbar + peopleBar + renderFloorAssignPanel() + renderRulesStrip(false) + contentHtml;
       restoreFocus(app, focusSnap);
       updateRosterTabsOverflow();
     }
@@ -14730,9 +14963,29 @@
         const caret = det.querySelector(".rst-rules-caret");
         const s = STR[getLang()];
         if (caret) caret.textContent = rRulesOpen ? s.rulesToggleHide : s.rulesToggleShow;
+      } else if (det && det.dataset && det.dataset.rstFloor === "1") {
+        rFloorOpen = !!det.open;
+        const caret = det.querySelector(".rst-floor-caret");
+        const s = STR[getLang()];
+        if (caret) caret.textContent = rFloorOpen ? s.floorToggleHide : s.floorToggleShow;
       }
     }, true);
-    appEl?.addEventListener("change", (e) => {
+    appEl?.addEventListener("change", async (e) => {
+      if (e.target.id === "rstFloorInclBaths") { rFloorInclBaths = !!e.target.checked; renderRoster(); return; }
+      if (e.target.dataset.rfloorAssign) {
+        const val = e.target.value;
+        if (val === "__mixed__") return;
+        const [flId, actId] = e.target.dataset.rfloorAssign.split("::");
+        const fl = FLOORS.find(f => f.id === flId);
+        if (!fl) return;
+        const keys = getFloorKeys(fl, actId, rFloorInclBaths);
+        for (const k of keys) {
+          if (val) rState.taskAssign[k] = val; else delete rState.taskAssign[k];
+        }
+        saveState(); renderRoster(); if (openModalKey) renderModal();
+        for (const k of keys) await sendOp({ type: "setMap", map: "taskAssign", key: k, value: val || null });
+        return;
+      }
       if (e.target.id === "wheelModeSel") { wMode = e.target.value; wCurrentItemId = null; wWinner = null; renderRoster(); return; }
       if (e.target.id === "wheelPoolSel") { wPool = e.target.value; wCurrentItemId = null; wWinner = null; renderRoster(); return; }
       if (e.target.id === "wheelFairSel") { wFairness = e.target.value; renderRoster(); return; }
