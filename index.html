@@ -3247,11 +3247,16 @@
     }
     .event-switcher {
       display: inline-flex;
+      flex-wrap: wrap;
+      max-width: 100%;
       background: var(--surface-subtle);
       border: 1px solid var(--border);
       border-radius: 3px;
       padding: 3px;
       gap: 4px;
+    }
+    @media (max-width: 480px) {
+      .event-btn { padding: 5px 8px; font-size: 10.5px; letter-spacing: 0.04em; }
     }
     .event-btn {
       border: 1px solid transparent;
@@ -3875,10 +3880,6 @@
     }
 
     /* ===== CLEANER ROSTER ===== */
-    .event-btn[data-event="roster"].active {
-      background: #27496d;
-      color: #f8f6f1;
-    }
     body:not(.mode-roster) #rosterMasthead,
     body:not(.mode-roster) #rosterTabsWrap,
     body:not(.mode-roster) #rosterApp {
@@ -3898,11 +3899,11 @@
       display: none !important;
     }
     body.mode-roster .tab-btn.active {
-      border-bottom-color: #27496d;
+      border-bottom-color: var(--pine);
     }
     body.mode-roster .tab-count {
-      color: #27496d;
-      background: #e9eff5;
+      color: var(--pine);
+      background: var(--pine-soft);
     }
 
     .rst-masthead {
@@ -3920,6 +3921,22 @@
     }
     .rst-masthead .masthead-title-block,
     .rst-masthead .dmp-summary-row {
+      position: relative;
+      z-index: 2;
+    }
+    .rst-masthead::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 118px;
+      z-index: 1;
+      pointer-events: none;
+      background: linear-gradient(to top, rgba(233, 241, 247, 0.92) 0%, rgba(233, 241, 247, 0.62) 55%, rgba(233, 241, 247, 0) 100%);
+    }
+    .rst-masthead .dmp-sync-wrap,
+    .rst-masthead .sync-pill {
       position: relative;
       z-index: 2;
     }
@@ -4010,8 +4027,8 @@
       height: 24px;
     }
     .rst-helper-wrap.active {
-      background: #27496d;
-      border-color: #27496d;
+      background: var(--pine);
+      border-color: var(--pine);
       color: #f8f6f1;
     }
     .rst-helper-btn {
@@ -4106,7 +4123,7 @@
     .rst-task-row input[type="checkbox"] {
       width: 17px;
       height: 17px;
-      accent-color: #27496d;
+      accent-color: var(--pine);
       flex-shrink: 0;
       cursor: pointer;
     }
@@ -4123,7 +4140,7 @@
       gap: 2px;
     }
     .rst-task-open:hover .rst-task-title {
-      color: #27496d;
+      color: var(--pine);
       text-decoration: underline;
       text-underline-offset: 2px;
     }
@@ -4163,10 +4180,10 @@
       display: none;
       font-size: 11.5px;
       font-weight: 600;
-      color: #27496d;
+      color: var(--pine);
       padding: 2px 7px;
       border: 1px solid #c5d4e2;
-      background: #e9eff5;
+      background: var(--pine-soft);
       border-radius: 999px;
       white-space: nowrap;
     }
@@ -4178,8 +4195,8 @@
       text-transform: uppercase;
       padding: 2px 7px;
       border-radius: 2px;
-      background: #e9eff5;
-      color: #27496d;
+      background: var(--pine-soft);
+      color: var(--pine);
       border: 1px solid #c5d4e2;
     }
     .rst-task-tag.dusting {
@@ -4336,7 +4353,7 @@
     .rst-tl-bar:hover { filter: brightness(1.08); }
     .rst-tl-bar:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; z-index: 5; }
     .rst-tl-bar.res-dust { background: #6b5322; }
-    .rst-tl-bar.res-vac { background: #27496d; }
+    .rst-tl-bar.res-vac { background: var(--pine); }
     .rst-tl-bar.res-bath { background: #7a2e2e; }
     .rst-tl-bar.res-mop { background: #1f3a2f; }
     .rst-tl-bar.is-dim { opacity: 0.22; }
@@ -4429,7 +4446,7 @@
       text-align: left;
       cursor: pointer;
     }
-    .rst-route-btn:hover { color: #27496d; text-decoration: underline; text-underline-offset: 2px; }
+    .rst-route-btn:hover { color: var(--pine); text-decoration: underline; text-underline-offset: 2px; }
     .rst-route-time {
       font-size: 11px;
       color: var(--ink-muted);
@@ -4438,7 +4455,7 @@
     }
     .rst-route-who {
       font-size: 10.5px;
-      color: #27496d;
+      color: var(--pine);
       font-weight: 600;
       margin-left: 4px;
     }
@@ -4839,7 +4856,7 @@
       font-weight: 700;
       letter-spacing: 0.05em;
       text-transform: uppercase;
-      color: #27496d;
+      color: var(--pine);
       background: #e8f0f7;
       border: 1px solid #c5d6e6;
       padding: 0 5px;
@@ -5016,6 +5033,100 @@
       color: var(--ink-secondary);
     }
     .rst-modal-method strong { color: var(--ink); }
+    /* Conflict indicators, buffer control, sticky timeline label & print polish */
+    .assign-select.is-conflict {
+      border-color: var(--oxblood);
+      background: var(--oxblood-soft);
+      color: #5b2626;
+      font-weight: 600;
+    }
+    .rst-overlap-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 10.5px;
+      font-weight: 700;
+      line-height: 1.2;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--oxblood-soft);
+      border: 1px solid #dfc1c1;
+      color: var(--oxblood);
+      cursor: pointer;
+    }
+    .rst-overlap-pill:hover { filter: brightness(0.96); }
+    .rst-conflict-pairs {
+      margin: 6px 0 0;
+      padding-left: 16px;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    .rst-conflict-pairs li { margin-bottom: 3px; }
+    .rst-conflict-link {
+      background: none;
+      border: none;
+      padding: 0;
+      font: inherit;
+      color: var(--oxblood);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .rst-conflict-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .rst-conflict-fix-btn {
+      background: var(--oxblood);
+      color: #ffffff;
+      border: 1px solid #6b2424;
+      border-radius: 2px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .rst-conflict-fix-btn:hover { filter: brightness(1.08); }
+    .rst-wheel-conflict {
+      margin-top: 8px;
+      padding: 6px 9px;
+      background: var(--oxblood-soft);
+      border: 1px solid #dfc1c1;
+      border-left: 3px solid var(--oxblood);
+      font-size: 12px;
+      color: #5b2626;
+      border-radius: 2px;
+    }
+    .rst-tl-buf-select {
+      padding: 4px 7px;
+      border: 1px solid var(--border-strong);
+      border-radius: 2px;
+      background: var(--surface);
+      font-size: 12px;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+    }
+    .rst-tl-label {
+      position: sticky;
+      left: 0;
+      z-index: 3;
+      background: var(--surface);
+      padding-right: 8px;
+      box-shadow: 2px 0 6px rgba(23, 39, 54, 0.06);
+    }
+    @media print {
+      .dmp-masthead, .rst-masthead { min-height: 0 !important; padding: 8px 0 12px !important; }
+      .masthead-sketch-btn, .rst-masthead::after, .rst-tl-start-wrap, .rst-tl-buf-wrap, .wheel-stage, .wheel-opt-row, .rst-conflict-fix-btn { display: none !important; }
+      .rst-tl-label { position: static; box-shadow: none; }
+    }
     @media print {
       .rst-rules-strip, .rst-cloth-dot, .rst-cloth-pill, .rst-suggest-tag { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
       .rst-floor-panel { display: none !important; }
@@ -5025,7 +5136,7 @@
     .rst-floor-panel {
       background: var(--surface);
       border: 1px solid var(--border-strong);
-      border-left: 3px solid #27496d;
+      border-left: 3px solid var(--pine);
       border-radius: 2px;
       margin-bottom: 14px;
     }
@@ -5047,7 +5158,7 @@
       font-family: var(--serif);
       font-size: 15px;
       font-weight: 500;
-      color: #27496d;
+      color: var(--pine);
     }
     .rst-floor-sub {
       font-size: 11.5px;
@@ -5086,7 +5197,7 @@
       font-weight: 500;
       color: var(--ink);
     }
-    .rst-floor-toggle input { width: 15px; height: 15px; accent-color: #27496d; }
+    .rst-floor-toggle input { width: 15px; height: 15px; accent-color: var(--pine); }
     .rst-floor-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
@@ -5144,7 +5255,7 @@
     .rst-floor-select.is-mixed {
       border-style: dashed;
       border-color: #9cb4c9;
-      color: #27496d;
+      color: var(--pine);
     }
 
     /* Dual Schedule Switcher & Resource Colors */
@@ -5169,7 +5280,7 @@
       color: var(--ink-secondary);
     }
     .rst-sched-mode button.active {
-      background: #27496d;
+      background: var(--pine);
       color: #f8f6f1;
     }
     .rst-tl-bar.res-tidy { background: #5a564f; }
@@ -5222,7 +5333,7 @@
       flex-shrink: 0;
       border-radius: 2px;
     }
-    .rst-zoom-btn:focus-visible { outline: 2px solid #27496d; outline-offset: 2px; }
+    .rst-zoom-btn:focus-visible { outline: 2px solid var(--pine); outline-offset: 2px; }
     .rst-modal-room-stack {
       display: flex;
       flex-direction: column;
@@ -5442,7 +5553,7 @@
     }
     .wheel-fairness-fill {
       height: 100%;
-      background: #27496d;
+      background: var(--pine);
       transition: width 0.25s ease;
     }
     .wheel-confetti {
@@ -5556,7 +5667,7 @@
           <button class="tab-btn" id="rstTabZones" type="button" role="tab" aria-selected="false" aria-controls="rosterApp" data-rtab="zones">By Zone <span class="tab-count" id="rstZonesCount">13</span></button>
           <button class="tab-btn" id="rstTabTasks" type="button" role="tab" aria-selected="false" aria-controls="rosterApp" data-rtab="tasks">By Task <span class="tab-count" id="rstTasksCount">10</span></button>
           <button class="tab-btn" id="rstTabSchedule" type="button" role="tab" aria-selected="false" aria-controls="rosterApp" data-rtab="schedule">Schedule <span class="tab-count" id="rstSchedCount">7</span></button>
-          <button class="tab-btn" id="rstTabSupplies" type="button" role="tab" aria-selected="false" aria-controls="rosterApp" data-rtab="supplies">Supplies <span class="tab-count" id="rstSupCount">18</span></button>
+          <button class="tab-btn" id="rstTabSupplies" type="button" role="tab" aria-selected="false" aria-controls="rosterApp" data-rtab="supplies">Supplies <span class="tab-count" id="rstSupCount">20</span></button>
         </div>
       </div>
       <div class="tabs-scroll-wrap" id="dumplingsTabsWrap">
@@ -5717,7 +5828,7 @@
     <!-- DUMPLINGS DAY APP (COMPLETELY SEPARATE FROM CHRISTMAS MENU) -->
     <section id="dumplingsApp" role="tabpanel" aria-labelledby="dmpTabRecipes" aria-label="Dumplings Day planner"></section>
     <!-- CLEANER ROSTER APP (COMPLETELY SEPARATE FROM CHRISTMAS & DUMPLINGS) -->
-    <section id="rosterApp" role="tabpanel" aria-labelledby="rstTabZones" aria-label="Cleaner Roster"></section>
+    <section id="rosterApp" role="tabpanel" aria-labelledby="rstTabWheel" aria-label="Cleaner Roster"></section>
   </div>
 
   <!-- RECIPE MODAL -->
@@ -13850,10 +13961,10 @@
       "bath-ensuite::bath-shower": ["soap-water", "windex", "bath-kit", "microfibers"],
       "bath-ensuite::bath-tub": ["soap-water", "scrubbing-bubbles", "bath-kit", "microfibers"],
       "bath-ensuite::bath-toilet": ["vim-cream", "lysol-wipes", "bath-kit", "microfibers"],
-      "bath-ensuite::bath-floor": ["broom", "shark-vac", "soap-water", "microfibers"],
+      "bath-ensuite::bath-floor": ["broom", "soap-water", "microfibers"],
       "bath-second::bath-vanity": ["soap-water", "windex", "microfibers"],
       "bath-second::bath-shower": ["scrubbing-bubbles", "clr-bath", "clr-mold", "windex", "bath-kit", "microfibers"],
-      "bath-second::bath-floor": ["broom", "shark-vac", "soap-water", "microfibers"],
+      "bath-second::bath-floor": ["broom", "soap-water", "microfibers"],
       "bath-downstairs::bath-vanity": ["vim-bath", "windex", "lysol-wipes", "microfibers"],
       "bath-downstairs::bath-shower": ["scrubbing-bubbles", "clr-mold", "clr-bath", "windex", "bath-kit", "microfibers"]
     };
@@ -13949,71 +14060,124 @@
     function parseHM(hm) { const m = /^(\d{2}):(\d{2})$/.exec(hm || ""); return m ? Number(m[1]) * 60 + Number(m[2]) : 570; }
     function fmtHM(totalMin) { const m = ((Math.round(totalMin) % 1440) + 1440) % 1440; return `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`; }
 
-    function computeSchedule(startHM) {
+    function computeSchedule(startHM, bufferMin) {
       const t0 = parseHM(startHM);
+      const buf = Math.max(0, Math.min(20, Number(bufferMin !== undefined ? bufferMin : rBufferMin) || 0));
       const lanes = { tidy: [], dust: [], glass: [], vac: [], mop: [], "bath-marble": [], "bath-ceramic": [] };
       const allBars = [];
-      let tidyEnd = t0, dustEnd = t0, glassEnd = t0, vacEnd = t0, mopEnd = t0;
-      const bathEnd = { "bath-marble": t0, "bath-ceramic": t0 };
+      const nextOn = (lane) => (lane.length ? lane[lane.length - 1].end + buf : t0);
 
       for (const r of ROOM_SCHED) {
         let readyForDust = t0;
         if (r.tidy > 0) {
-          const b = { res: "tidy", zoneId: r.id, taskId: "tidy", start: tidyEnd, end: tidyEnd + r.tidy, dur: r.tidy };
-          lanes.tidy.push(b); allBars.push(b); tidyEnd = b.end; readyForDust = b.end;
+          const ts = nextOn(lanes.tidy);
+          const b = { res: "tidy", zoneId: r.id, taskId: "tidy", start: ts, end: ts + r.tidy, dur: r.tidy };
+          lanes.tidy.push(b); allBars.push(b); readyForDust = b.end + buf;
         }
-        const dStart = Math.max(dustEnd, readyForDust);
+        const dStart = Math.max(nextOn(lanes.dust), readyForDust);
         const dBar = { res: "dust", zoneId: r.id, taskId: "dusting", start: dStart, end: dStart + r.dust, dur: r.dust };
-        lanes.dust.push(dBar); allBars.push(dBar); dustEnd = dBar.end;
+        lanes.dust.push(dBar); allBars.push(dBar);
 
-        let readyForVac = dBar.end;
+        let readyForVac = dBar.end + buf;
         if (r.glass > 0) {
-          const gStart = Math.max(glassEnd, dBar.end);
+          const gStart = Math.max(nextOn(lanes.glass), dBar.end + buf);
           const gBar = { res: "glass", zoneId: r.id, taskId: "glass", start: gStart, end: gStart + r.glass, dur: r.glass };
-          lanes.glass.push(gBar); allBars.push(gBar); glassEnd = gBar.end; readyForVac = gBar.end;
+          lanes.glass.push(gBar); allBars.push(gBar); readyForVac = gBar.end + buf;
         }
-        const vStart = Math.max(vacEnd, readyForVac);
+        const vStart = Math.max(nextOn(lanes.vac), readyForVac);
         const vBar = { res: "vac", zoneId: r.id, taskId: "vacuuming", start: vStart, end: vStart + r.vac, dur: r.vac };
-        lanes.vac.push(vBar); allBars.push(vBar); vacEnd = vBar.end;
+        lanes.vac.push(vBar); allBars.push(vBar);
 
-        const mStart = Math.max(mopEnd, vBar.end);
+        const mStart = Math.max(nextOn(lanes.mop), vBar.end + buf);
         const mBar = { res: "mop", zoneId: r.id, taskId: "mopping", start: mStart, end: mStart + r.mop, dur: r.mop };
-        lanes.mop.push(mBar); allBars.push(mBar); mopEnd = mBar.end;
+        lanes.mop.push(mBar); allBars.push(mBar);
       }
 
-      // Separate bathroom floor end trackers so Marble Bath floors don't wait 2h for Bona hardwood rooms!
-      let marbleFloorEnd = t0;
+      // Sequential per bathroom kit (bath-marble & bath-ceramic) with handover buffer between tasks & rooms.
+      // Ceramic bath floors use the red HDX bucket / separate mop, so they stay on bath-ceramic right after toilet!
+      const pushBath = (k, zoneId, taskId, dur) => {
+        if (dur <= 0) return;
+        const bs = nextOn(lanes[k]);
+        const b = { res: k, zoneId, taskId, start: bs, end: bs + dur, dur };
+        lanes[k].push(b); allBars.push(b);
+      };
       for (const bt of BATH_SCHED) {
         const k = bt.kit;
-        const vanBar = { res: k, zoneId: bt.id, taskId: "bath-vanity", start: bathEnd[k], end: bathEnd[k] + bt.vanity, dur: bt.vanity };
-        lanes[k].push(vanBar); allBars.push(vanBar); bathEnd[k] = vanBar.end;
-        let lastBath = vanBar.end;
-        if (bt.shower > 0) {
-          const shBar = { res: k, zoneId: bt.id, taskId: "bath-shower", start: bathEnd[k], end: bathEnd[k] + bt.shower, dur: bt.shower };
-          lanes[k].push(shBar); allBars.push(shBar); bathEnd[k] = shBar.end; lastBath = shBar.end;
-        }
-        if (bt.tub > 0) {
-          const tbBar = { res: k, zoneId: bt.id, taskId: "bath-tub", start: bathEnd[k], end: bathEnd[k] + bt.tub, dur: bt.tub };
-          lanes[k].push(tbBar); allBars.push(tbBar); bathEnd[k] = tbBar.end; lastBath = tbBar.end;
-        }
-        const tlBar = { res: k, zoneId: bt.id, taskId: "bath-toilet", start: bathEnd[k], end: bathEnd[k] + bt.toilet, dur: bt.toilet };
-        lanes[k].push(tlBar); allBars.push(tlBar); bathEnd[k] = tlBar.end; lastBath = tlBar.end;
-
-        if (k === "bath-marble") {
-          const fStart = Math.max(marbleFloorEnd, lastBath);
-          const fBar = { res: k, zoneId: bt.id, taskId: "bath-floor", start: fStart, end: fStart + bt.floor, dur: bt.floor };
-          lanes[k].push(fBar); allBars.push(fBar); marbleFloorEnd = fBar.end;
-          bathEnd[k] = Math.max(bathEnd[k], fBar.end);
-        } else {
-          const fStart = Math.max(mopEnd, lastBath);
-          const fBar = { res: "mop", zoneId: bt.id, taskId: "bath-floor", start: fStart, end: fStart + bt.floor, dur: bt.floor };
-          lanes.mop.push(fBar); allBars.push(fBar); mopEnd = fBar.end;
-        }
+        pushBath(k, bt.id, "bath-vanity", bt.vanity);
+        pushBath(k, bt.id, "bath-shower", bt.shower);
+        pushBath(k, bt.id, "bath-tub", bt.tub);
+        pushBath(k, bt.id, "bath-toilet", bt.toilet);
+        pushBath(k, bt.id, "bath-floor", bt.floor);
       }
 
       const endMin = Math.max(...allBars.map(b => b.end));
       const spanMin = Math.max(60, Math.ceil((endMin - t0) / 30) * 30);
-      return { startMin: t0, endMin, axisEnd: t0 + spanMin, spanMin, lanes, allBars };
+      return { startMin: t0, endMin, axisEnd: t0 + spanMin, spanMin, bufferMin: buf, lanes, allBars };
+    }
+
+    function analyzeConflicts(sched, taskAssign, gapMin = 0) {
+      const barByKey = {};
+      const byPerson = {};
+      for (const b of sched.allBars) {
+        const k = taskKey(b.zoneId, b.taskId);
+        barByKey[k] = b;
+        const who = taskAssign[k] || "";
+        if (!who) continue;
+        (byPerson[who] = byPerson[who] || []).push(b);
+      }
+      const conflictByKey = new Map();
+      const conflictPairs = [];
+      const conflictPeople = new Set();
+      const addHit = (k, otherKey, bar, overlapMin) => {
+        if (!conflictByKey.has(k)) conflictByKey.set(k, []);
+        conflictByKey.get(k).push({ otherKey, bar, overlapMin });
+      };
+      for (const [who, list] of Object.entries(byPerson)) {
+        list.sort((a, b) => a.start - b.start);
+        for (let i = 0; i < list.length; i++) {
+          for (let j = i + 1; j < list.length; j++) {
+            const a = list[i], b = list[j];
+            if (b.start >= a.end + gapMin) break;
+            if (a.start < b.end + gapMin && b.start < a.end + gapMin) {
+              const overlapMin = Math.max(0, Math.min(a.end, b.end) - Math.max(a.start, b.start));
+              const ka = taskKey(a.zoneId, a.taskId), kb = taskKey(b.zoneId, b.taskId);
+              conflictPeople.add(who);
+              conflictPairs.push({ who, a, b, ka, kb, overlapMin });
+              addHit(ka, kb, b, overlapMin);
+              addHit(kb, ka, a, overlapMin);
+            }
+          }
+        }
+      }
+      return { barByKey, byPerson, conflictByKey, conflictPairs, conflictPeople };
+    }
+
+    function checkCandidateConflicts(who, candidateKeys, sched, taskAssign, gapMin = 0) {
+      const candSet = new Set(candidateKeys);
+      const candBars = candidateKeys.map(k => sched.allBars.find(b => taskKey(b.zoneId, b.taskId) === k)).filter(Boolean);
+      const internal = [];
+      for (let i = 0; i < candBars.length; i++) {
+        for (let j = i + 1; j < candBars.length; j++) {
+          const a = candBars[i], b = candBars[j];
+          if (a.start < b.end + gapMin && b.start < a.end + gapMin) {
+            internal.push({ a, b, overlapMin: Math.max(1, Math.min(a.end, b.end) - Math.max(a.start, b.start)) });
+          }
+        }
+      }
+      const external = [];
+      if (who) {
+        for (const b of sched.allBars) {
+          const k = taskKey(b.zoneId, b.taskId);
+          if (candSet.has(k) || taskAssign[k] !== who) continue;
+          for (const cb of candBars) {
+            if (cb.start < b.end + gapMin && b.start < cb.end + gapMin) {
+              external.push({ cand: cb, other: b, overlapMin: Math.max(1, Math.min(cb.end, b.end) - Math.max(cb.start, b.start)) });
+            }
+          }
+        }
+      }
+      const totalOverlap = internal.reduce((s, x) => s + x.overlapMin, 0) + external.reduce((s, x) => s + x.overlapMin, 0);
+      return { internal, external, totalOverlap };
     }
 
     const FLOORS = [
@@ -14033,12 +14197,19 @@
         tapCriteria: "Tap for photos, bottles & steps", whatToDo: "Step-by-Step Instructions", grabLabel: "Grab These Supplies",
         successCriteria: "Success Criteria — Check Every Box", allCritDone: (t) => `All ${t}/${t} criteria checked!`,
         watchOut: "In This Exact Room (Watch Out):", closeAria: "Close task details",
-        startLabel: "Start time:", modeResource: "By Resource", modePerson: "By Person", ariaSchedMode: "Schedule view mode",
+        startLabel: "Start time:", bufLabel: "Buffer:", modeResource: "By Resource", modePerson: "By Person", ariaSchedMode: "Schedule view mode",
         schedTitleRes: "Shared Resource Timeline", schedTitlePer: "Personal Timeline (By Person)",
-        schedSub: (s, e, m) => `${s} → ${e} (${Math.floor(m / 60)}h ${m % 60}m total) · zero double-booked tools`,
+        schedSub: (s, e, m, b) => `${s} → ${e} (${Math.floor(m / 60)}h ${m % 60}m total) · ${b ? `${b}m handover buffer · ` : ""}zero double-booked tools`,
         schedHint: "Top-down: Tidy → Dust → Glass → Shark Vac → Mop. Marble & Ceramic baths run in parallel. Tap any bar for photo & guide.",
         routeHeading: "Handover Route by Shared Tool", routeHeadingPer: "Individual Chore Lists",
-        conflictWarn: (list) => `⚠️ Double-booked person overlap detected for: ${list}. Reassign one task so nobody needs to be in two rooms at once!`,
+        conflictWarn: (n) => `⚠️ ${n} overlapping assignment${n === 1 ? "" : "s"} detected — nobody can be in two rooms at once!`,
+        conflictFixBtn: "Fix Overlaps", conflictOverlap: "⚠ Overlap",
+        conflictBusy: (t) => `busy ${t}`, conflictInternalWarn: "Internal overlap: marble bath floors run at the same time as Level 1 hardwood mopping.",
+        conflictWheelWarn: (txt) => `⚠ Overlaps with ${txt} — Re-spin recommended!`,
+        conflictFixedToast: (n, rem) => rem ? `Fixed ${n} overlap(s); ${rem} remain (add more active helpers)` : `Fixed ${n} overlap(s) — schedule is conflict-free!`,
+        conflictModalTitle: "Schedule Conflict:", conflictViewBtn: "View",
+        wheelSelectPlayers: "Select players", wheelCanvasAria: "Chore assignment prize wheel",
+        dmpSketchAria: "View full dumplings family sketch", rstSketchAria: "View full cleaning family collage",
         supSafetyTitle: "Safety Rules — Read Before Spraying Anything",
         supSafetyBody: "1) NEVER mix sprays (CLR, bleach, or Lysol create toxic fumes!). 2) MARBLE RULE: Ensuite Main, 2nd Floor Bathroom & Living Room coffee table have real MARBLE — NEVER use CLR, Vim cream, Scrubbing Bubbles, vinegar, or ammonia Windex on marble! Use warm water + 2 drops dish soap. 3) NEVER flush Lysol wipes — trash only. 4) Dedicated cloth for toilets.",
         supOverviewShelf: "Your Laundry Room Supplies Shelf (above LG washer/dryer)",
@@ -14082,12 +14253,19 @@
         tapCriteria: "Toca para ver fotos, botes y pasos", whatToDo: "Instrucciones Paso a Paso", grabLabel: "Productos a Usar",
         successCriteria: "Criterios de Éxito — Marca Cada Punto", allCritDone: (t) => `¡Todos los ${t}/${t} criterios marcados!`,
         watchOut: "En Esta Habitación (Ojo con):", closeAria: "Cerrar detalles de la tarea",
-        startLabel: "Hora inicio:", modeResource: "Por Recurso", modePerson: "Por Persona", ariaSchedMode: "Modo de vista del horario",
+        startLabel: "Hora inicio:", bufLabel: "Margen:", modeResource: "Por Recurso", modePerson: "Por Persona", ariaSchedMode: "Modo de vista del horario",
         schedTitleRes: "Cronograma de Recursos Compartidos", schedTitlePer: "Horario Individual (Por Persona)",
-        schedSub: (s, e, m) => `${s} → ${e} (${Math.floor(m / 60)}h ${m % 60}m total) · sin solapes de herramientas`,
+        schedSub: (s, e, m, b) => `${s} → ${e} (${Math.floor(m / 60)}h ${m % 60}m total) · ${b ? `${b}m margen de relevo · ` : ""}sin solapes de herramientas`,
         schedHint: "Orden: Recoger → Polvo → Cristales → Shark → Fregar. Mármol y Cerámica van en paralelo. Toca un bloque para ver guía.",
         routeHeading: "Ruta de Entrega por Herramienta", routeHeadingPer: "Listas Individuales",
-        conflictWarn: (list) => `⚠️ Solape de horario para: ${list}. Reasigna una tarea para no estar en dos sitios a la vez.`,
+        conflictWarn: (n) => `⚠️ ${n} solape${n === 1 ? "" : "s"} de horario detectado${n === 1 ? "" : "s"} — ¡nadie puede estar en dos salas a la vez!`,
+        conflictFixBtn: "Arreglar Solapes", conflictOverlap: "⚠ Solape",
+        conflictBusy: (t) => `ocupado ${t}`, conflictInternalWarn: "Solape interno: los suelos de baño de mármol coinciden con fregar madera en Nivel 1.",
+        conflictWheelWarn: (txt) => `⚠ Se solapa con ${txt} — ¡recomendamos volver a girar!`,
+        conflictFixedToast: (n, rem) => rem ? `Se corrigieron ${n} solape(s); quedan ${rem} (activa más personas)` : `¡${n} solape(s) corregido(s) — horario sin conflictos!`,
+        conflictModalTitle: "Conflicto de Horario:", conflictViewBtn: "Ver",
+        wheelSelectPlayers: "Elige jugadores", wheelCanvasAria: "Ruleta de asignación de tareas",
+        dmpSketchAria: "Ver dibujo completo de la familia preparando dumplings", rstSketchAria: "Ver collage completo de la familia limpiando",
         supSafetyTitle: "Reglas de Seguridad — Leer Antes de Empezar",
         supSafetyBody: "1) NUNCA mezcles sprays (CLR, lejía o Lysol producen gases tóxicos). 2) MÁRMOL: Suite, Baño 2ª Planta y mesa del salón tienen MÁRMOL real — ¡NUNCA uses CLR, Vim crema, Scrubbing Bubbles, vinagre ni Windex en el mármol! Usa agua tibia + 2 gotas de jabón suave. 3) NUNCA tires toallitas Lysol al WC. 4) Paño exclusivo para inodoros.",
         supOverviewShelf: "Tu Estantería de Productos (sobre lavadora/secadora LG)",
@@ -14156,6 +14334,32 @@
     function loadStartTime() { try { const v = localStorage.getItem(RST_START_KEY); if (v && /^\d{2}:\d{2}$/.test(v)) return v; } catch (e) {} return DEFAULT_START; }
     function loadPending() { try { const raw = localStorage.getItem(RST_PENDING_KEY); const arr = raw ? JSON.parse(raw) : []; return Array.isArray(arr) ? arr.slice(-100) : []; } catch (e) { return []; } }
 
+    const RST_PREFS_KEY = "cleaner_roster_prefs_v1";
+    function loadPrefs() {
+      try {
+        const raw = localStorage.getItem(RST_PREFS_KEY);
+        const p = raw ? JSON.parse(raw) : {};
+        return {
+          rulesOpen: !!p.rulesOpen,
+          floorOpen: p.floorOpen === undefined ? true : !!p.floorOpen,
+          floorInclBaths: !!p.floorInclBaths,
+          bufferMin: [0, 3, 5, 10].includes(Number(p.bufferMin)) ? Number(p.bufferMin) : 5
+        };
+      } catch (e) { return { rulesOpen: false, floorOpen: true, floorInclBaths: false, bufferMin: 5 }; }
+    }
+    function savePrefs() {
+      try { localStorage.setItem(RST_PREFS_KEY, JSON.stringify({ rulesOpen: rRulesOpen, floorOpen: rFloorOpen, floorInclBaths: rFloorInclBaths, bufferMin: rBufferMin })); } catch (e) {}
+    }
+    function showRstToast(msg) {
+      const el = document.getElementById("toast");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showRstToast._t);
+      showRstToast._t = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    const rInitPrefs = loadPrefs();
     let rState = loadState();
     let rStartTime = loadStartTime();
     let rPending = loadPending();
@@ -14163,9 +14367,10 @@
     let rSchedMode = "resource";
     let rPersonFilter = "All";
     let rHideDone = false;
-    let rRulesOpen = false;
-    let rFloorOpen = true;
-    let rFloorInclBaths = false;
+    let rRulesOpen = rInitPrefs.rulesOpen;
+    let rFloorOpen = rInitPrefs.floorOpen;
+    let rFloorInclBaths = rInitPrefs.floorInclBaths;
+    let rBufferMin = rInitPrefs.bufferMin;
     let openModalKey = null;
     let lastFocusBeforeModal = null;
     let modalHistoryPushed = false;
@@ -14255,7 +14460,28 @@
     function clearTimers() { if (rReconnectTimer) { clearTimeout(rReconnectTimer); rReconnectTimer = null; } if (rHeartbeatTimer) { clearInterval(rHeartbeatTimer); rHeartbeatTimer = null; } if (rPongTimer) { clearTimeout(rPongTimer); rPongTimer = null; } }
     function closeSocketQuietly() { if (rHeartbeatTimer) { clearInterval(rHeartbeatTimer); rHeartbeatTimer = null; } if (rPongTimer) { clearTimeout(rPongTimer); rPongTimer = null; } if (rWs) { const o = rWs; rWs = null; try { o.close(); } catch (e) {} } }
     function scheduleReconnect() { if (rReconnectTimer || !activeRoster || rSyncAvail === false) return; const d = rReconnectDelay; rReconnectDelay = Math.min(15000, rReconnectDelay * 2); rReconnectTimer = setTimeout(() => { rReconnectTimer = null; if (activeRoster) tryConnectSync(); }, d); }
-    function queuePending(p) { if (p.type === "init") return; rPending.push(p); if (rPending.length > 100) rPending = rPending.slice(-100); savePending(); }
+    function queuePending(p) {
+      if (p.type === "init") return;
+      // Coalesce redundant map writes so bursts never drop real ops past cap
+      if (p.type === "setMap") {
+        rPending = rPending.filter(x => !(x.type === "setMap" && x.map === p.map && x.key === p.key));
+      } else if (p.type === "clearMap") {
+        rPending = rPending.filter(x => !(x.type === "setMap" && x.map === p.map) && !(x.type === "clearMap" && x.map === p.map));
+      } else if (p.type === "setDinnerTime") {
+        rPending = rPending.filter(x => x.type !== "setDinnerTime");
+      }
+      rPending.push(p);
+      if (rPending.length > 150) rPending = rPending.slice(-150);
+      savePending();
+    }
+    let rRemoteRaf = 0;
+    function scheduleRemoteRender() {
+      if (rRemoteRaf) return;
+      rRemoteRaf = requestAnimationFrame(() => {
+        rRemoteRaf = 0;
+        if (activeRoster && !wSpinning) { renderRoster(); if (openModalKey) renderModal(); }
+      });
+    }
     function flushPending() {
       if (rFlushPromise) return rFlushPromise;
       if (rPending.length === 0 || rSyncAvail === false) return Promise.resolve(true);
@@ -14286,6 +14512,29 @@
         rSyncAvail = true; return await res.json();
       } catch (e) { queuePending(payload); setSyncPill("offline"); scheduleReconnect(); return null; }
     }
+    async function sendOpsBatch(ops) {
+      if (!ops.length || rSyncAvail === false) return;
+      if (rPending.length === 0 && !rFlushPromise && rWs && rWs.readyState === WebSocket.OPEN) {
+        let idx = 0;
+        try {
+          for (; idx < ops.length; idx++) rWs.send(JSON.stringify({ ...ops[idx], senderId: rClientId }));
+          return;
+        } catch (e) {
+          for (; idx < ops.length; idx++) queuePending({ ...ops[idx], senderId: rClientId });
+          setSyncPill("offline");
+          return;
+        }
+      }
+      for (let i = 0; i < ops.length; i++) {
+        const res = await sendOp(ops[i]);
+        if (!res) {
+          // Short-circuit immediately once offline instead of timing out 54 fetches!
+          for (let j = i + 1; j < ops.length; j++) queuePending({ ...ops[j], senderId: rClientId });
+          if (rSyncAvail !== false) setSyncPill("offline");
+          return;
+        }
+      }
+    }
     function applySnapshot(snap) {
       if (!snap || !snap.initialized || !snap.state) return;
       const st = snap.state;
@@ -14298,23 +14547,25 @@
       rState.checked = st.checked && typeof st.checked === "object" ? { ...st.checked } : {};
       if (typeof st.dinnerTime === "string" && /^\d{2}:\d{2}$/.test(st.dinnerTime) && st.dinnerTime !== "18:00") { rStartTime = st.dinnerTime; saveStartTime(); }
       if (rPersonFilter !== "All" && rPersonFilter !== "Unassigned" && !rState.helpers.includes(rPersonFilter)) rPersonFilter = "All";
+      if (wWinner && (!rState.helpers.includes(wWinner.name) || !wActivePlayers.has(wWinner.name))) wWinner = null;
       saveState();
-      if (activeRoster && !wSpinning) { renderRoster(); if (openModalKey) renderModal(); }
+      if (activeRoster && !wSpinning) scheduleRemoteRender();
     }
     function applyRemoteOp(op) {
       if (!op) return;
       if (op.type === "setMap" && (op.map === "taskAssign" || op.map === "miseChecked" || op.map === "checked")) {
         if (op.value === null || op.value === undefined) delete rState[op.map][op.key]; else rState[op.map][op.key] = op.value;
-      } else if (op.type === "clearMap" && (op.map === "miseChecked" || op.map === "checked" || op.map === "taskAssign")) { rState[op.map] = {}; }
+      } else if (op.type === "clearMap" && (op.map === "miseChecked" || op.map === "checked" || op.map === "taskAssign")) { rState[op.map] = {}; wWinner = null; }
       else if (op.type === "addHelper" && op.name) { if (!rState.helpers.includes(op.name) && rState.helpers.length < 40) { rState.helpers.push(op.name); wActivePlayers.add(op.name); } }
       else if (op.type === "removeHelper" && op.name) {
         rState.helpers = rState.helpers.filter(x => x !== op.name);
         wActivePlayers.delete(op.name);
+        if (wWinner && wWinner.name === op.name) wWinner = null;
         for (const k of Object.keys(rState.taskAssign)) if (rState.taskAssign[k] === op.name) delete rState.taskAssign[k];
         if (rPersonFilter === op.name) rPersonFilter = "All";
       } else if (op.type === "setDinnerTime" && /^\d{2}:\d{2}$/.test(op.value || "")) { rStartTime = op.value; saveStartTime(); }
       saveState();
-      if (activeRoster && !wSpinning) { renderRoster(); if (openModalKey) renderModal(); }
+      if (activeRoster && !wSpinning) scheduleRemoteRender();
     }
     function connectWS() {
       if (!activeRoster || rSyncAvail === false) return;
@@ -14388,6 +14639,9 @@
       if (pill) { pill.setAttribute("title", s.syncTitle); pill.setAttribute("data-sync", rSyncMode); }
       if (lbl) lbl.textContent = syncLabelForMode(rSyncMode);
       if (mc) mc.setAttribute("aria-label", s.closeAria);
+      const dSk = document.getElementById("dmpSketchBtn"), rSk = document.getElementById("rstSketchBtn");
+      if (dSk) { dSk.setAttribute("aria-label", s.dmpSketchAria); dSk.setAttribute("title", s.dmpSketchAria); }
+      if (rSk) { rSk.setAttribute("aria-label", s.rstSketchAria); rSk.setAttribute("title", s.rstSketchAria); }
     }
 
     function captureFocus(container) {
@@ -14399,7 +14653,7 @@
       if (active && container.contains(active)) {
         if (active.id) focusSel = `#${active.id}`;
         else if (active.dataset) {
-          for (const k of ["rdone", "rassign", "ropen", "rsub", "rfilter", "rsmode", "rfloorAssign"]) if (active.dataset[k]) {
+          for (const k of ["rdone", "rassign", "ropen", "rsub", "rfilter", "rsmode", "rfloorAssign", "wplayer"]) if (active.dataset[k]) {
             const attr = k === "rfloorAssign" ? "rfloor-assign" : k;
             focusSel = `[data-${attr}="${cssEsc(active.dataset[k])}"]`;
             break;
@@ -14433,11 +14687,20 @@
     }
     function criteriaProgress(zId, t) { let d = 0; for (let i = 0; i < t.criteriaEn.length; i++) if (rState.checked[subKey(zId, t.id, i)]) d++; return { done: d, total: t.criteriaEn.length }; }
 
-    function renderAssignSelect(zone, task, inModal) {
+    function renderAssignSelect(zone, task, inModal, sched, conflicts) {
       const es = getLang() === "es", s = STR[es ? "es" : "en"], k = taskKey(zone.id, task.id), cur = rState.taskAssign[k] || "";
+      const sc = sched || computeSchedule(rStartTime);
+      const cf = conflicts || analyzeConflicts(sc, rState.taskAssign, 0);
+      const hasConf = cf.conflictByKey.has(k);
       const names = rState.helpers.slice(); if (cur && !names.includes(cur)) names.push(cur);
       const aria = `${s.assignedTo} ${es ? zone.es : zone.en} · ${es ? task.es : task.en}`;
-      return `<select class="assign-select" data-rassign="${esc(k)}" aria-label="${esc(aria)}"${inModal ? ' style="font-size:13px; padding:4px 8px;"' : ""}><option value="">${esc(s.unassignedOpt)}</option>${names.map(h => `<option value="${esc(h)}" ${cur === h ? "selected" : ""}>${esc(h)}</option>`).join("")}</select>`;
+      const opts = names.map(h => {
+        const chk = checkCandidateConflicts(h, [k], sc, rState.taskAssign, 0);
+        const busy = chk.external.length ? chk.external[0].other : null;
+        const label = busy ? `${h} (${s.conflictBusy(`${fmtHM(busy.start)}–${fmtHM(busy.end)}`)})` : h;
+        return `<option value="${esc(h)}" ${cur === h ? "selected" : ""}>${esc(label)}</option>`;
+      }).join("");
+      return `<select class="assign-select${hasConf ? " is-conflict" : ""}" data-rassign="${esc(k)}" aria-label="${esc(aria)}"${inModal ? ' style="font-size:13px; padding:4px 8px;"' : ""}><option value="">${esc(s.unassignedOpt)}</option>${opts}</select>`;
     }
 
     function getFloorKeys(floor, actId, includeBaths = rFloorInclBaths) {
@@ -14463,9 +14726,11 @@
       return allSame ? { value: first, mixed: false } : { value: "__mixed__", mixed: true };
     }
 
-    function renderFloorAssignPanel() {
+    function renderFloorAssignPanel(sched, conflicts) {
       const es = getLang() === "es", s = STR[es ? "es" : "en"];
-      const durMap = getDurMap();
+      const sc = sched || computeSchedule(rStartTime);
+      const durMap = {};
+      for (const b of sc.allBars) durMap[taskKey(b.zoneId, b.taskId)] = b.dur;
       const acts = [
         { id: "vacuuming", label: s.floorVacLabel },
         { id: "mopping", label: s.floorMopLabel }
@@ -14480,17 +14745,24 @@
           const keys = getFloorKeys(fl, act.id, rFloorInclBaths);
           const mins = keys.reduce((sum, k) => sum + (durMap[k] || 0), 0);
           const st = getKeysAssignSummary(keys);
+          const internalHit = checkCandidateConflicts("", keys, sc, rState.taskAssign, 0).internal.length > 0;
           const names = rState.helpers.slice();
           if (!st.mixed && st.value && !names.includes(st.value)) names.push(st.value);
           const selKey = `${fl.id}::${act.id}`;
           const aria = `${es ? fl.es : fl.en} · ${act.label}`;
+          const opts = names.map(h => {
+            const chk = checkCandidateConflicts(h, keys, sc, rState.taskAssign, 0);
+            const hasExt = chk.external.length > 0;
+            const lbl = hasExt ? `${h} (⚠ ${chk.external.length})` : h;
+            return `<option value="${esc(h)}" ${!st.mixed && st.value === h ? "selected" : ""}>${esc(lbl)}</option>`;
+          }).join("");
           return `
             <div class="rst-floor-act-row">
-              <div class="rst-floor-act-meta">${esc(act.label)}<span>${keys.length} ${esc(es ? "zonas" : "rooms")} · ${mins}m</span></div>
+              <div class="rst-floor-act-meta">${esc(act.label)}${internalHit ? ` <span style="color:var(--oxblood); font-size:10px;" title="${esc(s.conflictInternalWarn)}">⚠</span>` : ""}<span>${keys.length} ${esc(es ? "zonas" : "rooms")} · ${mins}m</span></div>
               <select class="assign-select rst-floor-select${st.mixed ? " is-mixed" : ""}" data-rfloor-assign="${esc(selKey)}" aria-label="${esc(aria)}">
                 ${st.mixed ? `<option value="__mixed__" selected disabled>${esc(s.floorMixed)}</option>` : ""}
                 <option value="" ${!st.mixed && st.value === "" ? "selected" : ""}>${esc(s.floorClearOpt)}</option>
-                ${names.map(h => `<option value="${esc(h)}" ${!st.mixed && st.value === h ? "selected" : ""}>${esc(h)}</option>`).join("")}
+                ${opts}
               </select>
             </div>`;
         }).join("");
@@ -14515,7 +14787,7 @@
           <div class="rst-floor-body">
             <div class="rst-floor-opts">
               <label class="rst-floor-toggle"><input type="checkbox" id="rstFloorInclBaths" ${rFloorInclBaths ? "checked" : ""} /><span>${esc(s.floorInclBaths)}</span></label>
-              ${rFloorInclBaths ? `<span style="font-size:11px; color:var(--oxblood); font-weight:600;">⚠ ${esc(s.floorMarbleNote)}</span>` : ""}
+              ${rFloorInclBaths ? `<span style="font-size:11px; color:var(--oxblood); font-weight:600;">⚠ ${esc(s.floorMarbleNote)} ${esc(s.conflictInternalWarn)}</span>` : ""}
             </div>
             <div class="rst-floor-grid">${cards}</div>
           </div>
@@ -14568,10 +14840,12 @@
       return { ...base, meta: CLOTH_META[base.cloth] };
     }
 
-    function renderRow(zone, task, labelText) {
+    function renderRow(zone, task, labelText, sched, conflicts) {
       const es = getLang() === "es", s = STR[es ? "es" : "en"], k = taskKey(zone.id, task.id);
       const done = !!rState.miseChecked[k], who = rState.taskAssign[k] || "", prog = criteriaProgress(zone.id, task);
       const ci = getClothInfo(zone.id, task.id);
+      const hits = conflicts ? conflicts.conflictByKey.get(k) : null;
+      const overlapPill = hits && hits.length ? `<button type="button" class="rst-overlap-pill" data-ropen="${esc(k)}">${esc(s.conflictOverlap)}</button>` : "";
       const clothBadge = ci && ci.meta ? `<span class="rst-cloth-pill"><span class="rst-cloth-dot ${ci.meta.dot}" aria-hidden="true"></span>${esc(es ? ci.meta.es.split(" (")[0] : ci.meta.en.split(" (")[0])}</span>` : "";
       return `
         <div class="rst-task-row ${done ? "done" : ""}">
@@ -14580,11 +14854,12 @@
             <span class="rst-task-title">${esc(labelText)}</span>
             <span class="rst-task-sub">
               <span class="rst-crit-pill ${prog.done === prog.total ? "complete" : ""}">${esc(s.criteriaCount(prog.done, prog.total))}</span>
+              ${overlapPill}
               ${clothBadge}
               <span class="rst-tap-hint">${esc(s.tapCriteria)}</span>
             </span>
           </button>
-          ${renderAssignSelect(zone, task, false)}
+          ${renderAssignSelect(zone, task, false, sched, conflicts)}
           <span class="rst-print-assignee${who ? "" : " is-unassigned"}">${esc(who || s.unassignedOpt)}</span>
         </div>`;
     }
@@ -14634,10 +14909,11 @@
       if (!canvas || !canvas.getContext) return;
       const ctx = canvas.getContext("2d");
       const size = canvas.width, r = size / 2;
+      const s = STR[getLang()];
       ctx.clearRect(0, 0, size, size);
       if (!players.length) {
-        ctx.fillStyle = "#f1eee7"; ctx.beginPath(); ctx.arc(r, r, r, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = "#6b665e"; ctx.font = "600 18px sans-serif"; ctx.textAlign = "center"; ctx.fillText("Select players", r, r + 6);
+        ctx.fillStyle = "#dce7f0"; ctx.beginPath(); ctx.arc(r, r, r, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#526c82"; ctx.font = "600 18px sans-serif"; ctx.textAlign = "center"; ctx.fillText(s.wheelSelectPlayers, r, r + 6);
         return;
       }
       const slice = (Math.PI * 2) / players.length;
@@ -14646,28 +14922,59 @@
         const a0 = i * slice, a1 = a0 + slice;
         ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, r - 2, a0, a1); ctx.closePath();
         ctx.fillStyle = WHEEL_COLORS[i % WHEEL_COLORS.length]; ctx.fill();
-        ctx.strokeStyle = "#f8f6f1"; ctx.lineWidth = 3; ctx.stroke();
-        ctx.save(); ctx.rotate(a0 + slice / 2); ctx.textAlign = "right"; ctx.fillStyle = "#f8f6f1";
+        ctx.strokeStyle = "#f7fafd"; ctx.lineWidth = 3; ctx.stroke();
+        ctx.save(); ctx.rotate(a0 + slice / 2); ctx.textAlign = "right"; ctx.fillStyle = "#f7fafd";
         ctx.font = `700 ${players.length > 8 ? 17 : 20}px -apple-system, BlinkMacSystemFont, sans-serif`;
         ctx.fillText(name.slice(0, 11), r - 22, 6);
         ctx.restore();
       });
       ctx.restore();
       // Center hub
-      ctx.beginPath(); ctx.arc(r, r, 24, 0, Math.PI * 2); ctx.fillStyle = "#f8f6f1"; ctx.fill();
-      ctx.strokeStyle = "#1c1b19"; ctx.lineWidth = 3; ctx.stroke();
-      ctx.beginPath(); ctx.arc(r, r, 7, 0, Math.PI * 2); ctx.fillStyle = "#7a2e2e"; ctx.fill();
+      ctx.beginPath(); ctx.arc(r, r, 24, 0, Math.PI * 2); ctx.fillStyle = "#f7fafd"; ctx.fill();
+      ctx.strokeStyle = "#172736"; ctx.lineWidth = 3; ctx.stroke();
+      ctx.beginPath(); ctx.arc(r, r, 7, 0, Math.PI * 2); ctx.fillStyle = "#1f4b6e"; ctx.fill();
     }
 
-    function pickFairIndex(players) {
-      if (wFairness === "pure" || players.length <= 1) return Math.floor(Math.random() * players.length);
-      const stats = getPlayerMinutes();
-      const maxM = Math.max(10, ...players.map(p => (stats[p]?.mins || 0)));
-      const weights = players.map(p => Math.max(0.2, (maxM - (stats[p]?.mins || 0)) + 20));
+    function pickFairIndex(players, item, schedRef, assignMap) {
+      if (players.length <= 1) return 0;
+      const sc = schedRef || computeSchedule(rStartTime);
+      const am = assignMap || rState.taskAssign;
+      let eligible = players.map((_, i) => i);
+
+      // 3-tier conflict avoidance: prefer 0 overlap incl. handover buffer -> 0 hard overlap -> min overlap!
+      if (item && item.keys && item.keys.length) {
+        const evals = players.map((p, i) => ({
+          i,
+          bufHits: checkCandidateConflicts(p, item.keys, sc, am, rBufferMin).external.length,
+          hard: checkCandidateConflicts(p, item.keys, sc, am, 0)
+        }));
+        const tier1 = evals.filter(e => e.bufHits === 0).map(e => e.i);
+        const tier2 = evals.filter(e => e.hard.external.length === 0).map(e => e.i);
+        if (tier1.length) eligible = tier1;
+        else if (tier2.length) eligible = tier2;
+        else {
+          const minOv = Math.min(...evals.map(e => e.hard.totalOverlap));
+          eligible = evals.filter(e => e.hard.totalOverlap === minOv).map(e => e.i);
+        }
+      }
+
+      if (wFairness === "pure" || eligible.length === 1) {
+        return eligible[Math.floor(Math.random() * eligible.length)];
+      }
+      const durMap = {};
+      for (const b of sc.allBars) durMap[taskKey(b.zoneId, b.taskId)] = b.dur;
+      const minsBy = {};
+      for (const h of players) minsBy[h] = 0;
+      for (const [k, who] of Object.entries(am)) if (minsBy[who] !== undefined) minsBy[who] += durMap[k] || 10;
+      const maxM = Math.max(10, ...eligible.map(i => minsBy[players[i]] || 0));
+      const weights = eligible.map(i => Math.max(0.2, (maxM - (minsBy[players[i]] || 0)) + 20));
       const sum = weights.reduce((a, b) => a + b, 0);
       let roll = Math.random() * sum;
-      for (let i = 0; i < players.length; i++) { roll -= weights[i]; if (roll <= 0) return i; }
-      return players.length - 1;
+      for (let idx = 0; idx < eligible.length; idx++) {
+        roll -= weights[idx];
+        if (roll <= 0) return eligible[idx];
+      }
+      return eligible[eligible.length - 1];
     }
 
     function spinWheelNow() {
@@ -14682,7 +14989,7 @@
       const btn = document.getElementById("wheelSpinBtn");
       if (btn) { btn.disabled = true; btn.textContent = STR[getLang()].wheelSpinning; }
 
-      const winIdx = pickFairIndex(players);
+      const winIdx = pickFairIndex(players, item);
       const slice = (Math.PI * 2) / players.length;
       // Pointer sits at -PI/2 (top); land cleanly inside winIdx slice
       const jitter = (Math.random() - 0.5) * slice * 0.65;
@@ -14742,15 +15049,25 @@
           <p style="font-size:13px; color:var(--ink-secondary); margin:0;">${esc(s.wheelDoneSub)}</p>
         </div>`;
 
-      const winnerHtml = wWinner ? `
-        <div class="wheel-result">
+      const winnerHtml = wWinner ? (() => {
+        const wSched = computeSchedule(rStartTime);
+        const wChk = checkCandidateConflicts(wWinner.name, wWinner.item.keys, wSched, rState.taskAssign, 0);
+        const wConfTxt = wChk.external.length ? (() => {
+          const o = wChk.external[0].other;
+          const oz = findZone(o.zoneId), ot = findTask(o.taskId);
+          return `${es ? oz.shortEs : oz.shortEn} · ${es ? ot.shortEs : ot.shortEn} (${fmtHM(o.start)}–${fmtHM(o.end)})`;
+        })() : "";
+        return `
+        <div class="wheel-result" role="status" aria-live="polite">
           <div style="font-size:11px; text-transform:uppercase; letter-spacing:0.08em; color:var(--ink-muted); font-weight:600;">${esc(s.wheelResultTag)}</div>
           <div class="wheel-result-title">🎉 ${esc(wWinner.name)} → ${esc(wWinner.item.label)}</div>
+          ${wConfTxt ? `<div class="rst-wheel-conflict">${esc(s.conflictWheelWarn(wConfTxt))}</div>` : ""}
           <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; align-items:center;">
             <button class="btn-primary" type="button" id="wheelKeepBtn">${esc(s.wheelKeep)}</button>
             <button class="btn-outline" type="button" id="wheelRespinBtn">${esc(s.wheelRespin)}</button>
           </div>
-        </div>` : "";
+        </div>`;
+      })() : `<div aria-live="polite" style="position:absolute; width:1px; height:1px; overflow:hidden;"></div>`;
 
       return `
         <div class="wheel-layout">
@@ -14758,7 +15075,7 @@
             <div class="wheel-confetti" id="wheelConfetti" aria-hidden="true"></div>
             <div class="wheel-canvas-wrap">
               <div class="wheel-pointer" aria-hidden="true"></div>
-              <canvas id="choreWheelCanvas" width="560" height="560" aria-label="Prize wheel"></canvas>
+              <canvas id="choreWheelCanvas" width="560" height="560" aria-label="${esc(s.wheelCanvasAria)}"></canvas>
             </div>
             <button class="wheel-spin-btn" id="wheelSpinBtn" type="button" ${(!players.length || !current) ? "disabled" : ""}>${esc(s.wheelSpin)}</button>
             ${!players.length ? `<div style="font-size:12px; color:var(--oxblood);">${esc(s.wheelNeedPlayers)}</div>` : ""}
@@ -14805,24 +15122,15 @@
         </div>`;
     }
 
-    function renderScheduleView() {
+    function renderScheduleView(schedRef, confRef) {
       const es = getLang() === "es", s = STR[es ? "es" : "en"];
-      const sched = computeSchedule(rStartTime);
+      const sched = schedRef || computeSchedule(rStartTime);
+      const cf = confRef || analyzeConflicts(sched, rState.taskAssign, 0);
+      const conflicts = cf.conflictPeople;
+      const byPerson = cf.byPerson;
       const totalMins = sched.endMin - sched.startMin;
       const stepPct = ((30 / sched.spanMin) * 100).toFixed(4) + "%";
       const minTrackPx = Math.max(780, Math.round(sched.spanMin * 3.8));
-
-      const conflicts = new Set();
-      const byPerson = {};
-      for (const b of sched.allBars) {
-        const who = rState.taskAssign[taskKey(b.zoneId, b.taskId)] || "";
-        if (!who) continue;
-        (byPerson[who] = byPerson[who] || []).push(b);
-      }
-      for (const [who, list] of Object.entries(byPerson)) {
-        list.sort((a, b) => a.start - b.start);
-        for (let i = 1; i < list.length; i++) if (list[i].start < list[i - 1].end) conflicts.add(who);
-      }
 
       const ticks = [];
       for (let m = sched.startMin; m <= sched.axisEnd; m += 30) {
@@ -14909,13 +15217,29 @@
           </div>`).join("");
       }
 
+      const conflictBannerHtml = cf.conflictPairs.length ? `
+        <div class="rst-conflict-banner" role="alert">
+          <div class="rst-conflict-head">
+            <strong>${esc(s.conflictWarn(cf.conflictPairs.length))}</strong>
+            <button type="button" class="rst-conflict-fix-btn" id="rstFixConflictsBtn">${esc(s.conflictFixBtn)}</button>
+          </div>
+          <ul class="rst-conflict-pairs">
+            ${cf.conflictPairs.slice(0, 8).map(cp => {
+              const za = findZone(cp.a.zoneId), ta = findTask(cp.a.taskId);
+              const zb = findZone(cp.b.zoneId), tb = findTask(cp.b.taskId);
+              return `<li><strong>${esc(cp.who)}:</strong> <button type="button" class="rst-conflict-link" data-ropen="${esc(cp.ka)}">${esc(es ? za.shortEs : za.shortEn)} · ${esc(es ? ta.shortEs : ta.shortEn)}</button> (${fmtHM(cp.a.start)}–${fmtHM(cp.a.end)}) ↔ <button type="button" class="rst-conflict-link" data-ropen="${esc(cp.kb)}">${esc(es ? zb.shortEs : zb.shortEn)} · ${esc(es ? tb.shortEs : tb.shortEn)}</button> (${fmtHM(cp.b.start)}–${fmtHM(cp.b.end)})</li>`;
+            }).join("")}
+            ${cf.conflictPairs.length > 8 ? `<li>+${cf.conflictPairs.length - 8} ${esc(es ? "más" : "more")}…</li>` : ""}
+          </ul>
+        </div>` : "";
+
       return `
-        ${conflicts.size ? `<div class="rst-conflict-banner">${esc(s.conflictWarn(Array.from(conflicts).join(", ")))}</div>` : ""}
+        ${conflictBannerHtml}
         <div class="rst-tl-card">
           <div class="rst-tl-head">
             <div>
               <h2>${esc(rSchedMode === "resource" ? s.schedTitleRes : s.schedTitlePer)}</h2>
-              <div class="rst-tl-meta">${esc(s.schedSub(fmtHM(sched.startMin), fmtHM(sched.endMin), totalMins))}</div>
+              <div class="rst-tl-meta">${esc(s.schedSub(fmtHM(sched.startMin), fmtHM(sched.endMin), totalMins, sched.bufferMin))}</div>
             </div>
             <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px;">
               <div class="rst-sched-mode" role="group" aria-label="${esc(s.ariaSchedMode)}">
@@ -14923,6 +15247,7 @@
                 <button type="button" data-rsmode="person" class="${rSchedMode === "person" ? "active" : ""}" aria-pressed="${rSchedMode === "person"}">${esc(s.modePerson)}</button>
               </div>
               <label class="rst-tl-start-wrap"><span>${esc(s.startLabel)}</span><input class="rst-tl-time-input" id="rstStartTimeInput" type="time" value="${esc(rStartTime)}" /></label>
+              <label class="rst-tl-buf-wrap" style="display:inline-flex; align-items:center; gap:5px; font-size:12px; color:var(--ink-secondary);"><span>${esc(s.bufLabel)}</span><select class="rst-tl-buf-select" id="rstBufferSelect" aria-label="${esc(s.bufLabel)}">${[0, 3, 5, 10].map(m => `<option value="${m}" ${rBufferMin === m ? "selected" : ""}>${m}m</option>`).join("")}</select></label>
             </div>
           </div>
           <div class="rst-tl-scroll"><div class="rst-tl-inner" style="min-width:${minTrackPx}px;"><div class="rst-tl-axis"><span></span><div class="rst-tl-ticks">${ticks.join("")}</div></div>${rowsHtml}</div></div>
@@ -15020,13 +15345,18 @@
           <form class="rst-add-helper-form" id="rstAddHelperForm"><input id="rstAddHelperInput" type="text" maxlength="24" placeholder="${esc(s.addPh)}" aria-label="${esc(s.addAria)}" /><button class="btn-outline" type="submit">${esc(s.addBtn)}</button></form>
         </div>`;
 
+      const sched = computeSchedule(rStartTime);
+      const conflicts = analyzeConflicts(sched, rState.taskAssign, 0);
+      const anyDone = doneCount > 0 || Object.keys(rState.checked).length > 0;
+      const anyAssign = assignedCount > 0;
+
       const toolbar = `
         <div class="rst-toolbar">
-          <div style="font-size:13px; color:var(--ink-secondary); font-variant-numeric:tabular-nums;">${ZONES.length} ${esc(es ? "zonas" : "zones")} · ${allPairs.length} ${esc(es ? "tareas paralelas" : "parallel tasks")}</div>
+          <div style="font-size:13px; color:var(--ink-secondary); font-variant-numeric:tabular-nums;">${ZONES.length} ${esc(es ? "zonas" : "zones")} · ${allPairs.length} ${esc(es ? "tareas paralelas" : "parallel tasks")}${conflicts.conflictPairs.length ? ` · <strong style="color:var(--oxblood);">⚠ ${conflicts.conflictPairs.length} ${esc(es ? "solape(s)" : "overlap(s)")}</strong>` : ""}</div>
           <div style="display:flex; flex-wrap:wrap; gap:8px;">
             ${rTab !== "schedule" ? `<button class="btn-outline" id="rstHideDoneBtn" type="button" aria-pressed="${rHideDone}">${esc(rHideDone ? s.showAll : s.hideDone)}</button>` : ""}
-            <button class="btn-outline" id="rstClearDoneBtn" type="button">${esc(s.clearDone)}</button>
-            <button class="btn-outline" id="rstClearAssignBtn" type="button">${esc(s.clearAssign)}</button>
+            <button class="btn-outline" id="rstClearDoneBtn" type="button" ${!anyDone ? "disabled" : ""}>${esc(s.clearDone)}</button>
+            <button class="btn-outline" id="rstClearAssignBtn" type="button" ${!anyAssign ? "disabled" : ""}>${esc(s.clearAssign)}</button>
           </div>
         </div>`;
 
@@ -15048,7 +15378,7 @@
                   ${z.marble ? `<span class="rst-marble-badge">${esc(es ? "⚠ Mármol — sin CLR/ácidos" : "⚠ Marble — no CLR/acids")}</span>` : ""}
                 </div>
               </div>
-              ${zTasks.map(t => renderRow(z, t, es ? t.es : t.en)).join("")}
+              ${zTasks.map(t => renderRow(z, t, es ? t.es : t.en, sched, conflicts)).join("")}
             </div>`;
         };
         const rHtml = ZONES.filter(z => z.group === "rooms").map(renderZoneCard).join("");
@@ -15060,14 +15390,14 @@
           const vis = eligible.filter(z => matchesFilter(z.id, t.id));
           if (!vis.length) return "";
           const doneT = eligible.filter(z => rState.miseChecked[taskKey(z.id, t.id)]).length;
-          return `<div class="rst-card"><div class="rst-card-head"><h2>${esc(es ? t.es : t.en)}</h2><span class="rst-card-count">${doneT}/${eligible.length}</span></div>${vis.map(z => renderRow(z, t, es ? z.es : z.en)).join("")}</div>`;
+          return `<div class="rst-card"><div class="rst-card-head"><h2>${esc(es ? t.es : t.en)}</h2><span class="rst-card-count">${doneT}/${eligible.length}</span></div>${vis.map(z => renderRow(z, t, es ? z.es : z.en, sched, conflicts)).join("")}</div>`;
         }).join("");
         contentHtml = blocks ? `<div class="rst-grid">${blocks}</div>` : `<div class="rst-empty">${esc(s.emptyMsg)}</div>`;
       } else {
-        contentHtml = renderScheduleView();
+        contentHtml = renderScheduleView(sched, conflicts);
       }
 
-      app.innerHTML = toolbar + peopleBar + renderFloorAssignPanel() + renderRulesStrip(false) + contentHtml;
+      app.innerHTML = toolbar + peopleBar + renderFloorAssignPanel(sched, conflicts) + renderRulesStrip(false) + contentHtml;
       restoreFocus(app, focusSnap);
       updateRosterTabsOverflow();
     }
@@ -15111,6 +15441,17 @@
       const tip = ZONE_TIPS[openModalKey];
       const pIds = ZONE_PRODUCTS[openModalKey] || task.products || [];
       const prods = pIds.map(pid => PROD_MAP[pid]).filter(Boolean);
+      const sc = computeSchedule(rStartTime);
+      const cf = analyzeConflicts(sc, rState.taskAssign, 0);
+      const modalHits = cf.conflictByKey.get(openModalKey) || [];
+      const modalConfHtml = modalHits.length ? `
+        <div class="rst-conflict-banner" role="alert" style="margin-bottom:10px;">
+          <strong>${esc(s.conflictModalTitle)}</strong>
+          <ul class="rst-conflict-pairs">${modalHits.map(h => {
+            const oz = findZone(h.bar.zoneId), ot = findTask(h.bar.taskId);
+            return `<li>${esc(es ? oz.shortEs : oz.shortEn)} · ${esc(es ? ot.shortEs : ot.shortEn)} (${fmtHM(h.bar.start)}–${fmtHM(h.bar.end)}) <button type="button" class="rst-conflict-link" data-ropen="${esc(h.otherKey)}">${esc(s.conflictViewBtn)}</button></li>`;
+          }).join("")}</ul>
+        </div>` : "";
       const focusSnap = captureFocus(body);
 
       body.innerHTML = `
@@ -15123,11 +15464,12 @@
             <span class="rst-task-tag ${task.id.startsWith("bath-") ? "bathroom" : (task.id === "dusting" ? "dusting" : "")}">${esc(es ? task.es : task.en)}</span>
             <h2 class="rst-modal-title" id="rstModalTitle" style="margin-top:5px;">${esc(es ? zone.es : zone.en)}</h2>
             <div class="rst-modal-controls" style="margin-bottom:0; padding:7px 10px;">
-              <label style="display:inline-flex; align-items:center; gap:6px; font-size:12.5px;"><span>${esc(s.assignedTo)}</span>${renderAssignSelect(zone, task, true)}</label>
-              <label style="display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:600; cursor:pointer; margin-left:auto;"><input type="checkbox" data-rdone="${esc(openModalKey)}" ${done ? "checked" : ""} style="width:16px; height:16px; accent-color:#27496d;" /><span>${esc(done ? s.doneLabel : s.markDone)}</span></label>
+              <label style="display:inline-flex; align-items:center; gap:6px; font-size:12.5px;"><span>${esc(s.assignedTo)}</span>${renderAssignSelect(zone, task, true, sc, cf)}</label>
+              <label style="display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:600; cursor:pointer; margin-left:auto;"><input type="checkbox" data-rdone="${esc(openModalKey)}" ${done ? "checked" : ""} style="width:16px; height:16px; accent-color:var(--pine);" /><span>${esc(done ? s.doneLabel : s.markDone)}</span></label>
             </div>
           </div>
         </div>
+        ${modalConfHtml}
         ${zone.marble ? `<div class="rst-modal-safety"><strong>⚠ ${esc(es ? "AVISO MÁRMOL:" : "MARBLE WARNING:")}</strong> ${esc(es ? zone.marbleNoteEs : zone.marbleNoteEn)}</div>` : ""}
         ${(() => { const ci = getClothInfo(zone.id, task.id); return ci && ci.meta ? `<div class="rst-modal-method"><span class="rst-cloth-pill"><span class="rst-cloth-dot ${ci.meta.dot}" aria-hidden="true"></span>${esc(es ? ci.meta.es : ci.meta.en)}</span><span><strong>${esc(s.clothMethodLabel)}</strong> ${esc(es ? ci.noteEs : ci.noteEn)}</span></div>` : ""; })()}
         ${prods.length ? `<div class="rst-modal-section"><h4>${esc(s.grabLabel)}</h4><div class="rst-kit-strip">${prods.map(p => `<button type="button" class="rst-kit-chip rst-zoom-btn${p.suggested ? " is-suggested" : ""}" style="padding:4px 8px 4px 4px;" data-rst-zoom="${R_IMG(p.img)}" data-rst-cap="${esc(es ? p.es : p.en)}"><img src="${R_IMG(p.img)}" alt="" /><span>${esc(es ? p.es : p.en)}${p.suggested ? `<span class="rst-suggest-tag">${esc(s.suggestedBadge)}</span>` : ""}</span></button>`).join("")}</div></div>` : ""}
@@ -15144,7 +15486,7 @@
     function activateRoster(on) {
       activeRoster = on;
       if (on) { renderRoster(); if (rSyncAvail === null || !rWs || rWs.readyState !== WebSocket.OPEN) { rReconnectDelay = 1000; tryConnectSync(); } }
-      else { closeModal(true); clearTimers(); closeSocketQuietly(); updateChrome(); }
+      else { if (openModalKey) closeModal(false); clearTimers(); closeSocketQuietly(); updateChrome(); }
     }
 
     document.getElementById("rstSketchBtn")?.addEventListener("click", () => {
@@ -15192,10 +15534,11 @@
       if (e.target.id === "wheelRespinBtn") { wWinner = null; spinWheelNow(); return; }
       if (e.target.id === "wheelKeepBtn" && wWinner) {
         const { name, item } = wWinner;
+        if (!rState.helpers.includes(name) || !wActivePlayers.has(name)) { wWinner = null; renderRoster(); return; }
         wWinner = null; wCurrentItemId = null;
-        for (const k of item.keys) rState.taskAssign[k] = name;
+        const ops = item.keys.map(k => { rState.taskAssign[k] = name; return { type: "setMap", map: "taskAssign", key: k, value: name }; });
         saveState(); renderRoster();
-        for (const k of item.keys) await sendOp({ type: "setMap", map: "taskAssign", key: k, value: name });
+        await sendOpsBatch(ops);
         return;
       }
       if (e.target.id === "wheelAutoBtn") {
@@ -15203,21 +15546,56 @@
         const pool = getWheelPool();
         if (!players.length || !pool.length) return;
         if (!confirm(STR[getLang()].confirmAutoDraft(pool.length))) return;
+        const schedOnce = computeSchedule(rStartTime);
+        // Clear overwritten keys first so fairness reflects final result, not stale pre-draft assignments!
+        for (const item of pool) for (const k of item.keys) delete rState.taskAssign[k];
         const ops = [];
         for (const item of pool) {
-          const idx = pickFairIndex(players);
+          const idx = pickFairIndex(players, item, schedOnce, rState.taskAssign);
           const name = players[idx];
           for (const k of item.keys) { rState.taskAssign[k] = name; ops.push({ type: "setMap", map: "taskAssign", key: k, value: name }); }
         }
         wWinner = null; wCurrentItemId = null;
         saveState(); renderRoster();
-        for (const op of ops) await sendOp(op);
+        await sendOpsBatch(ops);
+        return;
+      }
+      if (e.target.id === "rstFixConflictsBtn") {
+        const players = rState.helpers.filter(h => wActivePlayers.has(h));
+        const activeList = players.length ? players : rState.helpers.slice();
+        if (!activeList.length) return;
+        const schedOnce = computeSchedule(rStartTime);
+        const ops = [];
+        let fixed = 0;
+        for (let pass = 0; pass < 60; pass++) {
+          const cfNow = analyzeConflicts(schedOnce, rState.taskAssign, 0);
+          if (!cfNow.conflictPairs.length) break;
+          const cp = cfNow.conflictPairs[0];
+          // Prefer moving the non-done, shorter task
+          const aDone = !!rState.miseChecked[cp.ka], bDone = !!rState.miseChecked[cp.kb];
+          const moveKey = (bDone && !aDone) ? cp.ka : (aDone && !bDone ? cp.kb : (cp.a.dur <= cp.b.dur ? cp.ka : cp.kb));
+          const curWho = rState.taskAssign[moveKey];
+          const candidates = activeList.filter(h => h !== curWho);
+          if (!candidates.length) break;
+          const pickIdx = pickFairIndex(candidates, { keys: [moveKey] }, schedOnce, rState.taskAssign);
+          const nextWho = candidates[pickIdx];
+          const curOv = checkCandidateConflicts(curWho, [moveKey], schedOnce, rState.taskAssign, 0).totalOverlap;
+          const nextOv = checkCandidateConflicts(nextWho, [moveKey], schedOnce, rState.taskAssign, 0).totalOverlap;
+          if (nextOv >= curOv) break;
+          rState.taskAssign[moveKey] = nextWho;
+          ops.push({ type: "setMap", map: "taskAssign", key: moveKey, value: nextWho });
+          fixed++;
+        }
+        if (fixed > 0) { saveState(); renderRoster(); await sendOpsBatch(ops); }
+        const rem = analyzeConflicts(schedOnce, rState.taskAssign, 0).conflictPairs.length;
+        showRstToast(STR[getLang()].conflictFixedToast(fixed, rem));
         return;
       }
       const wp = e.target.closest("[data-wplayer]");
       if (wp && !wSpinning) {
         const n = wp.dataset.wplayer;
-        if (wActivePlayers.has(n)) wActivePlayers.delete(n); else wActivePlayers.add(n);
+        if (wActivePlayers.has(n)) { wActivePlayers.delete(n); if (wWinner && wWinner.name === n) wWinner = null; }
+        else wActivePlayers.add(n);
         renderRoster(); return;
       }
       const sm = e.target.closest("[data-rsmode]");
@@ -15232,6 +15610,7 @@
         if (!confirm(STR[getLang()].confirmRemoveHelper(name))) return;
         rState.helpers = rState.helpers.filter(x => x !== name);
         wActivePlayers.delete(name);
+        if (wWinner && wWinner.name === name) wWinner = null;
         for (const k of Object.keys(rState.taskAssign)) if (rState.taskAssign[k] === name) delete rState.taskAssign[k];
         if (rPersonFilter === name) rPersonFilter = "All";
         saveState(); sendOp({ type: "removeHelper", name }); renderRoster(); return;
@@ -15251,32 +15630,42 @@
     });
     appEl?.addEventListener("toggle", (e) => {
       const det = e.target;
-      if (det && det.dataset && det.dataset.rstRules === "main") {
-        rRulesOpen = !!det.open;
+      if (!det || !det.dataset) return;
+      const s = STR[getLang()];
+      if (det.dataset.rstRules === "main" || det.dataset.rstRules === "sup") {
+        if (det.dataset.rstRules === "main") { rRulesOpen = !!det.open; savePrefs(); }
         const caret = det.querySelector(".rst-rules-caret");
-        const s = STR[getLang()];
-        if (caret) caret.textContent = rRulesOpen ? s.rulesToggleHide : s.rulesToggleShow;
-      } else if (det && det.dataset && det.dataset.rstFloor === "1") {
-        rFloorOpen = !!det.open;
+        if (caret) caret.textContent = det.open ? s.rulesToggleHide : s.rulesToggleShow;
+      } else if (det.dataset.rstFloor === "1") {
+        rFloorOpen = !!det.open; savePrefs();
         const caret = det.querySelector(".rst-floor-caret");
-        const s = STR[getLang()];
         if (caret) caret.textContent = rFloorOpen ? s.floorToggleHide : s.floorToggleShow;
       }
     }, true);
     appEl?.addEventListener("change", async (e) => {
-      if (e.target.id === "rstFloorInclBaths") { rFloorInclBaths = !!e.target.checked; renderRoster(); return; }
+      if (e.target.id === "rstFloorInclBaths") { rFloorInclBaths = !!e.target.checked; savePrefs(); renderRoster(); return; }
+      if (e.target.id === "rstBufferSelect") {
+        const v = Number(e.target.value);
+        if ([0, 3, 5, 10].includes(v)) { rBufferMin = v; savePrefs(); renderRoster(); if (openModalKey) renderModal(); }
+        return;
+      }
       if (e.target.dataset.rfloorAssign) {
         const val = e.target.value;
         if (val === "__mixed__") return;
         const [flId, actId] = e.target.dataset.rfloorAssign.split("::");
         const fl = FLOORS.find(f => f.id === flId);
         if (!fl) return;
+        const es = getLang() === "es", s = STR[es ? "es" : "en"];
         const keys = getFloorKeys(fl, actId, rFloorInclBaths);
+        const ops = [];
         for (const k of keys) {
           if (val) rState.taskAssign[k] = val; else delete rState.taskAssign[k];
+          ops.push({ type: "setMap", map: "taskAssign", key: k, value: val || null });
         }
         saveState(); renderRoster(); if (openModalKey) renderModal();
-        for (const k of keys) await sendOp({ type: "setMap", map: "taskAssign", key: k, value: val || null });
+        const actLabel = actId === "vacuuming" ? s.floorVacLabel : s.floorMopLabel;
+        showRstToast(s.floorToast(es ? fl.es : fl.en, actLabel, val || s.floorClearOpt, keys.length));
+        await sendOpsBatch(ops);
         return;
       }
       if (e.target.id === "wheelModeSel") { wMode = e.target.value; wCurrentItemId = null; wWinner = null; renderRoster(); return; }
@@ -15300,6 +15689,8 @@
     const modalEl = document.getElementById("rosterModal");
     modalEl?.addEventListener("click", (e) => {
       if (e.target === modalEl) { closeModal(); return; }
+      const openJump = e.target.closest("[data-ropen]");
+      if (openJump) { openModalKey = openJump.dataset.ropen; renderModal(); return; }
       const zoomEl = e.target.closest("[data-rst-zoom]");
       if (zoomEl) { openZoom(zoomEl.dataset.rstZoom, zoomEl.dataset.rstCap || "", zoomEl.dataset.rstCap || ""); return; }
       if (e.target.id === "rstModalMarkDoneBtn" && openModalKey) {
