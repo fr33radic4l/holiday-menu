@@ -3656,6 +3656,414 @@
         -webkit-print-color-adjust: exact;
       }
     }
+
+    /* ===== CLEANER ROSTER ===== */
+    .event-btn[data-event="roster"].active {
+      background: #27496d;
+      color: #f8f6f1;
+    }
+    body:not(.mode-roster) #rosterMasthead,
+    body:not(.mode-roster) #rosterTabsWrap,
+    body:not(.mode-roster) #rosterApp {
+      display: none !important;
+    }
+    body.mode-roster #christmasMasthead,
+    body.mode-roster #tabsScrollWrap,
+    body.mode-roster #viewGallery,
+    body.mode-roster #viewMenu,
+    body.mode-roster #viewShopping,
+    body.mode-roster #viewMise,
+    body.mode-roster #dumplingsMasthead,
+    body.mode-roster #dumplingsTabsWrap,
+    body.mode-roster #dumplingsApp,
+    body.mode-roster #menuCardBtn {
+      display: none !important;
+    }
+    body.mode-roster .tab-btn.active {
+      border-bottom-color: #27496d;
+    }
+    body.mode-roster .tab-count {
+      color: #27496d;
+      background: #e9eff5;
+    }
+
+    .rst-masthead {
+      border-bottom: 1.5px solid var(--ink);
+      padding: 16px 0 18px;
+      margin-bottom: 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .rst-masthead .masthead-kicker {
+      color: #27496d;
+      text-shadow: none;
+    }
+    .rst-masthead h1 {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: clamp(32px, 5vw, 52px);
+      line-height: 1.05;
+      margin: 0;
+      letter-spacing: -0.015em;
+    }
+    .rst-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+    .rst-helpers-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 14px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+    .rst-helpers-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-right: 4px;
+    }
+    .rst-helper-wrap {
+      display: inline-flex;
+      align-items: stretch;
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      background: var(--surface);
+      overflow: hidden;
+      height: 24px;
+    }
+    .rst-helper-wrap.active {
+      background: #27496d;
+      border-color: #27496d;
+      color: #f8f6f1;
+    }
+    .rst-helper-btn {
+      border: none;
+      background: transparent;
+      color: inherit;
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 0 9px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+    }
+    .rst-helper-del {
+      border: none;
+      border-left: 1px solid var(--border);
+      background: transparent;
+      color: var(--ink-muted);
+      font-size: 13px;
+      width: 22px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .rst-helper-wrap.active .rst-helper-del {
+      border-left-color: rgba(255,255,255,0.28);
+      color: #f8f6f1;
+    }
+    .rst-helper-del:hover { color: var(--oxblood); }
+    .rst-add-helper-form {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-left: 4px;
+    }
+    .rst-add-helper-form input {
+      width: 100px;
+      height: 24px;
+      padding: 0 7px;
+      font-size: 11.5px;
+      border: 1px solid var(--border-strong);
+      border-radius: 2px;
+      background: var(--surface);
+    }
+    .rst-add-helper-form button {
+      height: 24px;
+      padding: 0 9px;
+      font-size: 11.5px;
+    }
+
+    .rst-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .rst-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 15px 16px;
+    }
+    .rst-card-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+    }
+    .rst-card-head h2, .rst-card-head h3 {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 500;
+      margin: 0;
+    }
+    .rst-card-count {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .rst-task-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 4px;
+      border-bottom: 1px solid var(--surface-subtle);
+    }
+    .rst-task-row:last-child { border-bottom: none; }
+    .rst-task-row input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: #27496d;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .rst-task-open {
+      flex: 1;
+      min-width: 0;
+      background: none;
+      border: none;
+      padding: 0;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .rst-task-open:hover .rst-task-title {
+      color: #27496d;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .rst-task-title {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+    .rst-task-row.done .rst-task-title {
+      text-decoration: line-through;
+      color: var(--ink-muted);
+    }
+    .rst-task-sub {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .rst-crit-pill {
+      font-size: 10.5px;
+      padding: 1px 6px;
+      border-radius: 2px;
+      background: var(--surface-subtle);
+      color: var(--ink-secondary);
+      border: 1px solid var(--border);
+      font-variant-numeric: tabular-nums;
+    }
+    .rst-crit-pill.complete {
+      background: var(--pine-soft);
+      color: var(--pine);
+      border-color: #c2d4c8;
+    }
+    .rst-print-assignee {
+      display: none;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #27496d;
+      padding: 2px 7px;
+      border: 1px solid #c5d4e2;
+      background: #e9eff5;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .rst-task-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 2px;
+      background: #e9eff5;
+      color: #27496d;
+      border: 1px solid #c5d4e2;
+    }
+    .rst-task-tag.dusting {
+      background: #f5f0e2;
+      color: #6b5322;
+      border-color: #dfd0ae;
+    }
+
+    /* Cleaner Roster Criteria Modal */
+    .rst-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(28, 27, 25, 0.56);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .rst-modal-backdrop.open { display: flex; }
+    .rst-modal-sheet {
+      position: relative;
+      background: var(--bg);
+      border: 1.5px solid var(--ink);
+      width: 100%;
+      max-width: 600px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 22px 24px 20px;
+      box-shadow: 0 20px 56px rgba(0, 0, 0, 0.28);
+    }
+    .rst-modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 32px;
+      height: 32px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      border-radius: 2px;
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .rst-modal-title {
+      font-family: var(--serif);
+      font-size: 26px;
+      font-weight: 500;
+      margin: 6px 36px 10px 0;
+      line-height: 1.15;
+    }
+    .rst-modal-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 14px;
+      padding: 10px 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .rst-modal-section {
+      margin-bottom: 15px;
+    }
+    .rst-modal-section h4 {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin: 0 0 6px;
+    }
+    .rst-modal-def {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+    }
+    .rst-criteria-list {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+    }
+    .rst-crit-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 7px 0;
+      border-bottom: 1px solid var(--surface-subtle);
+      cursor: pointer;
+      font-size: 13.5px;
+      line-height: 1.42;
+    }
+    .rst-crit-item:last-child { border-bottom: none; }
+    .rst-crit-item input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      margin-top: 2px;
+      accent-color: var(--pine);
+      flex-shrink: 0;
+    }
+    .rst-crit-item.checked span {
+      text-decoration: line-through;
+      color: var(--ink-muted);
+    }
+    .rst-miss-callout {
+      padding: 10px 12px;
+      background: #fdf9f3;
+      border: 1px solid #dfd2bc;
+      border-left: 3px solid var(--oxblood);
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--ink-secondary);
+    }
+    .rst-miss-callout strong { color: var(--oxblood); }
+    .rst-empty {
+      padding: 28px 18px;
+      text-align: center;
+      color: var(--ink-muted);
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      font-size: 13.5px;
+    }
+    @media (max-width: 680px) {
+      .rst-grid { grid-template-columns: 1fr; }
+      .rst-task-row { flex-wrap: wrap; gap: 6px 8px; }
+      .rst-modal-sheet { padding: 18px 16px 16px; }
+    }
+    @media print {
+      .rst-toolbar, .rst-helpers-bar, .rst-modal-backdrop {
+        display: none !important;
+      }
+      body.mode-roster .nav-bar {
+        display: none !important;
+      }
+      body.mode-roster .rst-print-assignee {
+        display: inline-block !important;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+      }
+      .rst-card {
+        break-inside: avoid;
+      }
+    }
   </style>
 </head>
 <body>
@@ -3664,6 +4072,7 @@
       <div class="event-switcher" id="eventSwitcherGroup" role="group" aria-label="Choose event">
         <button class="event-btn active" id="evtChristmasBtn" type="button" data-event="christmas" aria-pressed="true">Christmas Menu</button>
         <button class="event-btn" id="evtDumplingsBtn" type="button" data-event="dumplings" aria-pressed="false">Dumplings Day</button>
+        <button class="event-btn" id="evtRosterBtn" type="button" data-event="roster" aria-pressed="false">Cleaner Roster</button>
       </div>
       <span class="event-tag" id="eventSwitcherTag">Separate saved lists</span>
     </div>
@@ -3699,7 +4108,25 @@
       </div>
     </header>
 
+    <header class="rst-masthead" id="rosterMasthead">
+      <div class="masthead-kicker" id="rstKicker">House Standards &amp; Chore Ledger</div>
+      <h1 id="rstTitle">Cleaner Roster</h1>
+      <div class="dmp-summary-row">
+        <div class="dmp-meta" id="rstHeaderSummary">Loading roster…</div>
+        <button class="sync-pill" id="rstSyncPill" type="button" data-sync="local" title="Cleaner Roster shared sync status">
+          <span class="sync-dot" aria-hidden="true"></span>
+          <span id="rstSyncLabel" role="status" aria-live="polite">Saved locally</span>
+        </button>
+      </div>
+    </header>
+
     <nav class="nav-bar" aria-label="Primary navigation">
+      <div class="tabs-scroll-wrap" id="rosterTabsWrap">
+        <div class="tabs" id="rosterTabs" role="tablist" aria-label="Cleaner Roster views">
+          <button class="tab-btn active" id="rstTabZones" type="button" role="tab" aria-selected="true" aria-controls="rosterApp" data-rtab="zones">By Zone <span class="tab-count" id="rstZonesCount">7</span></button>
+          <button class="tab-btn" id="rstTabTasks" type="button" role="tab" aria-selected="false" aria-controls="rosterApp" data-rtab="tasks">By Task <span class="tab-count" id="rstTasksCount">2</span></button>
+        </div>
+      </div>
       <div class="tabs-scroll-wrap" id="dumplingsTabsWrap">
         <div class="tabs" id="dumplingsTabs" role="tablist" aria-label="Dumplings Day views">
           <button class="tab-btn active" id="dmpTabRecipes" type="button" role="tab" aria-selected="true" aria-controls="dumplingsApp" data-dtab="recipes">Fillings &amp; Sauce</button>
@@ -3857,6 +4284,8 @@
 
     <!-- DUMPLINGS DAY APP (COMPLETELY SEPARATE FROM CHRISTMAS MENU) -->
     <section id="dumplingsApp" role="tabpanel" aria-labelledby="dmpTabRecipes" aria-label="Dumplings Day planner"></section>
+    <!-- CLEANER ROSTER APP (COMPLETELY SEPARATE FROM CHRISTMAS & DUMPLINGS) -->
+    <section id="rosterApp" role="tabpanel" aria-labelledby="rstTabZones" aria-label="Cleaner Roster"></section>
   </div>
 
   <!-- RECIPE MODAL -->
@@ -3903,6 +4332,14 @@
       <p class="playwarn-msg" id="playWarnMsg">We knew we would win against humanity, this is where we have you</p>
       <p class="playwarn-sub" id="playWarnSub"></p>
       <button class="btn-primary" id="playWarnCloseBtn" type="button" style="background:var(--oxblood); border-color:var(--oxblood);">Okay, fine…</button>
+    </div>
+  </div>
+
+  <!-- CLEANER ROSTER CRITERIA MODAL -->
+  <div class="rst-modal-backdrop" id="rosterModal" role="dialog" aria-modal="true" aria-labelledby="rstModalTitle">
+    <div class="rst-modal-sheet">
+      <button class="rst-modal-close" id="rstModalCloseBtn" type="button" aria-label="Close task criteria">&times;</button>
+      <div id="rstModalBody"></div>
     </div>
   </div>
 
@@ -10934,8 +11371,11 @@
     let activeEvent = "christmas";
     try {
       const qp = new URLSearchParams(location.search).get("event");
-      if (qp === "dumplings" || qp === "christmas") activeEvent = qp;
-      else if (localStorage.getItem(EVENT_KEY) === "dumplings") activeEvent = "dumplings";
+      if (qp === "dumplings" || qp === "christmas" || qp === "roster") activeEvent = qp;
+      else {
+        const savedEvt = localStorage.getItem(EVENT_KEY);
+        if (savedEvt === "dumplings" || savedEvt === "roster") activeEvent = savedEvt;
+      }
     } catch (e) {}
 
     function saveDmpState() {
@@ -11253,10 +11693,11 @@
       const es = getLang() === "es";
       const s = DMP_STR[es ? "es" : "en"];
       const isDmp = activeEvent === "dumplings";
+      const isRst = activeEvent === "roster";
       document.body.classList.toggle("mode-dumplings", isDmp);
       const cBtn = document.getElementById("evtChristmasBtn");
       const dBtn = document.getElementById("evtDumplingsBtn");
-      if (cBtn) { cBtn.textContent = s.christmasBtn; cBtn.classList.toggle("active", !isDmp); cBtn.setAttribute("aria-pressed", String(!isDmp)); }
+      if (cBtn) { cBtn.textContent = s.christmasBtn; cBtn.classList.toggle("active", !isDmp && !isRst); cBtn.setAttribute("aria-pressed", String(!isDmp && !isRst)); }
       if (dBtn) { dBtn.textContent = s.dumplingsBtn; dBtn.classList.toggle("active", isDmp); dBtn.setAttribute("aria-pressed", String(isDmp)); }
       const tag = document.getElementById("eventSwitcherTag");
       if (tag) tag.textContent = s.eventTag;
@@ -11272,9 +11713,11 @@
       if (syncPill) syncPill.setAttribute("title", s.syncTitle);
       const syncLbl = document.getElementById("dmpSyncLabel");
       if (syncLbl) syncLbl.textContent = syncLabelForMode(dmpSyncMode);
-      document.title = isDmp
-        ? (es ? "Día de Dumplings — Sesión y Lista" : "Dumplings Day — Folding Session & Market List")
-        : (es ? "Menú Navideño — Mise en Place y Lista de Compras" : "Holiday Menu — Mise en Place & Market List");
+      if (!isRst) {
+        document.title = isDmp
+          ? (es ? "Día de Dumplings — Sesión y Lista" : "Dumplings Day — Folding Session & Market List")
+          : (es ? "Menú Navideño — Mise en Place y Lista de Compras" : "Holiday Menu — Mise en Place & Market List");
+      }
     }
 
     function captureDmpFocusAndDraft() {
@@ -11590,7 +12033,7 @@
     }
 
     function setActiveEvent(evt) {
-      if (evt !== "christmas" && evt !== "dumplings") return;
+      if (evt !== "christmas" && evt !== "dumplings" && evt !== "roster") return;
       activeEvent = evt;
       try { localStorage.setItem(EVENT_KEY, evt); } catch (e) {}
       if (evt === "dumplings") {
@@ -11606,6 +12049,7 @@
 
     document.getElementById("evtChristmasBtn")?.addEventListener("click", () => setActiveEvent("christmas"));
     document.getElementById("evtDumplingsBtn")?.addEventListener("click", () => setActiveEvent("dumplings"));
+    document.getElementById("evtRosterBtn")?.addEventListener("click", () => setActiveEvent("roster"));
 
     const dmpTabsEl = document.getElementById("dumplingsTabs");
     dmpTabsEl?.addEventListener("click", (e) => {
@@ -11752,6 +12196,877 @@
     if (activeEvent === "dumplings") {
       renderDumplings();
       tryConnectDmpSync();
+    }
+  })();
+  </script>
+
+  <script>
+  (function() {
+    "use strict";
+
+    const EVENT_KEY = "holiday_active_event_v1";
+    const RST_KEY = "cleaner_roster_ledger_v1";
+    const RST_PENDING_KEY = "cleaner_roster_pending_v1";
+    const SYNC_BASE = "https://holiday-menu-sync.d12017k.workers.dev/roster";
+    const WS_BASE = SYNC_BASE.replace(/^http/, "ws") + "/ws";
+    const DEFAULT_PEOPLE = ["Simon", "Jahaida", "Yang", "Nandeep", "Karim", "Charo", "Emelie", "Ryan", "AJ"];
+
+    const ZONES = [
+      { id: "living-room", en: "Living Room", es: "Salón" },
+      { id: "kitchen", en: "Kitchen", es: "Cocina" },
+      { id: "basement", en: "Basement", es: "Sótano" },
+      { id: "bedroom-main", en: "Main Bedroom", es: "Dormitorio Principal" },
+      { id: "bedroom-secondary", en: "Secondary Bedroom", es: "Dormitorio Secundario" },
+      { id: "bedroom-basement", en: "Basement Bedroom", es: "Dormitorio del Sótano" },
+      { id: "study", en: "Study", es: "Estudio" }
+    ];
+
+    const TASKS = [
+      {
+        id: "vacuuming",
+        en: "Vacuuming",
+        es: "Aspirar",
+        defEn: "Clear loose items (shoes, cables, small toys, bath mats/light stools) off the floor first. Vacuum the entire floor using slow overlapping passes, then switch to the crevice/edge tool along baseboards, corners, stairs, and under furniture edges.",
+        defEs: "Retira primero los objetos sueltos del suelo (zapatos, cables, juguetes pequeños, taburetes ligeros). Aspira todo el suelo con pasadas lentas y superpuestas; después usa la boquilla estrecha en zócalos, esquinas, escalones y debajo de los bordes de los muebles.",
+        criteriaEn: [
+          "All loose floor items picked up before vacuuming (nothing vacuumed around or pushed into corners).",
+          "Slow overlapping lines cover the whole floor — zero crumbs, hair, lint, or grit left visible.",
+          "Crevice tool used along baseboards/skirting boards, door frames, and every room corner.",
+          "Edges under furniture (sofa, beds, chairs, cabinets) vacuumed as far as the nozzle reaches.",
+          "Everything lifted is put back neatly and the vacuum bin/cord is checked and put away."
+        ],
+        criteriaEs: [
+          "Todos los objetos sueltos recogidos antes de aspirar (sin empujarlos a las esquinas).",
+          "Pasadas lentas superpuestas cubren todo el suelo — sin migas, pelos, pelusa ni tierra visible.",
+          "Boquilla estrecha usada en zócalos, marcos de puertas y todas las esquinas.",
+          "Bordes debajo de muebles (sofá, camas, sillas, armarios) aspirados hasta donde llegue la boquilla.",
+          "Todo lo movido vuelve a su sitio ordenado y el depósito/cable del aspirador queda recogido."
+        ]
+      },
+      {
+        id: "dusting",
+        en: "Dusting",
+        es: "Quitar el Polvo",
+        defEn: "Use a slightly damp or dry microfiber cloth (top to bottom so falling dust lands where you haven't finished yet). Lift ALL objects off shelves, tables, and ledges — dust under, behind, and on top of every item, then put each object back cleanly.",
+        defEs: "Usa un paño de microfibra seco o ligeramente húmedo (de arriba hacia abajo para no ensuciar lo ya limpio). LEVANTA todos los objetos de estantes, mesas y repisas — limpia debajo, detrás y encima de cada pieza, y vuelve a colocarlas en su lugar.",
+        criteriaEn: [
+          "ALL objects lifted from shelves, tables, and ledges — dusted underneath and behind, never wiped around.",
+          "Pass the finger / clean-cloth test: zero loose dust in corners, along edges, or behind items.",
+          "Horizontal surfaces wiped from top to bottom (tall shelves/frames first, low ledges/baseboards last).",
+          "Vertical details checked: picture frames, lamp bases/shades, window sills, and door/trim tops.",
+          "No streaks, smeared dust lines, or displaced clutter — every lifted item returned neatly."
+        ],
+        criteriaEs: [
+          "TODOS los objetos levantados de estantes, mesas y repisas — limpio por debajo y por detrás, nunca bordeado.",
+          "Supera la prueba del dedo/paño: cero polvo suelto en esquinas, bordes ni detrás de objetos.",
+          "Superficies limpiadas de arriba abajo (estantes altos/cuadros primero, repisas bajas/zócalos al final).",
+          "Detalles revisados: marcos, bases/pantallas de lámparas, alféizares y parte superior de molduras.",
+          "Sin marcas ni líneas de polvo arrastrado — cada objeto colocado de nuevo con orden."
+        ]
+      }
+    ];
+
+    // Zone-specific common misses shown inside the criteria modal so kids know what parents check
+    const ZONE_MISSES = {
+      "living-room::vacuuming": {
+        en: "Crumbs tucked under the sofa skirt/edge, rug fringes, behind floor lamps, and corners beside the TV stand.",
+        es: "Migas bajo el borde del sofá, flecos de alfombras, detrás de lámparas de pie y esquinas junto al mueble de TV."
+      },
+      "living-room::dusting": {
+        en: "TV stand (lift remotes/frames/speakers), top edge of picture frames, lamp bases, coffee table lower shelf, and windowsill.",
+        es: "Mueble de TV (levanta mandos/marcos/altavoces), borde superior de cuadros, bases de lámparas, balda inferior de la mesa y alféizar."
+      },
+      "kitchen::vacuuming": {
+        en: "Crumbs right along cabinet kickboards/toe-kicks, around the trash bin & fridge edges, under bar stools, and pantry corner.",
+        es: "Migas junto a los zócalos de los muebles, borde del cubo de basura y nevera, bajo los taburetes y esquina de la despensa."
+      },
+      "kitchen::dusting": {
+        en: "Lift toaster, kettle & jars to wipe underneath; check windowsill, top edge of cabinet doors/trim, and light-switch plates.",
+        es: "Levanta tostadora, hervidor y botes para limpiar debajo; revisa alféizar, borde superior de puertas/molduras e interruptores."
+      },
+      "basement::vacuuming": {
+        en: "Basement stairs & risers, dust bunnies around storage bins, behind the door, and corners where the wall meets shelving.",
+        es: "Escalones y contrahuellas del sótano, pelusas junto a cajas de almacenamiento, detrás de la puerta y esquinas con estanterías."
+      },
+      "basement::dusting": {
+        en: "Tops of storage bins/shelves, window well ledges, stair handrail/spindles, baseboards, and exposed flat ledges.",
+        es: "Tapas de cajas/estantes, repisas de ventanas, barandilla y barrotes de la escalera, zócalos y repisas planas."
+      },
+      "bedroom-main::vacuuming": {
+        en: "Under bed edges & headboard corners, beside nightstands, behind bedroom door, and closet floor edges.",
+        es: "Bordes debajo de la cama y cabecero, junto a las mesitas, detrás de la puerta y bordes del suelo del armario."
+      },
+      "bedroom-main::dusting": {
+        en: "Lift nightstand lamps, chargers & books; wipe headboard top ledge, dresser corners (around trays), window sill & mirror frame.",
+        es: "Levanta lámparas, cargadores y libros de las mesitas; limpia borde del cabecero, cómoda, alféizar y marco del espejo."
+      },
+      "bedroom-secondary::vacuuming": {
+        en: "Under bed edges, around desk chair wheels, behind the door, and closet corners where socks/lint collect.",
+        es: "Debajo de la cama, junto a las ruedas de la silla, detrás de la puerta y esquinas del armario."
+      },
+      "bedroom-secondary::dusting": {
+        en: "Lift desk/nightstand items (pens, lamps, water bottles, decor); check windowsill, blinds slats, and top of dresser/bookshelf.",
+        es: "Levanta objetos del escritorio/mesita (lápices, lámparas, botellas, adornos); revisa alféizar, persianas y parte superior de la cómoda."
+      },
+      "bedroom-basement::vacuuming": {
+        en: "Around bed legs & edges, near vent/dehumidifier/heater base, behind door, and corners of closet or storage area.",
+        es: "Alrededor de las patas de la cama, base de rejillas/deshumidificador, detrás de la puerta y esquinas del armario."
+      },
+      "bedroom-basement::dusting": {
+        en: "Window well ledge, headboard & nightstand (lift everything!), vent grilles, dresser top, and baseboards along the wall.",
+        es: "Repisa de la ventana, cabecero y mesita (¡levanta todo!), rejillas de ventilación, cómoda y zócalos."
+      },
+      "study::vacuuming": {
+        en: "Edges of chair mat/rug, around desk legs & power-strip area (move loose cables gently — never suck cords!), and behind door.",
+        es: "Bordes de la alfombra/protector de silla, patas del escritorio y zona de cables (sin aspirar cables), y detrás de la puerta."
+      },
+      "study::dusting": {
+        en: "Carefully lift mugs, books, pencil cup & wipe around/behind monitor base & laptop stand. Don't forget bookshelves & windowsill.",
+        es: "Levanta con cuidado tazas, libros y lapicero; limpia detrás/alrededor de la base del monitor y soporte. No olvides estanterías y alféizar."
+      }
+    };
+
+    const STR = {
+      en: {
+        btn: "Cleaner Roster",
+        kicker: "House Standards & Chore Ledger",
+        title: "Cleaner Roster",
+        tabZones: "By Zone",
+        tabTasks: "By Task",
+        peopleLabel: "Filter:",
+        all: "All",
+        unassigned: "Unassigned",
+        addPh: "+ Name",
+        addBtn: "Add",
+        hideDone: "Hide Done",
+        showAll: "Show All",
+        clearDone: "Clear Done",
+        clearAssign: "Clear Assignees",
+        unassignedOpt: "Unassigned",
+        assignedTo: "Assigned to:",
+        markDone: "Mark Done",
+        doneLabel: "Done",
+        tapCriteria: "Tap for definition & criteria",
+        whatToDo: "What To Do (Task Definition)",
+        successCriteria: "Criteria for Success — Check Every Box",
+        watchOut: "Watch Out For (Common Misses):",
+        closeAria: "Close task criteria",
+        savedLocal: "Saved locally",
+        syncLive: "Shared live",
+        syncing: "Syncing…",
+        syncOffline: "Offline · queued",
+        syncTitle: "Cleaner Roster shared family sync status",
+        confirmClearDone: "Clear all completed checks and criteria ticks in the Cleaner Roster?",
+        confirmClearAssign: "Clear all person assignments in the Cleaner Roster?",
+        confirmRemoveHelper: (n) => `Remove ${n} from the Cleaner Roster? Their current assignments will become unassigned.`,
+        emptyMsg: "No chores match this filter.",
+        summaryTpl: (done, total, assigned) =>
+          `<strong>${done}/${total}</strong> tasks done · <strong>${assigned}/${total}</strong> assigned · Tap any task for criteria`,
+        criteriaCount: (done, total) => `${done}/${total} criteria`,
+        ariaTabs: "Cleaner Roster views",
+        ariaPanel: "Cleaner Roster"
+      },
+      es: {
+        btn: "Turnos de Limpieza",
+        kicker: "Estándares de la Casa y Turnos",
+        title: "Turnos de Limpieza",
+        tabZones: "Por Zona",
+        tabTasks: "Por Tarea",
+        peopleLabel: "Filtrar:",
+        all: "Todos",
+        unassigned: "Sin asignar",
+        addPh: "+ Nombre",
+        addBtn: "Añadir",
+        hideDone: "Ocultar hechos",
+        showAll: "Mostrar todo",
+        clearDone: "Limpiar marcas",
+        clearAssign: "Quitar asignaciones",
+        unassignedOpt: "Sin asignar",
+        assignedTo: "Asignado a:",
+        markDone: "Marcar hecho",
+        doneLabel: "Hecho",
+        tapCriteria: "Toca para ver definición y criterios",
+        whatToDo: "Qué Hacer (Definición)",
+        successCriteria: "Criterios de Éxito — Marca Cada Punto",
+        watchOut: "Ojo con (Zonas Olvidadas):",
+        closeAria: "Cerrar criterios de la tarea",
+        savedLocal: "Guardado local",
+        syncLive: "En vivo",
+        syncing: "Sincronizando…",
+        syncOffline: "Sin conexión · en cola",
+        syncTitle: "Estado de sincronización de Turnos de Limpieza",
+        confirmClearDone: "¿Borrar todas las marcas de completado y criterios en Turnos de Limpieza?",
+        confirmClearAssign: "¿Quitar todas las asignaciones de personas en Turnos de Limpieza?",
+        confirmRemoveHelper: (n) => `¿Eliminar a ${n} de Turnos de Limpieza? Sus tareas quedarán sin asignar.`,
+        emptyMsg: "No hay tareas que coincidan con este filtro.",
+        summaryTpl: (done, total, assigned) =>
+          `<strong>${done}/${total}</strong> tareas hechas · <strong>${assigned}/${total}</strong> asignadas · Toca una tarea para ver criterios`,
+        criteriaCount: (done, total) => `${done}/${total} criterios`,
+        ariaTabs: "Vistas de Turnos de Limpieza",
+        ariaPanel: "Turnos de Limpieza"
+      }
+    };
+
+    const getLang = () => (document.getElementById("langEsBtn")?.classList.contains("active") ? "es" : "en");
+    const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const taskKey = (zId, tId) => `${zId}::${tId}`;
+    const subKey = (zId, tId, idx) => `sub::${zId}::${tId}::${idx}`;
+
+    function defaultState() {
+      return {
+        helpers: DEFAULT_PEOPLE.slice(),
+        taskAssign: {},
+        miseChecked: {},
+        checked: {}
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(RST_KEY);
+        if (raw) {
+          const p = JSON.parse(raw);
+          return {
+            helpers: Array.isArray(p.helpers) && p.helpers.length ? p.helpers.slice() : DEFAULT_PEOPLE.slice(),
+            taskAssign: p.taskAssign && typeof p.taskAssign === "object" ? p.taskAssign : {},
+            miseChecked: p.miseChecked && typeof p.miseChecked === "object" ? p.miseChecked : {},
+            checked: p.checked && typeof p.checked === "object" ? p.checked : {}
+          };
+        }
+      } catch (e) {}
+      return defaultState();
+    }
+
+    function loadPending() {
+      try {
+        const raw = localStorage.getItem(RST_PENDING_KEY);
+        const arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr.slice(-100) : [];
+      } catch (e) { return []; }
+    }
+
+    let rState = loadState();
+    let rPending = loadPending();
+    let rTab = "zones";
+    let rPersonFilter = "All"; // "All" | "Unassigned" | helper name
+    let rHideDone = false;
+    let openModalKey = null; // "zoneId::taskId"
+    let lastFocusBeforeModal = null;
+    let activeRoster = false;
+    try {
+      const qp = new URLSearchParams(location.search).get("event");
+      if (qp === "roster") activeRoster = true;
+      else if (qp !== "christmas" && qp !== "dumplings" && localStorage.getItem(EVENT_KEY) === "roster") activeRoster = true;
+    } catch (e) {}
+
+    function saveState() { try { localStorage.setItem(RST_KEY, JSON.stringify(rState)); } catch (e) {} }
+    function savePending() { try { localStorage.setItem(RST_PENDING_KEY, JSON.stringify(rPending)); } catch (e) {} }
+
+    // Cross-device sync to isolated /roster Durable Object room
+    const rClientId = "rc_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 8);
+    let rWs = null;
+    let rSyncAvail = null;
+    let rReconnectTimer = null;
+    let rHeartbeatTimer = null;
+    let rReconnectDelay = 1000;
+    let rSyncMode = "connecting";
+    let rFlushing = false;
+
+    function syncLabelForMode(mode) {
+      const s = STR[getLang()];
+      if (mode === "live") return s.syncLive;
+      if (mode === "connecting") return s.syncing;
+      if (mode === "offline") return rPending.length > 0 ? s.syncOffline : s.savedLocal;
+      return s.savedLocal;
+    }
+
+    function setSyncPill(mode) {
+      rSyncMode = mode;
+      const pill = document.getElementById("rstSyncPill");
+      const lbl = document.getElementById("rstSyncLabel");
+      if (pill) pill.setAttribute("data-sync", mode);
+      if (lbl) lbl.textContent = syncLabelForMode(mode);
+    }
+
+    function clearTimers() {
+      if (rReconnectTimer) { clearTimeout(rReconnectTimer); rReconnectTimer = null; }
+      if (rHeartbeatTimer) { clearInterval(rHeartbeatTimer); rHeartbeatTimer = null; }
+    }
+
+    function scheduleReconnect() {
+      if (rReconnectTimer || !activeRoster || rSyncAvail === false) return;
+      const delay = rReconnectDelay;
+      rReconnectDelay = Math.min(15000, rReconnectDelay * 2);
+      rReconnectTimer = setTimeout(() => {
+        rReconnectTimer = null;
+        if (activeRoster) tryConnectSync();
+      }, delay);
+    }
+
+    function queuePending(payload) {
+      if (payload.type === "init") return;
+      rPending.push(payload);
+      if (rPending.length > 100) rPending = rPending.slice(-100);
+      savePending();
+    }
+
+    async function flushPending() {
+      if (rFlushing || rPending.length === 0 || rSyncAvail === false) return true;
+      rFlushing = true;
+      try {
+        while (rPending.length > 0) {
+          const res = await fetch(SYNC_BASE + "/op", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(rPending[0])
+          });
+          if (res.status === 404) { rSyncAvail = false; setSyncPill("local"); return false; }
+          if (!res.ok) return false;
+          rPending.shift();
+          savePending();
+        }
+        return true;
+      } catch (e) {
+        return false;
+      } finally { rFlushing = false; }
+    }
+
+    async function sendOp(op) {
+      if (rSyncAvail === false) return;
+      const payload = { ...op, senderId: rClientId };
+      if (rPending.length === 0 && rWs && rWs.readyState === WebSocket.OPEN) {
+        try { rWs.send(JSON.stringify(payload)); return; } catch (e) {}
+      }
+      try {
+        if (rPending.length > 0) {
+          const ok = await flushPending();
+          if (!ok) { queuePending(payload); setSyncPill("offline"); return; }
+        }
+        const res = await fetch(SYNC_BASE + "/op", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        if (res.status === 404) { rSyncAvail = false; setSyncPill("local"); return; }
+        if (!res.ok) { queuePending(payload); setSyncPill("offline"); return; }
+        rSyncAvail = true;
+      } catch (e) {
+        queuePending(payload);
+        setSyncPill("offline");
+        scheduleReconnect();
+      }
+    }
+
+    function applySnapshot(snap) {
+      if (!snap || !snap.initialized || !snap.state) return;
+      const st = snap.state;
+      rState.helpers = Array.isArray(st.helpers) && st.helpers.length ? st.helpers.slice() : DEFAULT_PEOPLE.slice();
+      rState.taskAssign = st.taskAssign && typeof st.taskAssign === "object" ? { ...st.taskAssign } : {};
+      rState.miseChecked = st.miseChecked && typeof st.miseChecked === "object" ? { ...st.miseChecked } : {};
+      rState.checked = st.checked && typeof st.checked === "object" ? { ...st.checked } : {};
+      if (rPersonFilter !== "All" && rPersonFilter !== "Unassigned" && !rState.helpers.includes(rPersonFilter)) rPersonFilter = "All";
+      saveState();
+      if (activeRoster) { renderRoster(); if (openModalKey) renderModal(); }
+    }
+
+    function applyRemoteOp(op) {
+      if (!op) return;
+      if (op.type === "setMap" && (op.map === "taskAssign" || op.map === "miseChecked" || op.map === "checked")) {
+        if (op.value === null || op.value === undefined) delete rState[op.map][op.key];
+        else rState[op.map][op.key] = op.value;
+      } else if (op.type === "clearMap" && (op.map === "miseChecked" || op.map === "checked")) {
+        rState[op.map] = {};
+      } else if (op.type === "addHelper" && op.name) {
+        if (!rState.helpers.includes(op.name)) rState.helpers.push(op.name);
+      } else if (op.type === "removeHelper" && op.name) {
+        rState.helpers = rState.helpers.filter(x => x !== op.name);
+        for (const k of Object.keys(rState.taskAssign)) { if (rState.taskAssign[k] === op.name) delete rState.taskAssign[k]; }
+        if (rPersonFilter === op.name) rPersonFilter = "All";
+      }
+      saveState();
+      if (activeRoster) { renderRoster(); if (openModalKey) renderModal(); }
+    }
+
+    function connectWS() {
+      if (!activeRoster || rSyncAvail === false) return;
+      if (rWs && rWs.readyState === WebSocket.OPEN) { setSyncPill("live"); return; }
+      if (rWs && rWs.readyState === WebSocket.CONNECTING) return;
+      clearTimers();
+      setSyncPill("connecting");
+      let sock;
+      try { sock = new WebSocket(WS_BASE); } catch (e) { setSyncPill("local"); scheduleReconnect(); return; }
+      rWs = sock;
+      sock.addEventListener("open", () => {
+        if (rWs !== sock) return;
+        rReconnectDelay = 1000;
+        rSyncAvail = true;
+        setSyncPill("live");
+        rHeartbeatTimer = setInterval(() => {
+          if (rWs && rWs.readyState === WebSocket.OPEN) { try { rWs.send("ping"); } catch (e) {} }
+        }, 25000);
+      });
+      sock.addEventListener("message", (ev) => {
+        if (ev.data === "pong") return;
+        try {
+          const msg = JSON.parse(ev.data);
+          if (msg.type === "snapshot") {
+            if (!msg.initialized) {
+              sendOp({ type: "init", state: { helpers: rState.helpers, taskAssign: rState.taskAssign, miseChecked: rState.miseChecked, checked: rState.checked } });
+            } else if (rPending.length === 0) {
+              applySnapshot(msg);
+            }
+          } else if (msg.type === "op") {
+            if (msg.senderId && msg.senderId === rClientId) return;
+            applyRemoteOp(msg.op);
+          }
+        } catch (e) {}
+      });
+      sock.addEventListener("close", () => {
+        if (rWs !== sock) return;
+        rWs = null;
+        if (rHeartbeatTimer) { clearInterval(rHeartbeatTimer); rHeartbeatTimer = null; }
+        setSyncPill("offline");
+        scheduleReconnect();
+      });
+      sock.addEventListener("error", () => { try { sock.close(); } catch (e) {} });
+    }
+
+    async function tryConnectSync() {
+      if (!activeRoster) return;
+      try {
+        setSyncPill("connecting");
+        const flushed = await flushPending();
+        if (!flushed) {
+          if (rSyncAvail === false) return;
+          setSyncPill("offline");
+          scheduleReconnect();
+          return;
+        }
+        const res = await fetch(SYNC_BASE + "/state", { cache: "no-store" });
+        if (!res.ok) {
+          if (res.status === 404) rSyncAvail = false;
+          setSyncPill("local");
+          return;
+        }
+        if (!activeRoster) return;
+        rSyncAvail = true;
+        const snap = await res.json();
+        if (!snap.initialized) {
+          await sendOp({ type: "init", state: { helpers: rState.helpers, taskAssign: rState.taskAssign, miseChecked: rState.miseChecked, checked: rState.checked } });
+        } else {
+          applySnapshot(snap);
+        }
+        connectWS();
+      } catch (e) {
+        setSyncPill(rSyncAvail === true ? "offline" : "local");
+        if (rSyncAvail === true) scheduleReconnect();
+      }
+    }
+
+    function updateChrome() {
+      const es = getLang() === "es";
+      const s = STR[es ? "es" : "en"];
+      document.body.classList.toggle("mode-roster", activeRoster);
+      const rBtn = document.getElementById("evtRosterBtn");
+      if (rBtn) {
+        rBtn.textContent = s.btn;
+        rBtn.classList.toggle("active", activeRoster);
+        rBtn.setAttribute("aria-pressed", String(activeRoster));
+      }
+      if (activeRoster) {
+        document.body.classList.remove("mode-dumplings");
+        const cBtn = document.getElementById("evtChristmasBtn");
+        const dBtn = document.getElementById("evtDumplingsBtn");
+        if (cBtn) { cBtn.classList.remove("active"); cBtn.setAttribute("aria-pressed", "false"); }
+        if (dBtn) { dBtn.classList.remove("active"); dBtn.setAttribute("aria-pressed", "false"); }
+        document.title = es ? "Turnos de Limpieza — Estándares y Criterios" : "Cleaner Roster — Standards & Criteria";
+      }
+      const tabsEl = document.getElementById("rosterTabs");
+      const appEl = document.getElementById("rosterApp");
+      const pill = document.getElementById("rstSyncPill");
+      const lbl = document.getElementById("rstSyncLabel");
+      const mClose = document.getElementById("rstModalCloseBtn");
+      if (tabsEl) tabsEl.setAttribute("aria-label", s.ariaTabs);
+      if (appEl) appEl.setAttribute("aria-label", s.ariaPanel);
+      if (pill) pill.setAttribute("title", s.syncTitle);
+      if (lbl) lbl.textContent = syncLabelForMode(rSyncMode);
+      if (mClose) mClose.setAttribute("aria-label", s.closeAria);
+    }
+
+    function matchesFilter(zId, tId) {
+      const k = taskKey(zId, tId);
+      const who = rState.taskAssign[k] || "";
+      if (rHideDone && rState.miseChecked[k]) return false;
+      if (rPersonFilter === "All") return true;
+      if (rPersonFilter === "Unassigned") return !who;
+      return who === rPersonFilter;
+    }
+
+    function criteriaProgress(zId, t) {
+      const list = t.criteriaEn;
+      let done = 0;
+      for (let i = 0; i < list.length; i++) if (rState.checked[subKey(zId, t.id, i)]) done++;
+      return { done, total: list.length };
+    }
+
+    function renderAssignSelect(zId, tId, inModal) {
+      const es = getLang() === "es";
+      const s = STR[es ? "es" : "en"];
+      const k = taskKey(zId, tId);
+      const cur = rState.taskAssign[k] || "";
+      const opts = [`<option value="">${esc(s.unassignedOpt)}</option>`]
+        .concat(rState.helpers.map(h => `<option value="${esc(h)}" ${cur === h ? "selected" : ""}>${esc(h)}</option>`));
+      return `<select class="assign-select" data-rassign="${esc(k)}" aria-label="${esc(s.assignedTo)} ${esc(k)}"${inModal ? ' style="font-size:13px; padding:4px 8px;"' : ""}>${opts.join("")}</select>`;
+    }
+
+    function renderRow(zone, task, labelText) {
+      const es = getLang() === "es";
+      const s = STR[es ? "es" : "en"];
+      const k = taskKey(zone.id, task.id);
+      const done = !!rState.miseChecked[k];
+      const who = rState.taskAssign[k] || "";
+      const prog = criteriaProgress(zone.id, task);
+      return `
+        <div class="rst-task-row ${done ? "done" : ""}">
+          <input type="checkbox" data-rdone="${esc(k)}" ${done ? "checked" : ""} aria-label="${esc(labelText)}" />
+          <button class="rst-task-open" type="button" data-ropen="${esc(k)}">
+            <span class="rst-task-title">${esc(labelText)}</span>
+            <span class="rst-task-sub">
+              <span class="rst-crit-pill ${prog.done === prog.total ? "complete" : ""}">${esc(s.criteriaCount(prog.done, prog.total))}</span>
+              <span>${esc(s.tapCriteria)}</span>
+            </span>
+          </button>
+          ${renderAssignSelect(zone.id, task.id, false)}
+          ${who ? `<span class="rst-print-assignee">${esc(who)}</span>` : ""}
+        </div>`;
+    }
+
+    function renderRoster() {
+      if (!activeRoster) return;
+      const es = getLang() === "es";
+      const s = STR[es ? "es" : "en"];
+      updateChrome();
+
+      const kEl = document.getElementById("rstKicker");
+      const tEl = document.getElementById("rstTitle");
+      if (kEl) kEl.textContent = s.kicker;
+      if (tEl) tEl.textContent = s.title;
+
+      let total = 0, doneCount = 0, assignedCount = 0;
+      for (const z of ZONES) {
+        for (const t of TASKS) {
+          total++;
+          const k = taskKey(z.id, t.id);
+          if (rState.miseChecked[k]) doneCount++;
+          if (rState.taskAssign[k]) assignedCount++;
+        }
+      }
+      const hdr = document.getElementById("rstHeaderSummary");
+      if (hdr) hdr.innerHTML = s.summaryTpl(doneCount, total, assignedCount);
+
+      const zTab = document.getElementById("rstTabZones");
+      const tkTab = document.getElementById("rstTabTasks");
+      if (zTab) {
+        zTab.innerHTML = `${esc(s.tabZones)} <span class="tab-count" id="rstZonesCount">${ZONES.length}</span>`;
+        zTab.classList.toggle("active", rTab === "zones");
+        zTab.setAttribute("aria-selected", String(rTab === "zones"));
+      }
+      if (tkTab) {
+        tkTab.innerHTML = `${esc(s.tabTasks)} <span class="tab-count" id="rstTasksCount">${TASKS.length}</span>`;
+        tkTab.classList.toggle("active", rTab === "tasks");
+        tkTab.setAttribute("aria-selected", String(rTab === "tasks"));
+      }
+
+      const app = document.getElementById("rosterApp");
+      if (!app) return;
+      app.setAttribute("aria-labelledby", rTab === "zones" ? "rstTabZones" : "rstTabTasks");
+
+      const draftInp = document.getElementById("rstAddHelperInput");
+      const draftVal = draftInp ? draftInp.value : "";
+
+      const peopleBar = `
+        <div class="rst-helpers-bar">
+          <span class="rst-helpers-label">${esc(s.peopleLabel)}</span>
+          <span class="rst-helper-wrap ${rPersonFilter === "All" ? "active" : ""}">
+            <button class="rst-helper-btn" type="button" data-rfilter="All" aria-pressed="${rPersonFilter === "All"}">${esc(s.all)}</button>
+          </span>
+          <span class="rst-helper-wrap ${rPersonFilter === "Unassigned" ? "active" : ""}">
+            <button class="rst-helper-btn" type="button" data-rfilter="Unassigned" aria-pressed="${rPersonFilter === "Unassigned"}">${esc(s.unassigned)}</button>
+          </span>
+          ${rState.helpers.map(h => `
+            <span class="rst-helper-wrap ${rPersonFilter === h ? "active" : ""}">
+              <button class="rst-helper-btn" type="button" data-rfilter="${esc(h)}" aria-pressed="${rPersonFilter === h}">${esc(h)}</button>
+              <button class="rst-helper-del" type="button" data-rdelhelper="${esc(h)}" aria-label="${esc(es ? "Eliminar " + h : "Remove " + h)}">&times;</button>
+            </span>
+          `).join("")}
+          <form class="rst-add-helper-form" id="rstAddHelperForm">
+            <input id="rstAddHelperInput" type="text" maxlength="24" placeholder="${esc(s.addPh)}" aria-label="${esc(s.addPh)}" value="${esc(draftVal)}" />
+            <button class="btn-outline" type="submit">${esc(s.addBtn)}</button>
+          </form>
+        </div>`;
+
+      const toolbar = `
+        <div class="rst-toolbar">
+          <div style="font-size:13px; color:var(--ink-secondary); font-variant-numeric:tabular-nums;">
+            ${rTab === "zones" ? `${ZONES.length} ${esc(es ? "zonas" : "zones")} · ${TASKS.length} ${esc(es ? "tareas por zona" : "tasks per zone")}` : `${TASKS.length} ${esc(es ? "tareas" : "tasks")} · ${ZONES.length} ${esc(es ? "zonas por tarea" : "zones per task")}`}
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button class="btn-outline" id="rstHideDoneBtn" type="button" aria-pressed="${rHideDone}">${esc(rHideDone ? s.showAll : s.hideDone)}</button>
+            <button class="btn-outline" id="rstClearDoneBtn" type="button">${esc(s.clearDone)}</button>
+            <button class="btn-outline" id="rstClearAssignBtn" type="button">${esc(s.clearAssign)}</button>
+          </div>
+        </div>`;
+
+      let cardsHtml = "";
+      if (rTab === "zones") {
+        const blocks = ZONES.map(z => {
+          const vis = TASKS.filter(t => matchesFilter(z.id, t.id));
+          if (!vis.length) return "";
+          const doneZ = TASKS.filter(t => rState.miseChecked[taskKey(z.id, t.id)]).length;
+          return `
+            <div class="rst-card">
+              <div class="rst-card-head">
+                <h2>${esc(es ? z.es : z.en)}</h2>
+                <span class="rst-card-count">${doneZ}/${TASKS.length}</span>
+              </div>
+              ${vis.map(t => renderRow(z, t, es ? t.es : t.en)).join("")}
+            </div>`;
+        }).join("");
+        cardsHtml = blocks ? `<div class="rst-grid">${blocks}</div>` : `<div class="rst-empty">${esc(s.emptyMsg)}</div>`;
+      } else {
+        const blocks = TASKS.map(t => {
+          const vis = ZONES.filter(z => matchesFilter(z.id, t.id));
+          if (!vis.length) return "";
+          const doneT = ZONES.filter(z => rState.miseChecked[taskKey(z.id, t.id)]).length;
+          return `
+            <div class="rst-card">
+              <div class="rst-card-head">
+                <h2>${esc(es ? t.es : t.en)}</h2>
+                <span class="rst-card-count">${doneT}/${ZONES.length}</span>
+              </div>
+              ${vis.map(z => renderRow(z, t, es ? z.es : z.en)).join("")}
+            </div>`;
+        }).join("");
+        cardsHtml = blocks ? `<div class="rst-grid">${blocks}</div>` : `<div class="rst-empty">${esc(s.emptyMsg)}</div>`;
+      }
+
+      app.innerHTML = toolbar + peopleBar + cardsHtml;
+    }
+
+    function openModal(key) {
+      openModalKey = key;
+      lastFocusBeforeModal = document.activeElement;
+      renderModal();
+      const bd = document.getElementById("rosterModal");
+      if (bd) { bd.classList.add("open"); }
+      document.getElementById("rstModalCloseBtn")?.focus();
+    }
+
+    function closeModal() {
+      openModalKey = null;
+      document.getElementById("rosterModal")?.classList.remove("open");
+      if (lastFocusBeforeModal && typeof lastFocusBeforeModal.focus === "function") {
+        lastFocusBeforeModal.focus({ preventScroll: true });
+      }
+      lastFocusBeforeModal = null;
+    }
+
+    function renderModal() {
+      const body = document.getElementById("rstModalBody");
+      if (!body || !openModalKey) return;
+      const [zId, tId] = openModalKey.split("::");
+      const zone = ZONES.find(z => z.id === zId);
+      const task = TASKS.find(t => t.id === tId);
+      if (!zone || !task) return;
+      const es = getLang() === "es";
+      const s = STR[es ? "es" : "en"];
+      const done = !!rState.miseChecked[openModalKey];
+      const crit = es ? task.criteriaEs : task.criteriaEn;
+      const miss = ZONE_MISSES[openModalKey];
+
+      body.innerHTML = `
+        <span class="rst-task-tag ${task.id === "dusting" ? "dusting" : ""}">${esc(es ? task.es : task.en)}</span>
+        <h2 class="rst-modal-title" id="rstModalTitle">${esc(es ? zone.es : zone.en)} · ${esc(es ? task.es : task.en)}</h2>
+        <div class="rst-modal-controls">
+          <label style="display:inline-flex; align-items:center; gap:6px; font-size:13px;">
+            <span>${esc(s.assignedTo)}</span>
+            ${renderAssignSelect(zone.id, task.id, true)}
+          </label>
+          <label style="display:inline-flex; align-items:center; gap:7px; font-size:13px; font-weight:600; cursor:pointer; margin-left:auto;">
+            <input type="checkbox" data-rdone="${esc(openModalKey)}" ${done ? "checked" : ""} style="width:17px; height:17px; accent-color:#27496d;" />
+            <span>${esc(done ? s.doneLabel : s.markDone)}</span>
+          </label>
+        </div>
+        <div class="rst-modal-section">
+          <h4>${esc(s.whatToDo)}</h4>
+          <p class="rst-modal-def">${esc(es ? task.defEs : task.defEn)}</p>
+        </div>
+        <div class="rst-modal-section">
+          <h4>${esc(s.successCriteria)}</h4>
+          <div class="rst-criteria-list">
+            ${crit.map((txt, idx) => {
+              const sk = subKey(zone.id, task.id, idx);
+              const ck = !!rState.checked[sk];
+              return `
+                <label class="rst-crit-item ${ck ? "checked" : ""}">
+                  <input type="checkbox" data-rsub="${esc(sk)}" ${ck ? "checked" : ""} />
+                  <span>${esc(txt)}</span>
+                </label>`;
+            }).join("")}
+          </div>
+        </div>
+        ${miss ? `<div class="rst-miss-callout"><strong>${esc(s.watchOut)}</strong> ${esc(es ? miss.es : miss.en)}</div>` : ""}
+      `;
+    }
+
+    function activateRoster(on) {
+      activeRoster = on;
+      if (on) {
+        renderRoster();
+        if (rSyncAvail === null || !rWs || rWs.readyState !== WebSocket.OPEN) {
+          rReconnectDelay = 1000;
+          tryConnectSync();
+        }
+      } else {
+        closeModal();
+        updateChrome();
+      }
+    }
+
+    document.getElementById("evtRosterBtn")?.addEventListener("click", () => activateRoster(true));
+    document.getElementById("evtChristmasBtn")?.addEventListener("click", () => activateRoster(false));
+    document.getElementById("evtDumplingsBtn")?.addEventListener("click", () => activateRoster(false));
+
+    document.getElementById("rosterTabs")?.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-rtab]");
+      if (!btn) return;
+      rTab = btn.dataset.rtab;
+      renderRoster();
+    });
+
+    function handleAssignChange(el) {
+      const k = el.dataset.rassign;
+      const val = el.value.trim();
+      if (val) rState.taskAssign[k] = val; else delete rState.taskAssign[k];
+      saveState();
+      sendOp({ type: "setMap", map: "taskAssign", key: k, value: val || null });
+      renderRoster();
+      if (openModalKey) renderModal();
+    }
+
+    function handleDoneChange(el) {
+      const k = el.dataset.rdone;
+      const ck = !!el.checked;
+      if (ck) rState.miseChecked[k] = true; else delete rState.miseChecked[k];
+      saveState();
+      sendOp({ type: "setMap", map: "miseChecked", key: k, value: ck ? true : null });
+      renderRoster();
+      if (openModalKey) renderModal();
+    }
+
+    const appEl = document.getElementById("rosterApp");
+    appEl?.addEventListener("click", (e) => {
+      const openBtn = e.target.closest("[data-ropen]");
+      if (openBtn) { openModal(openBtn.dataset.ropen); return; }
+      const flt = e.target.closest("[data-rfilter]");
+      if (flt) { rPersonFilter = flt.dataset.rfilter; renderRoster(); return; }
+      const del = e.target.closest("[data-rdelhelper]");
+      if (del) {
+        const name = del.dataset.rdelhelper;
+        if (!confirm(STR[getLang()].confirmRemoveHelper(name))) return;
+        rState.helpers = rState.helpers.filter(x => x !== name);
+        for (const k of Object.keys(rState.taskAssign)) { if (rState.taskAssign[k] === name) delete rState.taskAssign[k]; }
+        if (rPersonFilter === name) rPersonFilter = "All";
+        saveState();
+        sendOp({ type: "removeHelper", name });
+        renderRoster();
+        return;
+      }
+      if (e.target.id === "rstHideDoneBtn") { rHideDone = !rHideDone; renderRoster(); return; }
+      if (e.target.id === "rstClearDoneBtn") {
+        if (!confirm(STR[getLang()].confirmClearDone)) return;
+        rState.miseChecked = {};
+        rState.checked = {};
+        saveState();
+        sendOp({ type: "clearMap", map: "miseChecked" });
+        sendOp({ type: "clearMap", map: "checked" });
+        renderRoster();
+        return;
+      }
+      if (e.target.id === "rstClearAssignBtn") {
+        if (!confirm(STR[getLang()].confirmClearAssign)) return;
+        const keys = Object.keys(rState.taskAssign);
+        rState.taskAssign = {};
+        saveState();
+        keys.forEach(k => sendOp({ type: "setMap", map: "taskAssign", key: k, value: null }));
+        renderRoster();
+        return;
+      }
+    });
+    appEl?.addEventListener("change", (e) => {
+      if (e.target.dataset.rassign) handleAssignChange(e.target);
+      else if (e.target.dataset.rdone) handleDoneChange(e.target);
+    });
+    appEl?.addEventListener("submit", (e) => {
+      if (e.target.id !== "rstAddHelperForm") return;
+      e.preventDefault();
+      const inp = document.getElementById("rstAddHelperInput");
+      const name = (inp?.value || "").trim().slice(0, 24);
+      if (!name) return;
+      if (!rState.helpers.includes(name)) rState.helpers.push(name);
+      inp.value = "";
+      saveState();
+      sendOp({ type: "addHelper", name });
+      renderRoster();
+    });
+
+    const modalEl = document.getElementById("rosterModal");
+    modalEl?.addEventListener("click", (e) => {
+      if (e.target === modalEl) closeModal();
+    });
+    modalEl?.addEventListener("change", (e) => {
+      if (e.target.dataset.rassign) handleAssignChange(e.target);
+      else if (e.target.dataset.rdone) handleDoneChange(e.target);
+      else if (e.target.dataset.rsub) {
+        const sk = e.target.dataset.rsub;
+        const ck = !!e.target.checked;
+        if (ck) rState.checked[sk] = true; else delete rState.checked[sk];
+        saveState();
+        sendOp({ type: "setMap", map: "checked", key: sk, value: ck ? true : null });
+        renderRoster();
+        renderModal();
+      }
+    });
+    document.getElementById("rstModalCloseBtn")?.addEventListener("click", closeModal);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && openModalKey) closeModal();
+    });
+
+    document.getElementById("rstSyncPill")?.addEventListener("click", () => {
+      rSyncAvail = null;
+      rReconnectDelay = 1000;
+      tryConnectSync();
+    });
+
+    window.addEventListener("online", () => { if (activeRoster) { rReconnectDelay = 1000; tryConnectSync(); } });
+    window.addEventListener("offline", () => { if (activeRoster && rSyncAvail === true) setSyncPill("offline"); });
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible" && activeRoster && (!rWs || rWs.readyState !== WebSocket.OPEN)) {
+        rReconnectDelay = 1000;
+        tryConnectSync();
+      }
+    });
+
+    ["langEnBtn", "langEsBtn"].forEach(id => {
+      document.getElementById(id)?.addEventListener("click", () => {
+        setTimeout(() => { updateChrome(); if (activeRoster) { renderRoster(); if (openModalKey) renderModal(); } }, 0);
+      });
+    });
+
+    updateChrome();
+    if (activeRoster) {
+      renderRoster();
+      tryConnectSync();
     }
   })();
   </script>
