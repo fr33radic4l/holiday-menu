@@ -3504,7 +3504,7 @@
       border-bottom: 1.5px solid var(--oxblood);
       padding: 20px 0 18px;
       margin-bottom: 22px;
-      min-height: 268px;
+      min-height: 295px;
       display: flex;
       flex-direction: column;
       align-items: flex-start;
@@ -3910,7 +3910,7 @@
       border-bottom: 1.5px solid #1f4b6e;
       padding: 20px 0 18px;
       margin-bottom: 22px;
-      min-height: 268px;
+      min-height: 295px;
       display: flex;
       flex-direction: column;
       align-items: flex-start;
@@ -3922,6 +3922,30 @@
     .rst-masthead .dmp-summary-row {
       position: relative;
       z-index: 2;
+    }
+    .rst-masthead .masthead-sketch-btn {
+      left: 0;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .rst-masthead .masthead-sketch-btn .masthead-sketch {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      mix-blend-mode: normal;
+      opacity: 1;
+      filter: none;
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+    @media (max-width: 680px) {
+      .rst-masthead { min-height: 215px; }
+      .rst-masthead .masthead-sketch-btn { height: 100%; width: 100%; left: 0; right: 0; }
+      .rst-masthead .masthead-sketch-btn .masthead-sketch { object-fit: cover; object-position: 38% top; opacity: 0.92; }
     }
     .rst-masthead .masthead-title-block {
       max-width: 60%;
@@ -5510,7 +5534,7 @@
 
     <header class="rst-masthead" id="rosterMasthead">
       <button class="masthead-sketch-btn" id="rstSketchBtn" type="button" aria-label="View full cleaning family sketch" title="View full cleaning family sketch">
-        <img class="masthead-sketch" src="assets/roster-sketch.jpg?v=1" alt="" />
+        <img class="masthead-sketch" src="assets/roster-sketch.jpg?v=2" alt="" />
       </button>
       <div class="masthead-title-block">
         <div class="masthead-kicker" id="rstKicker">House Standards &amp; Chore Ledger</div>
@@ -15126,7 +15150,7 @@
     document.getElementById("rstSketchBtn")?.addEventListener("click", () => {
       const es = getLang() === "es";
       openZoom(
-        "assets/roster-sketch-full.jpg?v=1",
+        "assets/roster-sketch-full.jpg?v=2",
         es ? "Familia limpiando la cocina junta" : "Family cleaning the kitchen together",
         es ? "Turnos de Limpieza — En equipo en la cocina" : "Cleaner Roster — Family Kitchen Clean-Up"
       );
