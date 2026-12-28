@@ -14693,6 +14693,7 @@
       const es = getLang() === "es", s = STR[es ? "es" : "en"];
       const players = rState.helpers.filter(h => wActivePlayers.has(h));
       const pool = getWheelPool();
+      const assignedTotal = Object.keys(rState.taskAssign).length;
       const current = pool.find(x => x.id === wCurrentItemId) || pool[0] || null;
       if (current) wCurrentItemId = current.id;
       const stats = getPlayerMinutes();
@@ -14740,6 +14741,7 @@
             <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:center;">
               <button class="btn-outline" id="wheelAutoBtn" type="button" ${(!players.length || !pool.length) ? "disabled" : ""}>${esc(s.wheelAuto)} (${pool.length})</button>
               <button class="btn-outline" id="wheelSoundBtn" type="button" aria-pressed="${wSound}">${esc(wSound ? s.wheelSoundOn : s.wheelSoundOff)}</button>
+              <button class="btn-outline" id="rstClearAssignBtn" type="button" ${assignedTotal === 0 ? "disabled" : ""}>${esc(s.clearAssign)}</button>
             </div>
           </div>
           <div class="wheel-panel">
@@ -15217,8 +15219,9 @@
         await sendOp({ type: "clearMap", map: "miseChecked" }); await sendOp({ type: "clearMap", map: "checked" }); return;
       }
       if (e.target.id === "rstClearAssignBtn") {
+        if (wSpinning) return;
         if (!confirm(STR[getLang()].confirmClearAssign)) return;
-        rState.taskAssign = {}; wWinner = null; saveState(); renderRoster();
+        rState.taskAssign = {}; wWinner = null; wCurrentItemId = null; saveState(); renderRoster();
         await sendOp({ type: "clearMap", map: "taskAssign" }); return;
       }
     });
