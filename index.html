@@ -4363,6 +4363,250 @@
       .rst-tl-inner { min-width: 0 !important; }
       .rst-tl-card, .rst-route-card { break-inside: avoid; }
     }
+
+    /* ===== CLEANER ROSTER: PHOTOS, SUPPLIES & PERSON SCHEDULE ===== */
+    .rst-zone-photo {
+      width: 56px;
+      height: 56px;
+      object-fit: cover;
+      border-radius: 2px;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .rst-card-head-photo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 9px;
+      margin-bottom: 8px;
+    }
+    .rst-card-head-photo .rst-card-head-text {
+      flex: 1;
+      min-width: 0;
+    }
+    .rst-card-head-photo h2 {
+      font-family: var(--serif);
+      font-size: 18px;
+      font-weight: 500;
+      margin: 0;
+      line-height: 1.2;
+    }
+    .rst-marble-badge {
+      display: inline-block;
+      margin-top: 3px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--oxblood);
+      background: var(--oxblood-soft);
+      border: 1px solid #e2c5c5;
+      padding: 1px 6px;
+      border-radius: 2px;
+    }
+    .rst-modal-hero {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 12px;
+      align-items: start;
+      margin-bottom: 14px;
+    }
+    .rst-modal-room-img {
+      width: 140px;
+      height: 112px;
+      object-fit: cover;
+      border-radius: 2px;
+      border: 1px solid var(--border-strong);
+      cursor: zoom-in;
+    }
+    .rst-modal-safety {
+      padding: 8px 11px;
+      margin-bottom: 12px;
+      background: var(--oxblood-soft);
+      border: 1px solid #dfc1c1;
+      border-left: 3px solid var(--oxblood);
+      font-size: 12.5px;
+      line-height: 1.4;
+      color: #5e1f1f;
+    }
+    .rst-kit-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .rst-kit-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 8px 4px 4px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+    .rst-kit-chip img {
+      width: 24px;
+      height: 30px;
+      object-fit: cover;
+      border-radius: 2px;
+      background: var(--surface-subtle);
+    }
+    .rst-modal-steps {
+      margin: 0;
+      padding: 10px 12px 10px 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+    .rst-modal-steps li { margin-bottom: 6px; }
+    .rst-modal-steps li:last-child { margin-bottom: 0; }
+
+    /* Supplies tab */
+    .rst-sup-overview {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .rst-sup-overview figure {
+      margin: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 8px;
+    }
+    .rst-sup-overview img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+      border-radius: 2px;
+    }
+    .rst-sup-overview figcaption {
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+      margin-top: 6px;
+      text-align: center;
+    }
+    .rst-prod-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .rst-prod-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 12px;
+      display: grid;
+      grid-template-columns: 64px 1fr;
+      gap: 11px;
+      align-items: start;
+    }
+    .rst-prod-img {
+      width: 64px;
+      height: 82px;
+      object-fit: cover;
+      border-radius: 2px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+    }
+    .rst-prod-icon {
+      width: 64px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 2px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      font-size: 24px;
+      color: var(--ink-secondary);
+    }
+    .rst-prod-name {
+      font-family: var(--serif);
+      font-size: 16px;
+      font-weight: 500;
+      margin: 0 0 3px;
+      line-height: 1.2;
+    }
+    .rst-prod-line {
+      font-size: 12px;
+      line-height: 1.38;
+      margin: 2px 0;
+      color: var(--ink-secondary);
+    }
+    .rst-prod-line strong.ok { color: var(--pine); }
+    .rst-prod-line strong.no { color: var(--oxblood); }
+    .rst-suggest-list {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 12px 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px 18px;
+    }
+    .rst-suggest-item {
+      font-size: 12.5px;
+      line-height: 1.42;
+      color: var(--ink-secondary);
+    }
+    .rst-suggest-item strong { color: var(--ink); display: block; margin-bottom: 1px; }
+
+    /* Dual Schedule Switcher & Resource Colors */
+    .rst-sched-mode {
+      display: inline-flex;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .rst-sched-mode button {
+      border: none;
+      background: transparent;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      border-radius: 2px;
+      cursor: pointer;
+      color: var(--ink-secondary);
+    }
+    .rst-sched-mode button.active {
+      background: #27496d;
+      color: #f8f6f1;
+    }
+    .rst-tl-bar.res-tidy { background: #5a564f; }
+    .rst-tl-bar.res-glass { background: #2d6a78; }
+    .rst-tl-bar.res-conflict {
+      outline: 2px solid #b91c1c;
+      outline-offset: -1px;
+    }
+    .rst-conflict-banner {
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      background: var(--oxblood-soft);
+      border: 1px solid #e2c5c5;
+      border-left: 3px solid var(--oxblood);
+      font-size: 12.5px;
+      color: var(--oxblood);
+    }
+    @media (max-width: 680px) {
+      .rst-modal-hero { grid-template-columns: 1fr; }
+      .rst-modal-room-img { width: 100%; height: 180px; }
+      .rst-sup-overview { grid-template-columns: 1fr; }
+    }
+    @media print {
+      .rst-sched-mode { display: none !important; }
+      .rst-sup-overview img { height: 160px; }
+      .rst-marble-badge, .rst-modal-safety { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    }
   </style>
 </head>
 <body>
@@ -4424,7 +4668,8 @@
         <div class="tabs" id="rosterTabs" role="tablist" aria-label="Cleaner Roster views">
           <button class="tab-btn active" id="rstTabZones" type="button" role="tab" aria-selected="true" aria-controls="rosterApp" data-rtab="zones">By Zone <span class="tab-count" id="rstZonesCount">11</span></button>
           <button class="tab-btn" id="rstTabTasks" type="button" role="tab" aria-selected="false" aria-controls="rosterApp" data-rtab="tasks">By Task <span class="tab-count" id="rstTasksCount">3</span></button>
-          <button class="tab-btn" id="rstTabSchedule" type="button" role="tab" aria-selected="false" aria-controls="rosterApp" data-rtab="schedule">Schedule <span class="tab-count" id="rstSchedCount">4</span></button>
+          <button class="tab-btn" id="rstTabSchedule" type="button" role="tab" aria-selected="false" aria-controls="rosterApp" data-rtab="schedule">Schedule <span class="tab-count" id="rstSchedCount">6</span></button>
+          <button class="tab-btn" id="rstTabSupplies" type="button" role="tab" aria-selected="false" aria-controls="rosterApp" data-rtab="supplies">Supplies <span class="tab-count" id="rstSupCount">17</span></button>
         </div>
       </div>
       <div class="tabs-scroll-wrap" id="dumplingsTabsWrap">
@@ -12513,278 +12758,307 @@
     const WS_BASE = SYNC_BASE.replace(/^http/, "ws") + "/ws";
     const DEFAULT_PEOPLE = ["Simon", "Jahaida", "Yang", "Nandeep", "Karim", "Charo", "Emelie", "Ryan", "AJ"];
     const DEFAULT_START = "09:30";
+    const R_IMG = (name) => `assets/roster/${name}`;
+
+    // Real product & tool inventory matching uploaded laundry-shelf & utility-closet photos
+    const PRODUCTS = [
+      { id: "windex", img: "prod-windex.jpg", en: "Windex Original", es: "Windex Original", okEn: "Mirrors, front door glass, shower glass (clear side), glass nightstand", okEs: "Espejos, cristal de puerta, mampara de ducha, mesita de cristal", noEn: "NATURAL MARBLE, stone, TV/monitor screens (ammonia etches marble & clouds screens)", noEs: "MÁRMOL NATURAL, piedra, pantallas de TV/monitor (el amoníaco daña el mármol y las pantallas)", tipEn: "Spray onto a folded paper towel — NEVER straight onto frames or near marble.", tipEs: "Rocía en papel de cocina doblado — NUNCA directo al marco ni cerca del mármol." },
+      { id: "scrubbing-bubbles", img: "prod-scrubbing-bubbles.jpg", en: "Scrubbing Bubbles Free-Pur", es: "Scrubbing Bubbles Free-Pur", okEn: "Ceramic shower tiles, porcelain sinks, tubs, soap scum", okEs: "Azulejos cerámicos de ducha, lavabos de porcelana, bañeras, restos de jabón", noEn: "NATURAL MARBLE (Ensuite & 2nd Floor floors/vanity/shower walls)", noEs: "MÁRMOL NATURAL (suelos/encimera/paredes de Suite y 2ª Planta)", tipEn: "Spray, wait 3–5 min so foam loosens scum, scrub gently, rinse well & dry.", tipEs: "Rocía, espera 3–5 min, frota suave, enjuaga bien y seca." },
+      { id: "vim-bath", img: "prod-vim-bath.jpg", en: "Vim Bathroom Spray", es: "Vim Spray de Baño", okEn: "Porcelain toilets (exterior), ceramic/acrylic tubs, Basement hex-tile bathroom sink", okEs: "Inodoros (exterior), bañeras acrílicas/cerámicas, lavabo del baño del sótano", noEn: "Natural marble & matte-black faucet (rinse fast, never leave sitting)", noEs: "Mármol natural y grifo negro mate (enjuagar rápido)", tipEn: "Great for routine toilet/tub wipe-downs — keep a separate cloth for the toilet!", tipEs: "Ideal para inodoro y bañera — ¡usa un paño exclusivo para el inodoro!" },
+      { id: "vim-pureboost", img: "prod-vim-pureboost.jpg", en: "Vim Pureboost Spray", es: "Vim Pureboost Spray", okEn: "Kitchen/pantry counters, porcelain sinks, ceramic bathroom surfaces", okEs: "Encimeras de cocina/despensa, fregaderos, cerámica", noEn: "Natural marble, raw wood, screens", noEs: "Mármol natural, madera sin sellar, pantallas", tipEn: "Check label before mixing — wipe clean with a damp microfiber cloth.", tipEs: "Lee la etiqueta antes de usar — repasa con microfibra húmeda." },
+      { id: "vim-cream", img: "prod-vim-cream.jpg", en: "Vim Cream Cleanser", es: "Vim Crema Abrasiva", okEn: "Stained porcelain sinks, toilet bowl interior, tough grease on enamel", okEs: "Lavabos de porcelana manchados, interior del inodoro, grasa difícil", noEn: "MARBLE, glass, matte-black taps, chrome (micro-abrasives scratch polish!)", noEs: "MÁRMOL, cristal, grifos negros mate, cromo (¡raya el brillo!)", tipEn: "Use a tiny pea-sized squeeze on a soft sponge, then rinse thoroughly.", tipEs: "Usa muy poca cantidad en esponja suave y enjuaga muy bien." },
+      { id: "clr-bath", img: "prod-clr-bath.jpg", en: "CLR Brilliant Bath (Yellow)", es: "CLR Brilliant Bath (Amarillo)", okEn: "Chrome faucets (limescale), ceramic tile, porcelain toilets/tubs, shower glass hard-water spots", okEs: "Grifos cromados (cal), cerámica, bañeras/inodoros, cal en mamparas", noEn: "NATURAL MARBLE & NEVER MIX WITH BLEACH/LYSOL (etches stone instantly!)", noEs: "MÁRMOL NATURAL y NUNCA mezclar con lejía/Lysol (¡corroe la piedra al instante!)", tipEn: "Wear gloves; rinse within 2–3 min so it doesn't sit on caulk/grout/stone.", tipEs: "Usa guantes; enjuaga en 2–3 min para proteger juntas y sellado." },
+      { id: "clr-mold", img: "prod-clr-mold.jpg", en: "CLR Mold & Mildew (Grey)", es: "CLR Moho y Humedad (Gris)", okEn: "Ceramic grout lines & bathroom caulk with dark mildew spots", okEs: "Juntas cerámicas y silicona con manchas oscuras de moho", noEn: "NATURAL MARBLE, fabric, clothing, colored rugs; open window/fan!", noEs: "MÁRMOL NATURAL, tejidos, ropa, alfombras; ¡ventilar siempre!", tipEn: "Turn fan ON, spray lightly, wait 5 min, scrub with small brush & rinse well.", tipEs: "Enciende el extractor, rocía poco, espera 5 min, cepilla y enjuaga bien." },
+      { id: "pledge", img: "prod-pledge.jpg", en: "Pledge (Yellow Can)", es: "Pledge (Bote Amarillo)", okEn: "Sealed wooden furniture (study desk, console tables, bed frame wood, wooden handrail)", okEs: "Muebles de madera sellada (escritorio, consolas, barandilla de madera)", noEn: "FLOORS (slippery hazard!), glass/mirrors, marble, TV/monitors", noEs: "SUELOS (¡resbaladizo!), cristal/espejos, mármol, pantallas", tipEn: "Light mist onto a microfiber cloth — buff with the wood grain.", tipEs: "Aplica un toque en el paño — repasa siguiendo la veta." },
+      { id: "method", img: "prod-method.jpg", en: "Method Spray (Clear/Amber)", es: "Method Spray (Madera/Multiuso)", okEn: "Verify bottle label first: sealed wood surfaces & finished furniture", okEs: "Confirmar etiqueta: madera sellada y muebles barnizados", noEn: "Natural marble unless label specifically says Stone/Granite", noEs: "Mármol natural salvo que la etiqueta indique Piedra/Granito", tipEn: "Mist lightly onto cloth for wood dressers & study desk top.", tipEs: "Aplica en el paño para cómodas y escritorio de madera." },
+      { id: "lysol-wipes", img: "prod-lysol-wipes.jpg", en: "Lysol Disinfecting Wipes", es: "Toallitas Desinfectantes Lysol", okEn: "Toilet seat/lid/handle, light switches, door handles, kitchen bin lid", okEs: "Tapa/asiento/cisterna del inodoro, interruptores, manillas, tapa de basura", noEn: "Natural marble, unsealed wood, food-cutting boards (rinse if used on food counter)", noEs: "Mármol natural, madera sin sellar, tablas de cortar", tipEn: "Throw in TRASH — NEVER flush wipes down the toilet!", tipEs: "Tirar a la BASURA — ¡NUNCA tirar toallitas por el inodoro!" },
+      { id: "lysol-spray", img: "prod-lysol-spray.jpg", en: "Lysol Disinfectant Spray", es: "Lysol Spray Desinfectante", okEn: "Bins, soft-touch handles, inside shoes/shoe-rack refresh", okEs: "Papeleras, manillas, refrescar zapatero", noEn: "Screens, marble, near food or pets while wet", noEs: "Pantallas, mármol, cerca de comida o mascotas", tipEn: "Spray lightly from 6–8 in away and let air-dry.", tipEs: "Rocía a 15–20 cm y deja secar al aire." },
+      { id: "hdx-apc", img: "prod-hdx-apc.jpg", en: "HDX All-Purpose Cleaner (3.78 L)", es: "HDX Limpiador Multiuso (3,78 L)", okEn: "Diluted in red bucket for Basement/tile floors, garbage bins, laundry surfaces", okEs: "Diluido en cubo rojo para suelos cerámicos/sótano, papeleras, lavadero", noEn: "Do NOT pour straight onto marble or hardwood floors", noEs: "NO usar sin diluir en mármol ni madera", tipEn: "Follow bottle dilution in the red bucket — a small splash goes a long way!", tipEs: "Diluye en el cubo rojo — ¡un chorrito pequeño basta!" },
+      { id: "shark-vac", icon: "⚡", en: "Shark Vacuum", es: "Aspirador Shark", okEn: "All wood floors, area rugs, stairs, bedroom edges, entryway mat", okEs: "Suelos de madera, alfombras, escaleras, bordes y felpudo", noEn: "Wet bathroom floors, loose charging cables, Lego bricks/coins", noEs: "Suelos mojados, cables sueltos, piezas de Lego/monedas", tipEn: "Use Hard Floor mode off rugs; use crevice tool along baseboards & corners.", tipEs: "Usa modo Suelo Duro fuera de alfombras; boquilla estrecha en zócalos y esquinas." },
+      { id: "broom", icon: "🧹", en: "Broom & Dustpan", es: "Escoba y Recogedor", okEn: "Pre-sweep entryway grit, kitchen crumbs under kickboards, basement dust", okEs: "Barrer arena de entrada, migas bajo zócalos, polvo del sótano", noEn: "Wet puddles or rugs", noEs: "Charcos húmedos ni alfombras", tipEn: "Quickly sweep edges & tight spots BEFORE mopping so grit doesn't scratch floors.", tipEs: "Barre esquinas y huecos ANTES de fregar para no rayar el suelo." },
+      { id: "shark-mop", icon: "♨", en: "Shark Floor Mop", es: "Mopa / Fregona Shark", okEn: "Kitchen tile/wood, Basement hex-tile bathroom, sealed floors", okEs: "Cocina, baño de azulejos hexagonales, suelos sellados", noEn: "Do NOT over-soak hardwood; if steam model, use distilled water only & avoid unsealed wood", noEs: "NO empapar madera; si es vapor, usar agua destilada y evitar madera sin sellar", tipEn: "Start with a fresh clean pad — swap pads if visibly dirty!", tipEs: "Empieza con mopa limpia — cámbiala si se ensucia." },
+      { id: "bona-mop", img: "supplies-tools.jpg", en: "Bona Flat Mop (Blue)", es: "Mopa Plana Bona (Azul)", okEn: "Everyday light-mist mopping on hardwood floors (living, landing, bedrooms, study)", okEs: "Limpieza suave diaria en madera (salón, rellano, dormitorios, estudio)", noEn: "Never flood wood with water; wash pad WITHOUT fabric softener", noEs: "Nunca encharcar madera; lavar paño SIN suavizante", tipEn: "Mist a small 3×3 ft patch and glide WITH the direction of the wood grain.", tipEs: "Rocía una zona pequeña y pasa siguiendo la veta de la madera." },
+      { id: "swiffer", img: "supplies-tools.jpg", en: "Swiffer Duster & Sweeper (Green)", es: "Swiffer Plumero y Mopa Seca (Verde)", okEn: "Blinds, baseboards, handrails/spindles, tall shelves, lamps, picture frames", okEs: "Persianas, zócalos, barandilla/barrotes, estantes altos, lámparas, cuadros", noEn: "Wet surfaces or heavy grease", noEs: "Superficies húmedas o grasa pesada", tipEn: "Fluff the blue duster head before use; swap pad once gray & full.", tipEs: "Ahueca el plumero azul antes de usar; cámbialo cuando esté gris." }
+    ];
+    const PROD_MAP = Object.fromEntries(PRODUCTS.map(p => [p.id, p]));
+
+    const SUGGESTED_BUYS = [
+      { en: "pH-Neutral Stone / Marble Cleaner (e.g. Granite Gold or Simple Green Stone)", es: "Limpiador neutro para mármol/piedra (ej. Granite Gold)", whyEn: "CRITICAL for Ensuite & 2nd Floor marble floors, marble vanities, marble shower walls & coffee table — your current CLR/Vim/Windex can permanently etch marble.", whyEs: "ESENCIAL para el mármol de Suite, 2ª Planta y mesa de centro — CLR/Vim/Windex dañan el mármol." },
+      { en: "Plastic Shower Squeegee", es: "Escobilla de goma para mamparas", whyEn: "Pulls water off the frameless glass doors in Ensuite & 2nd Floor in 20 seconds so hard-water spots never build up.", whyEs: "Quita el agua de las mamparas en 20 s y evita marcas de cal." },
+      { en: "Color-Coded Microfiber Cloth Pack", es: "Pack de paños microfibra por colores", whyEn: "e.g. Red = Toilet ONLY, Blue = Glass/Mirrors, Yellow = Dust, Green = Kitchen. Eliminates cross-contamination for kids!", whyEs: "Rojo = SOLO inodoro, Azul = cristales, Amarillo = polvo, Verde = cocina. ¡Cero mezcla!" },
+      { en: "Gentle Blue Dish Soap (e.g. Dawn)", es: "Lavavajillas suave (tipo Dawn/Fairy)", whyEn: "2 drops in warm water safely cleans marble vanities, marble floors & greasy pantry shelves.", whyEs: "2 gotas en agua tibia limpian mármol y estantes sin dañarlos." },
+      { en: "Disposable Nitrile Gloves", es: "Guantes desechables de nitrilo", whyEn: "Protects hands & kids' skin when using CLR Mold & Mildew, CLR Brilliant Bath, or cleaning toilets.", whyEs: "Protege las manos al usar CLR o limpiar inodoros." },
+      { en: "Soft Grout / Detail Toothbrush", es: "Cepillo fino de juntas (tipo cepillo dientes)", whyEn: "Reaches around chrome faucet bases, shower door tracks & matte-black drain rings without scratching.", whyEs: "Llega a la base de grifos, carriles de mampara y desagües sin rayar." },
+      { en: "Distilled Water (1 jug)", es: "Agua destilada (1 garrafa)", whyEn: "Prevents mineral clog inside your Shark floor/steam mop nozzles.", whyEs: "Evita la cal en las boquillas de la mopa Shark." },
+      { en: "Extendable Cobweb / Vent Duster", es: "Plumero extensible para techos/rejillas", whyEn: "Safely reaches ceiling vents in bathrooms/landing & high corners without standing on chairs.", whyEs: "Alcanza rejillas de techo y esquinas altas sin subirse a sillas." }
+    ];
 
     const ZONES = [
-      { id: "living-room", group: "rooms", en: "Living Room", es: "Salón", shortEn: "Living", shortEs: "Salón", tasks: ["vacuuming", "dusting"] },
-      { id: "kitchen", group: "rooms", en: "Kitchen", es: "Cocina", shortEn: "Kitchen", shortEs: "Cocina", tasks: ["vacuuming", "dusting"] },
-      { id: "basement", group: "rooms", en: "Basement", es: "Sótano", shortEn: "Basement", shortEs: "Sótano", tasks: ["vacuuming", "dusting"] },
-      { id: "bedroom-main", group: "rooms", en: "Main Bedroom", es: "Dormitorio Principal", shortEn: "Main Bed", shortEs: "Dorm. Ppal", tasks: ["vacuuming", "dusting"] },
-      { id: "bedroom-secondary", group: "rooms", en: "Secondary Bedroom", es: "Dormitorio Secundario", shortEn: "2nd Bed", shortEs: "Dorm. 2º", tasks: ["vacuuming", "dusting"] },
-      { id: "bedroom-basement", group: "rooms", en: "Basement Bedroom", es: "Dormitorio del Sótano", shortEn: "Bsmt Bed", shortEs: "Dorm. Sót.", tasks: ["vacuuming", "dusting"] },
-      { id: "study", group: "rooms", en: "Study", es: "Estudio", shortEn: "Study", shortEs: "Estudio", tasks: ["vacuuming", "dusting"] },
-      { id: "bath-downstairs", group: "baths", en: "Downstairs Bathroom", es: "Baño Planta Baja", shortEn: "Downstairs", shortEs: "P. Baja", tasks: ["bathroom"] },
-      { id: "bath-living", group: "baths", en: "Living Room Bathroom", es: "Baño del Salón", shortEn: "Living Bath", shortEs: "B. Salón", tasks: ["bathroom"] },
-      { id: "bath-second", group: "baths", en: "Second Floor Bathroom", es: "Baño Segunda Planta", shortEn: "2nd Floor", shortEs: "2ª Planta", tasks: ["bathroom"] },
-      { id: "bath-ensuite", group: "baths", en: "Ensuite Main Bathroom", es: "Baño Principal (Suite)", shortEn: "Ensuite", shortEs: "Suite", tasks: ["bathroom"] }
+      { id: "living-room", group: "rooms", img: "room-living.jpg", img2: "room-bar.jpg", marble: true, marbleNoteEn: "Marble/gold coffee table — use warm water + dish soap ONLY (no CLR/Windex/acid!).", marbleNoteEs: "Mesa de centro de mármol — solo agua tibia y gota de jabón (sin CLR/Windex).", en: "Living Room & Bar Area", es: "Salón y Zona de Bar", shortEn: "Living", shortEs: "Salón", tasks: ["tidy", "dusting", "glass", "vacuuming", "mopping"] },
+      { id: "kitchen", group: "rooms", img: "room-kitchen.jpg", en: "Kitchen & Pantry", es: "Cocina y Despensa", shortEn: "Kitchen", shortEs: "Cocina", tasks: ["tidy", "dusting", "vacuuming", "mopping"] },
+      { id: "entryway", group: "rooms", img: "room-entry.jpg", en: "Entryway & Front Door", es: "Entrada y Puerta Principal", shortEn: "Entry", shortEs: "Entrada", tasks: ["tidy", "dusting", "glass", "vacuuming", "mopping"] },
+      { id: "landing", group: "rooms", img: "room-landing.jpg", en: "Upper Landing & Stairs", es: "Rellano Superior y Escaleras", shortEn: "Landing", shortEs: "Rellano", tasks: ["dusting", "vacuuming", "mopping"] },
+      { id: "bedroom-main", group: "rooms", img: "room-bed-main.jpg", en: "Main Bedroom", es: "Dormitorio Principal", shortEn: "Main Bed", shortEs: "Dorm. Ppal", tasks: ["tidy", "dusting", "glass", "vacuuming", "mopping"] },
+      { id: "bedroom-secondary", group: "rooms", img: "room-bed-secondary.jpg", en: "Secondary Bedroom", es: "Dormitorio Secundario", shortEn: "2nd Bed", shortEs: "Dorm. 2º", tasks: ["tidy", "dusting", "vacuuming", "mopping"] },
+      { id: "study", group: "rooms", img: "room-study.jpg", en: "Study / Guest Room", es: "Estudio / Invitados", shortEn: "Study", shortEs: "Estudio", tasks: ["tidy", "dusting", "vacuuming", "mopping"] },
+      { id: "bedroom-basement", group: "rooms", img: "room-bed-basement.jpg", en: "Basement Bedroom", es: "Dormitorio del Sótano", shortEn: "Bsmt Bed", shortEs: "Dorm. Sót.", tasks: ["tidy", "dusting", "vacuuming", "mopping"] },
+      { id: "basement", group: "rooms", img: "supplies-tools.jpg", en: "Basement & Utility", es: "Sótano y Cuarto Técnico", shortEn: "Basement", shortEs: "Sótano", tasks: ["tidy", "dusting", "vacuuming", "mopping"] },
+      { id: "bath-downstairs", group: "baths", img: "room-bath-down.jpg", en: "Basement Bathroom & Laundry", es: "Baño del Sótano y Lavadero", shortEn: "Bsmt Bath", shortEs: "B. Sótano", tasks: ["bath-vanity", "bath-shower", "bath-toilet", "bath-floor"] },
+      { id: "bath-living", group: "baths", img: "room-bar.jpg", en: "Living Room Bathroom", es: "Baño del Salón (Aseo)", shortEn: "Living Bath", shortEs: "Aseo Salón", tasks: ["bath-vanity", "bath-toilet", "bath-floor"] },
+      { id: "bath-second", group: "baths", img: "room-bath-second.jpg", marble: true, marbleNoteEn: "NATURAL MARBLE vanity top & herringbone floor — NO CLR, NO Vim cream, NO Windex on stone! Warm water + dish soap on marble only.", marbleNoteEs: "MÁRMOL NATURAL en encimera y suelo — ¡SIN CLR, SIN Vim crema, SIN Windex en piedra!", en: "Second Floor Bathroom", es: "Baño Segunda Planta", shortEn: "2nd Bath", shortEs: "B. 2ª Pl.", tasks: ["bath-vanity", "bath-shower", "bath-toilet", "bath-floor"] },
+      { id: "bath-ensuite", group: "baths", img: "room-bath-ensuite.jpg", marble: true, marbleNoteEn: "NATURAL MARBLE double vanity, shower walls & mosaic floor — NO CLR/acid/Vim on marble! Spray Windex onto paper towel for gold mirror only.", marbleNoteEs: "MÁRMOL NATURAL en lavabo doble, paredes ducha y suelo mosaico — ¡NO usar CLR/ácidos/Vim en el mármol!", en: "Ensuite Main Bathroom", es: "Baño Principal (Suite)", shortEn: "Ensuite", shortEs: "Suite", tasks: ["bath-vanity", "bath-shower", "bath-toilet", "bath-floor"] }
     ];
 
     const TASKS = [
-      {
-        id: "vacuuming",
-        en: "Vacuuming",
-        es: "Aspirar",
-        defEn: "Clear loose items (shoes, cables, small toys, small rugs/light stools) off the floor first. Vacuum the entire floor using slow overlapping passes, then switch to the crevice/edge tool along baseboards, corners, stairs, and under furniture edges.",
-        defEs: "Retira primero los objetos sueltos del suelo (zapatos, cables, juguetes pequeños, alfombrillas o taburetes ligeros). Aspira todo el suelo con pasadas lentas y superpuestas; después usa la boquilla estrecha en zócalos, esquinas, escalones y debajo de los bordes de los muebles.",
-        criteriaEn: [
-          "All loose floor items picked up before vacuuming (nothing vacuumed around or pushed into corners).",
-          "Slow overlapping lines cover the whole floor — zero crumbs, hair, lint, or grit left visible.",
-          "Crevice tool used along baseboards/skirting boards, door frames, and every room corner.",
-          "Edges under furniture (sofa, beds, chairs, cabinets) vacuumed as far as the nozzle reaches.",
-          "Everything lifted is put back neatly and the vacuum bin/cord is checked and put away."
-        ],
-        criteriaEs: [
-          "Todos los objetos sueltos recogidos antes de aspirar (sin empujarlos a las esquinas).",
-          "Pasadas lentas superpuestas cubren todo el suelo — sin migas, pelos, pelusa ni tierra visible.",
-          "Boquilla estrecha usada en zócalos, marcos de puertas y todas las esquinas.",
-          "Bordes debajo de muebles (sofá, camas, sillas, armarios) aspirados hasta donde llegue la boquilla.",
-          "Todo lo movido vuelve a su sitio ordenado, el depósito revisado y el cable recogido."
-        ]
+      { id: "tidy", en: "Tidy & Reset", es: "Recoger y Ordenar", res: "tidy", products: ["lysol-wipes"],
+        stepsEn: ["Carry a laundry basket or bin around the room to gather items belonging elsewhere.", "Pick up ALL clothes, luggage, shoes, plush toys, wrappers & cups off the floor and chairs.", "Straighten pillows, fold blankets/throws, and make the bed neatly if it's a bedroom.", "Put trash in the bin and wipe sticky handles/bin lid with a Lysol wipe (trash, never flush)."],
+        stepsEs: ["Lleva un cesto para recoger cosas que pertenecen a otra habitación.", "Recoge ropa, maletas, zapatos, peluches, envoltorios y vasos del suelo y sillas.", "Acomoda cojines, dobla mantas y haz la cama si es dormitorio.", "Tira basura y limpia tapa/manillas con toallita Lysol (a la basura, nunca al WC)."],
+        criteriaEn: ["Floor is 100% clear so vacuuming & mopping can cover wall to wall.", "No clothes, bags, or loose items piled on chairs, beds, or counters.", "Throws folded, pillows fluffed, and shoes lined up neatly.", "Room trash emptied / checked and bag replaced if full."],
+        criteriaEs: ["Suelo 100% despejado para aspirar y fregar de pared a pared.", "Sin ropa, bolsas ni objetos sueltos amontonados en sillas o camas.", "Mantas dobladas, cojines colocados y zapatos alineados.", "Papelera vaciada/revisada y con bolsa limpia."]
       },
-      {
-        id: "dusting",
-        en: "Dusting",
-        es: "Quitar el Polvo",
-        defEn: "Use a slightly damp or dry microfiber cloth (top to bottom so falling dust lands where you haven't finished yet). Lift ALL objects off shelves, tables, and ledges — dust under, behind, and on top of every item, then put each object back cleanly.",
-        defEs: "Usa un paño de microfibra seco o ligeramente húmedo (de arriba hacia abajo para no ensuciar lo ya limpio). LEVANTA todos los objetos de estantes, mesas y repisas — limpia debajo, detrás y encima de cada pieza, y vuelve a colocarlas en su lugar.",
-        criteriaEn: [
-          "ALL objects lifted from shelves, tables, and ledges — dusted underneath and behind, never wiped around.",
-          "Pass the finger / clean-cloth test: zero loose dust in corners, along edges, or behind items.",
-          "Horizontal surfaces wiped from top to bottom (tall shelves/frames first, low ledges/baseboards last).",
-          "Vertical details checked: picture frames, lamp bases/shades, window sills, and door/trim tops.",
-          "No streaks, smeared dust lines, or displaced clutter — every lifted item returned neatly."
-        ],
-        criteriaEs: [
-          "TODOS los objetos levantados de estantes, mesas y repisas — limpio por debajo y por detrás, nunca bordeado.",
-          "Supera la prueba del dedo/paño: cero polvo suelto en esquinas, bordes ni detrás de objetos.",
-          "Superficies limpiadas de arriba abajo (estantes altos/cuadros primero, repisas bajas/zócalos al final).",
-          "Detalles revisados: marcos, bases/pantallas de lámparas, alféizares y parte superior de molduras.",
-          "Sin marcas ni líneas de polvo arrastrado — cada objeto colocado de nuevo con orden."
-        ]
+      { id: "dusting", en: "Dusting & Surfaces", es: "Polvo y Superficies", res: "dust", products: ["swiffer", "pledge", "method"],
+        stepsEn: ["Work TOP to BOTTOM (tallest shelves/frames first, low ledges/baseboards last) so falling dust lands on uncleaned areas.", "LIFT every single object off shelves, tables, dressers & windowsills — dust underneath, behind, and on top of each item.", "Use Swiffer Duster (fluffed first) for blinds, lamps, frames, spindles & delicate items; dry microfiber for electronics/TV/monitors.", "For sealed wood furniture only, mist a touch of Pledge or Method onto the cloth (NOT onto glass/marble) and wipe with the grain."],
+        stepsEs: ["Trabaja de ARRIBA hacia ABAJO (estantes altos primero, zócalos al final) para que el polvo caiga en zonas sin limpiar.", "LEVANTA todos los objetos de estantes, mesas y alféizares — limpia debajo, detrás y encima.", "Usa plumero Swiffer en persianas, lámparas, cuadros, barrotes y adornos; microfibra seca en pantallas.", "Solo en madera sellada, aplica un toque de Pledge/Method en el paño (NO en cristal/mármol) siguiendo la veta."],
+        criteriaEn: ["ALL objects lifted off surfaces — dusted underneath & behind, never wiped around.", "Clean-finger / white-cloth test passes: zero loose dust in corners, edges, or behind items.", "Blinds, picture-frame tops, lamp bases, switches & window sills wiped cleanly.", "Zero streaks on wood & zero Pledge spray near marble or glass; items placed back neatly."],
+        criteriaEs: ["TODOS los objetos levantados — limpio debajo y detrás, nunca bordeado.", "Supera prueba del dedo/paño: cero polvo en esquinas, bordes o detrás.", "Persianas, marcos, bases de lámparas, interruptores y alféizares limpios.", "Sin marcas en madera ni Pledge sobre mármol/cristal; todo vuelto a su sitio."]
       },
-      {
-        id: "bathroom",
-        en: "Bathroom Clean",
-        es: "Limpieza de Baño",
-        defEn: "Remove bath mats, bins, and toiletries from counters/ledges first. Apply bathroom cleaner to the toilet bowl, sink, and shower/tub, wipe mirrors streak-free, scrub top to bottom (use a separate cloth for the toilet — never mix with sink!), then finish by mopping the floor out toward the door.",
-        defEs: "Retira primero alfombrillas, cubo y botes de la encimera/repisas. Aplica limpiador en el inodoro, lavabo y ducha/bañera, limpia el espejo sin marcas, frota de arriba abajo (usa un paño separado para el inodoro — ¡nunca lo mezcles con el lavabo!), y termina fregando el suelo hacia la puerta.",
-        criteriaEn: [
-          "All bath mats, bottles, soap dispensers & bins lifted — wiped underneath & behind, then replaced neatly.",
-          "Mirror & chrome taps/faucets buffed dry and shiny with zero water spots, streaks, or toothpaste splashes.",
-          "Sink basin, counter & shower/tub walls scrubbed clean (drain free of hair; grout & corners rinsed).",
-          "Toilet cleaned top to bottom using a dedicated cloth & brush: lid, seat, hinges, rim, bowl & outer base.",
-          "Floor swept/vacuumed and mopped completely — especially behind the toilet base, door & corners."
-        ],
-        criteriaEs: [
-          "Alfombrillas, botes, jaboneras y cubo levantados — limpio por debajo y detrás, y recolocado en orden.",
-          "Espejo y grifería cromada secos y brillantes sin manchas de agua, marcas ni pasta de dientes.",
-          "Lavabo, encimera y paredes de ducha/bañera fregados (desagüe sin pelos; esquinas y juntas enjuagadas).",
-          "Inodoro limpio de arriba abajo con paño exclusivo y escobilla: tapa, asiento, bisagras, borde, taza y base.",
-          "Suelo barrido/aspirado y fregado por completo — especialmente detrás del inodoro, puerta y esquinas."
-        ]
+      { id: "glass", en: "Glass & Mirrors", es: "Cristales y Espejos", res: "glass", products: ["windex"],
+        stepsEn: ["Spray Windex Original directly onto a folded paper towel or blue glass microfiber (NEVER spray directly near wood, stone, or marble!).", "Wipe in a gentle S-pattern or horizontal-then-vertical passes covering corners & edges.", "Buff immediately with a second DRY paper towel or dry cloth edge until crystal clear.", "Step back and look from an angle against the light to catch any missed smudges or fingerprints."],
+        stepsEs: ["Rocía Windex Original sobre papel de cocina doblado o microfibra azul (¡NUNCA directo cerca de madera o mármol!).", "Limpia en forma de S o pasadas horizontales y luego verticales llegando a las esquinas.", "Repasa al instante con un segundo papel SECO hasta dejarlo sin marcas.", "Mira de lado a contraluz para detectar huellas o rayas."] ,
+        criteriaEn: ["Zero fingerprints, smudges, splashes, or dust along corners & edges.", "No hazy streaks visible when viewed at an angle toward the light.", "No Windex drips left on wood frames, trim, or natural marble below.", "Used paper towels thrown in trash; Windex bottle returned upright."],
+        criteriaEs: ["Cero huellas, manchas ni polvo en esquinas o bordes.", "Sin rayas ni velos al mirar de lado a contraluz.", "Sin gotas de Windex sobre marcos de madera ni mármol.", "Papel usado a la basura; botella devuelta cerrada."]
+      },
+      { id: "vacuuming", en: "Shark Vacuum & Broom", es: "Aspirador Shark y Escoba", res: "vac", products: ["shark-vac", "broom"],
+        stepsEn: ["Make sure Tidy is done and check for small hard items (Lego, coins, charging cables) before turning on the Shark.", "Use the Broom first on gritty corners, stairs, or under tight kitchen kickboards to pull debris out.", "Run the Shark Vacuum in slow overlapping rows (Hard Floor mode off rugs; Carpet mode on rugs).", "Detach the crevice tool to vacuum along EVERY baseboard, door frame, sofa edge, stair riser & room corner."],
+        stepsEs: ["Verifica que todo esté recogido y sin objetos pequeños (Lego, monedas, cables).", "Usa primero la Escoba en esquinas con tierra, escalones o huecos bajo los muebles de cocina.", "Pasa el Aspirador Shark en filas lentas superpuestas (modo Suelo Duro en madera; Alfombra en alfombras).", "Usa la boquilla estrecha en TODOS los zócalos, marcos, bordes del sofá, escalones y esquinas."],
+        criteriaEn: ["Slow overlapping passes covered the whole floor — zero crumbs, pet hair, lint, or grit.", "Crevice tool cleaned corners, baseboards, stair edges & under furniture lips.", "Rugs & dog-bed area free of embedded hair; no cords sucked up.", "Dustbin emptied & Shark vacuum + broom returned to the utility closet."],
+        criteriaEs: ["Pasadas superpuestas por todo el suelo — cero migas, pelos ni arenilla.", "Boquilla estrecha pasada en esquinas, zócalos, escalones y bordes.", "Alfombras y zona de mascota sin pelos; ningún cable atrapado.", "Depósito vaciado y aspirador + escoba guardados en el cuarto técnico."]
+      },
+      { id: "mopping", en: "Floor Mopping", es: "Fregar Suelos", res: "mop", products: ["bona-mop", "shark-mop", "hdx-apc"],
+        stepsEn: ["Confirm Vacuuming is finished FIRST — mopping dusty/gritty floors turns dirt into mud & scratches hardwood!", "Use Bona Flat Mop (light mist, glide WITH the wood grain) on hardwood rooms; Shark Floor Mop / diluted HDX in red bucket on tile/kitchen/basement.", "Never flood hardwood with standing water. Start at the farthest corner and work BACKWARD toward the door so you don't step on wet floor.", "Check for sticky spots (give 2–3 extra passes) and swap/rinse pad once visibly gray."],
+        stepsEs: ["Confirma que ya se aspiró ANTES — fregar con polvo convierte la suciedad en barro y raya la madera.", "Usa Mopa Bona (poca bruma, siguiendo la veta) en madera; Mopa Shark o HDX diluido en cubo rojo en baldosa/cocina/sótano.", "Nunca encharques la madera. Empieza en la esquina lejana y sal hacia la puerta.", "Insiste en zonas pegajosas y cambia/enjuaga la mopa si se ve gris."],
+        criteriaEn: ["Whole floor evenly clean — zero sticky spots, shoe marks, or muddy streaks.", "Hardwood is damp-mopped lightly (no puddles left sitting).", "Edges, corners & behind doors reached cleanly.", "Dirty pad placed for wash (NO fabric softener!) & mop returned upright."],
+        criteriaEs: ["Todo el suelo uniforme — sin manchas pegajosas ni marcas de pisadas.", "Madera apenas húmeda (sin charcos).", "Bordes, esquinas y detrás de puertas limpios.", "Mopa sucia para lavar (¡SIN suavizante!) y herramientas guardadas."]
+      },
+      { id: "bath-vanity", en: "Vanity, Mirror & Shelves", es: "Lavabo, Espejo y Estantes", res: "bath", products: ["windex", "scrubbing-bubbles", "vim-bath", "lysol-wipes"],
+        stepsEn: ["LIFT EVERYTHING off the vanity counter & shelves (soaps, perfumes, skincare, Listerine, toothbrush holders, trays, plants) into a dry corner/towel.", "Spray Windex onto a paper towel (NOT directly near marble!) and polish the mirror streak-free with a second dry towel.", "Wipe vanity counter & sink basin: ⚠️ on MARBLE (Ensuite & 2nd Floor) use warm water + 2 drops dish soap ONLY — NO CLR/Vim/acid! On ceramic/basement sink, use Vim Bathroom/Scrubbing Bubbles.", "Wipe faucet/handles dry & shiny, wipe light switches/cabinet pulls with Lysol wipe, dust/wipe underneath every lifted bottle, and replace neatly."],
+        stepsEs: ["LEVANTA TODO de la encimera y estantes (jabones, perfumes, cremas, Listerine, vasos, bandejas, plantas).", "Rocía Windex en papel (¡NO cerca del mármol!) y saca brillo al espejo con otro papel seco.", "Limpia encimera y lavabo: ⚠️ en MÁRMOL (Suite y 2ª Planta) solo agua tibia + 2 gotas jabón suave — ¡SIN CLR/Vim/ácidos! En cerámica/sótano usa Vim Baño.", "Seca grifos/tiradores sin manchas, pasa toallita Lysol en interruptores, limpia bajo cada bote y recoloca todo."],
+        criteriaEn: ["Every perfume, skincare bottle, soap, tray & plant lifted — dusted/wiped under & behind.", "Mirror is 100% streak-free from edge to edge with zero toothpaste dots.", "Sink basin, overflow & faucet buffed dry — no water spots or sticky soap rings.", "Safe product respected (ZERO acid/CLR/Windex on marble!). Items neatly reset."],
+        criteriaEs: ["Cada perfume, crema, jabón, bandeja y planta levantado — limpio debajo y detrás.", "Espejo 100% sin rayas ni salpicaduras de pasta.", "Lavabo, rebosadero y grifo secos y brillantes sin manchas de cal o jabón.", "Producto seguro respetado (¡CERO ácidos/CLR/Windex en mármol!). Todo en orden."]
+      },
+      { id: "bath-shower", en: "Shower, Tub & Glass", es: "Ducha, Bañera y Mampara", res: "bath", products: ["scrubbing-bubbles", "clr-bath", "clr-mold", "windex"],
+        stepsEn: ["Clear ALL shampoo bottles, razors, plants & sponges out of niches, window ledge & tub rim. Turn exhaust fan ON.", "⚠️ Check surface FIRST: On MARBLE walls/floors (Ensuite!) use ONLY warm water + gentle dish soap (NO CLR/Scrubbing Bubbles!). On ceramic tile/glass/tub, apply Scrubbing Bubbles (wait 5 min) or CLR Mold on dark grout.", "Scrub walls top-to-bottom, niches/window ledge, showerhead/taps & drain (remove trapped hair into trash!).", "Rinse thoroughly with warm water; clean glass door (Windex on dry outer glass only, dish soap/CLR-safe scrub inside) and dry glass & chrome with a clean microfiber."],
+        stepsEs: ["Saca TODOS los botes, cuchillas, plantas y esponjas de hornacinas, repisa de ventana y bañera. Enciende el extractor.", "⚠️ Revisa la superficie: en MÁRMOL (Suite) solo agua tibia + jabón suave (¡SIN CLR/Scrubbing Bubbles!). En cerámica/bañera aplica Scrubbing Bubbles (espera 5 min) o CLR Moho en juntas.", "Frota de arriba abajo: paredes, hornacinas/repisa, grifos y desagüe (quita pelos a la basura).", "Enjuaga bien; limpia la mampara y seca cristal y cromados con microfibra limpia."],
+        criteriaEn: ["Every bottle/plant lifted out of niches & window ledge — shelf wiped dry & replaced neatly.", "Drain clear of hair; grout & bottom glass track free of soap scum & pink/black grime.", "Shower glass & chrome dry and free of hard-water spots/streaks.", "Safe chemistry followed (ZERO acid/CLR/bleach on marble & NEVER mixed!). Fan run to air dry."],
+        criteriaEs: ["Todos los botes/plantas sacados de hornacinas y ventana — repisa seca y ordenada.", "Desagüe sin pelos; juntas y carril sin jabón ni moho.", "Mampara y grifería secas y sin marcas de cal.", "Seguridad respetada (¡CERO ácidos/CLR en mármol y NUNCA mezclar productos!)."]
+      },
+      { id: "bath-toilet", en: "Toilet & Base", es: "Inodoro y Base", res: "toilet", products: ["vim-bath", "vim-cream", "lysol-wipes"],
+        stepsEn: ["Put on gloves if available & grab a DEDICATED toilet cloth/paper towels — NEVER use this cloth on the sink, vanity, or mirror!", "Squeeze Vim Cream / toilet cleaner under the inside rim of the bowl & let sit 3–5 min while you wipe the outside.", "Wipe top-to-bottom with Lysol wipes (or Vim Bathroom + paper towel): flush handle → tank top/sides → seat lid → seat top & underside → hinges → outer bowl → bottom base & behind the toilet.", "Scrub inside the bowl & under the rim with the toilet brush, flush, rinse brush, and throw ALL wipes/paper in the TRASH (never flush wipes!)."],
+        stepsEs: ["Usa guantes si hay y un paño/papel EXCLUSIVO para el inodoro — ¡NUNCA lo uses en lavabo o espejo!", "Aplica Vim Crema/limpiador bajo el borde interior y deja actuar 3–5 min mientras limpias el exterior.", "Limpia de arriba abajo con toallitas Lysol (o Vim Baño + papel): pulsador → cisterna → tapa → asiento arriba y abajo → bisagras → exterior → base y detrás.", "Cepilla el interior y bajo el borde con la escobilla, tira de la cadena y tira TODAS las toallitas a la BASURA."],
+        criteriaEn: ["Dedicated cloth/paper used ONLY on the toilet (zero cross-contamination).", "Under-rim, bowl, seat underside, hinges & flush handle completely clean.", "Outer porcelain sides, floor bolts & area BEHIND the toilet wiped dust-free.", "ALL disinfecting wipes placed in the trash (ZERO flushed!)."],
+        criteriaEs: ["Paño/papel exclusivo solo para el inodoro (cero mezcla).", "Bajo el borde, taza, parte inferior del asiento, bisagras y pulsador limpios.", "Laterales, tornillos de la base y zona DETRÁS del inodoro sin polvo.", "TODAS las toallitas en la basura (¡CERO por el inodoro!)."]
+      },
+      { id: "bath-floor", en: "Floor, Mats & Bins", es: "Suelo, Alfombrillas y Papelera", res: "mop", products: ["broom", "shark-vac", "shark-mop", "hdx-apc"],
+        stepsEn: ["Shake bath mats out (or toss in laundry if dirty) & lift trash bin, laundry hamper, and scales out of the room.", "Sweep or Shark-vacuum corners, hair behind the door, and right behind the toilet base FIRST.", "Mop working BACKWARD toward the doorway: ⚠️ on MARBLE floors (Ensuite & 2nd Floor) use warm water + 2 drops dish soap ONLY — NO HDX/CLR/acid! On Basement hex tile, use Shark Mop or diluted HDX in red bucket.", "Let floor dry fully (prop mat over edge/outside), then place bin & mats back neatly."],
+        stepsEs: ["Sacude las alfombrillas (o a lavar si están sucias) y saca la papelera, cesto y báscula fuera.", "Barre o aspira con Shark esquinas, pelos detrás de la puerta y detrás de la base del inodoro PRIMERO.", "Friega saliendo hacia la puerta: ⚠️ en MÁRMOL (Suite y 2ª Planta) solo agua tibia + 2 gotas jabón suave — ¡SIN HDX/CLR! En sótano usa Mopa Shark o HDX diluido.", "Deja secar por completo antes de volver a poner alfombrillas y papelera."],
+        criteriaEn: ["Mats, hamper & bin removed before cleaning (never mopped around!).", "Zero loose hair or grit left in corners, behind door, or around toilet base.", "Safe floor cleaner respected (pH-neutral/warm water on marble; no puddles).", "Mats & emptied bin returned neatly once floor is dry."],
+        criteriaEs: ["Alfombrillas, cesto y papelera retirados (nunca fregar alrededor).", "Cero pelos ni pelusa en esquinas, detrás de puerta o base del WC.", "Producto seguro respetado (agua tibia/jabón suave en mármol; sin charcos).", "Alfombrillas y papelera recolocadas al secar."]
       }
     ];
 
-    const ZONE_MISSES = {
-      "living-room::vacuuming": { en: "Crumbs tucked under the sofa skirt/edge, rug fringes, behind floor lamps, and corners beside the TV stand.", es: "Migas bajo el borde del sofá, flecos de alfombras, detrás de lámparas de pie y esquinas junto al mueble de TV." },
-      "living-room::dusting": { en: "TV stand (lift remotes/frames/speakers), top edge of picture frames, lamp bases, coffee table lower shelf, and windowsill.", es: "Mueble de TV (levanta mandos/marcos/altavoces), borde superior de cuadros, bases de lámparas, balda inferior de la mesa y alféizar." },
-      "kitchen::vacuuming": { en: "Crumbs right along cabinet kickboards/toe-kicks, around the trash bin & fridge edges, under bar stools, and pantry corner.", es: "Migas junto a los zócalos de los muebles, borde del cubo de basura y nevera, bajo los taburetes y esquina de la despensa." },
-      "kitchen::dusting": { en: "Make sure toaster & kettle are cool/unplugged, then lift them and jars to wipe underneath; check windowsill, top edge of cabinet doors/trim, and light-switch plates.", es: "Asegúrate de que tostadora y hervidor estén fríos/desenchufados; levántalos junto con los botes para limpiar debajo y revisa alféizar, molduras e interruptores." },
-      "basement::vacuuming": { en: "Basement stairs & risers, dust bunnies around storage bins, behind the door, and corners where the wall meets shelving.", es: "Escalones y contrahuellas del sótano, pelusas junto a cajas de almacenamiento, detrás de la puerta y esquinas con estanterías." },
-      "basement::dusting": { en: "Tops of storage bins/shelves, window well ledges, stair handrail/spindles, baseboards, and exposed flat ledges.", es: "Tapas de cajas/estantes, repisas de ventanas, barandilla y barrotes de la escalera, zócalos y repisas planas." },
-      "bedroom-main::vacuuming": { en: "Under bed edges & headboard corners, beside nightstands, behind bedroom door, and closet floor edges.", es: "Bordes debajo de la cama y cabecero, junto a las mesitas, detrás de la puerta y bordes del suelo del armario." },
-      "bedroom-main::dusting": { en: "Lift nightstand lamps, chargers & books; wipe headboard top ledge, dresser corners (around trays), window sill & mirror frame.", es: "Levanta lámparas, cargadores y libros de las mesitas; limpia borde del cabecero, esquinas de la cómoda (alrededor de bandejas), alféizar y marco del espejo." },
-      "bedroom-secondary::vacuuming": { en: "Under bed edges, around desk chair wheels, behind the door, and closet corners where socks/lint collect.", es: "Debajo de la cama, junto a las ruedas de la silla, detrás de la puerta y esquinas del armario." },
-      "bedroom-secondary::dusting": { en: "Lift desk/nightstand items (pens, lamps, water bottles, decor); check windowsill, blinds slats, and top of dresser/bookshelf.", es: "Levanta objetos del escritorio/mesita (lápices, lámparas, botellas, adornos); revisa alféizar, persianas y parte superior de la cómoda/estantería." },
-      "bedroom-basement::vacuuming": { en: "Around bed legs & edges, near vent/dehumidifier/heater base, behind door, and corners of closet or storage area.", es: "Alrededor de las patas de la cama, base de rejillas/deshumidificador, detrás de la puerta y esquinas del armario." },
-      "bedroom-basement::dusting": { en: "Window well ledge, headboard & nightstand (lift everything!), vent grilles, dresser top, and baseboards along the wall.", es: "Repisa de la ventana, cabecero y mesita (¡levanta todo!), rejillas de ventilación, cómoda y zócalos." },
-      "study::vacuuming": { en: "Edges of chair mat/rug, around desk legs & power-strip area (move loose cables gently — never suck cords!), and behind door.", es: "Bordes de la alfombra/protector de silla, patas del escritorio y zona de cables (sin aspirar cables), y detrás de la puerta." },
-      "study::dusting": { en: "Carefully lift mugs, books, pencil cup & wipe around/behind monitor base & laptop stand. Don't forget bookshelves & windowsill.", es: "Levanta con cuidado tazas, libros y lapicero; limpia detrás/alrededor de la base del monitor y soporte. No olvides estanterías y alféizar." },
-      "bath-downstairs::bathroom": { en: "Behind the toilet base, faucet base limescale, hand-towel rail, light-switch plate & door handle, and floor corners around the bin.", es: "Detrás de la base del inodoro, cal en la base del grifo, toallero, interruptor y manilla, y esquinas del suelo junto a la papelera." },
-      "bath-living::bathroom": { en: "Sink overflow & chrome tap water spots, mirror bottom edge, soap dispenser underside, behind toilet & baseboard dust.", es: "Rebosadero y manchas de agua en el grifo, borde inferior del espejo, base de la jabonera, detrás del inodoro y polvo en el zócalo." },
-      "bath-second::bathroom": { en: "Shared shower glass & grout corners, toothpaste splashes on mirror/counter, drain hair catch, and lifting the bath mat to mop underneath.", es: "Mampara y esquinas de juntas de la ducha, salpicaduras de pasta en espejo/encimera, desagüe sin pelos y levantar la alfombrilla para fregar debajo." },
-      "bath-ensuite::bathroom": { en: "Shower screen edges & bottom track, vanity corners (lift all bottles & trays!), showerhead/tap water marks, and behind bin/stool.", es: "Bordes y carril de la mampara, esquinas del lavabo (¡levanta botes y bandejas!), marcas en alcachofa/grifos y detrás de la papelera/taburete." }
+    // Real photo-grounded room tips & exact visible objects!
+    const ZONE_TIPS = {
+      "living-room::tidy": { en: "Move dog bed & plush toy aside, fold sofa throws, clear coffee table cups/books, straighten blue lounge chairs & ottomans, return shoes/jackets from sofa.", es: "Aparta cama/peluche del perro, dobla mantas, retira tazas de la mesa, ordena sillones azules y recoge chaquetas del sofá." },
+      "living-room::dusting": { en: "Fireplace mantel: lift white potted plants, round clock, gnomes & red stocking! Coffee table: lift vase/candles/books (marble top — damp soap cloth ONLY!). Gold bar cart: lift bottles & glasses tier by tier. Dust white stair spindles & blinds.", es: "Chimenea: levanta macetas, reloj, gnomos y calcetín. Mesa de centro (mármol: ¡solo paño húmedo!). Carrito bar: levanta botellas y copas. Desempolva barrotes y persianas." },
+      "living-room::glass": { en: "Arched mirror behind the gold bar cart + front glass panes of bar bottles/frames. Spray Windex onto paper towel so nothing drips on wood/gold finish.", es: "Espejo arqueado detrás del carrito bar y marcos. Rocía Windex en papel para no gotear sobre madera/dorado." },
+      "living-room::vacuuming": { en: "Lift/move dog bed & round coffee table edge, vacuum large patterned area rug + small blue-chair rug thoroughly for dog hair, hit fireplace hearth edge & stairs.", es: "Aparta cama del perro, aspira ambas alfombras a fondo por pelos de mascota, bordes de la chimenea y escalones." },
+      "kitchen::tidy": { en: "Clear pantry counter (snack boxes, cans, whisks, bottles), line up glass containers & spice jars on open white shelves, wipe dog-food bag corner & move blue floor bin to sweep behind.", es: "Despeja encimera de despensa (latas, snacks, botellas), ordena botes/tápers en estantes y mueve la caja azul del suelo para limpiar detrás." },
+      "kitchen::dusting": { en: "Pantry shelves: lift glass jars, lids & containers (watch the open torch/glass bottles up high — use caution!). Wipe microwave front & keypad with Lysol/Vim Pureboost on cloth, cabinet fronts & dining chairs.", es: "Despensa: levanta frascos, tapas y botes. Limpia frente del microondas, puertas de armarios y sillas (cuidado con botellas altas)." },
+      "kitchen::vacuuming": { en: "Broom/crevice tool right under white pantry kickboards, around the dog-food bag corner, kitchen island stools & fridge edge.", es: "Escoba/boquilla estrecha bajo zócalos de despensa, esquina de comida del perro, taburetes de la isla y nevera." },
+      "entryway::tidy": { en: "Line up ALL boots/shoes on the black rack & under white console; shake out the long brown coir runner mat outside; hang/put away the teal towel on rack.", es: "Ordena TODOS los zapatos en el zapatero y bajo la consola blanca; sacude el felpudo marrón fuera; recoge la toalla." },
+      "entryway::dusting": { en: "White console table: lift wooden figures, tray, easel card & yellow duck — wipe underneath & dust lower shelf around box/scarves! Wipe thermostat & light switch with a Lysol wipe.", es: "Consola blanca: levanta figuras, bandeja, tarjeta y patito — limpia debajo y balda inferior. Limpia termostato e interruptores con toallita Lysol." },
+      "entryway::glass": { en: "Front white door glass pane + BOTH tall frosted sidelights! Spray Windex on paper towel — wipe away winter smudges & nose/hand prints.", es: "Cristal central de la puerta + los 2 cristales laterales. Rocía Windex en papel para quitar huellas y manchas." },
+      "landing::dusting": { en: "White console table: lift orchid pot & white wooden lantern + check woven cord basket shelf! Tall white dressers: lift small pink-flower vases. Dust natural wood handrail, white spindles & colorful wall-art top edge.", es: "Consola: levanta la orquídea y farolito + revisa cesta de cables. Cómodas: levanta jarroncitos. Desempolva pasamanos, barrotes y borde superior del cuadro." },
+      "landing::vacuuming": { en: "Vacuum wooden stairs top-to-bottom (crevice tool along every corner where white spindle meets tread!), then hallway corners around dressers.", es: "Aspira escaleras de arriba abajo (boquilla en cada esquina de barrote), y bordes junto a las cómodas." },
+      "bedroom-main::tidy": { en: "Straighten grey duvet, arrange waffle & blush pillows, fold chunky knit throw across foot of bed, move clothes from bed/walk-in closet floor into hamper.", es: "Estira edredón gris, coloca cojines, dobla manta tejida a los pies y recoge ropa suelta del armario." },
+      "bedroom-main::dusting": { en: "Lift red card/items off glass nightstand; dust headboard edges, closet double-door trim, thermostat/switches, and tops of walk-in closet lower shelves.", es: "Levanta tarjeta/objetos de la mesita de cristal; limpia cabecero, marcos de armario, interruptores y baldas bajas." },
+      "bedroom-main::glass": { en: "Glass-top nightstand: lift everything off, wipe with Windex on paper towel, buff completely dry so no ring marks show.", es: "Mesita de cristal: levanta todo, limpia con Windex en papel y seca sin marcas." },
+      "bedroom-secondary::tidy": { en: "Pack/close open suitcase & fold clothes into drawer/closet, check white laundry hamper, straighten pink duvet & plush throw.", es: "Cierra/ordena la maleta abierta, guarda ropa, revisa cesto blanco y haz la cama rosa." },
+      "bedroom-secondary::dusting": { en: "Window directly ABOVE white ornate headboard: wipe sill & carved headboard scroll top! Lift everything off white nightstand; wipe roller-blind cassette & sliding closet track.", es: "Ventana encima del cabecero blanco tallado: limpia alféizar y molduras del cabecero, mesita y carril del armario corredero." },
+      "study::tidy": { en: "Make blue bed & fold navy blanket, tidy desk surface (pens/mugs/paper), keep chair clear & tuck power cord safely away from wheels.", es: "Haz la cama azul y dobla la manta, ordena el escritorio y aparta cables de las ruedas de la silla." },
+      "study::dusting": { en: "3 WINDOWS lined with greeting cards & framed photos — lift EVERY card/photo/cup, wipe sills & frames, then arrange neatly! Wood standing desk: lift keyboard/pad/items, dry microfiber ONLY on monitor screen, Pledge lightly on wood edges.", es: "3 VENTANAS llenas de tarjetas y fotos — levanta TODAS, limpia alféizares y recoloca. Escritorio: levanta teclado/objetos, paño SECO en monitor, Pledge suave en madera." },
+      "bedroom-basement::tidy": { en: "Clear open suitcase, jackets, backpacks & flip-flops off the floor; move clothes off both red chairs; make the white/grey platform bed.", es: "Recoge maleta abierta, abrigos, mochilas y chanclas del suelo; quita ropa de las sillas rojas; haz la cama." },
+      "bedroom-basement::dusting": { en: "Desk/table by faux fiddle-leaf tree: lift EVERY bottle, mug, box & Lego piece! Dust faux tree leaves gently, wipe wooden shelf unit (board games/Lego) & wall-mounted white heater/air unit exterior.", es: "Mesa junto al árbol artificial: levanta TODOS los botes, tazas y Lego. Limpia hojas del árbol, estantería de madera y exterior del aparato de pared." },
+      "bath-downstairs::bath-vanity": { en: "Matte-black faucet (NO Vim cream/abrasives — wipe gently & dry immediately!). Lift Colgate toothpaste, soap bottle, fake plant & glass candleholder off vanity. Clean round black-frame mirror with Windex on paper towel.", es: "Grifo negro mate (¡SIN Vim crema! — limpia suave y seca). Levanta Colgate, jabón, planta y portavelas. Espejo con Windex en papel." },
+      "bath-downstairs::bath-shower": { en: "Glass shower & white vertical tile inside basement bathroom (visible in mirror reflection) — safe for Scrubbing Bubbles / CLR Mold on grout. Also wipe top of LG washer/dryer controls!", es: "Ducha de cristal y azulejos blancos — seguro usar Scrubbing Bubbles / CLR Moho. Repasa también paneles de lavadora/secadora LG." },
+      "bath-downstairs::bath-floor": { en: "Lift BOTH mats (white shaggy mat + blue striped mat). Black & white hex tile hides lint — vacuum edges around LG washer/dryer & over-toilet rack legs BEFORE mopping!", es: "Levanta AMBAS alfombrillas (blanca y rayas azules). Aspira alrededor de lavadora/secadora LG y patas del estante antes de fregar." },
+      "bath-second::bath-vanity": { en: "NATURAL MARBLE counter: lift dark soap pump, candle jar & toothbrush tray! Chrome taps: buff dry. Round mirror: spray Windex on paper towel away from marble.", es: "Encimera de MÁRMOL NATURAL: levanta jabón, vela y bandeja de cepillos. Grifos cromados secos. Espejo con Windex en papel lejos del mármol." },
+      "bath-second::bath-shower": { en: "Frameless glass shower with WINDOW LEDGE: lift ALL bottles & potted plant off window sill, wipe sill dry! Scrub grey ceramic tile & chrome rain shower; pull hair from square drain.", es: "Ducha con REPISA DE VENTANA: levanta TODOS los botes y la planta, seca bien. Azulejo gris cerámico y ducha cromada; desagüe sin pelos." },
+      "bath-second::bath-floor": { en: "Lift dark fluffy bath mat. ⚠️ Herringbone MARBLE floor: sweep/Shark vacuum first, then damp-mop with warm water + 2 drops gentle dish soap ONLY (NO CLR/HDX!).", es: "Levanta alfombrilla oscura. ⚠️ Suelo de MÁRMOL espiga: aspira y friega SOLO con agua tibia + 2 gotas de jabón suave (¡SIN CLR/HDX!)." },
+      "bath-ensuite::bath-vanity": { en: "BIG JOB: Lift perfumes, skincare, makeup trays, Listerine & soap tray off BOTH the double MARBLE vanity AND the black wire shelf beside it! Oval gold mirror: Windex on paper towel only — NO drips on marble!", es: "TAREA GRANDE: Levanta perfumes, cremas, bandejas, Listerine y jabones del lavabo doble de MÁRMOL y del estante negro. Espejo ovalado dorado: Windex solo en papel." },
+      "bath-ensuite::bath-shower": { en: "Freestanding white soaking tub + huge MARBLE walk-in shower with 4 built-in niches! Clear EVERY bottle/loofah out of all 4 niches; ⚠️ NO CLR/Scrubbing Bubbles on marble walls/floor (warm water + dish soap ONLY!). Squeegee/buff glass dry.", es: "Bañera exenta + gran ducha de MÁRMOL con 4 hornacinas. Saca TODOS los botes/esponjas; ⚠️ ¡SIN CLR/Scrubbing Bubbles en mármol (solo agua tibia y jabón suave!). Seca mampara." },
+      "bath-ensuite::bath-toilet": { en: "Tucked beside the black over-toilet towel rack — lift/move basket behind base so you can wipe full porcelain base & floor behind.", es: "Junto al estante negro sobre el inodoro — aparta cestas para limpiar bien la base y detrás del WC." },
+      "bath-ensuite::bath-floor": { en: "Lift BOTH beige bath mats + grey woven laundry hamper! ⚠️ Small grey/white MOSAIC MARBLE floor: vacuum hair first, then damp-mop gently with warm water + 2 drops dish soap ONLY.", es: "Levanta AMBAS alfombrillas beige y el cesto gris. ⚠️ Suelo de MÁRMOL mosaico: aspira y friega suave con agua tibia + 2 gotas de jabón neutro." },
+      "bath-living::bath-vanity": { en: "Dark-walled powder room off the bar-cart lounge — wipe soap/sink/mirror carefully so no white residue shows on dark walls!", es: "Aseo oscuro junto al bar — limpia lavabo y espejo con cuidado para no dejar marcas blancas en las paredes oscuras." }
     };
 
-    // Shared Resource Definitions (order matters: Dusting -> Vacuuming; Bathroom Kit -> Mop & Bucket)
+    // Shared Resource Definitions (6 lanes — parallel rooms & parallel bathroom teams!)
     const RESOURCES = [
-      { id: "dust", cls: "res-dust", color: "#6b5322", en: "Dusting Kit", es: "Kit de Polvo", subEn: "Cloths & duster", subEs: "Paños y plumero" },
-      { id: "vac", cls: "res-vac", color: "#27496d", en: "Vacuum Cleaner", es: "Aspirador", subEn: "Main + crevice", subEs: "Base + boquilla" },
-      { id: "bath", cls: "res-bath", color: "#7a2e2e", en: "Bathroom Kit", es: "Kit de Baño", subEn: "Spray & brushes", subEs: "Sprays y escobilla" },
-      { id: "mop", cls: "res-mop", color: "#1f3a2f", en: "Mop & Bucket", es: "Fregona y Cubo", subEn: "Hot soapy water", subEs: "Agua jabonosa" }
+      { id: "tidy", cls: "res-tidy", color: "#5a564f", en: "Tidy & Baskets", es: "Orden y Cestos", subEn: "Clear floors first", subEs: "Despejar suelos" },
+      { id: "dust", cls: "res-dust", color: "#6b5322", en: "Dusting Kit", es: "Kit de Polvo", subEn: "Swiffer, Pledge, Method", subEs: "Swiffer, Pledge, Method" },
+      { id: "glass", cls: "res-glass", color: "#2d6a78", en: "Glass Kit", es: "Kit Cristales", subEn: "Windex + paper towel", subEs: "Windex + papel" },
+      { id: "vac", cls: "res-vac", color: "#27496d", en: "Shark Vacuum / Broom", es: "Shark / Escoba", subEn: "Slow edge passes", subEs: "Pasadas lentas" },
+      { id: "mop", cls: "res-mop", color: "#1f3a2f", en: "Floor Mops", es: "Mopas / Fregona", subEn: "Bona / Shark / Bucket", subEs: "Bona / Shark / Cubo" },
+      { id: "bath", cls: "res-bath", color: "#7a2e2e", en: "Bathroom Kit", es: "Kit de Baño", subEn: "Safe sprays & cloths", subEs: "Sprays y paños" }
     ];
 
-    const ROOM_ORDER = [
-      { id: "study", dust: 15, vac: 15 },
-      { id: "bedroom-main", dust: 15, vac: 15 },
-      { id: "living-room", dust: 20, vac: 20 },
-      { id: "kitchen", dust: 15, vac: 15 },
-      { id: "bedroom-secondary", dust: 15, vac: 15 },
-      { id: "bedroom-basement", dust: 15, vac: 15 },
-      { id: "basement", dust: 20, vac: 25 }
+    const ROOM_SCHED = [
+      { id: "study",             tidy: 8,  dust: 15, glass: 0, vac: 12, mop: 10 },
+      { id: "bedroom-main",      tidy: 10, dust: 12, glass: 5, vac: 15, mop: 10 },
+      { id: "bedroom-secondary", tidy: 10, dust: 12, glass: 0, vac: 12, mop: 8  },
+      { id: "landing",           tidy: 0,  dust: 15, glass: 0, vac: 12, mop: 8  },
+      { id: "living-room",       tidy: 12, dust: 20, glass: 8, vac: 20, mop: 12 },
+      { id: "entryway",          tidy: 8,  dust: 8,  glass: 10, vac: 8, mop: 6  },
+      { id: "kitchen",           tidy: 12, dust: 15, glass: 0, vac: 12, mop: 12 },
+      { id: "bedroom-basement",  tidy: 12, dust: 15, glass: 0, vac: 12, mop: 8  },
+      { id: "basement",          tidy: 10, dust: 12, glass: 0, vac: 15, mop: 10 }
     ];
 
-    const BATH_ORDER = [
-      { id: "bath-ensuite", scrub: 25, mop: 10 },
-      { id: "bath-second", scrub: 25, mop: 10 },
-      { id: "bath-living", scrub: 15, mop: 8 },
-      { id: "bath-downstairs", scrub: 15, mop: 8 }
+    const BATH_SCHED = [
+      { id: "bath-ensuite",    vanity: 15, shower: 20, toilet: 10, floor: 10 },
+      { id: "bath-second",     vanity: 10, shower: 18, toilet: 8,  floor: 8  },
+      { id: "bath-downstairs", vanity: 10, shower: 15, toilet: 8,  floor: 10 },
+      { id: "bath-living",     vanity: 8,  shower: 0,  toilet: 8,  floor: 6  }
     ];
 
     function parseHM(hm) {
       const m = /^(\d{2}):(\d{2})$/.exec(hm || "");
-      if (!m) return 570; // 09:30
-      return Number(m[1]) * 60 + Number(m[2]);
+      return m ? Number(m[1]) * 60 + Number(m[2]) : 570;
     }
     function fmtHM(totalMin) {
       const m = ((Math.round(totalMin) % 1440) + 1440) % 1440;
-      const h = Math.floor(m / 60);
-      const mm = m % 60;
-      return `${String(h).padStart(2, "0")}:${String(mm).padStart(2, "0")}`;
+      return `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
     }
 
-    // Build a 100% conflict-free schedule relative to startHM:
-    //   - Vacuum enters each room strictly AFTER Dusting finishes there (falling dust gets vacuumed up).
-    //   - Mop & Bucket enters each bathroom strictly AFTER Bathroom Kit finishes scrubbing there.
     function computeSchedule(startHM) {
       const t0 = parseHM(startHM);
-      const lanes = { dust: [], vac: [], bath: [], mop: [] };
-      let dustEnd = t0, vacEnd = t0;
-      for (const r of ROOM_ORDER) {
-        const dStart = dustEnd;
-        const dEnd = dStart + r.dust;
-        lanes.dust.push({ res: "dust", zoneId: r.id, taskId: "dusting", start: dStart, end: dEnd, dur: r.dust });
-        dustEnd = dEnd;
+      const lanes = { tidy: [], dust: [], glass: [], vac: [], mop: [], bath: [] };
+      const allBars = [];
+      let tidyEnd = t0, dustEnd = t0, glassEnd = t0, vacEnd = t0, mopEnd = t0, bathEnd = t0;
 
-        const vStart = Math.max(vacEnd, dEnd);
-        const vEnd = vStart + r.vac;
-        lanes.vac.push({ res: "vac", zoneId: r.id, taskId: "vacuuming", start: vStart, end: vEnd, dur: r.vac });
-        vacEnd = vEnd;
-      }
-      let bathEnd = t0, mopEnd = t0;
-      for (const b of BATH_ORDER) {
-        const bStart = bathEnd;
-        const bEnd = bStart + b.scrub;
-        lanes.bath.push({ res: "bath", zoneId: b.id, taskId: "bathroom", start: bStart, end: bEnd, dur: b.scrub });
-        bathEnd = bEnd;
+      for (const r of ROOM_SCHED) {
+        let readyForDust = t0;
+        if (r.tidy > 0) {
+          const b = { res: "tidy", zoneId: r.id, taskId: "tidy", start: tidyEnd, end: tidyEnd + r.tidy, dur: r.tidy };
+          lanes.tidy.push(b); allBars.push(b); tidyEnd = b.end; readyForDust = b.end;
+        }
+        const dStart = Math.max(dustEnd, readyForDust);
+        const dBar = { res: "dust", zoneId: r.id, taskId: "dusting", start: dStart, end: dStart + r.dust, dur: r.dust };
+        lanes.dust.push(dBar); allBars.push(dBar); dustEnd = dBar.end;
 
-        const mStart = Math.max(mopEnd, bEnd);
-        const mEnd = mStart + b.mop;
-        lanes.mop.push({ res: "mop", zoneId: b.id, taskId: "bathroom", start: mStart, end: mEnd, dur: b.mop });
-        mopEnd = mEnd;
+        let readyForVac = dBar.end;
+        if (r.glass > 0) {
+          const gStart = Math.max(glassEnd, dBar.end);
+          const gBar = { res: "glass", zoneId: r.id, taskId: "glass", start: gStart, end: gStart + r.glass, dur: r.glass };
+          lanes.glass.push(gBar); allBars.push(gBar); glassEnd = gBar.end; readyForVac = gBar.end;
+        }
+        const vStart = Math.max(vacEnd, readyForVac);
+        const vBar = { res: "vac", zoneId: r.id, taskId: "vacuuming", start: vStart, end: vStart + r.vac, dur: r.vac };
+        lanes.vac.push(vBar); allBars.push(vBar); vacEnd = vBar.end;
+
+        const mStart = Math.max(mopEnd, vBar.end);
+        const mBar = { res: "mop", zoneId: r.id, taskId: "mopping", start: mStart, end: mStart + r.mop, dur: r.mop };
+        lanes.mop.push(mBar); allBars.push(mBar); mopEnd = mBar.end;
       }
-      const totalEnd = Math.max(dustEnd, vacEnd, bathEnd, mopEnd);
-      const spanMin = Math.max(60, Math.ceil((totalEnd - t0) / 30) * 30);
-      return { startMin: t0, endMin: totalEnd, axisEnd: t0 + spanMin, spanMin, lanes };
+
+      for (const bt of BATH_SCHED) {
+        const vanBar = { res: "bath", zoneId: bt.id, taskId: "bath-vanity", start: bathEnd, end: bathEnd + bt.vanity, dur: bt.vanity };
+        lanes.bath.push(vanBar); allBars.push(vanBar); bathEnd = vanBar.end;
+
+        let lastBath = vanBar.end;
+        if (bt.shower > 0) {
+          const shBar = { res: "bath", zoneId: bt.id, taskId: "bath-shower", start: bathEnd, end: bathEnd + bt.shower, dur: bt.shower };
+          lanes.bath.push(shBar); allBars.push(shBar); bathEnd = shBar.end; lastBath = shBar.end;
+        }
+        const tlBar = { res: "bath", zoneId: bt.id, taskId: "bath-toilet", start: bathEnd, end: bathEnd + bt.toilet, dur: bt.toilet };
+        lanes.bath.push(tlBar); allBars.push(tlBar); bathEnd = tlBar.end; lastBath = tlBar.end;
+
+        const fStart = Math.max(mopEnd, lastBath);
+        const fBar = { res: "mop", zoneId: bt.id, taskId: "bath-floor", start: fStart, end: fStart + bt.floor, dur: bt.floor };
+        lanes.mop.push(fBar); allBars.push(fBar); mopEnd = fBar.end;
+      }
+
+      const endMin = Math.max(...allBars.map(b => b.end));
+      const spanMin = Math.max(60, Math.ceil((endMin - t0) / 30) * 30);
+      return { startMin: t0, endMin, axisEnd: t0 + spanMin, spanMin, lanes, allBars };
     }
 
     const STR = {
       en: {
-        btn: "Cleaner Roster",
-        kicker: "House Standards & Chore Ledger",
-        title: "Cleaner Roster",
-        tabZones: "By Zone",
-        tabTasks: "By Task",
-        tabSchedule: "Schedule",
-        roomsHeading: "Living, Sleeping & Study Zones (Vacuum & Dust)",
-        bathsHeading: "Bathrooms (Full Bathroom Clean)",
-        peopleLabel: "Filter:",
-        all: "All",
-        unassigned: "Unassigned",
-        addPh: "+ Name",
-        addAria: "Add person name",
-        addBtn: "Add",
-        hideDone: "Hide Done",
-        showAll: "Show All",
-        clearDone: "Clear Done",
-        clearAssign: "Clear Assignees",
-        unassignedOpt: "Unassigned",
-        assignedTo: "Assigned to:",
-        markDone: "Mark Done",
-        doneLabel: "Done",
-        tapCriteria: "Tap for definition & criteria",
-        whatToDo: "What To Do (Task Definition)",
-        successCriteria: "Criteria for Success — Check Every Box",
-        allCritDone: (total) => `All ${total}/${total} criteria checked!`,
-        watchOut: "Watch Out For (Common Misses):",
-        closeAria: "Close task criteria",
-        startLabel: "Start time:",
-        schedTitle: "Shared Resource Timeline",
-        schedSub: (s, e, mins) => `${s} → ${e} (${Math.floor(mins / 60)}h ${mins % 60}m total) · zero double-booked tools`,
-        schedHint: "Dusting leads Vacuuming in every room; Bathroom Kit leads Mop & Bucket in every bathroom. Tap any block for criteria.",
-        routeHeading: "Handover Route by Shared Tool",
-        savedLocal: "Saved locally",
-        syncLive: "Shared live",
-        syncing: "Syncing…",
-        syncOffline: "Offline · queued",
+        btn: "Cleaner Roster", kicker: "House Standards, Supplies & Chore Ledger", title: "Cleaner Roster",
+        tabZones: "By Zone", tabTasks: "By Task", tabSchedule: "Schedule", tabSupplies: "Supplies",
+        roomsHeading: "Rooms, Stairs & Entryway (Parallel Split Tasks)", bathsHeading: "Bathrooms (Split for Parallel Work)",
+        peopleLabel: "Filter:", all: "All", unassigned: "Unassigned", addPh: "+ Name", addAria: "Add person name", addBtn: "Add",
+        hideDone: "Hide Done", showAll: "Show All", clearDone: "Clear Done", clearAssign: "Clear Assignees",
+        unassignedOpt: "Unassigned", assignedTo: "Assigned to:", markDone: "Mark Done", doneLabel: "Done",
+        tapCriteria: "Tap for photos, bottles & steps", whatToDo: "Step-by-Step Instructions", grabLabel: "Grab These Supplies",
+        successCriteria: "Success Criteria — Check Every Box", allCritDone: (t) => `All ${t}/${t} criteria checked!`,
+        watchOut: "In This Exact Room (Watch Out):", closeAria: "Close task details",
+        startLabel: "Start time:", modeResource: "By Resource", modePerson: "By Person",
+        schedTitleRes: "Shared Resource Timeline", schedTitlePer: "Personal Timeline (By Person)",
+        schedSub: (s, e, m) => `${s} → ${e} (${Math.floor(m / 60)}h ${m % 60}m total) · zero double-booked tools`,
+        schedHint: "Top-down order: Tidy → Dust → Glass → Shark Vac → Mop. Tap any bar for room photo, exact bottle & checklist.",
+        routeHeading: "Handover Route by Shared Tool", routeHeadingPer: "Individual Chore Lists",
+        conflictWarn: (list) => `⚠️ Double-booked person overlap detected for: ${list}. Reassign one task so nobody needs to be in two rooms at once!`,
+        supSafetyTitle: "Safety Rules — Read Before Spraying Anything",
+        supSafetyBody: "1) NEVER mix cleaning sprays (especially CLR, bleach, or Lysol — mixes create toxic fumes!). 2) MARBLE RULE: Ensuite Main, 2nd Floor Bathroom & Living Room coffee table have real MARBLE — NEVER use CLR, Vim cream, Scrubbing Bubbles, vinegar, or ammonia Windex on marble! Use warm water + 2 drops gentle dish soap. 3) NEVER flush Lysol wipes — trash only. 4) Use a separate cloth for toilets.",
+        supOverviewShelf: "Your Laundry Room Supplies Shelf (above LG washer/dryer)",
+        supOverviewTools: "Your Utility Closet Floor Tools (plus Broom, Shark Vac & Shark Mop)",
+        supOwnedHead: "Your Cleaning Products & Floor Tools",
+        supSuggestHead: "Recommended Extra Supplies to Buy",
+        supUseOn: "Use for:", supNoOn: "DO NOT use on:",
+        savedLocal: "Saved locally", syncLive: "Shared live", syncing: "Syncing…", syncOffline: "Offline · queued",
         syncTitle: "Cleaner Roster shared family sync status",
         confirmClearDone: "Clear all completed checks and criteria ticks in the Cleaner Roster?",
         confirmClearAssign: "Clear all person assignments in the Cleaner Roster?",
         confirmRemoveHelper: (n) => `Remove ${n} from the Cleaner Roster? Their current assignments will become unassigned.`,
         emptyMsg: "No chores match this filter.",
-        summaryTpl: (done, total, assigned, filterTag) =>
-          `<strong>${done}/${total}</strong> tasks done · <strong>${assigned}/${total}</strong> assigned${filterTag ? ` · <strong>${filterTag}</strong>` : ""}<span class="rst-tap-hint"> · Tap any task for criteria</span>`,
-        criteriaCount: (done, total) => `${done}/${total} criteria`,
-        ariaTabs: "Cleaner Roster views",
-        ariaPanel: "Cleaner Roster"
+        summaryTpl: (d, t, a, f) => `<strong>${d}/${t}</strong> tasks done · <strong>${a}/${t}</strong> assigned${f ? ` · <strong>${f}</strong>` : ""}<span class="rst-tap-hint"> · Tap any task for photos &amp; guide</span>`,
+        criteriaCount: (d, t) => `${d}/${t} checks`,
+        ariaTabs: "Cleaner Roster views", ariaPanel: "Cleaner Roster"
       },
       es: {
-        btn: "Turnos de Limpieza",
-        kicker: "Estándares de la Casa y Turnos",
-        title: "Turnos de Limpieza",
-        tabZones: "Por Zona",
-        tabTasks: "Por Tarea",
-        tabSchedule: "Horario",
-        roomsHeading: "Zonas Comunes, Dormitorios y Estudio (Aspirar y Polvo)",
-        bathsHeading: "Baños (Limpieza Completa de Baño)",
-        peopleLabel: "Filtrar:",
-        all: "Todos",
-        unassigned: "Sin asignar",
-        addPh: "+ Nombre",
-        addAria: "Añadir nombre",
-        addBtn: "Añadir",
-        hideDone: "Ocultar hechas",
-        showAll: "Mostrar todo",
-        clearDone: "Limpiar marcas",
-        clearAssign: "Quitar asignaciones",
-        unassignedOpt: "Sin asignar",
-        assignedTo: "Asignado a:",
-        markDone: "Marcar hecho",
-        doneLabel: "Hecho",
-        tapCriteria: "Toca para ver definición y criterios",
-        whatToDo: "Qué Hacer (Definición)",
-        successCriteria: "Criterios de Éxito — Marca Cada Punto",
-        allCritDone: (total) => `¡Todos los ${total}/${total} criterios marcados!`,
-        watchOut: "Ojo con (Zonas Olvidadas):",
-        closeAria: "Cerrar criterios de la tarea",
-        startLabel: "Hora inicio:",
-        schedTitle: "Cronograma de Recursos Compartidos",
-        schedSub: (s, e, mins) => `${s} → ${e} (${Math.floor(mins / 60)}h ${mins % 60}m total) · sin solapes de herramientas`,
-        schedHint: "El polvo va antes que el aspirador en cada sala; el kit de baño va antes que la fregona en cada baño. Toca un bloque para ver criterios.",
-        routeHeading: "Ruta de Entrega por Herramienta",
-        savedLocal: "Guardado local",
-        syncLive: "En vivo",
-        syncing: "Sincronizando…",
-        syncOffline: "Sin conexión · en cola",
+        btn: "Turnos de Limpieza", kicker: "Estándares, Productos y Turnos", title: "Turnos de Limpieza",
+        tabZones: "Por Zona", tabTasks: "Por Tarea", tabSchedule: "Horario", tabSupplies: "Productos",
+        roomsHeading: "Salas, Escaleras y Entrada (Tareas Paralelas)", bathsHeading: "Baños (Divididos en Paralelo)",
+        peopleLabel: "Filtrar:", all: "Todos", unassigned: "Sin asignar", addPh: "+ Nombre", addAria: "Añadir nombre", addBtn: "Añadir",
+        hideDone: "Ocultar hechas", showAll: "Mostrar todo", clearDone: "Limpiar marcas", clearAssign: "Quitar asignaciones",
+        unassignedOpt: "Sin asignar", assignedTo: "Asignado a:", markDone: "Marcar hecho", doneLabel: "Hecho",
+        tapCriteria: "Toca para ver fotos, botes y pasos", whatToDo: "Instrucciones Paso a Paso", grabLabel: "Productos a Usar",
+        successCriteria: "Criterios de Éxito — Marca Cada Punto", allCritDone: (t) => `¡Todos los ${t}/${t} criterios marcados!`,
+        watchOut: "En Esta Habitación (Ojo con):", closeAria: "Cerrar detalles de la tarea",
+        startLabel: "Hora inicio:", modeResource: "Por Recurso", modePerson: "Por Persona",
+        schedTitleRes: "Cronograma de Recursos Compartidos", schedTitlePer: "Horario Individual (Por Persona)",
+        schedSub: (s, e, m) => `${s} → ${e} (${Math.floor(m / 60)}h ${m % 60}m total) · sin solapes de herramientas`,
+        schedHint: "Orden profesional: Recoger → Polvo → Cristales → Shark → Fregar. Toca un bloque para ver foto y guía.",
+        routeHeading: "Ruta de Entrega por Herramienta", routeHeadingPer: "Listas Individuales",
+        conflictWarn: (list) => `⚠️ Solape de horario para: ${list}. Reasigna una tarea para no estar en dos sitios a la vez.`,
+        supSafetyTitle: "Reglas de Seguridad — Leer Antes de Empezar",
+        supSafetyBody: "1) NUNCA mezcles sprays (CLR, lejía o Lysol producen gases tóxicos). 2) MÁRMOL: Suite, Baño 2ª Planta y mesa del salón tienen MÁRMOL real — ¡NUNCA uses CLR, Vim crema, Scrubbing Bubbles, vinagre ni Windex en el mármol! Usa agua tibia + 2 gotas de jabón suave. 3) NUNCA tires toallitas Lysol al WC. 4) Paño exclusivo para inodoros.",
+        supOverviewShelf: "Tu Estantería de Productos (sobre lavadora/secadora LG)",
+        supOverviewTools: "Tus Herramientas de Suelo (más Escoba, Aspirador Shark y Mopa Shark)",
+        supOwnedHead: "Tus Productos de Limpieza y Herramientas",
+        supSuggestHead: "Productos Extra Recomendados para Comprar",
+        supUseOn: "Usar en:", supNoOn: "NO usar en:",
+        savedLocal: "Guardado local", syncLive: "En vivo", syncing: "Sincronizando…", syncOffline: "Sin conexión · en cola",
         syncTitle: "Estado de sincronización de Turnos de Limpieza",
         confirmClearDone: "¿Borrar todas las marcas de completado y criterios en Turnos de Limpieza?",
         confirmClearAssign: "¿Quitar todas las asignaciones de personas en Turnos de Limpieza?",
         confirmRemoveHelper: (n) => `¿Eliminar a ${n} de Turnos de Limpieza? Sus tareas quedarán sin asignar.`,
         emptyMsg: "No hay tareas que coincidan con este filtro.",
-        summaryTpl: (done, total, assigned, filterTag) =>
-          `<strong>${done}/${total}</strong> tareas hechas · <strong>${assigned}/${total}</strong> asignadas${filterTag ? ` · <strong>${filterTag}</strong>` : ""}<span class="rst-tap-hint"> · Toca una tarea para ver criterios</span>`,
-        criteriaCount: (done, total) => `${done}/${total} criterios`,
-        ariaTabs: "Vistas de Turnos de Limpieza",
-        ariaPanel: "Turnos de Limpieza"
+        summaryTpl: (d, t, a, f) => `<strong>${d}/${t}</strong> tareas hechas · <strong>${a}/${t}</strong> asignadas${f ? ` · <strong>${f}</strong>` : ""}<span class="rst-tap-hint"> · Toca una tarea para ver guía y fotos</span>`,
+        criteriaCount: (d, t) => `${d}/${t} puntos`,
+        ariaTabs: "Vistas de Turnos de Limpieza", ariaPanel: "Turnos de Limpieza"
       }
     };
 
@@ -12796,15 +13070,7 @@
     const findZone = (id) => ZONES.find(z => z.id === id);
     const findTask = (id) => TASKS.find(t => t.id === id);
 
-    function defaultState() {
-      return {
-        helpers: DEFAULT_PEOPLE.slice(),
-        taskAssign: {},
-        miseChecked: {},
-        checked: {}
-      };
-    }
-
+    function defaultState() { return { helpers: DEFAULT_PEOPLE.slice(), taskAssign: {}, miseChecked: {}, checked: {} }; }
     function loadState() {
       try {
         const raw = localStorage.getItem(RST_KEY);
@@ -12820,27 +13086,14 @@
       } catch (e) {}
       return defaultState();
     }
-
-    function loadStartTime() {
-      try {
-        const v = localStorage.getItem(RST_START_KEY);
-        if (v && /^\d{2}:\d{2}$/.test(v)) return v;
-      } catch (e) {}
-      return DEFAULT_START;
-    }
-
-    function loadPending() {
-      try {
-        const raw = localStorage.getItem(RST_PENDING_KEY);
-        const arr = raw ? JSON.parse(raw) : [];
-        return Array.isArray(arr) ? arr.slice(-100) : [];
-      } catch (e) { return []; }
-    }
+    function loadStartTime() { try { const v = localStorage.getItem(RST_START_KEY); if (v && /^\d{2}:\d{2}$/.test(v)) return v; } catch (e) {} return DEFAULT_START; }
+    function loadPending() { try { const raw = localStorage.getItem(RST_PENDING_KEY); const arr = raw ? JSON.parse(raw) : []; return Array.isArray(arr) ? arr.slice(-100) : []; } catch (e) { return []; } }
 
     let rState = loadState();
     let rStartTime = loadStartTime();
     let rPending = loadPending();
     let rTab = "zones";
+    let rSchedMode = "resource"; // "resource" | "person"
     let rPersonFilter = "All";
     let rHideDone = false;
     let openModalKey = null;
@@ -12856,107 +13109,40 @@
     function saveState() { try { localStorage.setItem(RST_KEY, JSON.stringify(rState)); } catch (e) {} }
     function saveStartTime() { try { localStorage.setItem(RST_START_KEY, rStartTime); } catch (e) {} }
     function savePending() { try { localStorage.setItem(RST_PENDING_KEY, JSON.stringify(rPending)); } catch (e) {} }
-
     function hasLocalRosterData() {
-      const defaultSet = JSON.stringify(DEFAULT_PEOPLE);
-      return Object.keys(rState.taskAssign).length > 0 ||
-        Object.keys(rState.miseChecked).length > 0 ||
-        Object.keys(rState.checked).length > 0 ||
-        JSON.stringify(rState.helpers) !== defaultSet;
+      return Object.keys(rState.taskAssign).length > 0 || Object.keys(rState.miseChecked).length > 0 || Object.keys(rState.checked).length > 0 || JSON.stringify(rState.helpers) !== JSON.stringify(DEFAULT_PEOPLE);
     }
-
     function allChorePairs() {
       const pairs = [];
       for (const z of ZONES) for (const tid of z.tasks) pairs.push({ zone: z, task: findTask(tid) });
       return pairs;
     }
 
-    // Cross-device sync to isolated /roster Durable Object room
+    // Isolated /roster Durable Object sync
     const rClientId = "rc_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 8);
-    let rWs = null;
-    let rSyncAvail = null;
-    let rReconnectTimer = null;
-    let rHeartbeatTimer = null;
-    let rPongTimer = null;
-    let rReconnectDelay = 1000;
-    let rSyncMode = "local";
-    let rFlushPromise = null;
-
-    function syncLabelForMode(mode) {
-      const s = STR[getLang()];
-      if (mode === "live") return s.syncLive;
-      if (mode === "connecting") return s.syncing;
-      if (mode === "offline") return rPending.length > 0 ? s.syncOffline : s.savedLocal;
-      return s.savedLocal;
-    }
-
-    function setSyncPill(mode) {
-      rSyncMode = mode;
-      const pill = document.getElementById("rstSyncPill");
-      const lbl = document.getElementById("rstSyncLabel");
-      if (pill) pill.setAttribute("data-sync", mode);
-      if (lbl) lbl.textContent = syncLabelForMode(mode);
-    }
-
-    function clearTimers() {
-      if (rReconnectTimer) { clearTimeout(rReconnectTimer); rReconnectTimer = null; }
-      if (rHeartbeatTimer) { clearInterval(rHeartbeatTimer); rHeartbeatTimer = null; }
-      if (rPongTimer) { clearTimeout(rPongTimer); rPongTimer = null; }
-    }
-
-    function closeSocketQuietly() {
-      if (rHeartbeatTimer) { clearInterval(rHeartbeatTimer); rHeartbeatTimer = null; }
-      if (rPongTimer) { clearTimeout(rPongTimer); rPongTimer = null; }
-      if (rWs) {
-        const old = rWs;
-        rWs = null;
-        try { old.close(); } catch (e) {}
-      }
-    }
-
-    function scheduleReconnect() {
-      if (rReconnectTimer || !activeRoster || rSyncAvail === false) return;
-      const delay = rReconnectDelay;
-      rReconnectDelay = Math.min(15000, rReconnectDelay * 2);
-      rReconnectTimer = setTimeout(() => {
-        rReconnectTimer = null;
-        if (activeRoster) tryConnectSync();
-      }, delay);
-    }
-
-    function queuePending(payload) {
-      if (payload.type === "init") return;
-      rPending.push(payload);
-      if (rPending.length > 100) rPending = rPending.slice(-100);
-      savePending();
-    }
-
+    let rWs = null, rSyncAvail = null, rReconnectTimer = null, rHeartbeatTimer = null, rPongTimer = null, rReconnectDelay = 1000, rSyncMode = "local", rFlushPromise = null;
+    function syncLabelForMode(m) { const s = STR[getLang()]; return m === "live" ? s.syncLive : (m === "connecting" ? s.syncing : (m === "offline" && rPending.length ? s.syncOffline : s.savedLocal)); }
+    function setSyncPill(m) { rSyncMode = m; const p = document.getElementById("rstSyncPill"), l = document.getElementById("rstSyncLabel"); if (p) p.setAttribute("data-sync", m); if (l) l.textContent = syncLabelForMode(m); }
+    function clearTimers() { if (rReconnectTimer) { clearTimeout(rReconnectTimer); rReconnectTimer = null; } if (rHeartbeatTimer) { clearInterval(rHeartbeatTimer); rHeartbeatTimer = null; } if (rPongTimer) { clearTimeout(rPongTimer); rPongTimer = null; } }
+    function closeSocketQuietly() { if (rHeartbeatTimer) { clearInterval(rHeartbeatTimer); rHeartbeatTimer = null; } if (rPongTimer) { clearTimeout(rPongTimer); rPongTimer = null; } if (rWs) { const o = rWs; rWs = null; try { o.close(); } catch (e) {} } }
+    function scheduleReconnect() { if (rReconnectTimer || !activeRoster || rSyncAvail === false) return; const d = rReconnectDelay; rReconnectDelay = Math.min(15000, rReconnectDelay * 2); rReconnectTimer = setTimeout(() => { rReconnectTimer = null; if (activeRoster) tryConnectSync(); }, d); }
+    function queuePending(p) { if (p.type === "init") return; rPending.push(p); if (rPending.length > 100) rPending = rPending.slice(-100); savePending(); }
     function flushPending() {
       if (rFlushPromise) return rFlushPromise;
       if (rPending.length === 0 || rSyncAvail === false) return Promise.resolve(true);
       rFlushPromise = (async () => {
         try {
           while (rPending.length > 0) {
-            const res = await fetch(SYNC_BASE + "/op", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify(rPending[0])
-            });
+            const res = await fetch(SYNC_BASE + "/op", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(rPending[0]) });
             if (res.status === 404) { rSyncAvail = false; setSyncPill("local"); return false; }
             if (!res.ok) return false;
-            rPending.shift();
-            savePending();
+            rPending.shift(); savePending();
           }
           return true;
-        } catch (e) {
-          return false;
-        } finally {
-          rFlushPromise = null;
-        }
+        } catch (e) { return false; } finally { rFlushPromise = null; }
       })();
       return rFlushPromise;
     }
-
     async function sendOp(op) {
       if (rSyncAvail === false) return null;
       const payload = { ...op, senderId: rClientId };
@@ -12964,27 +13150,13 @@
         try { rWs.send(JSON.stringify(payload)); return { ok: true }; } catch (e) {}
       }
       try {
-        if (rPending.length > 0 || rFlushPromise) {
-          const ok = await flushPending();
-          if (!ok) { queuePending(payload); setSyncPill("offline"); return null; }
-        }
-        const res = await fetch(SYNC_BASE + "/op", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
-        });
+        if (rPending.length > 0 || rFlushPromise) { const ok = await flushPending(); if (!ok) { queuePending(payload); setSyncPill("offline"); return null; } }
+        const res = await fetch(SYNC_BASE + "/op", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
         if (res.status === 404) { rSyncAvail = false; setSyncPill("local"); return null; }
         if (!res.ok) { queuePending(payload); setSyncPill("offline"); return null; }
-        rSyncAvail = true;
-        return await res.json();
-      } catch (e) {
-        queuePending(payload);
-        setSyncPill("offline");
-        scheduleReconnect();
-        return null;
-      }
+        rSyncAvail = true; return await res.json();
+      } catch (e) { queuePending(payload); setSyncPill("offline"); scheduleReconnect(); return null; }
     }
-
     function applySnapshot(snap) {
       if (!snap || !snap.initialized || !snap.state) return;
       const st = snap.state;
@@ -12992,157 +13164,90 @@
       rState.taskAssign = st.taskAssign && typeof st.taskAssign === "object" ? { ...st.taskAssign } : {};
       rState.miseChecked = st.miseChecked && typeof st.miseChecked === "object" ? { ...st.miseChecked } : {};
       rState.checked = st.checked && typeof st.checked === "object" ? { ...st.checked } : {};
-      // Reuse dinnerTime in isolated roster room to sync cleaning start time (ignore worker's 18:00 default unless user set it)
-      if (typeof st.dinnerTime === "string" && /^\d{2}:\d{2}$/.test(st.dinnerTime) && st.dinnerTime !== "18:00") {
-        rStartTime = st.dinnerTime;
-        saveStartTime();
-      }
+      if (typeof st.dinnerTime === "string" && /^\d{2}:\d{2}$/.test(st.dinnerTime) && st.dinnerTime !== "18:00") { rStartTime = st.dinnerTime; saveStartTime(); }
       if (rPersonFilter !== "All" && rPersonFilter !== "Unassigned" && !rState.helpers.includes(rPersonFilter)) rPersonFilter = "All";
       saveState();
       if (activeRoster) { renderRoster(); if (openModalKey) renderModal(); }
     }
-
     function applyRemoteOp(op) {
       if (!op) return;
       if (op.type === "setMap" && (op.map === "taskAssign" || op.map === "miseChecked" || op.map === "checked")) {
-        if (op.value === null || op.value === undefined) delete rState[op.map][op.key];
-        else rState[op.map][op.key] = op.value;
-      } else if (op.type === "clearMap" && (op.map === "miseChecked" || op.map === "checked" || op.map === "taskAssign")) {
-        rState[op.map] = {};
-      } else if (op.type === "addHelper" && op.name) {
-        if (!rState.helpers.includes(op.name) && rState.helpers.length < 40) rState.helpers.push(op.name);
-      } else if (op.type === "removeHelper" && op.name) {
+        if (op.value === null || op.value === undefined) delete rState[op.map][op.key]; else rState[op.map][op.key] = op.value;
+      } else if (op.type === "clearMap" && (op.map === "miseChecked" || op.map === "checked" || op.map === "taskAssign")) { rState[op.map] = {}; }
+      else if (op.type === "addHelper" && op.name) { if (!rState.helpers.includes(op.name) && rState.helpers.length < 40) rState.helpers.push(op.name); }
+      else if (op.type === "removeHelper" && op.name) {
         rState.helpers = rState.helpers.filter(x => x !== op.name);
-        for (const k of Object.keys(rState.taskAssign)) { if (rState.taskAssign[k] === op.name) delete rState.taskAssign[k]; }
+        for (const k of Object.keys(rState.taskAssign)) if (rState.taskAssign[k] === op.name) delete rState.taskAssign[k];
         if (rPersonFilter === op.name) rPersonFilter = "All";
-      } else if (op.type === "setDinnerTime" && /^\d{2}:\d{2}$/.test(op.value || "")) {
-        rStartTime = op.value;
-        saveStartTime();
-      }
+      } else if (op.type === "setDinnerTime" && /^\d{2}:\d{2}$/.test(op.value || "")) { rStartTime = op.value; saveStartTime(); }
       saveState();
       if (activeRoster) { renderRoster(); if (openModalKey) renderModal(); }
     }
-
     function connectWS() {
       if (!activeRoster || rSyncAvail === false) return;
       if (rWs && rWs.readyState === WebSocket.OPEN) { setSyncPill("live"); return; }
       if (rWs && rWs.readyState === WebSocket.CONNECTING) return;
-      clearTimers();
-      setSyncPill("connecting");
-      let sock;
-      try { sock = new WebSocket(WS_BASE); } catch (e) { setSyncPill("local"); scheduleReconnect(); return; }
+      clearTimers(); setSyncPill("connecting");
+      let sock; try { sock = new WebSocket(WS_BASE); } catch (e) { setSyncPill("local"); scheduleReconnect(); return; }
       rWs = sock;
       sock.addEventListener("open", () => {
         if (rWs !== sock) return;
-        rReconnectDelay = 1000;
-        rSyncAvail = true;
-        setSyncPill("live");
+        rReconnectDelay = 1000; rSyncAvail = true; setSyncPill("live");
         rHeartbeatTimer = setInterval(() => {
           if (rWs !== sock || sock.readyState !== WebSocket.OPEN) return;
           try { sock.send("ping"); } catch (e) { return; }
           if (rPongTimer) clearTimeout(rPongTimer);
-          rPongTimer = setTimeout(() => {
-            rPongTimer = null;
-            if (rWs === sock) { try { sock.close(); } catch (e) {} }
-          }, 10000);
+          rPongTimer = setTimeout(() => { rPongTimer = null; if (rWs === sock) try { sock.close(); } catch (e) {} }, 10000);
         }, 25000);
       });
       sock.addEventListener("message", (ev) => {
-        if (ev.data === "pong") {
-          if (rPongTimer) { clearTimeout(rPongTimer); rPongTimer = null; }
-          return;
-        }
+        if (ev.data === "pong") { if (rPongTimer) { clearTimeout(rPongTimer); rPongTimer = null; } return; }
         try {
           const msg = JSON.parse(ev.data);
           if (msg.type === "snapshot") {
-            if (!msg.initialized && hasLocalRosterData()) {
-              sendOp({ type: "init", state: { helpers: rState.helpers, taskAssign: rState.taskAssign, miseChecked: rState.miseChecked, checked: rState.checked, dinnerTime: rStartTime } });
-            } else if (rPending.length === 0) {
-              applySnapshot(msg);
-            }
-          } else if (msg.type === "op") {
-            if (msg.senderId && msg.senderId === rClientId) return;
-            applyRemoteOp(msg.op);
-          }
+            if (!msg.initialized && hasLocalRosterData()) sendOp({ type: "init", state: { helpers: rState.helpers, taskAssign: rState.taskAssign, miseChecked: rState.miseChecked, checked: rState.checked, dinnerTime: rStartTime } });
+            else if (rPending.length === 0) applySnapshot(msg);
+          } else if (msg.type === "op") { if (msg.senderId && msg.senderId === rClientId) return; applyRemoteOp(msg.op); }
         } catch (e) {}
       });
-      sock.addEventListener("close", () => {
-        if (rWs !== sock) return;
-        rWs = null;
-        if (rHeartbeatTimer) { clearInterval(rHeartbeatTimer); rHeartbeatTimer = null; }
-        if (rPongTimer) { clearTimeout(rPongTimer); rPongTimer = null; }
-        setSyncPill("offline");
-        scheduleReconnect();
-      });
+      sock.addEventListener("close", () => { if (rWs !== sock) return; rWs = null; if (rHeartbeatTimer) { clearInterval(rHeartbeatTimer); rHeartbeatTimer = null; } if (rPongTimer) { clearTimeout(rPongTimer); rPongTimer = null; } setSyncPill("offline"); scheduleReconnect(); });
       sock.addEventListener("error", () => { try { sock.close(); } catch (e) {} });
     }
-
     async function tryConnectSync() {
       if (!activeRoster) return;
       try {
         setSyncPill("connecting");
         const flushed = await flushPending();
-        if (!flushed) {
-          if (rSyncAvail === false) return;
-          setSyncPill("offline");
-          scheduleReconnect();
-          return;
-        }
+        if (!flushed) { if (rSyncAvail === false) return; setSyncPill("offline"); scheduleReconnect(); return; }
         const res = await fetch(SYNC_BASE + "/state", { cache: "no-store" });
-        if (!res.ok) {
-          if (res.status === 404) rSyncAvail = false;
-          setSyncPill("local");
-          return;
-        }
+        if (!res.ok) { if (res.status === 404) rSyncAvail = false; setSyncPill("local"); return; }
         if (!activeRoster) return;
         rSyncAvail = true;
         const snap = await res.json();
         if (!snap.initialized && hasLocalRosterData()) {
           const initRes = await sendOp({ type: "init", state: { helpers: rState.helpers, taskAssign: rState.taskAssign, miseChecked: rState.miseChecked, checked: rState.checked, dinnerTime: rStartTime } });
-          if (initRes && initRes.applied === false && initRes.snapshot && rPending.length === 0) {
-            applySnapshot(initRes.snapshot);
-          }
-        } else if (rPending.length === 0) {
-          applySnapshot(snap);
-        }
+          if (initRes && initRes.applied === false && initRes.snapshot && rPending.length === 0) applySnapshot(initRes.snapshot);
+        } else if (rPending.length === 0) applySnapshot(snap);
         connectWS();
-      } catch (e) {
-        setSyncPill(rSyncAvail === true ? "offline" : "local");
-        if (rSyncAvail === true) scheduleReconnect();
-      }
+      } catch (e) { setSyncPill(rSyncAvail === true ? "offline" : "local"); if (rSyncAvail === true) scheduleReconnect(); }
     }
 
     function updateChrome() {
-      const es = getLang() === "es";
-      const s = STR[es ? "es" : "en"];
+      const es = getLang() === "es", s = STR[es ? "es" : "en"];
       document.body.classList.toggle("mode-roster", activeRoster);
       const rBtn = document.getElementById("evtRosterBtn");
-      if (rBtn) {
-        rBtn.textContent = s.btn;
-        rBtn.classList.toggle("active", activeRoster);
-        rBtn.setAttribute("aria-pressed", String(activeRoster));
-      }
+      if (rBtn) { rBtn.textContent = s.btn; rBtn.classList.toggle("active", activeRoster); rBtn.setAttribute("aria-pressed", String(activeRoster)); }
       if (activeRoster) {
         document.body.classList.remove("mode-dumplings");
-        const cBtn = document.getElementById("evtChristmasBtn");
-        const dBtn = document.getElementById("evtDumplingsBtn");
-        if (cBtn) { cBtn.classList.remove("active"); cBtn.setAttribute("aria-pressed", "false"); }
-        if (dBtn) { dBtn.classList.remove("active"); dBtn.setAttribute("aria-pressed", "false"); }
-        document.title = es ? "Turnos de Limpieza — Estándares y Horario" : "Cleaner Roster — Standards & Schedule";
+        ["evtChristmasBtn", "evtDumplingsBtn"].forEach(id => { const b = document.getElementById(id); if (b) { b.classList.remove("active"); b.setAttribute("aria-pressed", "false"); } });
+        document.title = es ? "Turnos de Limpieza — Guía Visual y Horario" : "Cleaner Roster — Visual Guide & Schedule";
       }
-      const tabsEl = document.getElementById("rosterTabs");
-      const appEl = document.getElementById("rosterApp");
-      const pill = document.getElementById("rstSyncPill");
-      const lbl = document.getElementById("rstSyncLabel");
-      const mClose = document.getElementById("rstModalCloseBtn");
+      const tabsEl = document.getElementById("rosterTabs"), appEl = document.getElementById("rosterApp"), pill = document.getElementById("rstSyncPill"), lbl = document.getElementById("rstSyncLabel"), mc = document.getElementById("rstModalCloseBtn");
       if (tabsEl) tabsEl.setAttribute("aria-label", s.ariaTabs);
       if (appEl) appEl.setAttribute("aria-label", s.ariaPanel);
-      if (pill) {
-        pill.setAttribute("title", s.syncTitle);
-        pill.setAttribute("data-sync", rSyncMode);
-      }
+      if (pill) { pill.setAttribute("title", s.syncTitle); pill.setAttribute("data-sync", rSyncMode); }
       if (lbl) lbl.textContent = syncLabelForMode(rSyncMode);
-      if (mClose) mClose.setAttribute("aria-label", s.closeAria);
+      if (mc) mc.setAttribute("aria-label", s.closeAria);
     }
 
     function captureFocus(container) {
@@ -13154,22 +13259,14 @@
       if (active && container.contains(active)) {
         if (active.id) focusSel = `#${active.id}`;
         else if (active.dataset) {
-          if (active.dataset.rdone) focusSel = `[data-rdone="${cssEsc(active.dataset.rdone)}"]`;
-          else if (active.dataset.rassign) focusSel = `[data-rassign="${cssEsc(active.dataset.rassign)}"]`;
-          else if (active.dataset.ropen) focusSel = `[data-ropen="${cssEsc(active.dataset.ropen)}"]`;
-          else if (active.dataset.rsub) focusSel = `[data-rsub="${cssEsc(active.dataset.rsub)}"]`;
-          else if (active.dataset.rfilter) focusSel = `[data-rfilter="${cssEsc(active.dataset.rfilter)}"]`;
+          for (const k of ["rdone", "rassign", "ropen", "rsub", "rfilter"]) if (active.dataset[k]) { focusSel = `[data-${k}="${cssEsc(active.dataset[k])}"]`; break; }
         }
       }
       return { draft, focusSel };
     }
-
     function restoreFocus(container, snap) {
       if (!container || !snap) return;
-      if (snap.draft) {
-        const inp = container.querySelector("#rstAddHelperInput");
-        if (inp && snap.draft.value) inp.value = snap.draft.value;
-      }
+      if (snap.draft) { const inp = container.querySelector("#rstAddHelperInput"); if (inp && snap.draft.value) inp.value = snap.draft.value; }
       if (snap.focusSel) {
         const el = container.querySelector(snap.focusSel);
         if (el && typeof el.focus === "function") {
@@ -13182,47 +13279,26 @@
     }
 
     function matchesFilter(zId, tId) {
-      const k = taskKey(zId, tId);
-      const who = rState.taskAssign[k] || "";
+      const k = taskKey(zId, tId), who = rState.taskAssign[k] || "";
       if (rHideDone && rState.miseChecked[k]) return false;
-      if (rPersonFilter === "All") return true;
-      if (rPersonFilter === "Unassigned") return !who;
-      return who === rPersonFilter;
+      return rPersonFilter === "All" ? true : (rPersonFilter === "Unassigned" ? !who : who === rPersonFilter);
     }
-
     function matchesPersonOnly(zId, tId) {
       const who = rState.taskAssign[taskKey(zId, tId)] || "";
-      if (rPersonFilter === "All") return true;
-      if (rPersonFilter === "Unassigned") return !who;
-      return who === rPersonFilter;
+      return rPersonFilter === "All" ? true : (rPersonFilter === "Unassigned" ? !who : who === rPersonFilter);
     }
-
-    function criteriaProgress(zId, t) {
-      let done = 0;
-      for (let i = 0; i < t.criteriaEn.length; i++) if (rState.checked[subKey(zId, t.id, i)]) done++;
-      return { done, total: t.criteriaEn.length };
-    }
+    function criteriaProgress(zId, t) { let d = 0; for (let i = 0; i < t.criteriaEn.length; i++) if (rState.checked[subKey(zId, t.id, i)]) d++; return { done: d, total: t.criteriaEn.length }; }
 
     function renderAssignSelect(zone, task, inModal) {
-      const es = getLang() === "es";
-      const s = STR[es ? "es" : "en"];
-      const k = taskKey(zone.id, task.id);
-      const cur = rState.taskAssign[k] || "";
-      const names = rState.helpers.slice();
-      if (cur && !names.includes(cur)) names.push(cur);
+      const es = getLang() === "es", s = STR[es ? "es" : "en"], k = taskKey(zone.id, task.id), cur = rState.taskAssign[k] || "";
+      const names = rState.helpers.slice(); if (cur && !names.includes(cur)) names.push(cur);
       const aria = `${s.assignedTo} ${es ? zone.es : zone.en} · ${es ? task.es : task.en}`;
-      const opts = [`<option value="">${esc(s.unassignedOpt)}</option>`]
-        .concat(names.map(h => `<option value="${esc(h)}" ${cur === h ? "selected" : ""}>${esc(h)}</option>`));
-      return `<select class="assign-select" data-rassign="${esc(k)}" aria-label="${esc(aria)}"${inModal ? ' style="font-size:13px; padding:4px 8px;"' : ""}>${opts.join("")}</select>`;
+      return `<select class="assign-select" data-rassign="${esc(k)}" aria-label="${esc(aria)}"${inModal ? ' style="font-size:13px; padding:4px 8px;"' : ""}><option value="">${esc(s.unassignedOpt)}</option>${names.map(h => `<option value="${esc(h)}" ${cur === h ? "selected" : ""}>${esc(h)}</option>`).join("")}</select>`;
     }
 
     function renderRow(zone, task, labelText) {
-      const es = getLang() === "es";
-      const s = STR[es ? "es" : "en"];
-      const k = taskKey(zone.id, task.id);
-      const done = !!rState.miseChecked[k];
-      const who = rState.taskAssign[k] || "";
-      const prog = criteriaProgress(zone.id, task);
+      const es = getLang() === "es", s = STR[es ? "es" : "en"], k = taskKey(zone.id, task.id);
+      const done = !!rState.miseChecked[k], who = rState.taskAssign[k] || "", prog = criteriaProgress(zone.id, task);
       return `
         <div class="rst-task-row ${done ? "done" : ""}">
           <input type="checkbox" data-rdone="${esc(k)}" ${done ? "checked" : ""} aria-label="${esc(labelText)}" />
@@ -13239,103 +13315,142 @@
     }
 
     function renderScheduleView() {
-      const es = getLang() === "es";
-      const s = STR[es ? "es" : "en"];
+      const es = getLang() === "es", s = STR[es ? "es" : "en"];
       const sched = computeSchedule(rStartTime);
       const totalMins = sched.endMin - sched.startMin;
 
-      // Axis ticks every 30 minutes
+      // Detect person double-bookings across parallel lanes
+      const conflicts = new Set();
+      const byPerson = {};
+      for (const b of sched.allBars) {
+        const who = rState.taskAssign[taskKey(b.zoneId, b.taskId)] || "";
+        if (!who) continue;
+        (byPerson[who] = byPerson[who] || []).push(b);
+      }
+      for (const [who, list] of Object.entries(byPerson)) {
+        list.sort((a, b) => a.start - b.start);
+        for (let i = 1; i < list.length; i++) if (list[i].start < list[i - 1].end) conflicts.add(who);
+      }
+
       const ticks = [];
       for (let m = sched.startMin; m <= sched.axisEnd; m += 30) {
         const pct = ((m - sched.startMin) / sched.spanMin) * 100;
         ticks.push(`<span class="rst-tl-tick" style="left:${pct.toFixed(2)}%">${fmtHM(m)}</span>`);
       }
 
-      const lanesHtml = RESOURCES.map(res => {
-        const bars = sched.lanes[res.id].map(b => {
-          const z = findZone(b.zoneId);
-          const k = taskKey(b.zoneId, b.taskId);
-          const who = rState.taskAssign[k] || "";
-          const done = !!rState.miseChecked[k];
-          const dim = rPersonFilter !== "All" && !matchesPersonOnly(b.zoneId, b.taskId);
-          const left = ((b.start - sched.startMin) / sched.spanMin) * 100;
-          const width = (b.dur / sched.spanMin) * 100;
-          const zShort = es ? z.shortEs : z.shortEn;
-          const titleAttr = `${es ? z.es : z.en} · ${es ? findTask(b.taskId).es : findTask(b.taskId).en} (${fmtHM(b.start)}–${fmtHM(b.end)}, ${b.dur}m)${who ? " · " + who : ""}`;
-          return `
-            <button type="button" class="rst-tl-bar ${res.cls}${done ? " is-done" : ""}${dim ? " is-dim" : ""}" style="left:${left.toFixed(2)}%; width:${width.toFixed(2)}%;" data-ropen="${esc(k)}" title="${esc(titleAttr)}" aria-label="${esc(titleAttr)}">
-              <span class="rst-tl-bar-title">${done ? "✓ " : ""}${esc(zShort)}</span>
-              <span class="rst-tl-bar-sub">${esc(who || `${b.dur}m`)}</span>
-            </button>`;
-        }).join("");
-        return `
-          <div class="rst-tl-row">
-            <div class="rst-tl-label">
-              <strong>${esc(es ? res.es : res.en)}</strong>
-              <span>${esc(es ? res.subEs : res.subEn)}</span>
-            </div>
-            <div class="rst-tl-track">${bars}</div>
-          </div>`;
-      }).join("");
+      const resById = Object.fromEntries(RESOURCES.map(r => [r.id, r]));
+      const barHtml = (b, showTask) => {
+        const z = findZone(b.zoneId), t = findTask(b.taskId), res = resById[b.res], k = taskKey(b.zoneId, b.taskId);
+        const who = rState.taskAssign[k] || "", done = !!rState.miseChecked[k];
+        const dim = rPersonFilter !== "All" && !matchesPersonOnly(b.zoneId, b.taskId);
+        const left = ((b.start - sched.startMin) / sched.spanMin) * 100;
+        const width = Math.max(2.2, (b.dur / sched.spanMin) * 100);
+        const zShort = es ? z.shortEs : z.shortEn;
+        const sub = showTask ? `${es ? t.es : t.en}` : (who || `${b.dur}m`);
+        const isConflict = who && conflicts.has(who) && (byPerson[who] || []).some(o => o !== b && o.start < b.end && b.start < o.end);
+        const titleAttr = `${es ? z.es : z.en} · ${es ? t.es : t.en} (${fmtHM(b.start)}–${fmtHM(b.end)}, ${b.dur}m)${who ? " · " + who : ""}`;
+        return `<button type="button" class="rst-tl-bar ${res.cls}${done ? " is-done" : ""}${dim ? " is-dim" : ""}${isConflict ? " res-conflict" : ""}" style="left:${left.toFixed(2)}%; width:${width.toFixed(2)}%;" data-ropen="${esc(k)}" title="${esc(titleAttr)}" aria-label="${esc(titleAttr)}"><span class="rst-tl-bar-title">${done ? "✓ " : ""}${esc(zShort)}</span><span class="rst-tl-bar-sub">${esc(sub)}</span></button>`;
+      };
 
-      const routesHtml = RESOURCES.map(res => {
-        const items = sched.lanes[res.id].map(b => {
-          const z = findZone(b.zoneId);
-          const k = taskKey(b.zoneId, b.taskId);
-          const who = rState.taskAssign[k] || "";
-          const done = !!rState.miseChecked[k];
-          const dim = rPersonFilter !== "All" && !matchesPersonOnly(b.zoneId, b.taskId);
-          return `
-            <li class="rst-route-item${done ? " is-done" : ""}${dim ? " is-dim" : ""}">
-              <button type="button" class="rst-route-btn" data-ropen="${esc(k)}">${done ? "✓ " : ""}${esc(es ? z.es : z.en)}${who ? `<span class="rst-route-who">(${esc(who)})</span>` : ""}</button>
-              <span class="rst-route-time">${fmtHM(b.start)}–${fmtHM(b.end)} · ${b.dur}m</span>
-            </li>`;
-        }).join("");
-        return `
+      let rowsHtml = "", routesHtml = "";
+      if (rSchedMode === "resource") {
+        rowsHtml = RESOURCES.map(res => `
+          <div class="rst-tl-row">
+            <div class="rst-tl-label"><strong>${esc(es ? res.es : res.en)}</strong><span>${esc(es ? res.subEs : res.subEn)}</span></div>
+            <div class="rst-tl-track">${sched.lanes[res.id].map(b => barHtml(b, false)).join("")}</div>
+          </div>`).join("");
+        routesHtml = RESOURCES.map(res => `
           <div class="rst-route-card">
             <h3><span class="rst-tl-swatch" style="background:${res.color};"></span>${esc(es ? res.es : res.en)}</h3>
-            <ol class="rst-route-list">${items}</ol>
-          </div>`;
-      }).join("");
+            <ol class="rst-route-list">${sched.lanes[res.id].map(b => {
+              const z = findZone(b.zoneId), t = findTask(b.taskId), k = taskKey(b.zoneId, b.taskId), who = rState.taskAssign[k] || "", done = !!rState.miseChecked[k], dim = rPersonFilter !== "All" && !matchesPersonOnly(b.zoneId, b.taskId);
+              return `<li class="rst-route-item${done ? " is-done" : ""}${dim ? " is-dim" : ""}"><button type="button" class="rst-route-btn" data-ropen="${esc(k)}">${done ? "✓ " : ""}${esc(es ? z.es : z.en)}${who ? `<span class="rst-route-who">(${esc(who)})</span>` : ""}</button><span class="rst-route-time">${fmtHM(b.start)}–${fmtHM(b.end)} · ${b.dur}m</span></li>`;
+            }).join("")}</ol>
+          </div>`).join("");
+      } else {
+        const peopleList = Object.keys(byPerson).sort();
+        const unassigned = sched.allBars.filter(b => !rState.taskAssign[taskKey(b.zoneId, b.taskId)]);
+        const groups = peopleList.map(name => ({ name, bars: byPerson[name] }));
+        if (unassigned.length) groups.push({ name: s.unassignedOpt, isUnassigned: true, bars: unassigned.sort((a, b) => a.start - b.start) });
+        rowsHtml = groups.length ? groups.map(g => {
+          const total = g.bars.reduce((acc, b) => acc + b.dur, 0);
+          return `
+            <div class="rst-tl-row">
+              <div class="rst-tl-label"><strong>${esc(g.name)}</strong><span>${g.bars.length} · ${total}m</span></div>
+              <div class="rst-tl-track">${g.bars.map(b => barHtml(b, true)).join("")}</div>
+            </div>`;
+        }).join("") : `<div class="rst-empty">${esc(s.emptyMsg)}</div>`;
+        routesHtml = groups.map(g => `
+          <div class="rst-route-card">
+            <h3>${esc(g.name)}</h3>
+            <ol class="rst-route-list">${g.bars.map(b => {
+              const z = findZone(b.zoneId), t = findTask(b.taskId), k = taskKey(b.zoneId, b.taskId), done = !!rState.miseChecked[k];
+              return `<li class="rst-route-item${done ? " is-done" : ""}"><button type="button" class="rst-route-btn" data-ropen="${esc(k)}">${done ? "✓ " : ""}${esc(es ? z.shortEs : z.shortEn)} · ${esc(es ? t.es : t.en)}</button><span class="rst-route-time">${fmtHM(b.start)}–${fmtHM(b.end)}</span></li>`;
+            }).join("")}</ol>
+          </div>`).join("");
+      }
 
       return `
+        ${conflicts.size ? `<div class="rst-conflict-banner">${esc(s.conflictWarn(Array.from(conflicts).join(", ")))}</div>` : ""}
         <div class="rst-tl-card">
           <div class="rst-tl-head">
             <div>
-              <h2>${esc(s.schedTitle)}</h2>
+              <h2>${esc(rSchedMode === "resource" ? s.schedTitleRes : s.schedTitlePer)}</h2>
               <div class="rst-tl-meta">${esc(s.schedSub(fmtHM(sched.startMin), fmtHM(sched.endMin), totalMins))}</div>
             </div>
-            <label class="rst-tl-start-wrap">
-              <span>${esc(s.startLabel)}</span>
-              <input class="rst-tl-time-input" id="rstStartTimeInput" type="time" value="${esc(rStartTime)}" />
-            </label>
-          </div>
-          <div class="rst-tl-scroll">
-            <div class="rst-tl-inner">
-              <div class="rst-tl-axis">
-                <span></span>
-                <div class="rst-tl-ticks">${ticks.join("")}</div>
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px;">
+              <div class="rst-sched-mode" role="group">
+                <button type="button" data-rsmode="resource" class="${rSchedMode === "resource" ? "active" : ""}" aria-pressed="${rSchedMode === "resource"}">${esc(s.modeResource)}</button>
+                <button type="button" data-rsmode="person" class="${rSchedMode === "person" ? "active" : ""}" aria-pressed="${rSchedMode === "person"}">${esc(s.modePerson)}</button>
               </div>
-              ${lanesHtml}
+              <label class="rst-tl-start-wrap"><span>${esc(s.startLabel)}</span><input class="rst-tl-time-input" id="rstStartTimeInput" type="time" value="${esc(rStartTime)}" /></label>
             </div>
           </div>
+          <div class="rst-tl-scroll"><div class="rst-tl-inner"><div class="rst-tl-axis"><span></span><div class="rst-tl-ticks">${ticks.join("")}</div></div>${rowsHtml}</div></div>
           <div class="rst-tl-legend">
             ${RESOURCES.map(res => `<span><span class="rst-tl-swatch" style="background:${res.color};"></span>${esc(es ? res.es : res.en)}</span>`).join("")}
             <span style="margin-left:auto; font-size:11px; color:var(--ink-muted);">${esc(s.schedHint)}</span>
           </div>
         </div>
-        <div class="rst-zone-group-label">${esc(s.routeHeading)}</div>
+        <div class="rst-zone-group-label">${esc(rSchedMode === "resource" ? s.routeHeading : s.routeHeadingPer)}</div>
         <div class="rst-route-grid">${routesHtml}</div>`;
+    }
+
+    function renderSuppliesView() {
+      const es = getLang() === "es", s = STR[es ? "es" : "en"];
+      return `
+        <div class="rst-modal-safety" style="font-size:13px; padding:12px 14px; margin-bottom:16px;">
+          <strong>${esc(s.supSafetyTitle)}:</strong> ${esc(s.supSafetyBody)}
+        </div>
+        <div class="rst-sup-overview">
+          <figure><img src="${R_IMG("supplies-shelf.jpg")}" alt="${esc(s.supOverviewShelf)}" /><figcaption>${esc(s.supOverviewShelf)}</figcaption></figure>
+          <figure><img src="${R_IMG("supplies-tools.jpg")}" alt="${esc(s.supOverviewTools)}" /><figcaption>${esc(s.supOverviewTools)}</figcaption></figure>
+        </div>
+        <div class="rst-zone-group-label">${esc(s.supOwnedHead)}</div>
+        <div class="rst-prod-grid">
+          ${PRODUCTS.map(p => `
+            <div class="rst-prod-card">
+              ${p.img ? `<img class="rst-prod-img" src="${R_IMG(p.img)}" alt="${esc(es ? p.es : p.en)}" />` : `<div class="rst-prod-icon" aria-hidden="true">${p.icon || "🧴"}</div>`}
+              <div>
+                <h3 class="rst-prod-name">${esc(es ? p.es : p.en)}</h3>
+                <p class="rst-prod-line"><strong class="ok">${esc(s.supUseOn)}</strong> ${esc(es ? p.okEs : p.okEn)}</p>
+                <p class="rst-prod-line"><strong class="no">${esc(s.supNoOn)}</strong> ${esc(es ? p.noEs : p.noEn)}</p>
+                <p class="rst-prod-line" style="font-style:italic;">${esc(es ? p.tipEs : p.tipEn)}</p>
+              </div>
+            </div>`).join("")}
+        </div>
+        <div class="rst-zone-group-label">${esc(s.supSuggestHead)}</div>
+        <div class="rst-suggest-list">
+          ${SUGGESTED_BUYS.map(it => `<div class="rst-suggest-item"><strong>+ ${esc(es ? it.es : it.en)}</strong><span>${esc(es ? it.whyEs : it.whyEn)}</span></div>`).join("")}
+        </div>`;
     }
 
     function renderRoster() {
       if (!activeRoster) return;
-      const es = getLang() === "es";
-      const s = STR[es ? "es" : "en"];
+      const es = getLang() === "es", s = STR[es ? "es" : "en"];
       updateChrome();
 
-      const kEl = document.getElementById("rstKicker");
-      const tEl = document.getElementById("rstTitle");
+      const kEl = document.getElementById("rstKicker"), tEl = document.getElementById("rstTitle");
       if (kEl) kEl.textContent = s.kicker;
       if (tEl) tEl.textContent = s.title;
 
@@ -13350,59 +13465,40 @@
       const hdr = document.getElementById("rstHeaderSummary");
       if (hdr) hdr.innerHTML = s.summaryTpl(doneCount, allPairs.length, assignedCount, esc(filterTag));
 
-      const zTab = document.getElementById("rstTabZones");
-      const tkTab = document.getElementById("rstTabTasks");
-      const scTab = document.getElementById("rstTabSchedule");
-      if (zTab) {
-        zTab.innerHTML = `${esc(s.tabZones)} <span class="tab-count" id="rstZonesCount">${ZONES.length}</span>`;
-        zTab.classList.toggle("active", rTab === "zones");
-        zTab.setAttribute("aria-selected", String(rTab === "zones"));
-      }
-      if (tkTab) {
-        tkTab.innerHTML = `${esc(s.tabTasks)} <span class="tab-count" id="rstTasksCount">${TASKS.length}</span>`;
-        tkTab.classList.toggle("active", rTab === "tasks");
-        tkTab.setAttribute("aria-selected", String(rTab === "tasks"));
-      }
-      if (scTab) {
-        scTab.innerHTML = `${esc(s.tabSchedule)} <span class="tab-count" id="rstSchedCount">${RESOURCES.length}</span>`;
-        scTab.classList.toggle("active", rTab === "schedule");
-        scTab.setAttribute("aria-selected", String(rTab === "schedule"));
+      const tabDefs = [
+        ["rstTabZones", "zones", s.tabZones, ZONES.length, "rstZonesCount"],
+        ["rstTabTasks", "tasks", s.tabTasks, TASKS.length, "rstTasksCount"],
+        ["rstTabSchedule", "schedule", s.tabSchedule, RESOURCES.length, "rstSchedCount"],
+        ["rstTabSupplies", "supplies", s.tabSupplies, PRODUCTS.length, "rstSupCount"]
+      ];
+      for (const [id, key, label, cnt, cid] of tabDefs) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        el.innerHTML = `${esc(label)} <span class="tab-count" id="${cid}">${cnt}</span>`;
+        el.classList.toggle("active", rTab === key);
+        el.setAttribute("aria-selected", String(rTab === key));
       }
 
       const app = document.getElementById("rosterApp");
       if (!app) return;
-      const ariaMap = { zones: "rstTabZones", tasks: "rstTabTasks", schedule: "rstTabSchedule" };
+      const ariaMap = { zones: "rstTabZones", tasks: "rstTabTasks", schedule: "rstTabSchedule", supplies: "rstTabSupplies" };
       app.setAttribute("aria-labelledby", ariaMap[rTab] || "rstTabZones");
       const focusSnap = captureFocus(app);
+
+      if (rTab === "supplies") { app.innerHTML = renderSuppliesView(); restoreFocus(app, focusSnap); return; }
 
       const peopleBar = `
         <div class="rst-helpers-bar">
           <span class="rst-helpers-label">${esc(s.peopleLabel)}</span>
-          <span class="rst-helper-wrap ${rPersonFilter === "All" ? "active" : ""}">
-            <button class="rst-helper-btn" type="button" data-rfilter="All" aria-pressed="${rPersonFilter === "All"}">${esc(s.all)}</button>
-          </span>
-          <span class="rst-helper-wrap ${rPersonFilter === "Unassigned" ? "active" : ""}">
-            <button class="rst-helper-btn" type="button" data-rfilter="Unassigned" aria-pressed="${rPersonFilter === "Unassigned"}">${esc(s.unassigned)}</button>
-          </span>
-          ${rState.helpers.map(h => `
-            <span class="rst-helper-wrap ${rPersonFilter === h ? "active" : ""}">
-              <button class="rst-helper-btn" type="button" data-rfilter="${esc(h)}" aria-pressed="${rPersonFilter === h}">${esc(h)}</button>
-              <button class="rst-helper-del" type="button" data-rdelhelper="${esc(h)}" aria-label="${esc(es ? "Eliminar " + h : "Remove " + h)}">&times;</button>
-            </span>
-          `).join("")}
-          <form class="rst-add-helper-form" id="rstAddHelperForm">
-            <input id="rstAddHelperInput" type="text" maxlength="24" placeholder="${esc(s.addPh)}" aria-label="${esc(s.addAria)}" />
-            <button class="btn-outline" type="submit">${esc(s.addBtn)}</button>
-          </form>
+          <span class="rst-helper-wrap ${rPersonFilter === "All" ? "active" : ""}"><button class="rst-helper-btn" type="button" data-rfilter="All" aria-pressed="${rPersonFilter === "All"}">${esc(s.all)}</button></span>
+          <span class="rst-helper-wrap ${rPersonFilter === "Unassigned" ? "active" : ""}"><button class="rst-helper-btn" type="button" data-rfilter="Unassigned" aria-pressed="${rPersonFilter === "Unassigned"}">${esc(s.unassigned)}</button></span>
+          ${rState.helpers.map(h => `<span class="rst-helper-wrap ${rPersonFilter === h ? "active" : ""}"><button class="rst-helper-btn" type="button" data-rfilter="${esc(h)}" aria-pressed="${rPersonFilter === h}">${esc(h)}</button><button class="rst-helper-del" type="button" data-rdelhelper="${esc(h)}" aria-label="${esc(es ? "Eliminar " + h : "Remove " + h)}">&times;</button></span>`).join("")}
+          <form class="rst-add-helper-form" id="rstAddHelperForm"><input id="rstAddHelperInput" type="text" maxlength="24" placeholder="${esc(s.addPh)}" aria-label="${esc(s.addAria)}" /><button class="btn-outline" type="submit">${esc(s.addBtn)}</button></form>
         </div>`;
 
       const toolbar = `
         <div class="rst-toolbar">
-          <div style="font-size:13px; color:var(--ink-secondary); font-variant-numeric:tabular-nums;">
-            ${rTab === "schedule"
-              ? `${RESOURCES.length} ${esc(es ? "recursos compartidos" : "shared resources")} · ${allPairs.length} ${esc(es ? "tareas" : "chores")}`
-              : `${ZONES.length} ${esc(es ? "zonas" : "zones")} · ${allPairs.length} ${esc(es ? "tareas" : "chores")}`}
-          </div>
+          <div style="font-size:13px; color:var(--ink-secondary); font-variant-numeric:tabular-nums;">${ZONES.length} ${esc(es ? "zonas" : "zones")} · ${allPairs.length} ${esc(es ? "tareas paralelas" : "parallel tasks")}</div>
           <div style="display:flex; flex-wrap:wrap; gap:8px;">
             ${rTab !== "schedule" ? `<button class="btn-outline" id="rstHideDoneBtn" type="button" aria-pressed="${rHideDone}">${esc(rHideDone ? s.showAll : s.hideDone)}</button>` : ""}
             <button class="btn-outline" id="rstClearDoneBtn" type="button">${esc(s.clearDone)}</button>
@@ -13412,52 +13508,35 @@
 
       let contentHtml = "";
       if (rTab === "zones") {
-        const roomBlocks = ZONES.filter(z => z.group === "rooms").map(z => {
+        const renderZoneCard = (z) => {
           const zTasks = z.tasks.map(findTask).filter(t => matchesFilter(z.id, t.id));
           if (!zTasks.length) return "";
           const doneZ = z.tasks.filter(tid => rState.miseChecked[taskKey(z.id, tid)]).length;
           return `
             <div class="rst-card">
-              <div class="rst-card-head">
-                <h2>${esc(es ? z.es : z.en)}</h2>
-                <span class="rst-card-count">${doneZ}/${z.tasks.length}</span>
+              <div class="rst-card-head-photo">
+                <img class="rst-zone-photo" src="${R_IMG(z.img)}" alt="${esc(es ? z.es : z.en)}" />
+                <div class="rst-card-head-text">
+                  <div style="display:flex; align-items:baseline; justify-content:space-between; gap:6px;">
+                    <h2>${esc(es ? z.es : z.en)}</h2>
+                    <span class="rst-card-count">${doneZ}/${z.tasks.length}</span>
+                  </div>
+                  ${z.marble ? `<span class="rst-marble-badge">${esc(es ? "⚠ Mármol — sin CLR/ácidos" : "⚠ Marble — no CLR/acids")}</span>` : ""}
+                </div>
               </div>
               ${zTasks.map(t => renderRow(z, t, es ? t.es : t.en)).join("")}
             </div>`;
-        }).join("");
-        const bathBlocks = ZONES.filter(z => z.group === "baths").map(z => {
-          const zTasks = z.tasks.map(findTask).filter(t => matchesFilter(z.id, t.id));
-          if (!zTasks.length) return "";
-          const doneZ = z.tasks.filter(tid => rState.miseChecked[taskKey(z.id, tid)]).length;
-          return `
-            <div class="rst-card">
-              <div class="rst-card-head">
-                <h2>${esc(es ? z.es : z.en)}</h2>
-                <span class="rst-card-count">${doneZ}/${z.tasks.length}</span>
-              </div>
-              ${zTasks.map(t => renderRow(z, t, es ? t.es : t.en)).join("")}
-            </div>`;
-        }).join("");
-        if (!roomBlocks && !bathBlocks) contentHtml = `<div class="rst-empty">${esc(s.emptyMsg)}</div>`;
-        else {
-          contentHtml =
-            (roomBlocks ? `<div class="rst-zone-group-label">${esc(s.roomsHeading)}</div><div class="rst-grid">${roomBlocks}</div>` : "") +
-            (bathBlocks ? `<div class="rst-zone-group-label">${esc(s.bathsHeading)}</div><div class="rst-grid">${bathBlocks}</div>` : "");
-        }
+        };
+        const rHtml = ZONES.filter(z => z.group === "rooms").map(renderZoneCard).join("");
+        const bHtml = ZONES.filter(z => z.group === "baths").map(renderZoneCard).join("");
+        contentHtml = (!rHtml && !bHtml) ? `<div class="rst-empty">${esc(s.emptyMsg)}</div>` : (rHtml ? `<div class="rst-zone-group-label">${esc(s.roomsHeading)}</div><div class="rst-grid">${rHtml}</div>` : "") + (bHtml ? `<div class="rst-zone-group-label">${esc(s.bathsHeading)}</div><div class="rst-grid">${bHtml}</div>` : "");
       } else if (rTab === "tasks") {
         const blocks = TASKS.map(t => {
-          const eligibleZones = ZONES.filter(z => z.tasks.includes(t.id));
-          const vis = eligibleZones.filter(z => matchesFilter(z.id, t.id));
+          const eligible = ZONES.filter(z => z.tasks.includes(t.id));
+          const vis = eligible.filter(z => matchesFilter(z.id, t.id));
           if (!vis.length) return "";
-          const doneT = eligibleZones.filter(z => rState.miseChecked[taskKey(z.id, t.id)]).length;
-          return `
-            <div class="rst-card">
-              <div class="rst-card-head">
-                <h2>${esc(es ? t.es : t.en)}</h2>
-                <span class="rst-card-count">${doneT}/${eligibleZones.length}</span>
-              </div>
-              ${vis.map(z => renderRow(z, t, es ? z.es : z.en)).join("")}
-            </div>`;
+          const doneT = eligible.filter(z => rState.miseChecked[taskKey(z.id, t.id)]).length;
+          return `<div class="rst-card"><div class="rst-card-head"><h2>${esc(es ? t.es : t.en)}</h2><span class="rst-card-count">${doneT}/${eligible.length}</span></div>${vis.map(z => renderRow(z, t, es ? z.es : z.en)).join("")}</div>`;
         }).join("");
         contentHtml = blocks ? `<div class="rst-grid">${blocks}</div>` : `<div class="rst-empty">${esc(s.emptyMsg)}</div>`;
       } else {
@@ -13472,120 +13551,74 @@
       openModalKey = key;
       lastFocusBeforeModal = document.activeElement;
       document.body.style.overflow = "hidden";
-      if (!modalHistoryPushed) {
-        try {
-          history.pushState({ rosterModal: key }, "");
-          modalHistoryPushed = true;
-        } catch (e) {}
-      }
+      if (!modalHistoryPushed) { try { history.pushState({ rosterModal: key }, ""); modalHistoryPushed = true; } catch (e) {} }
       renderModal();
-      const bd = document.getElementById("rosterModal");
-      if (bd) bd.classList.add("open");
+      document.getElementById("rosterModal")?.classList.add("open");
       document.getElementById("rstModalCloseBtn")?.focus();
     }
-
     function finalizeCloseModal() {
-      const prevKey = openModalKey;
-      openModalKey = null;
+      const prevKey = openModalKey; openModalKey = null;
       document.getElementById("rosterModal")?.classList.remove("open");
       document.body.style.overflow = "";
       let target = lastFocusBeforeModal;
-      if ((!target || !target.isConnected) && prevKey) {
-        target = document.querySelector(`#rosterApp [data-ropen="${cssEsc(prevKey)}"]`);
-      }
+      if ((!target || !target.isConnected) && prevKey) target = document.querySelector(`#rosterApp [data-ropen="${cssEsc(prevKey)}"]`);
       if (target && typeof target.focus === "function") target.focus({ preventScroll: true });
       lastFocusBeforeModal = null;
     }
-
     function closeModal(fromPopState = false) {
       if (!openModalKey) return;
-      if (modalHistoryPushed && !fromPopState) {
-        modalHistoryPushed = false;
-        finalizeCloseModal();
-        try { history.back(); } catch (e) {}
-        return;
-      }
-      modalHistoryPushed = false;
-      finalizeCloseModal();
+      if (modalHistoryPushed && !fromPopState) { modalHistoryPushed = false; finalizeCloseModal(); try { history.back(); } catch (e) {} return; }
+      modalHistoryPushed = false; finalizeCloseModal();
     }
-
-    window.handleRosterModalPopState = function() {
-      if (!openModalKey) return false;
-      modalHistoryPushed = false;
-      finalizeCloseModal();
-      return true;
-    };
+    window.handleRosterModalPopState = function() { if (!openModalKey) return false; modalHistoryPushed = false; finalizeCloseModal(); return true; };
 
     function renderModal() {
       const body = document.getElementById("rstModalBody");
       if (!body || !openModalKey) return;
       const [zId, tId] = openModalKey.split("::");
-      const zone = findZone(zId);
-      const task = findTask(tId);
+      const zone = findZone(zId), task = findTask(tId);
       if (!zone || !task) return;
-      const es = getLang() === "es";
-      const s = STR[es ? "es" : "en"];
+      const es = getLang() === "es", s = STR[es ? "es" : "en"];
       const done = !!rState.miseChecked[openModalKey];
+      const steps = es ? task.stepsEs : task.stepsEn;
       const crit = es ? task.criteriaEs : task.criteriaEn;
       const prog = criteriaProgress(zone.id, task);
-      const miss = ZONE_MISSES[openModalKey];
+      const tip = ZONE_TIPS[openModalKey];
+      const prods = (task.products || []).map(pid => PROD_MAP[pid]).filter(Boolean);
       const focusSnap = captureFocus(body);
 
       body.innerHTML = `
-        <span class="rst-task-tag ${task.id === "dusting" ? "dusting" : (task.id === "bathroom" ? "bathroom" : "")}">${esc(es ? task.es : task.en)}</span>
-        <h2 class="rst-modal-title" id="rstModalTitle">${esc(es ? zone.es : zone.en)} · ${esc(es ? task.es : task.en)}</h2>
-        <div class="rst-modal-controls">
-          <label style="display:inline-flex; align-items:center; gap:6px; font-size:13px;">
-            <span>${esc(s.assignedTo)}</span>
-            ${renderAssignSelect(zone, task, true)}
-          </label>
-          <label style="display:inline-flex; align-items:center; gap:7px; font-size:13px; font-weight:600; cursor:pointer; margin-left:auto;">
-            <input type="checkbox" data-rdone="${esc(openModalKey)}" ${done ? "checked" : ""} style="width:17px; height:17px; accent-color:#27496d;" />
-            <span>${esc(done ? s.doneLabel : s.markDone)}</span>
-          </label>
+        <div class="rst-modal-hero">
+          <div style="display:flex; flex-direction:column; gap:6px;">
+            <img class="rst-modal-room-img" src="${R_IMG(zone.img)}" alt="${esc(es ? zone.es : zone.en)}" data-rst-zoom="${R_IMG(zone.img)}" />
+            ${zone.img2 ? `<img class="rst-modal-room-img" style="height:82px;" src="${R_IMG(zone.img2)}" alt="${esc(es ? zone.es : zone.en)} (2)" data-rst-zoom="${R_IMG(zone.img2)}" />` : ""}
+          </div>
+          <div>
+            <span class="rst-task-tag ${task.id.startsWith("bath-") ? "bathroom" : (task.id === "dusting" ? "dusting" : "")}">${esc(es ? task.es : task.en)}</span>
+            <h2 class="rst-modal-title" id="rstModalTitle" style="margin-top:5px;">${esc(es ? zone.es : zone.en)}</h2>
+            <div style="font-size:13px; color:var(--ink-secondary); margin-bottom:8px;">${esc(es ? task.es : task.en)}</div>
+            <div class="rst-modal-controls" style="margin-bottom:0; padding:7px 10px;">
+              <label style="display:inline-flex; align-items:center; gap:6px; font-size:12.5px;"><span>${esc(s.assignedTo)}</span>${renderAssignSelect(zone, task, true)}</label>
+              <label style="display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:600; cursor:pointer; margin-left:auto;"><input type="checkbox" data-rdone="${esc(openModalKey)}" ${done ? "checked" : ""} style="width:16px; height:16px; accent-color:#27496d;" /><span>${esc(done ? s.doneLabel : s.markDone)}</span></label>
+            </div>
+          </div>
         </div>
-        <div class="rst-modal-section">
-          <h4>${esc(s.whatToDo)}</h4>
-          <p class="rst-modal-def">${esc(es ? task.defEs : task.defEn)}</p>
-        </div>
+        ${zone.marble ? `<div class="rst-modal-safety"><strong>⚠ ${esc(es ? "AVISO MÁRMOL:" : "MARBLE WARNING:")}</strong> ${esc(es ? zone.marbleNoteEs : zone.marbleNoteEn)}</div>` : ""}
+        ${prods.length ? `<div class="rst-modal-section"><h4>${esc(s.grabLabel)}</h4><div class="rst-kit-strip">${prods.map(p => `<span class="rst-kit-chip">${p.img ? `<img src="${R_IMG(p.img)}" alt="" />` : `<span>${p.icon || "🧴"}</span>`}<span>${esc(es ? p.es : p.en)}</span></span>`).join("")}</div></div>` : ""}
+        ${tip ? `<div class="rst-miss-callout" style="margin-bottom:14px;"><strong>${esc(s.watchOut)}</strong> ${esc(es ? tip.es : tip.en)}</div>` : ""}
+        <div class="rst-modal-section"><h4>${esc(s.whatToDo)}</h4><ol class="rst-modal-steps">${steps.map(st => `<li>${esc(st)}</li>`).join("")}</ol></div>
         <div class="rst-modal-section">
           <h4>${esc(s.successCriteria)}</h4>
-          <div class="rst-criteria-list">
-            ${crit.map((txt, idx) => {
-              const sk = subKey(zone.id, task.id, idx);
-              const ck = !!rState.checked[sk];
-              return `
-                <label class="rst-crit-item ${ck ? "checked" : ""}">
-                  <input type="checkbox" data-rsub="${esc(sk)}" ${ck ? "checked" : ""} />
-                  <span>${esc(txt)}</span>
-                </label>`;
-            }).join("")}
-          </div>
-          ${prog.done === prog.total && !done ? `
-            <div class="rst-all-done-cta">
-              <span>${esc(s.allCritDone(prog.total))}</span>
-              <button class="btn-primary" type="button" id="rstModalMarkDoneBtn">${esc(s.markDone)}</button>
-            </div>` : ""}
-        </div>
-        ${miss ? `<div class="rst-miss-callout"><strong>${esc(s.watchOut)}</strong> ${esc(es ? miss.es : miss.en)}</div>` : ""}
-      `;
+          <div class="rst-criteria-list">${crit.map((txt, idx) => { const sk = subKey(zone.id, task.id, idx), ck = !!rState.checked[sk]; return `<label class="rst-crit-item ${ck ? "checked" : ""}"><input type="checkbox" data-rsub="${esc(sk)}" ${ck ? "checked" : ""} /><span>${esc(txt)}</span></label>`; }).join("")}</div>
+          ${prog.done === prog.total && !done ? `<div class="rst-all-done-cta"><span>${esc(s.allCritDone(prog.total))}</span><button class="btn-primary" type="button" id="rstModalMarkDoneBtn">${esc(s.markDone)}</button></div>` : ""}
+        </div>`;
       restoreFocus(body, focusSnap);
     }
 
     function activateRoster(on) {
       activeRoster = on;
-      if (on) {
-        renderRoster();
-        if (rSyncAvail === null || !rWs || rWs.readyState !== WebSocket.OPEN) {
-          rReconnectDelay = 1000;
-          tryConnectSync();
-        }
-      } else {
-        closeModal(true);
-        clearTimers();
-        closeSocketQuietly();
-        updateChrome();
-      }
+      if (on) { renderRoster(); if (rSyncAvail === null || !rWs || rWs.readyState !== WebSocket.OPEN) { rReconnectDelay = 1000; tryConnectSync(); } }
+      else { closeModal(true); clearTimers(); closeSocketQuietly(); updateChrome(); }
     }
 
     document.getElementById("evtRosterBtn")?.addEventListener("click", () => activateRoster(true));
@@ -13593,163 +13626,103 @@
     document.getElementById("evtDumplingsBtn")?.addEventListener("click", () => activateRoster(false));
 
     const rTabsEl = document.getElementById("rosterTabs");
-    rTabsEl?.addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-rtab]");
-      if (!btn) return;
-      rTab = btn.dataset.rtab;
-      renderRoster();
-    });
+    rTabsEl?.addEventListener("click", (e) => { const b = e.target.closest("[data-rtab]"); if (!b) return; rTab = b.dataset.rtab; renderRoster(); });
     rTabsEl?.addEventListener("keydown", (e) => {
       if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
-      const order = ["zones", "tasks", "schedule"];
-      const idx = order.indexOf(rTab);
-      if (idx === -1) return;
+      const order = ["zones", "tasks", "schedule", "supplies"];
+      const idx = order.indexOf(rTab); if (idx === -1) return;
       e.preventDefault();
       rTab = order[(idx + (e.key === "ArrowRight" ? 1 : -1) + order.length) % order.length];
-      renderRoster();
-      rTabsEl.querySelector(`[data-rtab="${rTab}"]`)?.focus();
+      renderRoster(); rTabsEl.querySelector(`[data-rtab="${rTab}"]`)?.focus();
     });
 
     function handleAssignChange(el) {
-      const k = el.dataset.rassign;
-      const val = el.value.trim();
+      const k = el.dataset.rassign, val = el.value.trim();
       if (val) rState.taskAssign[k] = val; else delete rState.taskAssign[k];
-      saveState();
-      sendOp({ type: "setMap", map: "taskAssign", key: k, value: val || null });
-      renderRoster();
-      if (openModalKey) renderModal();
+      saveState(); sendOp({ type: "setMap", map: "taskAssign", key: k, value: val || null }); renderRoster(); if (openModalKey) renderModal();
     }
-
     function handleDoneChange(el) {
-      const k = el.dataset.rdone;
-      const ck = !!el.checked;
+      const k = el.dataset.rdone, ck = !!el.checked;
       if (ck) rState.miseChecked[k] = true; else delete rState.miseChecked[k];
-      saveState();
-      sendOp({ type: "setMap", map: "miseChecked", key: k, value: ck ? true : null });
-      renderRoster();
-      if (openModalKey) renderModal();
+      saveState(); sendOp({ type: "setMap", map: "miseChecked", key: k, value: ck ? true : null }); renderRoster(); if (openModalKey) renderModal();
     }
 
     const appEl = document.getElementById("rosterApp");
     appEl?.addEventListener("click", async (e) => {
-      const openBtn = e.target.closest("[data-ropen]");
-      if (openBtn) { openModal(openBtn.dataset.ropen); return; }
-      const flt = e.target.closest("[data-rfilter]");
-      if (flt) { rPersonFilter = flt.dataset.rfilter; renderRoster(); return; }
-      const del = e.target.closest("[data-rdelhelper]");
-      if (del) {
-        const name = del.dataset.rdelhelper;
+      const sm = e.target.closest("[data-rsmode]");
+      if (sm) { rSchedMode = sm.dataset.rsmode; renderRoster(); return; }
+      const ob = e.target.closest("[data-ropen]");
+      if (ob) { openModal(ob.dataset.ropen); return; }
+      const fl = e.target.closest("[data-rfilter]");
+      if (fl) { rPersonFilter = fl.dataset.rfilter; renderRoster(); return; }
+      const dl = e.target.closest("[data-rdelhelper]");
+      if (dl) {
+        const name = dl.dataset.rdelhelper;
         if (!confirm(STR[getLang()].confirmRemoveHelper(name))) return;
         rState.helpers = rState.helpers.filter(x => x !== name);
-        for (const k of Object.keys(rState.taskAssign)) { if (rState.taskAssign[k] === name) delete rState.taskAssign[k]; }
+        for (const k of Object.keys(rState.taskAssign)) if (rState.taskAssign[k] === name) delete rState.taskAssign[k];
         if (rPersonFilter === name) rPersonFilter = "All";
-        saveState();
-        sendOp({ type: "removeHelper", name });
-        renderRoster();
-        return;
+        saveState(); sendOp({ type: "removeHelper", name }); renderRoster(); return;
       }
       if (e.target.id === "rstHideDoneBtn") { rHideDone = !rHideDone; renderRoster(); return; }
       if (e.target.id === "rstClearDoneBtn") {
         if (!confirm(STR[getLang()].confirmClearDone)) return;
-        rState.miseChecked = {};
-        rState.checked = {};
-        saveState();
-        renderRoster();
-        await sendOp({ type: "clearMap", map: "miseChecked" });
-        await sendOp({ type: "clearMap", map: "checked" });
-        return;
+        rState.miseChecked = {}; rState.checked = {}; saveState(); renderRoster();
+        await sendOp({ type: "clearMap", map: "miseChecked" }); await sendOp({ type: "clearMap", map: "checked" }); return;
       }
       if (e.target.id === "rstClearAssignBtn") {
         if (!confirm(STR[getLang()].confirmClearAssign)) return;
-        rState.taskAssign = {};
-        saveState();
-        renderRoster();
-        await sendOp({ type: "clearMap", map: "taskAssign" });
-        return;
+        rState.taskAssign = {}; saveState(); renderRoster();
+        await sendOp({ type: "clearMap", map: "taskAssign" }); return;
       }
     });
     appEl?.addEventListener("change", (e) => {
       if (e.target.id === "rstStartTimeInput") {
         const val = (e.target.value || "").trim();
-        if (/^\d{2}:\d{2}$/.test(val)) {
-          rStartTime = val;
-          saveStartTime();
-          sendOp({ type: "setDinnerTime", value: val });
-          renderRoster();
-        }
+        if (/^\d{2}:\d{2}$/.test(val)) { rStartTime = val; saveStartTime(); sendOp({ type: "setDinnerTime", value: val }); renderRoster(); }
       } else if (e.target.dataset.rassign) handleAssignChange(e.target);
       else if (e.target.dataset.rdone) handleDoneChange(e.target);
     });
     appEl?.addEventListener("submit", (e) => {
       if (e.target.id !== "rstAddHelperForm") return;
       e.preventDefault();
-      const inp = document.getElementById("rstAddHelperInput");
-      const name = (inp?.value || "").trim().slice(0, 24);
+      const inp = document.getElementById("rstAddHelperInput"), name = (inp?.value || "").trim().slice(0, 24);
       if (!name) return;
       if (!rState.helpers.includes(name) && rState.helpers.length < 40) rState.helpers.push(name);
-      inp.value = "";
-      saveState();
-      sendOp({ type: "addHelper", name });
-      renderRoster();
+      inp.value = ""; saveState(); sendOp({ type: "addHelper", name }); renderRoster();
     });
 
     const modalEl = document.getElementById("rosterModal");
     modalEl?.addEventListener("click", (e) => {
       if (e.target === modalEl) { closeModal(); return; }
+      if (e.target.dataset && e.target.dataset.rstZoom) {
+        const lb = document.getElementById("imageLightbox"), lbImg = document.getElementById("lightboxImg"), lbCap = document.getElementById("lightboxCaption");
+        if (lb && lbImg) { lbImg.src = e.target.dataset.rstZoom; lbImg.alt = e.target.alt || ""; if (lbCap) lbCap.textContent = e.target.alt || ""; lb.classList.add("open"); }
+        return;
+      }
       if (e.target.id === "rstModalMarkDoneBtn" && openModalKey) {
-        rState.miseChecked[openModalKey] = true;
-        saveState();
-        sendOp({ type: "setMap", map: "miseChecked", key: openModalKey, value: true });
-        renderRoster();
-        renderModal();
+        rState.miseChecked[openModalKey] = true; saveState(); sendOp({ type: "setMap", map: "miseChecked", key: openModalKey, value: true }); renderRoster(); renderModal();
       }
     });
     modalEl?.addEventListener("change", (e) => {
       if (e.target.dataset.rassign) handleAssignChange(e.target);
       else if (e.target.dataset.rdone) handleDoneChange(e.target);
       else if (e.target.dataset.rsub) {
-        const sk = e.target.dataset.rsub;
-        const ck = !!e.target.checked;
+        const sk = e.target.dataset.rsub, ck = !!e.target.checked;
         if (ck) rState.checked[sk] = true; else delete rState.checked[sk];
-        saveState();
-        sendOp({ type: "setMap", map: "checked", key: sk, value: ck ? true : null });
-        renderRoster();
-        renderModal();
+        saveState(); sendOp({ type: "setMap", map: "checked", key: sk, value: ck ? true : null }); renderRoster(); renderModal();
       }
     });
     document.getElementById("rstModalCloseBtn")?.addEventListener("click", () => closeModal());
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && openModalKey) closeModal();
-    });
-
-    document.getElementById("rstSyncPill")?.addEventListener("click", () => {
-      rSyncAvail = null;
-      rReconnectDelay = 1000;
-      clearTimers();
-      closeSocketQuietly();
-      tryConnectSync();
-    });
-
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && openModalKey) closeModal(); });
+    document.getElementById("rstSyncPill")?.addEventListener("click", () => { rSyncAvail = null; rReconnectDelay = 1000; clearTimers(); closeSocketQuietly(); tryConnectSync(); });
     window.addEventListener("online", () => { if (activeRoster) { rReconnectDelay = 1000; tryConnectSync(); } });
     window.addEventListener("offline", () => { if (activeRoster && rSyncAvail === true) setSyncPill("offline"); });
-    document.addEventListener("visibilitychange", () => {
-      if (document.visibilityState === "visible" && activeRoster && (!rWs || rWs.readyState !== WebSocket.OPEN)) {
-        rReconnectDelay = 1000;
-        tryConnectSync();
-      }
-    });
-
-    ["langEnBtn", "langEsBtn"].forEach(id => {
-      document.getElementById(id)?.addEventListener("click", () => {
-        setTimeout(() => { updateChrome(); if (activeRoster) { renderRoster(); if (openModalKey) renderModal(); } }, 0);
-      });
-    });
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && activeRoster && (!rWs || rWs.readyState !== WebSocket.OPEN)) { rReconnectDelay = 1000; tryConnectSync(); } });
+    ["langEnBtn", "langEsBtn"].forEach(id => { document.getElementById(id)?.addEventListener("click", () => { setTimeout(() => { updateChrome(); if (activeRoster) { renderRoster(); if (openModalKey) renderModal(); } }, 0); }); });
 
     updateChrome();
-    if (activeRoster) {
-      renderRoster();
-      tryConnectSync();
-    }
+    if (activeRoster) { renderRoster(); tryConnectSync(); }
   })();
   </script>
 </body>
