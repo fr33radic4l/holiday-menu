@@ -3250,11 +3250,11 @@
       background: var(--surface-subtle);
       border: 1px solid var(--border);
       border-radius: 3px;
-      padding: 2px;
-      gap: 2px;
+      padding: 3px;
+      gap: 4px;
     }
     .event-btn {
-      border: none;
+      border: 1px solid transparent;
       background: transparent;
       color: var(--ink-secondary);
       padding: 5px 12px;
@@ -3264,20 +3264,41 @@
       text-transform: uppercase;
       border-radius: 2px;
       cursor: pointer;
-      transition: background 0.15s ease, color 0.15s ease;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
     }
-    .event-btn:hover { color: var(--ink); }
-    .event-btn.active {
-      background: var(--pine);
+    /* Fixed per-page theme colors (never shift based on which page is open!) */
+    .event-btn[data-event="christmas"] {
+      background: #eaf0ec;
+      color: #1f3a2f;
+      border-color: #c2d4c8;
+    }
+    .event-btn[data-event="christmas"]:hover { background: #dce7e0; }
+    .event-btn[data-event="christmas"].active {
+      background: #1f3a2f;
       color: #f8f6f1;
+      border-color: #162b22;
     }
+    .event-btn[data-event="dumplings"] {
+      background: #f5e2df;
+      color: #8c2623;
+      border-color: #dfbbb6;
+    }
+    .event-btn[data-event="dumplings"]:hover { background: #edd2ce; }
     .event-btn[data-event="dumplings"].active {
       background: #8c2623;
       color: #fcf5f3;
+      border-color: #6d1c19;
     }
+    .event-btn[data-event="roster"] {
+      background: #e2edf5;
+      color: #1f4b6e;
+      border-color: #b7cede;
+    }
+    .event-btn[data-event="roster"]:hover { background: #d2e3ef; }
     .event-btn[data-event="roster"].active {
       background: #1f4b6e;
       color: #f7fafd;
+      border-color: #163752;
     }
     .event-tag {
       font-size: 11px;
@@ -3479,17 +3500,29 @@
     }
 
     .dmp-masthead {
-      border-bottom: 1.5px solid var(--ink);
-      padding: 16px 0 18px;
+      position: relative;
+      border-bottom: 1.5px solid var(--oxblood);
+      padding: 20px 0 18px;
       margin-bottom: 22px;
+      min-height: 268px;
       display: flex;
       flex-direction: column;
       align-items: flex-start;
+      justify-content: flex-end;
       gap: 8px;
+      overflow: hidden;
+    }
+    .dmp-masthead .masthead-title-block,
+    .dmp-masthead .dmp-summary-row {
+      position: relative;
+      z-index: 2;
+    }
+    .dmp-masthead .masthead-title-block {
+      max-width: 60%;
     }
     .dmp-masthead .masthead-kicker {
       color: var(--oxblood);
-      text-shadow: none;
+      text-shadow: 0 1px 0 var(--bg), 0 0 10px var(--bg);
     }
     .dmp-masthead h1 {
       font-family: var(--serif);
@@ -3498,6 +3531,7 @@
       line-height: 1.05;
       margin: 0;
       letter-spacing: -0.015em;
+      text-shadow: 0 1px 0 var(--bg), 0 0 14px var(--bg), 0 0 22px var(--bg);
     }
     .dmp-summary-row {
       display: flex;
@@ -3511,6 +3545,7 @@
       font-size: 12.5px;
       color: var(--ink-secondary);
       font-variant-numeric: tabular-nums;
+      text-shadow: 0 1px 0 var(--bg), 0 0 10px var(--bg);
     }
     .dmp-meta strong { color: var(--ink); }
     body.mode-dumplings .tab-btn.active {
@@ -3871,17 +3906,29 @@
     }
 
     .rst-masthead {
-      border-bottom: 1.5px solid var(--ink);
-      padding: 16px 0 18px;
+      position: relative;
+      border-bottom: 1.5px solid #1f4b6e;
+      padding: 20px 0 18px;
       margin-bottom: 22px;
+      min-height: 268px;
       display: flex;
       flex-direction: column;
       align-items: flex-start;
+      justify-content: flex-end;
       gap: 8px;
+      overflow: hidden;
+    }
+    .rst-masthead .masthead-title-block,
+    .rst-masthead .dmp-summary-row {
+      position: relative;
+      z-index: 2;
+    }
+    .rst-masthead .masthead-title-block {
+      max-width: 60%;
     }
     .rst-masthead .masthead-kicker {
-      color: #27496d;
-      text-shadow: none;
+      color: #1f4b6e;
+      text-shadow: 0 1px 0 var(--bg), 0 0 10px var(--bg);
     }
     .rst-masthead h1 {
       font-family: var(--serif);
@@ -3890,6 +3937,15 @@
       line-height: 1.05;
       margin: 0;
       letter-spacing: -0.015em;
+      text-shadow: 0 1px 0 var(--bg), 0 0 14px var(--bg), 0 0 22px var(--bg);
+    }
+    .rst-masthead .dmp-meta {
+      text-shadow: 0 1px 0 var(--bg), 0 0 10px var(--bg);
+    }
+    @media (max-width: 680px) {
+      .dmp-masthead, .rst-masthead { min-height: 215px; }
+      .dmp-masthead .masthead-title-block,
+      .rst-masthead .masthead-title-block { max-width: 78%; }
     }
     .rst-toolbar {
       display: flex;
@@ -5436,8 +5492,13 @@
     </header>
 
     <header class="dmp-masthead" id="dumplingsMasthead">
-      <div class="masthead-kicker" id="dmpKicker">Hands-On Folding Session &amp; Market Ledger</div>
-      <h1 id="dmpTitle">Dumplings Day</h1>
+      <button class="masthead-sketch-btn" id="dmpSketchBtn" type="button" aria-label="View full dumplings family sketch" title="View full dumplings family sketch">
+        <img class="masthead-sketch" src="assets/dumplings-sketch.jpg?v=1" alt="" />
+      </button>
+      <div class="masthead-title-block">
+        <div class="masthead-kicker" id="dmpKicker">Hands-On Folding Session &amp; Market Ledger</div>
+        <h1 id="dmpTitle">Dumplings Day</h1>
+      </div>
       <div class="dmp-summary-row">
         <div class="dmp-meta" id="dmpHeaderSummary">Loading session…</div>
         <button class="sync-pill" id="dmpSyncPill" type="button" data-sync="local" title="Dumplings Day storage status">
@@ -5448,8 +5509,13 @@
     </header>
 
     <header class="rst-masthead" id="rosterMasthead">
-      <div class="masthead-kicker" id="rstKicker">House Standards &amp; Chore Ledger</div>
-      <h1 id="rstTitle">Cleaner Roster</h1>
+      <button class="masthead-sketch-btn" id="rstSketchBtn" type="button" aria-label="View full cleaning family sketch" title="View full cleaning family sketch">
+        <img class="masthead-sketch" src="assets/roster-sketch.jpg?v=1" alt="" />
+      </button>
+      <div class="masthead-title-block">
+        <div class="masthead-kicker" id="rstKicker">House Standards &amp; Chore Ledger</div>
+        <h1 id="rstTitle">Cleaner Roster</h1>
+      </div>
       <div class="dmp-summary-row">
         <div class="dmp-meta" id="rstHeaderSummary">Loading roster…</div>
         <button class="sync-pill" id="rstSyncPill" type="button" data-sync="local" title="Cleaner Roster shared sync status">
@@ -13422,6 +13488,16 @@
     }
 
     document.getElementById("evtChristmasBtn")?.addEventListener("click", () => setActiveEvent("christmas"));
+    document.getElementById("dmpSketchBtn")?.addEventListener("click", () => {
+      if (typeof window.openCustomLightbox === "function") {
+        const es = getLang() === "es";
+        window.openCustomLightbox(
+          "assets/dumplings-sketch-full.jpg?v=1",
+          es ? "Familia preparando dumplings" : "Family folding dumplings together",
+          es ? "Sesión de dumplings en familia" : "Dumplings Day — Family Folding Session"
+        );
+      }
+    });
     document.getElementById("evtDumplingsBtn")?.addEventListener("click", () => setActiveEvent("dumplings"));
     document.getElementById("evtRosterBtn")?.addEventListener("click", () => setActiveEvent("roster"));
 
@@ -15045,6 +15121,14 @@
       else { closeModal(true); clearTimers(); closeSocketQuietly(); updateChrome(); }
     }
 
+    document.getElementById("rstSketchBtn")?.addEventListener("click", () => {
+      const es = getLang() === "es";
+      openZoom(
+        "assets/roster-sketch-full.jpg?v=1",
+        es ? "Familia limpiando la cocina junta" : "Family cleaning the kitchen together",
+        es ? "Turnos de Limpieza — En equipo en la cocina" : "Cleaner Roster — Family Kitchen Clean-Up"
+      );
+    });
     document.getElementById("evtRosterBtn")?.addEventListener("click", () => activateRoster(true));
     document.getElementById("evtChristmasBtn")?.addEventListener("click", () => activateRoster(false));
     document.getElementById("evtDumplingsBtn")?.addEventListener("click", () => activateRoster(false));
