@@ -3255,9 +3255,6 @@
       padding: 3px;
       gap: 4px;
     }
-    @media (max-width: 480px) {
-      .event-btn { padding: 5px 8px; font-size: 10.5px; letter-spacing: 0.04em; }
-    }
     .event-btn {
       border: 1px solid transparent;
       background: transparent;
@@ -3270,6 +3267,9 @@
       border-radius: 2px;
       cursor: pointer;
       transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+    }
+    @media (max-width: 480px) {
+      .event-btn { padding: 5px 8px; font-size: 10.5px; letter-spacing: 0.04em; }
     }
     /* Fixed per-page theme colors (never shift based on which page is open!) */
     .event-btn[data-event="christmas"] {
@@ -5718,6 +5718,31 @@
       color: var(--pine);
       text-shadow: 0 1px 8px rgba(247,241,225,0.95);
     }
+    .nye-masthead .dmp-meta {
+      background: rgba(247, 241, 225, 0.88);
+      padding: 3px 9px;
+      border-radius: 2px;
+      color: var(--ink);
+      backdrop-filter: blur(3px);
+    }
+    .nye-zoom-btn {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: none;
+      background: none;
+      cursor: zoom-in;
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .nye-zoom-btn:focus-visible {
+      outline: 2px solid var(--pine);
+      outline-offset: 2px;
+    }
+    .nye-bonfire-box :focus-visible {
+      outline: 2px solid #ffd76a;
+      outline-offset: 2px;
+    }
     @media (max-width: 720px) {
       .nye-masthead { min-height: 225px; padding: 14px 0 14px; }
       .nye-masthead .masthead-title-block { max-width: 82%; }
@@ -6487,10 +6512,50 @@
     @media print {
       body.mode-nye .nav-bar,
       body.mode-nye .nye-toolbar,
-      body.mode-nye .nye-modal-backdrop {
+      body.mode-nye .nye-modal-backdrop,
+      body.mode-nye .nye-intro-banner button,
+      body.mode-nye .nye-player-bar,
+      body.mode-nye #nyeWishForm,
+      body.mode-nye #nyeBurnForm,
+      body.mode-nye [data-ndelwish],
+      body.mode-nye [data-nqburn],
+      body.mode-nye .nye-open-btn,
+      body.mode-nye .nye-plan-toggle {
         display: none !important;
       }
-      body.mode-nye .nye-card { break-inside: avoid; }
+      body.mode-nye .nye-card,
+      body.mode-nye .nye-phase-card,
+      body.mode-nye .nye-wish-card,
+      body.mode-nye .nye-lb-card {
+        break-inside: avoid;
+      }
+      body.mode-nye .nye-bonfire-box,
+      body.mode-nye .nye-uvas-hud {
+        background: #ffffff !important;
+        color: #1f1a12 !important;
+        border: 1.5px solid #8a5607 !important;
+      }
+      body.mode-nye .nye-bonfire-box h2,
+      body.mode-nye .nye-bonfire-box p,
+      body.mode-nye .nye-bonfire-box div,
+      body.mode-nye .nye-uvas-clock {
+        color: #1f1a12 !important;
+      }
+    }
+    @media (max-width: 520px) {
+      .nye-game-panel { padding: 13px 12px; }
+      .nye-bed-stage { padding: 14px 10px 16px; }
+      .nye-potato-row { gap: 8px; }
+      .nye-potato-card { padding: 12px 6px; gap: 5px; }
+      .nye-potato-ico { font-size: 28px; }
+      .nye-potato-lbl { font-size: 13px; }
+      .nye-potato-sub { font-size: 10.5px; }
+      .nye-uvas-arena { padding: 10px; gap: 7px; min-height: 220px; }
+      .nye-uva-slot { font-size: 22px; }
+      .nye-uva-slot span.sub { font-size: 9px; }
+    }
+    @media (max-width: 390px) {
+      .nye-uvas-arena { grid-template-columns: repeat(2, 1fr); }
     }
   </style>
 </head>
@@ -6580,7 +6645,7 @@
       <div class="tabs-scroll-wrap" id="nyeTabsWrap">
         <div class="tabs" id="nyeTabs" role="tablist" aria-label="Peruvian New Year views">
           <button class="tab-btn active" id="nyeTabTraditions" type="button" role="tab" aria-selected="true" aria-controls="nyeApp" data-ntab="traditions">Traditions <span class="tab-count" id="nyeTradCount">14</span></button>
-          <button class="tab-btn" id="nyeTabGames" type="button" role="tab" aria-selected="false" aria-controls="nyeApp" data-ntab="games">Family Games <span class="tab-count" id="nyeGamesCount">4</span></button>
+          <button class="tab-btn" id="nyeTabGames" type="button" role="tab" aria-selected="false" aria-controls="nyeApp" data-ntab="games">Family Games <span class="tab-count" id="nyeGamesCount">5</span></button>
           <button class="tab-btn" id="nyeTabPlan" type="button" role="tab" aria-selected="false" aria-controls="nyeApp" data-ntab="plan">Midnight Plan <span class="tab-count" id="nyePlanCount">0</span></button>
           <button class="tab-btn" id="nyeTabWishes" type="button" role="tab" aria-selected="false" aria-controls="nyeApp" data-ntab="wishes">Wishes &amp; Muñeco <span class="tab-count" id="nyeWishCount">0</span></button>
         </div>
@@ -10966,6 +11031,7 @@
         return;
       }
       if (window.handleRosterModalPopState && window.handleRosterModalPopState()) return;
+      if (window.handleNyeModalPopState && window.handleNyeModalPopState()) return;
       if (window.handleMenuCardPopState && window.handleMenuCardPopState()) return;
       if (activeModalId) {
         modalHistoryPushed = false;
@@ -17345,6 +17411,7 @@
       }
     ];
 
+    const NEXT_YEAR = new Date().getMonth() === 0 ? new Date().getFullYear() : (new Date().getFullYear() + 1);
     const STR = {
       en: {
         btn: "Peru New Year",
@@ -17364,11 +17431,11 @@
         playerLabel: "Playing as", soundOn: "Chimes On", soundOff: "Chimes Off",
         gPapas: "Las Tres Papas", gUvas: "12 Uvas Blitz", gMatch: "Cábala Match", gTrivia: "NYE Trivia", gTriviaPro: "Trivia Pro", gLeader: "Leaderboard",
         papasTitle: "Las Tres Papas & Cábala Oracle",
-        papasDesc: "Close your eyes and tap one of the 3 shuffled potatoes hidden under the bed! Your draw reveals your 2027 fortune, lucky underwear color, and tonight's family dare.",
+        papasDesc: `Close your eyes and tap one of the 3 shuffled potatoes hidden under the bed! Your draw reveals your ${NEXT_YEAR} fortune, lucky underwear color, and tonight's family dare.`,
         bedValance: "Under the Midnight Bed — Pick 1 Blindly!",
         pickMe: "Tap to reach under",
         drawAgain: "Shuffle & Draw Again",
-        wallHead: "Family 2027 Fortune Wall",
+        wallHead: `Family ${NEXT_YEAR} Fortune Wall`,
         wallEmpty: "No fortunes drawn yet—pick a player above and reach under the bed!",
         dareLabel: "Tonight's Family Dare",
         uvasTitle: "12 Uvas Blitz — Midnight Chimes!",
@@ -17382,17 +17449,18 @@
         nextQ: "Next Question →", finishQuiz: "See Results",
         lbTitle: "Peruvian New Year Leaderboard", lbEmpty: "No scores yet—play a game to claim #1!",
         clearAllLb: "Clear All Scores", clearOne: "Clear",
-        confirmClearLb: "Clear these Peruvian New Year leaderboard scores for everyone?",
+        confirmClearLb: "Clear all Peruvian New Year leaderboard scores for everyone?",
+        confirmClearOneLb: (name) => `Clear ${name} scores for everyone?`,
         planIntro: "Check off each step together across phones as midnight approaches!",
         tonightPicks: "Tonight's Chosen Traditions",
         noPicksYet: "No traditions starred yet—tap '+ Tonight's Plan' on any card in Traditions!",
         copyPlan: "Copy Midnight Plan", resetChecks: "Reset Checks", copiedMsg: "Midnight plan copied!",
         confirmResetPlan: "Clear all Midnight Plan checkmarks?",
-        wishesTitle: "2027 Family Wish Wall",
+        wishesTitle: `${NEXT_YEAR} Family Wish Wall`,
         wishesSub: "Pin your wish for the new year—synced live across every phone!",
-        wishPlaceholder: "Write a 2027 wish (e.g. Visit Cusco, learn piano…)",
+        wishPlaceholder: `Write a ${NEXT_YEAR} wish (e.g. Visit Cusco, learn piano…)`,
         addWishBtn: "Pin Wish",
-        noWishes: "Be the first to pin a 2027 wish for the Ekeko!",
+        noWishes: `Be the first to pin a ${NEXT_YEAR} wish for the Ekeko!`,
         bonfireTitle: "Virtual Muñeco Bonfire",
         bonfireSub: "Write something from the outgoing year you're leaving behind and toss it into the Año Viejo embers!",
         burnPlaceholder: "Something to leave behind (e.g. traffic jams, burnt toast…)",
@@ -17400,7 +17468,7 @@
         burnedTotal: (n) => `${n} old-year ${n === 1 ? "worry" : "worries"} banished by the family`,
         quickBurns: ["Traffic jams", "Rainy Mondays", "Lost keys", "Cold coffee", "Stubbed toes"],
         summaryLine: (planned, planDone, planTotal, wishes) =>
-          `${planned}/14 traditions picked · ${planDone}/${planTotal} midnight steps · ${wishes} wishes · Tap photos to zoom`
+          `${planned}/14 traditions picked · ${planDone}/${planTotal} midnight steps · ${wishes} ${wishes === 1 ? "wish" : "wishes"} · Tap photos to zoom`
       },
       es: {
         btn: "Año Nuevo Perú",
@@ -17420,11 +17488,11 @@
         playerLabel: "Jugador", soundOn: "Campanas Sí", soundOff: "Campanas No",
         gPapas: "Las Tres Papas", gUvas: "12 Uvas Blitz", gMatch: "Emparejar Cábalas", gTrivia: "Trivia Perú", gTriviaPro: "Trivia Pro", gLeader: "Ranking",
         papasTitle: "Oráculo de Las Tres Papas y Cábalas",
-        papasDesc: "¡Cierra los ojos y toca una de las 3 papas escondidas bajo la cama! Descubre tu fortuna 2027, tu color de la suerte y un reto divertido para hoy.",
+        papasDesc: `¡Cierra los ojos y toca una de las 3 papas escondidas bajo la cama! Descubre tu fortuna ${NEXT_YEAR}, tu color de la suerte y un reto divertido para hoy.`,
         bedValance: "Bajo la Cama a Medianoche — ¡Elige 1 a Ciegas!",
         pickMe: "Toca para sacar",
         drawAgain: "Mezclar y Sacar Otra",
-        wallHead: "Muro Familiar de Fortunas 2027",
+        wallHead: `Muro Familiar de Fortunas ${NEXT_YEAR}`,
         wallEmpty: "Aún no hay fortunas—elige tu nombre arriba y mete la mano bajo la cama.",
         dareLabel: "Reto Familiar de Hoy",
         uvasTitle: "¡12 Uvas Blitz — Campanadas de Medianoche!",
@@ -17438,17 +17506,18 @@
         nextQ: "Siguiente Pregunta →", finishQuiz: "Ver Resultados",
         lbTitle: "Ranking de Año Nuevo Peruano", lbEmpty: "Aún no hay puntajes—¡juega para tomar el #1!",
         clearAllLb: "Borrar Ranking", clearOne: "Limpiar",
-        confirmClearLb: "¿Borrar estos puntajes de Año Nuevo para todos?",
+        confirmClearLb: "¿Borrar todos los puntajes de Año Nuevo para todos?",
+        confirmClearOneLb: (name) => `¿Borrar los puntajes de ${name} para todos?`,
         planIntro: "¡Marquen juntos cada paso desde sus celulares mientras se acercan las 12!",
         tonightPicks: "Tradiciones Elegidas para Hoy",
         noPicksYet: "Aún no han marcado tradiciones—toca '+ Plan de Hoy' en cualquier tarjeta.",
         copyPlan: "Copiar Plan", resetChecks: "Reiniciar Marcas", copiedMsg: "¡Plan de medianoche copiado!",
         confirmResetPlan: "¿Borrar todas las marcas del Plan de Medianoche?",
-        wishesTitle: "Muro Familiar de Deseos 2027",
+        wishesTitle: `Muro Familiar de Deseos ${NEXT_YEAR}`,
         wishesSub: "Publica tu deseo para el nuevo año—¡sincronizado en vivo en todos los dispositivos!",
-        wishPlaceholder: "Escribe un deseo para 2027 (ej. Viajar a Cusco, aprender guitarra…)",
+        wishPlaceholder: `Escribe un deseo para ${NEXT_YEAR} (ej. Viajar a Cusco, aprender guitarra…)`,
         addWishBtn: "Colgar Deseo",
-        noWishes: "¡Sé el primero en colgar un deseo 2027 para el Ekeko!",
+        noWishes: `¡Sé el primero en colgar un deseo ${NEXT_YEAR} para el Ekeko!`,
         bonfireTitle: "Fogata Virtual del Muñeco",
         bonfireSub: "Escribe algo del año que se va y lánzalo a las brasas simbólicas del Año Viejo.",
         burnPlaceholder: "Algo para dejar atrás (ej. el tráfico, los lunes lluviosos…)",
@@ -17456,7 +17525,7 @@
         burnedTotal: (n) => `${n} ${n === 1 ? "preocupación despedida" : "preocupaciones despedidas"} en familia`,
         quickBurns: ["El tráfico", "Lunes lluviosos", "Llaves perdidas", "Café frío", "Golpes en el pie"],
         summaryLine: (planned, planDone, planTotal, wishes) =>
-          `${planned}/14 tradiciones elegidas · ${planDone}/${planTotal} pasos de medianoche · ${wishes} deseos · Toca fotos para ampliar`
+          `${planned}/14 tradiciones elegidas · ${planDone}/${planTotal} pasos de medianoche · ${wishes} ${wishes === 1 ? "deseo" : "deseos"} · Toca fotos para ampliar`
       }
     };
 
@@ -17592,6 +17661,7 @@
 
     let openModalId = null;
     let lastFocusBeforeModal = null;
+    let lastModalTriggerId = null;
     let modalHistoryPushed = false;
 
     // Game states
@@ -17601,12 +17671,33 @@
 
     let uvasState = {
       running: false, done: false, chime: 0, score: 0, streak: 0, bestStreak: 0,
-      startMs: 0, elapsedSecs: 0, slots: [], monthResults: [], timer: null, tappedThisChime: false, placedMsg: "", lastFlash: ""
+      startMs: 0, elapsedSecs: 0, slots: [], monthResults: [], timer: null, tappedThisChime: false, placedMsg: "", lastFlash: "", lastFlashBad: false, donePlayer: ""
     };
 
     let matchState = null;
-    let quizState = null;
+    let quizStates = { std: null, pro: null };
     let lastBurnAnim = null;
+
+    function cssEsc(v) {
+      return (typeof CSS !== "undefined" && typeof CSS.escape === "function") ? CSS.escape(String(v)) : String(v).replace(/["\\]/g, "\\$&");
+    }
+    function copyTextFallback(text, okMsg) {
+      const fallback = () => {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); toast(okMsg); } catch (e) {}
+        ta.remove();
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => toast(okMsg)).catch(fallback);
+      } else {
+        fallback();
+      }
+    }
 
     function saveState() { try { localStorage.setItem(NYE_KEY, JSON.stringify(nState)); } catch (e) {} }
     function savePending() { try { localStorage.setItem(NYE_PENDING_KEY, JSON.stringify(nPending)); } catch (e) {} }
@@ -17678,8 +17769,9 @@
         if (!nState.customItems.some(x => x.id === op.item.id)) nState.customItems.push(op.item);
       } else if (op.type === "removeCustomItem") {
         nState.customItems = nState.customItems.filter(x => x.id !== op.id);
-      } else if (op.type === "setRecipeNote" && op.recipeId) {
-        nState.recipeNotes[op.recipeId] = { rating: Number(op.rating) || 0, note: String(op.note || "") };
+      } else if (op.type === "setRecipeNote" && (op.rid || op.recipeId)) {
+        const rk = op.rid || op.recipeId;
+        nState.recipeNotes[rk] = { rating: Number(op.rating) || 0, note: String(op.note || "") };
       } else if (op.type === "setGameScores" && op.gameScores) {
         nState.gameScores = {
           uvas: Array.isArray(op.gameScores.uvas) ? op.gameScores.uvas : [],
@@ -17701,6 +17793,9 @@
           body: JSON.stringify({ ...op, senderId: clientId }),
           signal: ctrl.signal
         });
+        if (res.status >= 400 && res.status < 500) {
+          return { ok: false, permanent: true, status: res.status };
+        }
         if (!res.ok) return null;
         return await res.json();
       } catch (e) { return null; }
@@ -17719,8 +17814,13 @@
           };
           saveState();
         }
+        if (op.type === "incrementCounter" && typeof res.value === "number") {
+          nState.servings[op.key] = res.value;
+          saveState();
+        }
         return res;
       }
+      if (res && res.permanent) return null;
       nPending.push(op);
       if (nPending.length > 100) nPending = nPending.slice(-100);
       savePending();
@@ -17728,16 +17828,26 @@
       return null;
     }
     async function flushPending() {
-      if (nFlushing || !nPending.length || nSyncAvail !== true) return;
+      if (nFlushing || !nPending.length || nSyncAvail !== true) return false;
       nFlushing = true;
+      let flushedAny = false;
       try {
         while (nPending.length) {
           const res = await postOp(nPending[0]);
-          if (!res || !res.ok) break;
-          nPending.shift();
-          savePending();
+          if (res && res.ok) {
+            nPending.shift();
+            savePending();
+            flushedAny = true;
+          } else if (res && res.permanent) {
+            // Drop permanently rejected 4xx op so queue never deadlocks
+            nPending.shift();
+            savePending();
+          } else {
+            break;
+          }
         }
       } finally { nFlushing = false; }
+      return flushedAny;
     }
     function scheduleReconnect() {
       if (nReconnectTimer || !activeNye || nSyncAvail !== true) return;
@@ -17785,11 +17895,23 @@
         const data = await res.json();
         nSyncAvail = true;
         if (!data.initialized) {
-          await postOp({ type: "init", state: nState });
-        } else if (data.state) {
+          const initRes = await postOp({ type: "init", state: nState });
+          if (initRes && initRes.applied === false && initRes.snapshot && initRes.snapshot.state && nPending.length === 0) {
+            applyRemoteSnapshot(initRes.snapshot.state);
+          }
+        } else if (data.state && nPending.length === 0) {
           applyRemoteSnapshot(data.state);
         }
-        await flushPending();
+        const flushed = await flushPending();
+        if (flushed && nPending.length === 0) {
+          try {
+            const freshRes = await fetch(`${SYNC_BASE}/state`, { cache: "no-store" });
+            if (freshRes.ok) {
+              const fresh = await freshRes.json();
+              if (fresh.initialized && fresh.state) applyRemoteSnapshot(fresh.state);
+            }
+          } catch (e) {}
+        }
         connectWS();
       } catch (e) {
         setSyncPill(nSyncAvail === true ? "offline" : "local");
@@ -17932,7 +18054,7 @@
           ${papasLastResult ? `
             <div class="nye-fortune-card" aria-live="polite">
               <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--pine);">
-                ${esc(papasLastResult.player)} · 2027 ${esc(es ? "Lectura Peruana" : "Peruvian Reading")}
+                ${esc(papasLastResult.player)} · ${NEXT_YEAR} ${esc(es ? "Lectura Peruana" : "Peruvian Reading")}
               </div>
               <h3 style="font-family:var(--serif); font-size:20px; margin:4px 0 6px;">${papasLastResult.potato.ico} ${esc(es ? papasLastResult.potato.es : papasLastResult.potato.en)}</h3>
               <p style="font-size:13.5px; margin:0 0 10px; color:var(--ink-secondary);">${esc(es ? papasLastResult.potato.descEs : papasLastResult.potato.descEn)}</p>
@@ -17992,7 +18114,7 @@
       stopUvasTimer();
       uvasState = {
         running: true, done: false, chime: 0, score: 0, streak: 0, bestStreak: 0,
-        startMs: Date.now(), elapsedSecs: 0, slots: [], monthResults: [], timer: null, tappedThisChime: false, placedMsg: "", lastFlash: ""
+        startMs: Date.now(), elapsedSecs: 0, slots: [], monthResults: [], timer: null, tappedThisChime: false, placedMsg: "", lastFlash: "", lastFlashBad: false, donePlayer: nPlayer
       };
       nextUvasChime();
     }
@@ -18009,21 +18131,39 @@
       uvasState.chime++;
       uvasState.tappedThisChime = false;
       uvasState.lastFlash = "";
+      uvasState.lastFlashBad = false;
       uvasState.slots = buildUvasChimeSlots(uvasState.chime);
       playBell();
       renderNye();
       const ms = uvasState.chime <= 4 ? 1700 : (uvasState.chime <= 8 ? 1480 : 1280);
       uvasState.timer = setTimeout(() => nextUvasChime(), ms);
     }
+    function computeRankMsg(board, entry, es) {
+      let idx = board.indexOf(entry);
+      if (idx === -1) {
+        idx = board.findIndex(x =>
+          x.player === entry.player &&
+          (entry.score === undefined || x.score === entry.score) &&
+          (entry.streak === undefined || x.streak === entry.streak) &&
+          (entry.secs === undefined || x.secs === entry.secs) &&
+          x.at === entry.at
+        );
+      }
+      const rank = idx + 1;
+      return rank > 0
+        ? (es ? `🏆 ¡Entraste al Ranking en el puesto #${rank}!` : `🏆 Ranked #${rank} on the live NYE Leaderboard!`)
+        : "";
+    }
     async function finishUvasBlitz() {
       stopUvasTimer();
       uvasState.running = false;
       uvasState.done = true;
+      uvasState.donePlayer = nPlayer;
       uvasState.elapsedSecs = Math.max(1, Math.round((Date.now() - uvasState.startMs) / 1000));
       const es = getLang() === "es";
       playTone(784, 0.25); setTimeout(() => playTone(1046.5, 0.45), 140);
       const entry = {
-        player: nPlayer,
+        player: uvasState.donePlayer,
         score: uvasState.score,
         total: 12,
         streak: uvasState.bestStreak,
@@ -18034,24 +18174,26 @@
       nState.gameScores.uvas.push(entry);
       nState.gameScores.uvas.sort((a, b) => (b.score - a.score) || (b.streak - a.streak) || ((a.secs || 1e9) - (b.secs || 1e9)));
       nState.gameScores.uvas = nState.gameScores.uvas.slice(0, 5);
-      const rank = nState.gameScores.uvas.findIndex(x => x.player === entry.player && x.score === entry.score && x.secs === entry.secs) + 1;
-      uvasState.placedMsg = rank > 0
-        ? (es ? `🏆 ¡Entraste al Ranking en el puesto #${rank}!` : `🏆 Ranked #${rank} on the live NYE Leaderboard!`)
-        : "";
+      uvasState.placedMsg = computeRankMsg(nState.gameScores.uvas, entry, es);
       saveState();
       renderNye();
-      await sendOp({ type: "recordScore", game: "uvas", entry });
+      const res = await sendOp({ type: "recordScore", game: "uvas", entry });
+      if (res && res.gameScores && uvasState.done) {
+        uvasState.placedMsg = computeRankMsg(nState.gameScores.uvas, entry, getLang() === "es");
+        renderNye();
+      }
     }
 
     function renderGameUvas(es, s) {
       const months = es ? MONTHS_ES : MONTHS_EN;
       const curMonth = uvasState.chime >= 1 && uvasState.chime <= 12 ? months[uvasState.chime - 1] : "—";
+      const flashColor = uvasState.lastFlashBad ? "#ffb3a1" : "#a9f59d";
       return `
         <div class="nye-game-panel">
           <h2 style="font-family:var(--serif); font-size:23px; margin:0 0 6px;">${esc(s.uvasTitle)}</h2>
           <p style="font-size:13.5px; color:var(--ink-secondary); margin:0 0 14px;">${esc(s.uvasDesc)}</p>
           <div class="nye-uvas-hud">
-            <div class="nye-uvas-clock">🔔 ${esc(s.chimeWord)} ${uvasState.chime}/12 · ${esc(curMonth)} ${uvasState.lastFlash ? `<span style="margin-left:8px; font-size:14px; font-family:var(--sans); color:#a9f59d;">${esc(uvasState.lastFlash)}</span>` : ""}</div>
+            <div class="nye-uvas-clock">🔔 ${esc(s.chimeWord)} ${uvasState.chime}/12 · ${esc(curMonth)} ${uvasState.lastFlash ? `<span style="margin-left:8px; font-size:14px; font-family:var(--sans); color:${flashColor};">${esc(uvasState.lastFlash)}</span>` : ""}</div>
             <div style="display:flex; gap:14px; font-size:13.5px;">
               <span>${esc(s.scoreWord)}: <strong style="color:#ffd76a;">${uvasState.score}</strong></span>
               <span>🔥 ${esc(s.streakWord)}: <strong>${uvasState.streak}</strong></span>
@@ -18067,18 +18209,19 @@
               <button class="btn-primary" id="nyeUvasStartBtn" type="button">${esc(s.startBlitz)}</button>
             </div>
           ` : uvasState.running ? `
-            <div class="nye-uvas-arena">
+            <div class="nye-uvas-arena" style="${uvasState.tappedThisChime ? "opacity:0.62;" : ""}">
               ${uvasState.slots.map((sl, i) => {
-                if (sl.kind === "sweet") return `<button class="nye-uva-slot is-sweet" type="button" data-nuvaslot="${i}" aria-label="Sweet grape">🍇<span class="sub">${esc(es ? "¡Uva!" : "Wish!")}</span></button>`;
-                if (sl.kind === "gold") return `<button class="nye-uva-slot is-gold" type="button" data-nuvaslot="${i}" aria-label="Golden grape">✨🍇<span class="sub">${esc(es ? "Oro!" : "Gold!")}</span></button>`;
-                if (sl.kind === "lemon") return `<button class="nye-uva-slot is-decoy" type="button" data-nuvaslot="${i}" aria-label="Sour lemon">🍋<span class="sub">${esc(es ? "Ácido" : "Sour")}</span></button>`;
-                if (sl.kind === "chicken") return `<button class="nye-uva-slot is-decoy" type="button" data-nuvaslot="${i}" aria-label="Chicken decoy">🐔<span class="sub">${esc(es ? "Atrás" : "Nope")}</span></button>`;
+                const dis = uvasState.tappedThisChime ? "disabled" : "";
+                if (sl.kind === "sweet") return `<button class="nye-uva-slot is-sweet" type="button" data-nuvaslot="${i}" ${dis} aria-label="${esc(es ? "Uva dulce" : "Sweet grape")}">🍇<span class="sub">${esc(es ? "¡Uva!" : "Wish!")}</span></button>`;
+                if (sl.kind === "gold") return `<button class="nye-uva-slot is-gold" type="button" data-nuvaslot="${i}" ${dis} aria-label="${esc(es ? "Uva dorada" : "Golden grape")}">✨🍇<span class="sub">${esc(es ? "¡Oro!" : "Gold!")}</span></button>`;
+                if (sl.kind === "lemon") return `<button class="nye-uva-slot is-decoy" type="button" data-nuvaslot="${i}" ${dis} aria-label="${esc(es ? "Limón ácido" : "Sour lemon")}">🍋<span class="sub">${esc(es ? "Ácido" : "Sour")}</span></button>`;
+                if (sl.kind === "chicken") return `<button class="nye-uva-slot is-decoy" type="button" data-nuvaslot="${i}" ${dis} aria-label="${esc(es ? "Gallina distractora" : "Chicken decoy")}">🐔<span class="sub">${esc(es ? "Atrás" : "Nope")}</span></button>`;
                 return `<div class="nye-uva-slot" aria-hidden="true"></div>`;
               }).join("")}
             </div>
           ` : `
             <div class="nye-fortune-card">
-              <h3 style="font-family:var(--serif); font-size:21px; margin:0 0 6px;">🎉 ${esc(es ? "¡Feliz Año Nuevo," : "Happy New Year,")} ${esc(nPlayer)}!</h3>
+              <h3 style="font-family:var(--serif); font-size:21px; margin:0 0 6px;">🎉 ${esc(es ? "¡Feliz Año Nuevo," : "Happy New Year,")} ${esc(uvasState.donePlayer || nPlayer)}!</h3>
               <p style="font-size:14px; margin:0 0 6px;">
                 <strong>${uvasState.score} ${esc(es ? "puntos" : "pts")}</strong> · 🔥 ${esc(es ? "Mejor racha" : "Best streak")}: <strong>${uvasState.bestStreak}/12</strong> · ⏱ ${uvasState.elapsedSecs}s
               </p>
@@ -18109,7 +18252,7 @@
         wishes: shuffle(picked.map(t => t.id)),
         trads: shuffle(picked.map(t => t.id)),
         selWish: null, selTrad: null,
-        matched: {}, wrongPair: null, mistakes: 0, startMs: Date.now(), doneSecs: null, placedMsg: ""
+        matched: {}, wrongPair: null, mistakes: 0, startMs: null, doneSecs: null, placedMsg: "", donePlayer: ""
       };
     }
     function renderGameMatch(es, s) {
@@ -18133,7 +18276,7 @@
             <div class="nye-fortune-card">
               <h3 style="font-family:var(--serif); font-size:20px; margin:0 0 6px;">🎉 ${esc(es ? "¡Todas las cábalas emparejadas!" : "All 8 Cábalas Matched!")}</h3>
               <p style="margin:0 0 8px; font-size:14px;">
-                ${esc(nPlayer)} · ⏱ <strong>${matchState.doneSecs}s</strong> · ${esc(s.mistakesWord)}: <strong>${matchState.mistakes}</strong>
+                ${esc(matchState.donePlayer || nPlayer)} · ⏱ <strong>${matchState.doneSecs}s</strong> · ${esc(s.mistakesWord)}: <strong>${matchState.mistakes}</strong>
               </p>
               ${matchState.placedMsg ? `<p style="font-weight:700; color:var(--pine); margin:0 0 10px;">${esc(matchState.placedMsg)}</p>` : ""}
               <div style="display:flex; gap:8px; flex-wrap:wrap;">
@@ -18178,33 +18321,39 @@
     }
 
     function initQuiz(pro) {
-      const pool = pro ? shuffle(TRIVIA_BANK).slice(0, 12) : shuffle(TRIVIA_BANK.filter(q => q.diff === "std")).concat(shuffle(TRIVIA_BANK.filter(q => q.diff === "pro")).slice(0, 2)).slice(0, 8);
+      const stdPool = shuffle(TRIVIA_BANK.filter(q => q.diff === "std"));
+      const proPool = shuffle(TRIVIA_BANK.filter(q => q.diff === "pro"));
+      const pool = pro
+        ? shuffle(proPool.concat(stdPool.slice(0, 6)))
+        : shuffle(stdPool.slice(0, 6).concat(proPool.slice(0, 2)));
       const questions = pool.map(q => {
         const order = shuffle([0, 1, 2, 3]);
-        return {
-          q,
-          order,
-          correctPos: order.indexOf(q.ans)
-        };
+        return { q, order, correctPos: order.indexOf(q.ans) };
       });
-      quizState = {
+      quizStates[pro ? "pro" : "std"] = {
         pro, questions, idx: 0, score: 0, streak: 0, bestStreak: 0,
-        picked: null, done: false, startMs: Date.now(), doneSecs: 0, placedMsg: ""
+        picked: null, done: false, startMs: null, doneSecs: 0, placedMsg: "", donePlayer: ""
       };
     }
+    function currentQuiz() {
+      const k = nGame === "triviapro" ? "pro" : "std";
+      return quizStates[k];
+    }
     function renderGameQuiz(es, s, pro) {
-      if (!quizState || quizState.pro !== pro) initQuiz(pro);
+      const qk = pro ? "pro" : "std";
+      if (!quizStates[qk]) initQuiz(pro);
+      const qs = quizStates[qk];
       const title = pro ? s.triviaProTitle : s.triviaTitle;
-      if (quizState.done) {
+      if (qs.done) {
         return `
           <div class="nye-game-panel nye-quiz-card">
             <h2 style="font-family:var(--serif); font-size:23px; margin:0 0 8px;">${esc(title)}</h2>
             <div class="nye-fortune-card">
-              <h3 style="font-family:var(--serif); font-size:21px; margin:0 0 6px;">🏆 ${esc(nPlayer)}: ${quizState.score}/${quizState.questions.length}</h3>
+              <h3 style="font-family:var(--serif); font-size:21px; margin:0 0 6px;">🏆 ${esc(qs.donePlayer || nPlayer)}: ${qs.score}/${qs.questions.length}</h3>
               <p style="font-size:14px; margin:0 0 6px;">
-                🔥 ${esc(es ? "Mejor racha" : "Best streak")}: <strong>${quizState.bestStreak}</strong> · ⏱ <strong>${quizState.doneSecs}s</strong>
+                🔥 ${esc(es ? "Mejor racha" : "Best streak")}: <strong>${qs.bestStreak}</strong> · ⏱ <strong>${qs.doneSecs}s</strong>
               </p>
-              ${quizState.placedMsg ? `<p style="font-weight:700; color:var(--pine); margin:4px 0 10px;">${esc(quizState.placedMsg)}</p>` : ""}
+              ${qs.placedMsg ? `<p style="font-weight:700; color:var(--pine); margin:4px 0 10px;">${esc(qs.placedMsg)}</p>` : ""}
               <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
                 <button class="btn-primary" id="nyeQuizRestartBtn" type="button">${esc(s.playAgain)}</button>
                 <button class="btn-outline" type="button" data-ngame="leaderboard">${esc(s.gLeader)} →</button>
@@ -18213,37 +18362,37 @@
           </div>
         `;
       }
-      const cur = quizState.questions[quizState.idx];
+      const cur = qs.questions[qs.idx];
       const opts = es ? cur.q.optsEs : cur.q.optsEn;
       return `
         <div class="nye-game-panel nye-quiz-card">
           <div style="display:flex; justify-content:space-between; align-items:center; font-size:12.5px; color:var(--pine); font-weight:700; text-transform:uppercase; letter-spacing:0.06em;">
-            <span>${esc(title)} · ${quizState.idx + 1}/${quizState.questions.length}</span>
-            <span>${esc(s.scoreWord)}: ${quizState.score} · 🔥 ${quizState.streak}</span>
+            <span>${esc(title)} · ${qs.idx + 1}/${qs.questions.length}</span>
+            <span>${esc(s.scoreWord)}: ${qs.score} · 🔥 ${qs.streak}</span>
           </div>
           <h2 class="nye-quiz-q">${esc(es ? cur.q.qEs : cur.q.qEn)}</h2>
           <div class="nye-quiz-opts">
             ${cur.order.map((origIdx, pos) => {
               let cls = "";
-              if (quizState.picked !== null) {
+              if (qs.picked !== null) {
                 if (pos === cur.correctPos) cls = "is-right";
-                else if (pos === quizState.picked) cls = "is-wrong";
+                else if (pos === qs.picked) cls = "is-wrong";
               }
               return `
-                <button class="nye-quiz-opt ${cls}" type="button" data-nqopt="${pos}" ${quizState.picked !== null ? "disabled" : ""}>
+                <button class="nye-quiz-opt ${cls}" type="button" data-nqopt="${pos}" ${qs.picked !== null ? "disabled" : ""}>
                   ${esc(opts[origIdx])}
                 </button>
               `;
             }).join("")}
           </div>
-          ${quizState.picked !== null ? `
+          ${qs.picked !== null ? `
             <div class="nye-quiz-explain" aria-live="polite">
-              <strong>${quizState.picked === cur.correctPos ? (es ? "¡Correcto!" : "Spot on!") : (es ? "¡Buen intento!" : "Good try!")}</strong>
+              <strong>${qs.picked === cur.correctPos ? (es ? "¡Correcto!" : "Spot on!") : (es ? "¡Buen intento!" : "Good try!")}</strong>
               ${esc(es ? cur.q.expEs : cur.q.expEn)}
             </div>
             <div style="margin-top:12px;">
               <button class="btn-primary" id="nyeQuizNextBtn" type="button">
-                ${quizState.idx + 1 < quizState.questions.length ? esc(s.nextQ) : esc(s.finishQuiz)}
+                ${qs.idx + 1 < qs.questions.length ? esc(s.nextQ) : esc(s.finishQuiz)}
               </button>
             </div>
           ` : ""}
@@ -18258,11 +18407,12 @@
         { key: "quiz",    title: s.gTrivia,    fmt: r => `<strong>${r.score}/${r.total}</strong> · 🔥${r.streak || 0}${r.secs ? " · " + r.secs + "s" : ""}` },
         { key: "quizpro", title: s.gTriviaPro, fmt: r => `<strong>${r.score}/${r.total}</strong> · 🔥${r.streak || 0}${r.secs ? " · " + r.secs + "s" : ""}` }
       ];
+      const hasAnyScores = boards.some(b => (nState.gameScores[b.key] || []).length > 0);
       return `
         <div class="nye-game-panel">
           <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:14px;">
             <h2 style="font-family:var(--serif); font-size:23px; margin:0;">🏆 ${esc(s.lbTitle)}</h2>
-            <button class="btn-outline" id="nyeClearAllLbBtn" type="button">${esc(s.clearAllLb)}</button>
+            <button class="btn-outline" id="nyeClearAllLbBtn" type="button" ${hasAnyScores ? "" : "disabled"}>${esc(s.clearAllLb)}</button>
           </div>
           <div class="nye-lb-grid">
             ${boards.map(b => {
@@ -18271,7 +18421,7 @@
                 <div class="nye-lb-card">
                   <h3>
                     <span>${esc(b.title)}</span>
-                    ${rows.length ? `<button class="nye-open-btn" type="button" data-nclearlb="${b.key}">${esc(s.clearOne)}</button>` : ""}
+                    ${rows.length ? `<button class="nye-open-btn" type="button" data-nclearlb="${b.key}" data-nclearname="${esc(b.title)}">${esc(s.clearOne)}</button>` : ""}
                   </h3>
                   ${rows.length ? rows.map((r, i) => `
                     <div class="nye-lb-row">
@@ -18333,7 +18483,7 @@
         <div class="nye-phase-card" style="border-left:3.5px solid var(--nye-teal);">
           <div class="nye-phase-head">
             <h2>${esc(s.tonightPicks)} (${chosen.length}/14)</h2>
-            <span class="nye-phase-tag">${esc(es ? "Props & Lista" : "Props Checklist")}</span>
+            <span class="nye-phase-tag">${esc(es ? "Accesorios y Lista" : "Props Checklist")}</span>
           </div>
           ${chosen.length ? `
             <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); gap:8px;">
@@ -18381,15 +18531,15 @@
             <h2 style="font-family:var(--serif); font-size:22px; margin:0 0 4px;">✨ ${esc(s.wishesTitle)}</h2>
             <p style="font-size:13px; color:var(--ink-secondary); margin:0 0 12px;">${esc(s.wishesSub)}</p>
             <form id="nyeWishForm" style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
-              <select id="nyeWishPlayerSel" style="padding:7px 9px; border:1px solid var(--border-strong); background:var(--surface); border-radius:2px; font-weight:600; font-size:13px;">
+              <select id="nyeWishPlayerSel" aria-label="${esc(s.playerLabel)}" style="padding:7px 9px; border:1px solid var(--border-strong); background:var(--surface); border-radius:2px; font-weight:600; font-size:13px;">
                 ${players.map(p => `<option value="${esc(p)}" ${p === nPlayer ? "selected" : ""}>${esc(p)}</option>`).join("")}
               </select>
-              <input id="nyeWishInput" type="text" maxlength="140" placeholder="${esc(s.wishPlaceholder)}" style="flex:1; min-width:180px; padding:7px 10px; border:1px solid var(--border-strong); background:var(--surface); border-radius:2px; font-size:13.5px;" />
+              <input id="nyeWishInput" type="text" maxlength="140" aria-label="${esc(s.wishPlaceholder)}" placeholder="${esc(s.wishPlaceholder)}" style="flex:1; min-width:180px; padding:7px 10px; border:1px solid var(--border-strong); background:var(--surface); border-radius:2px; font-size:13.5px;" />
               <button class="btn-primary" type="submit">${esc(s.addWishBtn)}</button>
             </form>
             ${wishes.length ? wishes.slice().reverse().map(w => {
               const sep = w.text.indexOf("::");
-              const who = sep > -1 ? w.text.slice(0, sep) : "Family";
+              const who = sep > -1 ? w.text.slice(0, sep) : (es ? "Familia" : "Family");
               const msg = sep > -1 ? w.text.slice(sep + 2) : w.text;
               return `
                 <div class="nye-wish-card">
@@ -18408,11 +18558,11 @@
             <p style="font-size:13px; color:#f2dec0; margin:0 0 10px; line-height:1.48;">${esc(s.bonfireSub)}</p>
             <div class="nye-bonfire-stage" aria-live="polite">
               <div class="nye-flame" aria-hidden="true">🔥</div>
-              ${lastBurnAnim ? `<div class="nye-burning-note" key="${lastBurnAnim.id}">"${esc(lastBurnAnim.txt)}"</div>` : `<div style="font-size:12.5px; color:#f5d8a8; margin-top:6px;">${esc(es ? "Listo para quemar lo viejo…" : "Ready to burn away the old year…")}</div>`}
+              ${lastBurnAnim ? `<div class="nye-burning-note" data-burn-id="${lastBurnAnim.id}">"${esc(lastBurnAnim.txt)}"</div>` : `<div style="font-size:12.5px; color:#f5d8a8; margin-top:6px;">${esc(es ? "Listo para quemar lo viejo…" : "Ready to burn away the old year…")}</div>`}
             </div>
             <form id="nyeBurnForm" style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
-              <input id="nyeBurnInput" type="text" maxlength="80" placeholder="${esc(s.burnPlaceholder)}" style="flex:1; min-width:160px; padding:8px 10px; border:1px solid #b57c2a; background:#fdfaf2; color:#241c0f; border-radius:2px; font-size:13px;" />
-              <button class="btn-primary" type="submit" style="background:#d96226; border-color:#f0964a;">${esc(s.burnBtn)}</button>
+              <input id="nyeBurnInput" type="text" maxlength="80" aria-label="${esc(s.burnPlaceholder)}" placeholder="${esc(s.burnPlaceholder)}" style="flex:1; min-width:160px; padding:8px 10px; border:1px solid #b57c2a; background:#fdfaf2; color:#241c0f; border-radius:2px; font-size:13px;" />
+              <button class="btn-primary" type="submit" style="background:#b54512; border-color:#f0964a;">${esc(s.burnBtn)}</button>
             </form>
             <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px;">
               ${s.quickBurns.map(q => `<button type="button" data-nqburn="${esc(q)}" style="padding:3px 9px; font-size:11.5px; background:rgba(255,245,214,0.14); color:#ffe5a8; border:1px solid rgba(255,215,106,0.35); border-radius:999px; cursor:pointer;">+ ${esc(q)}</button>`).join("")}
@@ -18423,6 +18573,54 @@
           </div>
         </div>
       `;
+    }
+
+    function captureNyeFocusAndDraft(container) {
+      if (!container) return null;
+      const active = document.activeElement;
+      const wInp = container.querySelector("#nyeWishInput");
+      const bInp = container.querySelector("#nyeBurnInput");
+      const wSel = container.querySelector("#nyeWishPlayerSel");
+      const drafts = {
+        wish: wInp ? { value: wInp.value, start: wInp.selectionStart, end: wInp.selectionEnd } : null,
+        burn: bInp ? { value: bInp.value, start: bInp.selectionStart, end: bInp.selectionEnd } : null,
+        wishWho: wSel ? wSel.value : null
+      };
+      let focusSel = null;
+      if (active && container.contains(active)) {
+        if (active.id) focusSel = `#${cssEsc(active.id)}`;
+        else if (active.dataset) {
+          for (const [k, attr] of [["nstep", "nstep"], ["nplan", "nplan"], ["nopen", "nopen"], ["ncat", "ncat"], ["ngame", "ngame"], ["nmwish", "nmwish"], ["nmtrad", "nmtrad"]]) {
+            if (active.dataset[k]) { focusSel = `[data-${attr}="${cssEsc(active.dataset[k])}"]`; break; }
+          }
+        }
+      }
+      return { drafts, focusSel };
+    }
+    function restoreNyeFocusAndDraft(container, snap) {
+      if (!container || !snap) return;
+      if (snap.drafts.wish) {
+        const w = container.querySelector("#nyeWishInput");
+        if (w && snap.drafts.wish.value) w.value = snap.drafts.wish.value;
+      }
+      if (snap.drafts.burn) {
+        const b = container.querySelector("#nyeBurnInput");
+        if (b && snap.drafts.burn.value) b.value = snap.drafts.burn.value;
+      }
+      if (snap.drafts.wishWho) {
+        const ws = container.querySelector("#nyeWishPlayerSel");
+        if (ws) ws.value = snap.drafts.wishWho;
+      }
+      if (snap.focusSel) {
+        const el = container.querySelector(snap.focusSel);
+        if (el && typeof el.focus === "function") {
+          el.focus({ preventScroll: true });
+          const d = snap.focusSel === "#nyeWishInput" ? snap.drafts.wish : (snap.focusSel === "#nyeBurnInput" ? snap.drafts.burn : null);
+          if (d && typeof el.setSelectionRange === "function" && d.start !== null) {
+            try { el.setSelectionRange(d.start, d.end); } catch (e) {}
+          }
+        }
+      }
     }
 
     function renderNye() {
@@ -18438,28 +18636,30 @@
       const wishCount = (nState.customItems || []).filter(x => x && x.aisle === "wish").length;
       if (sumEl) sumEl.textContent = s.summaryLine(plannedCount, planDone, planIds.length, wishCount);
 
-      // Update tabs
+      // Update tabs (preserving static count span IDs)
       const tabDefs = [
-        ["nyeTabTraditions", "traditions", s.tabTrad, TRADITIONS.length],
-        ["nyeTabGames",      "games",      s.tabGames, 4],
-        ["nyeTabPlan",       "plan",       s.tabPlan, `${planDone}/${planIds.length}`],
-        ["nyeTabWishes",     "wishes",     s.tabWishes, wishCount]
+        ["nyeTabTraditions", "nyeTradCount",  "traditions", s.tabTrad, TRADITIONS.length],
+        ["nyeTabGames",      "nyeGamesCount", "games",      s.tabGames, 5],
+        ["nyeTabPlan",       "nyePlanCount",  "plan",       s.tabPlan, `${planDone}/${planIds.length}`],
+        ["nyeTabWishes",     "nyeWishCount",  "wishes",     s.tabWishes, wishCount]
       ];
-      tabDefs.forEach(([id, key, lbl, cnt]) => {
+      tabDefs.forEach(([id, cid, key, lbl, cnt]) => {
         const b = document.getElementById(id);
         if (!b) return;
         const on = nTab === key;
         b.classList.toggle("active", on);
         b.setAttribute("aria-selected", String(on));
-        b.innerHTML = `${esc(lbl)} <span class="tab-count">${esc(cnt)}</span>`;
+        b.innerHTML = `${esc(lbl)} <span class="tab-count" id="${cid}">${esc(cnt)}</span>`;
       });
       const app = document.getElementById("nyeApp");
       if (!app) return;
-      app.setAttribute("aria-labelledby", tabDefs.find(x => x[1] === nTab)?.[0] || "nyeTabTraditions");
+      const snap = captureNyeFocusAndDraft(app);
+      app.setAttribute("aria-labelledby", tabDefs.find(x => x[2] === nTab)?.[0] || "nyeTabTraditions");
       if (nTab === "traditions") app.innerHTML = renderTraditions(es, s);
       else if (nTab === "games") app.innerHTML = renderGames(es, s);
       else if (nTab === "plan") app.innerHTML = renderPlan(es, s);
       else app.innerHTML = renderWishes(es, s);
+      restoreNyeFocusAndDraft(app, snap);
       updateTabsOverflow();
     }
 
@@ -18473,7 +18673,9 @@
       body.innerHTML = `
         <div class="nye-modal-hero">
           <div>
-            <img class="nye-modal-img" src="${N_IMG(t.img)}" alt="${esc(es ? t.es : t.en)}" data-nzoom="${N_IMG(t.img)}" data-ncap="${esc(es ? t.es : t.en)}" />
+            <button class="nye-zoom-btn" type="button" data-nzoom="${N_IMG(t.img)}" data-ncap="${esc(es ? t.es : t.en)}" aria-label="${esc(s.tapZoom)}: ${esc(es ? t.es : t.en)}">
+              <img class="nye-modal-img" src="${N_IMG(t.img)}" alt="${esc(es ? t.es : t.en)}" />
+            </button>
             <div style="font-size:11px; color:var(--ink-muted); margin-top:4px; text-align:center;">🔍 ${esc(s.tapZoom)}</div>
           </div>
           <div>
@@ -18507,6 +18709,7 @@
     }
     function openModal(id) {
       openModalId = id;
+      lastModalTriggerId = id;
       lastFocusBeforeModal = document.activeElement;
       renderModal();
       if (!modalHistoryPushed) {
@@ -18517,27 +18720,38 @@
       document.getElementById("nyeModalCloseBtn")?.focus();
     }
     function finalizeCloseModal() {
+      const prevId = lastModalTriggerId;
       openModalId = null;
+      lastModalTriggerId = null;
       modalHistoryPushed = false;
       document.getElementById("nyeModal")?.classList.remove("open");
       const lbOpen = document.getElementById("imageLightbox")?.classList.contains("open");
       const rOpen = document.getElementById("rosterModal")?.classList.contains("open");
       if (!lbOpen && !rOpen) document.body.style.overflow = "";
-      if (lastFocusBeforeModal && typeof lastFocusBeforeModal.focus === "function" && lastFocusBeforeModal.isConnected) {
-        lastFocusBeforeModal.focus({ preventScroll: true });
+      let target = lastFocusBeforeModal;
+      if ((!target || !target.isConnected) && prevId) {
+        target = document.querySelector(`#nyeApp [data-nopen="${cssEsc(prevId)}"]`);
       }
+      if (target && typeof target.focus === "function") target.focus({ preventScroll: true });
       lastFocusBeforeModal = null;
     }
     function closeModal(fromPop = false) {
       if (!openModalId) return;
       if (!fromPop && modalHistoryPushed && history.state && history.state.nyeModal) {
         modalHistoryPushed = false;
-        history.back();
+        finalizeCloseModal();
+        try { history.back(); } catch (e) {}
         return;
       }
+      modalHistoryPushed = false;
       finalizeCloseModal();
     }
-    window.addEventListener("popstate", () => { if (openModalId) finalizeCloseModal(); });
+    window.handleNyeModalPopState = function() {
+      if (!openModalId) return false;
+      modalHistoryPushed = false;
+      finalizeCloseModal();
+      return true;
+    };
 
     // ===== EVENTS =====
     function activateNye(on) {
@@ -18550,6 +18764,7 @@
         }
       } else {
         stopUvasTimer();
+        uvasState.running = false;
         if (openModalId) finalizeCloseModal();
         clearSyncTimers();
         closeSocketQuietly();
@@ -18614,7 +18829,8 @@
       nState.servings.__burnedCount = nextCount;
       saveState();
       renderNye();
-      await sendOp({ type: "setMap", map: "servings", key: "__burnedCount", value: nextCount });
+      const res = await sendOp({ type: "incrementCounter", key: "__burnedCount", delta: 1 });
+      if (res && typeof res.value === "number") renderNye();
     }
 
     const appEl = document.getElementById("nyeApp");
@@ -18646,7 +18862,7 @@
         nState.recipeNotes[nPlayer] = { rating: potato.tier, note: payload };
         saveState();
         renderNye();
-        await sendOp({ type: "setRecipeNote", recipeId: nPlayer, rating: potato.tier, note: payload });
+        await sendOp({ type: "setRecipeNote", rid: nPlayer, rating: potato.tier, note: payload });
         return;
       }
       if (e.target.id === "nyePapasResetBtn") {
@@ -18672,12 +18888,14 @@
           const pts = (sl.kind === "gold" ? 150 : 100) + bonus;
           uvasState.score += pts;
           uvasState.lastFlash = `+${pts}!`;
+          uvasState.lastFlashBad = false;
           uvasState.monthResults.push(sl.kind === "gold" ? "gold" : "ok");
           playTone(sl.kind === "gold" ? 1046.5 : 784, 0.16, "sine", 0.09);
         } else {
           uvasState.streak = 0;
           uvasState.score = Math.max(0, uvasState.score - 50);
           uvasState.lastFlash = "-50!";
+          uvasState.lastFlashBad = true;
           uvasState.monthResults.push("miss");
           playTone(196, 0.22, "sawtooth", 0.07);
         }
@@ -18691,6 +18909,7 @@
       const mw = e.target.closest("[data-nmwish]");
       const mt = e.target.closest("[data-nmtrad]");
       if ((mw || mt) && matchState) {
+        if (!matchState.startMs) matchState.startMs = Date.now();
         matchState.wrongPair = null;
         if (mw) matchState.selWish = mw.dataset.nmwish;
         if (mt) matchState.selTrad = mt.dataset.nmtrad;
@@ -18701,16 +18920,20 @@
             playTone(740, 0.16, "triangle", 0.07);
             if (Object.keys(matchState.matched).length === matchState.wishes.length) {
               matchState.doneSecs = Math.max(1, Math.round((Date.now() - matchState.startMs) / 1000));
+              matchState.donePlayer = nPlayer;
               const es = getLang() === "es";
-              const entry = { player: nPlayer, secs: matchState.doneSecs, at: new Date().toISOString().slice(0, 10) };
+              const entry = { player: matchState.donePlayer, secs: matchState.doneSecs, at: new Date().toISOString().slice(0, 10) };
               nState.gameScores.match.push(entry);
               nState.gameScores.match.sort((a, b) => a.secs - b.secs);
               nState.gameScores.match = nState.gameScores.match.slice(0, 5);
-              const rank = nState.gameScores.match.findIndex(x => x.player === entry.player && x.secs === entry.secs) + 1;
-              matchState.placedMsg = rank > 0 ? (es ? `🏆 ¡Puesto #${rank} en el Ranking!` : `🏆 Ranked #${rank} on the live Leaderboard!`) : "";
+              matchState.placedMsg = computeRankMsg(nState.gameScores.match, entry, es);
               saveState();
               renderNye();
-              await sendOp({ type: "recordScore", game: "match", entry });
+              const res = await sendOp({ type: "recordScore", game: "match", entry });
+              if (res && res.gameScores && matchState && matchState.doneSecs !== null) {
+                matchState.placedMsg = computeRankMsg(nState.gameScores.match, entry, getLang() === "es");
+                renderNye();
+              }
               return;
             }
           } else {
@@ -18725,53 +18948,60 @@
       }
 
       // Game 4: Trivia
+      const qs = currentQuiz();
       const qOpt = e.target.closest("[data-nqopt]");
-      if (qOpt && quizState && quizState.picked === null) {
+      if (qOpt && qs && qs.picked === null) {
+        if (!qs.startMs) qs.startMs = Date.now();
         const pos = Number(qOpt.dataset.nqopt);
-        quizState.picked = pos;
-        const cur = quizState.questions[quizState.idx];
+        qs.picked = pos;
+        const cur = qs.questions[qs.idx];
         if (pos === cur.correctPos) {
-          quizState.score++;
-          quizState.streak++;
-          if (quizState.streak > quizState.bestStreak) quizState.bestStreak = quizState.streak;
+          qs.score++;
+          qs.streak++;
+          if (qs.streak > qs.bestStreak) qs.bestStreak = qs.streak;
           playTone(880, 0.16, "triangle", 0.07);
         } else {
-          quizState.streak = 0;
+          qs.streak = 0;
           playTone(220, 0.2, "sawtooth", 0.06);
         }
         renderNye();
         return;
       }
-      if (e.target.id === "nyeQuizNextBtn" && quizState) {
-        if (quizState.idx + 1 < quizState.questions.length) {
-          quizState.idx++; quizState.picked = null;
+      if (e.target.id === "nyeQuizNextBtn" && qs) {
+        if (qs.idx + 1 < qs.questions.length) {
+          qs.idx++; qs.picked = null;
           renderNye();
         } else {
-          quizState.done = true;
-          quizState.doneSecs = Math.max(1, Math.round((Date.now() - quizState.startMs) / 1000));
+          qs.done = true;
+          qs.donePlayer = nPlayer;
+          qs.doneSecs = Math.max(1, Math.round((Date.now() - (qs.startMs || Date.now())) / 1000));
           const es = getLang() === "es";
-          const gKey = quizState.pro ? "quizpro" : "quiz";
+          const gKey = qs.pro ? "quizpro" : "quiz";
           const entry = {
-            player: nPlayer, score: quizState.score, total: quizState.questions.length,
-            streak: quizState.bestStreak, secs: quizState.doneSecs, at: new Date().toISOString().slice(0, 10)
+            player: qs.donePlayer, score: qs.score, total: qs.questions.length,
+            streak: qs.bestStreak, secs: qs.doneSecs, at: new Date().toISOString().slice(0, 10)
           };
           nState.gameScores[gKey].push(entry);
           nState.gameScores[gKey].sort((a, b) => (b.score - a.score) || (b.streak - a.streak) || ((a.secs || 1e9) - (b.secs || 1e9)));
           nState.gameScores[gKey] = nState.gameScores[gKey].slice(0, 5);
-          const rank = nState.gameScores[gKey].findIndex(x => x.player === entry.player && x.score === entry.score && x.secs === entry.secs) + 1;
-          quizState.placedMsg = rank > 0 ? (es ? `🏆 ¡Puesto #${rank} en el Ranking!` : `🏆 Ranked #${rank} on the live Leaderboard!`) : "";
+          qs.placedMsg = computeRankMsg(nState.gameScores[gKey], entry, es);
           saveState();
           renderNye();
-          await sendOp({ type: "recordScore", game: gKey, entry });
+          const res = await sendOp({ type: "recordScore", game: gKey, entry });
+          if (res && res.gameScores && qs.done) {
+            qs.placedMsg = computeRankMsg(nState.gameScores[gKey], entry, getLang() === "es");
+            renderNye();
+          }
         }
         return;
       }
-      if (e.target.id === "nyeQuizRestartBtn" && quizState) { initQuiz(quizState.pro); renderNye(); return; }
+      if (e.target.id === "nyeQuizRestartBtn" && qs) { initQuiz(qs.pro); renderNye(); return; }
 
       // Leaderboard clear
       const clrOne = e.target.closest("[data-nclearlb]");
       if (clrOne) {
-        if (!confirm(STR[getLang()].confirmClearLb)) return;
+        const gName = clrOne.dataset.nclearname || clrOne.dataset.nclearlb;
+        if (!confirm(STR[getLang()].confirmClearOneLb(gName))) return;
         const gk = clrOne.dataset.nclearlb;
         nState.gameScores[gk] = [];
         saveState(); renderNye();
@@ -18797,13 +19027,16 @@
       if (e.target.id === "nyeCopyPlanBtn") {
         const es = getLang() === "es";
         const lines = [es ? "AÑO NUEVO PERUANO — PLAN DE MEDIANOCHE" : "PERUVIAN NEW YEAR — MIDNIGHT PLAN"];
+        const chosen = TRADITIONS.filter(t => nState.checked[t.id]);
+        if (chosen.length) {
+          lines.push("", es ? "TRADICIONES Y ACCESORIOS DE HOY" : "TONIGHT'S TRADITIONS & PROPS");
+          chosen.forEach(t => lines.push(`• ${es ? t.es : t.en} — ${es ? t.propEs : t.propEn}`));
+        }
         PLAN_PHASES.forEach(ph => {
           lines.push("", `${(es ? ph.tagEs : ph.tagEn).toUpperCase()} — ${(es ? ph.es : ph.en).toUpperCase()}`);
           ph.tasks.forEach(tk => lines.push(`[${nState.miseChecked[tk.id] ? "x" : " "}] ${es ? tk.es : tk.en}`));
         });
-        const txt = lines.join("\n");
-        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(() => toast(STR[getLang()].copiedMsg));
-        else toast(STR[getLang()].copiedMsg);
+        copyTextFallback(lines.join("\n"), STR[getLang()].copiedMsg);
         return;
       }
 
@@ -18830,6 +19063,11 @@
       if (e.target.id === "nyePlayerSel" || e.target.id === "nyeWishPlayerSel") {
         nPlayer = e.target.value;
         savePlayer();
+        if (e.target.id === "nyePlayerSel" && nGame === "papas" && papasPickedIdx !== null) {
+          papasSlots = shuffle([0, 1, 2]);
+          papasPickedIdx = null;
+          renderNye();
+        }
         return;
       }
       if (e.target.dataset.nstep) {
