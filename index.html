@@ -3305,6 +3305,17 @@
       color: #f7fafd;
       border-color: #163752;
     }
+    .event-btn[data-event="nye"] {
+      background: #f5ebd1;
+      color: #7a4d06;
+      border-color: #dbc285;
+    }
+    .event-btn[data-event="nye"]:hover { background: #ede0bb; }
+    .event-btn[data-event="nye"].active {
+      background: #8a5607;
+      color: #fdfaf2;
+      border-color: #663f04;
+    }
     .event-tag {
       font-size: 11px;
       color: var(--ink-muted);
@@ -3482,7 +3493,8 @@
     }
     @media print {
       body.mode-dumplings,
-      body.mode-roster {
+      body.mode-roster,
+      body.mode-nye {
         --bg: #ffffff;
         --surface: #ffffff;
         background-color: #ffffff !important;
@@ -5594,6 +5606,892 @@
       .rst-conflict-banner { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
       .rst-sup-overview figure img { height: 180px; }
     }
+
+    /* ===== PERUVIAN NEW YEAR (AÑO NUEVO PERUANO) ===== */
+    body.mode-nye {
+      --bg: #f7f1e1;
+      --surface: #fdfaf2;
+      --surface-subtle: #ede3c8;
+      --border: #d9c89e;
+      --border-strong: #bfa873;
+      --ink: #241c0f;
+      --ink-secondary: #594932;
+      --ink-muted: #705e42;
+      --pine: #8a5607;
+      --pine-soft: #f3e6c4;
+      --oxblood: #a83c24;
+      --oxblood-soft: #f5dfd8;
+      --nye-teal: #1f5c54;
+      --nye-teal-soft: #dfece9;
+      background-color: var(--bg);
+      color: var(--ink);
+    }
+    body:not(.mode-nye) #nyeMasthead,
+    body:not(.mode-nye) #nyeTabsWrap,
+    body:not(.mode-nye) #nyeApp {
+      display: none !important;
+    }
+    body.mode-nye #christmasMasthead,
+    body.mode-nye #tabsScrollWrap,
+    body.mode-nye #viewGallery,
+    body.mode-nye #viewMenu,
+    body.mode-nye #viewShopping,
+    body.mode-nye #viewMise,
+    body.mode-nye #dumplingsMasthead,
+    body.mode-nye #dumplingsTabsWrap,
+    body.mode-nye #dumplingsApp,
+    body.mode-nye #rosterMasthead,
+    body.mode-nye #rosterTabsWrap,
+    body.mode-nye #rosterApp,
+    body.mode-nye #menuCardBtn,
+    body.mode-nye #unitToggleGroup {
+      display: none !important;
+    }
+    body.mode-nye .tab-btn.active {
+      border-bottom-color: var(--pine);
+    }
+    body.mode-nye .tab-count {
+      color: var(--pine);
+      background: var(--pine-soft);
+    }
+    .nye-masthead {
+      position: relative;
+      border-bottom: 1.5px solid var(--pine);
+      padding: 20px 0 18px;
+      margin-bottom: 22px;
+      min-height: 295px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: flex-end;
+      gap: 8px;
+      overflow: hidden;
+    }
+    .nye-masthead .masthead-title-block,
+    .nye-masthead .dmp-summary-row {
+      position: relative;
+      z-index: 2;
+    }
+    .nye-masthead .masthead-title-block {
+      max-width: 56%;
+    }
+    .nye-masthead .masthead-sketch-btn {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      padding: 0;
+      border: none;
+      background: none;
+      cursor: zoom-in;
+      z-index: 1;
+      overflow: hidden;
+    }
+    .nye-masthead .masthead-sketch {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: right center;
+      mix-blend-mode: normal;
+      opacity: 0.96;
+      display: block;
+    }
+    .nye-masthead::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 60% 72% at 14% 88%, rgba(247,241,225,0.92) 0%, rgba(247,241,225,0.68) 46%, rgba(247,241,225,0) 78%);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .nye-masthead h1 {
+      font-family: var(--serif);
+      font-size: clamp(28px, 4.4vw, 44px);
+      font-weight: 500;
+      line-height: 1.06;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      margin: 0;
+      text-shadow: 0 1px 12px rgba(247,241,225,0.95);
+    }
+    .nye-masthead .masthead-kicker {
+      color: var(--pine);
+      text-shadow: 0 1px 8px rgba(247,241,225,0.95);
+    }
+    @media (max-width: 720px) {
+      .nye-masthead { min-height: 225px; padding: 14px 0 14px; }
+      .nye-masthead .masthead-title-block { max-width: 82%; }
+    }
+
+    /* NYE Toolbar & Filter Bar */
+    .nye-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 12px;
+      margin-bottom: 18px;
+      padding: 11px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+    }
+    .nye-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .nye-pill {
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.14s, color 0.14s, border-color 0.14s;
+    }
+    .nye-pill:hover { background: var(--surface-subtle); }
+    .nye-pill.active {
+      background: var(--pine);
+      color: #fdfaf2;
+      border-color: var(--pine);
+    }
+    .nye-pill.is-leader.active {
+      background: var(--oxblood);
+      border-color: var(--oxblood);
+    }
+    .nye-intro-banner {
+      background: linear-gradient(135deg, #fdfaf2 0%, #f5ebd1 100%);
+      border: 1px solid var(--border);
+      border-left: 3.5px solid var(--pine);
+      padding: 13px 16px;
+      margin-bottom: 18px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--ink-secondary);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+    }
+    .nye-intro-banner strong { color: var(--ink); }
+
+    /* NYE Traditions Grid */
+    .nye-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(272px, 1fr));
+      gap: 16px;
+    }
+    .nye-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+    }
+    .nye-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: 0 6px 18px rgba(84, 58, 16, 0.09);
+      transform: translateY(-1px);
+    }
+    .nye-card.is-planned {
+      border-color: var(--pine);
+      box-shadow: inset 0 0 0 1px rgba(138, 86, 7, 0.25);
+    }
+    .nye-card-media {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background: var(--surface-subtle);
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .nye-card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.28s ease;
+    }
+    .nye-card:hover .nye-card-media img { transform: scale(1.03); }
+    .nye-cat-badge {
+      position: absolute;
+      top: 9px;
+      left: 9px;
+      padding: 3px 8px;
+      border-radius: 2px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background: rgba(36, 28, 15, 0.82);
+      color: #fdf6df;
+      backdrop-filter: blur(4px);
+    }
+    .nye-time-chip {
+      position: absolute;
+      bottom: 9px;
+      right: 9px;
+      padding: 3px 8px;
+      border-radius: 2px;
+      font-size: 10.5px;
+      font-weight: 600;
+      background: rgba(253, 250, 242, 0.92);
+      color: var(--pine);
+      border: 1px solid rgba(138, 86, 7, 0.28);
+    }
+    .nye-card-body {
+      padding: 13px 14px 12px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 6px;
+    }
+    .nye-card-title {
+      font-family: var(--serif);
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--ink);
+      margin: 0;
+    }
+    .nye-card-sub {
+      font-size: 12px;
+      font-style: italic;
+      color: var(--pine);
+      margin: 0;
+    }
+    .nye-card-desc {
+      font-size: 13px;
+      line-height: 1.46;
+      color: var(--ink-secondary);
+      margin: 2px 0 6px;
+      flex: 1;
+    }
+    .nye-card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 9px;
+      border-top: 1px solid var(--border);
+    }
+    .nye-plan-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      background: transparent;
+      border: 1px solid var(--border-strong);
+      border-radius: 2px;
+      padding: 4px 9px;
+      cursor: pointer;
+    }
+    .nye-plan-toggle.on {
+      background: var(--nye-teal-soft);
+      color: var(--nye-teal);
+      border-color: #9ec0b9;
+    }
+    .nye-open-btn {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--pine);
+      background: none;
+      border: none;
+      padding: 4px 2px;
+      cursor: pointer;
+    }
+    .nye-open-btn:hover { text-decoration: underline; }
+
+    /* NYE Modal */
+    .nye-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 18, 9, 0.56);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 1100;
+    }
+    .nye-modal-backdrop.open { display: flex; }
+    .nye-modal-sheet {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      width: min(680px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 22px 24px 20px;
+      box-shadow: 0 22px 54px rgba(0,0,0,0.28);
+    }
+    .nye-modal-close {
+      position: sticky;
+      top: 0;
+      float: right;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      z-index: 5;
+    }
+    .nye-modal-hero {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 16px;
+      align-items: start;
+      margin-bottom: 16px;
+    }
+    .nye-modal-img {
+      width: 200px;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 3px;
+      border: 1px solid var(--border-strong);
+      cursor: zoom-in;
+    }
+    .nye-modal-sec {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .nye-modal-sec h3 {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--pine);
+      margin: 0 0 7px;
+    }
+    .nye-modal-steps {
+      margin: 0;
+      padding-left: 19px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+    .nye-modal-steps li { margin-bottom: 5px; }
+    .nye-kid-box {
+      margin-top: 12px;
+      padding: 10px 13px;
+      background: var(--nye-teal-soft);
+      border: 1px solid #b5d2cc;
+      border-left: 3px solid var(--nye-teal);
+      font-size: 13px;
+      line-height: 1.48;
+      color: #163d38;
+    }
+    @media (max-width: 580px) {
+      .nye-modal-hero { grid-template-columns: 1fr; }
+      .nye-modal-img { width: 100%; height: 190px; }
+      .nye-modal-sheet { padding: 16px; }
+    }
+
+    /* NYE Games Shell */
+    .nye-game-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      padding: 18px 20px;
+    }
+    .nye-player-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 14px;
+      padding: 10px 14px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      margin-bottom: 16px;
+    }
+    .nye-player-bar label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--pine);
+      margin-right: 6px;
+    }
+    .nye-player-bar select {
+      padding: 5px 10px;
+      font-size: 13px;
+      font-weight: 600;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border-strong);
+      border-radius: 2px;
+    }
+
+    /* Game 1: Las Tres Papas Oracle */
+    .nye-bed-stage {
+      background: linear-gradient(180deg, #efe2c4 0%, #e1cfa6 100%);
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      padding: 18px 16px 20px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .nye-bed-valance {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--pine);
+      margin-bottom: 14px;
+    }
+    .nye-potato-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+    .nye-potato-card {
+      background: var(--surface);
+      border: 2px dashed var(--border-strong);
+      border-radius: 6px;
+      padding: 18px 10px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+    }
+    .nye-potato-card:hover:not(:disabled) {
+      transform: translateY(-3px);
+      border-color: var(--pine);
+      border-style: solid;
+      background: #fffdf7;
+    }
+    .nye-potato-card.picked {
+      border-style: solid;
+      border-color: var(--pine);
+      background: #fff8e3;
+      box-shadow: 0 6px 18px rgba(138, 86, 7, 0.16);
+    }
+    .nye-potato-card.dimmed { opacity: 0.56; }
+    .nye-potato-ico { font-size: 38px; line-height: 1; }
+    .nye-potato-lbl { font-family: var(--serif); font-size: 15px; font-weight: 600; color: var(--ink); }
+    .nye-potato-sub { font-size: 11.5px; color: var(--ink-secondary); }
+    .nye-fortune-card {
+      background: linear-gradient(135deg, #fffdf5 0%, #f7ebd0 100%);
+      border: 1.5px solid var(--pine);
+      border-radius: 4px;
+      padding: 16px 18px;
+      margin: 14px 0 18px;
+    }
+    .nye-fortune-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0;
+    }
+    .nye-color-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid rgba(0,0,0,0.12);
+    }
+    .nye-wall-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .nye-wall-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--pine);
+      padding: 10px 12px;
+      border-radius: 3px;
+      font-size: 12.5px;
+      line-height: 1.42;
+    }
+
+    /* Game 2: 12 Uvas Blitz */
+    .nye-uvas-hud {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 14px;
+      padding: 10px 14px;
+      background: #241c0f;
+      color: #fdf6df;
+      border-radius: 4px;
+      margin-bottom: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+    .nye-uvas-clock {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 600;
+      color: #f7c948;
+    }
+    .nye-uvas-arena {
+      position: relative;
+      min-height: 280px;
+      background: radial-gradient(circle at 50% 35%, #fff9e8 0%, #efe1bc 100%);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 16px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      align-items: center;
+      justify-items: center;
+    }
+    .nye-uva-slot {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      max-width: 96px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      background: rgba(255,255,255,0.45);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.1s ease, background 0.12s ease;
+    }
+    .nye-uva-slot.is-sweet {
+      background: #e5f5d8;
+      border-color: #4f8a2b;
+      box-shadow: 0 4px 12px rgba(79, 138, 43, 0.25);
+      animation: nyePop 0.18s ease-out;
+    }
+    .nye-uva-slot.is-gold {
+      background: #fff1b8;
+      border-color: #c78b0c;
+      box-shadow: 0 4px 14px rgba(199, 139, 12, 0.35);
+      animation: nyePop 0.18s ease-out;
+    }
+    .nye-uva-slot.is-decoy {
+      background: #fae2dc;
+      border-color: #b8422b;
+      animation: nyePop 0.18s ease-out;
+    }
+    .nye-uva-slot:active { transform: scale(0.92); }
+    .nye-uva-slot span.sub { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink); }
+    @keyframes nyePop {
+      from { transform: scale(0.65); opacity: 0.3; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .nye-month-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(115px, 1fr));
+      gap: 6px;
+      margin-top: 12px;
+    }
+    .nye-month-pill {
+      padding: 5px 8px;
+      border-radius: 3px;
+      font-size: 11.5px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .nye-month-pill.ok { background: #e8f4e2; border-color: #9dc28c; color: #244a1c; }
+    .nye-month-pill.gold { background: #fff3c7; border-color: #d6a42b; color: #6e4404; font-weight: 600; }
+    .nye-month-pill.miss { background: #f8e5e0; border-color: #d9a79c; color: #7a2c1e; }
+
+    /* Game 3: Cábala Match */
+    .nye-match-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 680px) { .nye-match-grid { grid-template-columns: 1fr; } }
+    .nye-match-col { display: flex; flex-direction: column; gap: 8px; }
+    .nye-match-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      padding: 9px 11px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 3px;
+      cursor: pointer;
+      font-size: 13px;
+      line-height: 1.35;
+      color: var(--ink);
+      transition: border-color 0.14s, background 0.14s;
+    }
+    .nye-match-item img {
+      width: 54px;
+      height: 42px;
+      object-fit: cover;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+    .nye-match-item.selected {
+      border-color: var(--pine);
+      background: var(--pine-soft);
+    }
+    .nye-match-item.matched {
+      border-color: var(--nye-teal);
+      background: var(--nye-teal-soft);
+      opacity: 0.72;
+      cursor: default;
+    }
+    .nye-match-item.wrong {
+      border-color: var(--oxblood);
+      background: var(--oxblood-soft);
+    }
+
+    /* Game 4: Trivia */
+    .nye-quiz-card {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .nye-quiz-q {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 500;
+      line-height: 1.32;
+      margin: 8px 0 14px;
+      color: var(--ink);
+    }
+    .nye-quiz-opts {
+      display: grid;
+      gap: 8px;
+    }
+    .nye-quiz-opt {
+      width: 100%;
+      text-align: left;
+      padding: 11px 14px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 3px;
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 14px;
+      cursor: pointer;
+      transition: background 0.12s, border-color 0.12s;
+    }
+    .nye-quiz-opt:hover:not(:disabled) { background: var(--surface-subtle); border-color: var(--pine); }
+    .nye-quiz-opt.is-right { background: #e2f1e4; border-color: #2f6b3c; color: #193d22; font-weight: 600; }
+    .nye-quiz-opt.is-wrong { background: #f9e2dc; border-color: #a83c24; color: #6e1f10; }
+    .nye-quiz-explain {
+      margin-top: 12px;
+      padding: 11px 14px;
+      background: var(--pine-soft);
+      border-left: 3px solid var(--pine);
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+
+    /* NYE Leaderboard */
+    .nye-lb-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .nye-lb-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--pine);
+      border-radius: 3px;
+      padding: 13px 14px;
+    }
+    .nye-lb-card h3 {
+      font-family: var(--serif);
+      font-size: 17px;
+      margin: 0 0 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nye-lb-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 13px;
+    }
+    .nye-lb-row:last-child { border-bottom: none; }
+
+    /* NYE Midnight Plan */
+    .nye-phase-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      padding: 15px 17px;
+      margin-bottom: 14px;
+    }
+    .nye-phase-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px 12px;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .nye-phase-head h2 {
+      font-family: var(--serif);
+      font-size: 19px;
+      margin: 0;
+      color: var(--ink);
+    }
+    .nye-phase-tag {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--pine);
+      background: var(--pine-soft);
+      padding: 2px 8px;
+      border-radius: 2px;
+    }
+    .nye-check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 4px;
+      border-bottom: 1px dashed var(--border);
+      cursor: pointer;
+    }
+    .nye-check-row:last-child { border-bottom: none; }
+    .nye-check-row input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      margin-top: 2px;
+      accent-color: var(--pine);
+      flex-shrink: 0;
+    }
+    .nye-check-row.done .nye-check-title {
+      text-decoration: line-through;
+      color: var(--ink-muted);
+    }
+
+    /* Wishes & Muñeco Bonfire */
+    .nye-two-col {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 780px) { .nye-two-col { grid-template-columns: 1fr; } }
+    .nye-bonfire-box {
+      background: linear-gradient(180deg, #2b1d12 0%, #3d2210 65%, #5c2b12 100%);
+      color: #fdf6df;
+      border: 1.5px solid #8a5607;
+      border-radius: 4px;
+      padding: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+    .nye-bonfire-box h2 {
+      font-family: var(--serif);
+      font-size: 22px;
+      color: #ffd76a;
+      margin: 0 0 6px;
+    }
+    .nye-bonfire-stage {
+      min-height: 120px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 12px 0;
+      border: 1px dashed rgba(255, 215, 106, 0.35);
+      border-radius: 4px;
+      padding: 14px;
+      text-align: center;
+      background: radial-gradient(circle at 50% 85%, rgba(255, 128, 24, 0.34), transparent 70%);
+    }
+    .nye-flame {
+      font-size: 44px;
+      line-height: 1;
+      display: inline-block;
+      animation: nyeFlicker 1.2s ease-in-out infinite alternate;
+    }
+    .nye-burning-note {
+      display: inline-block;
+      padding: 6px 12px;
+      background: #fff5d6;
+      color: #3d2210;
+      border-radius: 2px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-top: 8px;
+      animation: nyeBurnUp 1.5s ease-in forwards;
+    }
+    @keyframes nyeFlicker {
+      from { transform: scale(0.96) rotate(-2deg); filter: brightness(0.95); }
+      to { transform: scale(1.06) rotate(2deg); filter: brightness(1.15); }
+    }
+    @keyframes nyeBurnUp {
+      0% { transform: translateY(0) scale(1); opacity: 1; background: #fff5d6; }
+      45% { transform: translateY(-10px) scale(0.95); opacity: 0.9; background: #ff9c3b; color: #fff; }
+      100% { transform: translateY(-34px) scale(0.5); opacity: 0; background: #a83c24; color: #ffd76a; }
+    }
+    .nye-wish-card {
+      background: #fffdf6;
+      border: 1px solid var(--border);
+      border-left: 3.5px solid var(--pine);
+      border-radius: 3px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .nye-wish-who {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--pine);
+    }
+    .nye-wish-txt {
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: var(--ink);
+      margin-top: 2px;
+    }
+    @media print {
+      body.mode-nye .nav-bar,
+      body.mode-nye .nye-toolbar,
+      body.mode-nye .nye-modal-backdrop {
+        display: none !important;
+      }
+      body.mode-nye .nye-card { break-inside: avoid; }
+    }
   </style>
 </head>
 <body>
@@ -5603,6 +6501,7 @@
         <button class="event-btn active" id="evtChristmasBtn" type="button" data-event="christmas" aria-pressed="true">Christmas Menu</button>
         <button class="event-btn" id="evtDumplingsBtn" type="button" data-event="dumplings" aria-pressed="false">Dumplings Day</button>
         <button class="event-btn" id="evtRosterBtn" type="button" data-event="roster" aria-pressed="false">Cleaner Roster</button>
+        <button class="event-btn" id="evtNyeBtn" type="button" data-event="nye" aria-pressed="false">Peru New Year</button>
       </div>
       <span class="event-tag" id="eventSwitcherTag">Separate saved lists</span>
     </div>
@@ -5660,7 +6559,32 @@
       </div>
     </header>
 
+    <header class="nye-masthead" id="nyeMasthead">
+      <button class="masthead-sketch-btn" id="nyeSketchBtn" type="button" aria-label="View full Peruvian New Year collage" title="View full Peruvian New Year collage">
+        <img class="masthead-sketch" src="assets/nye-sketch.jpg?v=1" alt="" />
+      </button>
+      <div class="masthead-title-block">
+        <div class="masthead-kicker" id="nyeKicker">Cábalas, Folklore &amp; Family Games</div>
+        <h1 id="nyeTitle">Peruvian New Year</h1>
+      </div>
+      <div class="dmp-summary-row">
+        <div class="dmp-meta" id="nyeHeaderSummary">Loading traditions…</div>
+        <button class="sync-pill" id="nyeSyncPill" type="button" data-sync="local" title="Peruvian New Year shared sync status">
+          <span class="sync-dot" aria-hidden="true"></span>
+          <span id="nyeSyncLabel" role="status" aria-live="polite">Saved locally</span>
+        </button>
+      </div>
+    </header>
+
     <nav class="nav-bar" aria-label="Primary navigation">
+      <div class="tabs-scroll-wrap" id="nyeTabsWrap">
+        <div class="tabs" id="nyeTabs" role="tablist" aria-label="Peruvian New Year views">
+          <button class="tab-btn active" id="nyeTabTraditions" type="button" role="tab" aria-selected="true" aria-controls="nyeApp" data-ntab="traditions">Traditions <span class="tab-count" id="nyeTradCount">14</span></button>
+          <button class="tab-btn" id="nyeTabGames" type="button" role="tab" aria-selected="false" aria-controls="nyeApp" data-ntab="games">Family Games <span class="tab-count" id="nyeGamesCount">4</span></button>
+          <button class="tab-btn" id="nyeTabPlan" type="button" role="tab" aria-selected="false" aria-controls="nyeApp" data-ntab="plan">Midnight Plan <span class="tab-count" id="nyePlanCount">0</span></button>
+          <button class="tab-btn" id="nyeTabWishes" type="button" role="tab" aria-selected="false" aria-controls="nyeApp" data-ntab="wishes">Wishes &amp; Muñeco <span class="tab-count" id="nyeWishCount">0</span></button>
+        </div>
+      </div>
       <div class="tabs-scroll-wrap" id="rosterTabsWrap">
         <div class="tabs" id="rosterTabs" role="tablist" aria-label="Cleaner Roster views">
           <button class="tab-btn active" id="rstTabWheel" type="button" role="tab" aria-selected="true" aria-controls="rosterApp" data-rtab="wheel">Spin &amp; Assign <span class="tab-count" id="rstWheelCount">0</span></button>
@@ -5829,6 +6753,8 @@
     <section id="dumplingsApp" role="tabpanel" aria-labelledby="dmpTabRecipes" aria-label="Dumplings Day planner"></section>
     <!-- CLEANER ROSTER APP (COMPLETELY SEPARATE FROM CHRISTMAS & DUMPLINGS) -->
     <section id="rosterApp" role="tabpanel" aria-labelledby="rstTabWheel" aria-label="Cleaner Roster"></section>
+
+    <section id="nyeApp" role="tabpanel" aria-labelledby="nyeTabTraditions" aria-label="Peruvian New Year"></section>
   </div>
 
   <!-- RECIPE MODAL -->
@@ -5883,6 +6809,14 @@
     <div class="rst-modal-sheet">
       <button class="rst-modal-close" id="rstModalCloseBtn" type="button" aria-label="Close task criteria">&times;</button>
       <div id="rstModalBody"></div>
+    </div>
+  </div>
+
+  <!-- PERUVIAN NEW YEAR TRADITION MODAL -->
+  <div class="nye-modal-backdrop" id="nyeModal" role="dialog" aria-modal="true" aria-labelledby="nyeModalTitle">
+    <div class="nye-modal-sheet">
+      <button class="nye-modal-close" id="nyeModalCloseBtn" type="button" aria-label="Close tradition details">&times;</button>
+      <div id="nyeModalBody"></div>
     </div>
   </div>
 
@@ -7708,7 +8642,8 @@
       lb.classList.remove("is-sketch");
       lb.classList.remove("is-natural");
       const rosterOpen = document.getElementById("rosterModal")?.classList.contains("open");
-      if (!activeModalId && !rosterOpen) document.body.style.overflow = "";
+      const nyeOpen = document.getElementById("nyeModal")?.classList.contains("open");
+      if (!activeModalId && !rosterOpen && !nyeOpen) document.body.style.overflow = "";
       if (lastLightboxFocusEl && typeof lastLightboxFocusEl.focus === "function" && lastLightboxFocusEl.isConnected !== false) {
         lastLightboxFocusEl.focus({ preventScroll: true });
       }
@@ -12309,7 +13244,7 @@
     // Keyboard focus trap for open modal/lightbox/menu-card dialogs
     document.addEventListener("keydown", (e) => {
       if (e.key !== "Tab") return;
-      const openDialog = document.querySelector("#playWarnOverlay.open, #imageLightbox.open, #menuCardOverlay.open, #recipeModal.open, #rosterModal.open");
+      const openDialog = document.querySelector("#playWarnOverlay.open, #imageLightbox.open, #menuCardOverlay.open, #recipeModal.open, #rosterModal.open, #nyeModal.open");
       if (!openDialog) return;
       const focusable = Array.from(openDialog.querySelectorAll('button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'))
         .filter(el => el.offsetParent !== null);
@@ -12946,10 +13881,10 @@
     let activeEvent = "christmas";
     try {
       const qp = new URLSearchParams(location.search).get("event");
-      if (qp === "dumplings" || qp === "christmas" || qp === "roster") activeEvent = qp;
+      if (qp === "dumplings" || qp === "christmas" || qp === "roster" || qp === "nye") activeEvent = qp;
       else {
         const savedEvt = localStorage.getItem(EVENT_KEY);
-        if (savedEvt === "dumplings" || savedEvt === "roster") activeEvent = savedEvt;
+        if (savedEvt === "dumplings" || savedEvt === "roster" || savedEvt === "nye") activeEvent = savedEvt;
       }
     } catch (e) {}
 
@@ -13269,10 +14204,11 @@
       const s = DMP_STR[es ? "es" : "en"];
       const isDmp = activeEvent === "dumplings";
       const isRst = activeEvent === "roster";
+      const isNye = activeEvent === "nye";
       document.body.classList.toggle("mode-dumplings", isDmp);
       const cBtn = document.getElementById("evtChristmasBtn");
       const dBtn = document.getElementById("evtDumplingsBtn");
-      if (cBtn) { cBtn.textContent = s.christmasBtn; cBtn.classList.toggle("active", !isDmp && !isRst); cBtn.setAttribute("aria-pressed", String(!isDmp && !isRst)); }
+      if (cBtn) { cBtn.textContent = s.christmasBtn; cBtn.classList.toggle("active", !isDmp && !isRst && !isNye); cBtn.setAttribute("aria-pressed", String(!isDmp && !isRst && !isNye)); }
       if (dBtn) { dBtn.textContent = s.dumplingsBtn; dBtn.classList.toggle("active", isDmp); dBtn.setAttribute("aria-pressed", String(isDmp)); }
       const tag = document.getElementById("eventSwitcherTag");
       if (tag) tag.textContent = s.eventTag;
@@ -13288,7 +14224,7 @@
       if (syncPill) syncPill.setAttribute("title", s.syncTitle);
       const syncLbl = document.getElementById("dmpSyncLabel");
       if (syncLbl) syncLbl.textContent = syncLabelForMode(dmpSyncMode);
-      if (!isRst) {
+      if (!isRst && !isNye) {
         document.title = isDmp
           ? (es ? "Día de Dumplings — Sesión y Lista" : "Dumplings Day — Folding Session & Market List")
           : (es ? "Menú Navideño — Mise en Place y Lista de Compras" : "Holiday Menu — Mise en Place & Market List");
@@ -13608,7 +14544,7 @@
     }
 
     function setActiveEvent(evt) {
-      if (evt !== "christmas" && evt !== "dumplings" && evt !== "roster") return;
+      if (evt !== "christmas" && evt !== "dumplings" && evt !== "roster" && evt !== "nye") return;
       activeEvent = evt;
       try { localStorage.setItem(EVENT_KEY, evt); } catch (e) {}
       if (evt === "dumplings") {
@@ -13635,6 +14571,7 @@
     });
     document.getElementById("evtDumplingsBtn")?.addEventListener("click", () => setActiveEvent("dumplings"));
     document.getElementById("evtRosterBtn")?.addEventListener("click", () => setActiveEvent("roster"));
+    document.getElementById("evtNyeBtn")?.addEventListener("click", () => setActiveEvent("nye"));
 
     const dmpTabsEl = document.getElementById("dumplingsTabs");
     dmpTabsEl?.addEventListener("click", (e) => {
@@ -14390,7 +15327,7 @@
     try {
       const qp = new URLSearchParams(location.search).get("event");
       if (qp === "roster") activeRoster = true;
-      else if (qp !== "christmas" && qp !== "dumplings" && localStorage.getItem(EVENT_KEY) === "roster") activeRoster = true;
+      else if (qp !== "christmas" && qp !== "dumplings" && qp !== "nye" && localStorage.getItem(EVENT_KEY) === "roster") activeRoster = true;
     } catch (e) {}
 
     function saveState() { try { localStorage.setItem(RST_KEY, JSON.stringify(rState)); } catch (e) {} }
@@ -14630,7 +15567,8 @@
       if (rBtn) { rBtn.textContent = s.btn; rBtn.classList.toggle("active", activeRoster); rBtn.setAttribute("aria-pressed", String(activeRoster)); }
       if (activeRoster) {
         document.body.classList.remove("mode-dumplings");
-        ["evtChristmasBtn", "evtDumplingsBtn"].forEach(id => { const b = document.getElementById(id); if (b) { b.classList.remove("active"); b.setAttribute("aria-pressed", "false"); } });
+        document.body.classList.remove("mode-nye");
+        ["evtChristmasBtn", "evtDumplingsBtn", "evtNyeBtn"].forEach(id => { const b = document.getElementById(id); if (b) { b.classList.remove("active"); b.setAttribute("aria-pressed", "false"); } });
         document.title = es ? "Turnos de Limpieza — Ruleta, Guía y Horario" : "Cleaner Roster — Chore Wheel, Guide & Schedule";
       }
       const tabsEl = document.getElementById("rosterTabs"), appEl = document.getElementById("rosterApp"), pill = document.getElementById("rstSyncPill"), lbl = document.getElementById("rstSyncLabel"), mc = document.getElementById("rstModalCloseBtn");
@@ -15500,6 +16438,7 @@
     document.getElementById("evtRosterBtn")?.addEventListener("click", () => activateRoster(true));
     document.getElementById("evtChristmasBtn")?.addEventListener("click", () => activateRoster(false));
     document.getElementById("evtDumplingsBtn")?.addEventListener("click", () => activateRoster(false));
+    document.getElementById("evtNyeBtn")?.addEventListener("click", () => activateRoster(false));
 
     const rTabsEl = document.getElementById("rosterTabs");
     rTabsEl?.addEventListener("click", (e) => { const b = e.target.closest("[data-rtab]"); if (!b || wSpinning) return; rTab = b.dataset.rtab; renderRoster(); });
@@ -15720,6 +16659,2243 @@
 
     updateChrome();
     if (activeRoster) { renderRoster(); tryConnectSync(); }
+  })();
+  </script>
+
+  <script>
+  (function() {
+    "use strict";
+
+    const EVENT_KEY = "holiday_active_event_v1";
+    const NYE_KEY = "peru_nye_ledger_v1";
+    const NYE_PENDING_KEY = "peru_nye_pending_v1";
+    const NYE_PLAYER_KEY = "peru_nye_player_v1";
+    const SYNC_BASE = "https://holiday-menu-sync.d12017k.workers.dev/nye";
+    const WS_BASE = SYNC_BASE.replace(/^http/, "ws") + "/ws";
+    const DEFAULT_PEOPLE = ["Simon", "Jahaida", "Yang", "Nandeep", "Karim", "Charo", "Emelie", "Ryan", "AJ"];
+
+    const N_IMG = (name) => `assets/nye/${name}`;
+
+    const CATEGORIES = [
+      { id: "all",     en: "All (14)",       es: "Todas (14)" },
+      { id: "luck",    en: "Luck & Wishes",  es: "Suerte y Deseos" },
+      { id: "wealth",  en: "Wealth",         es: "Abundancia" },
+      { id: "love",    en: "Love & Travel",  es: "Amor y Viajes" },
+      { id: "renewal", en: "Renewal",        es: "Renovación" },
+      { id: "feast",   en: "Feast & Toast",  es: "Cena y Brindis" }
+    ];
+
+    const TRADITIONS = [
+      {
+        id: "grapes", cat: "luck", img: "grapes.jpg",
+        en: "The 12 Grapes at Midnight", es: "Las 12 Uvas a Medianoche",
+        subEn: "Las 12 Uvas · One Wish Per Month", subEs: "Un deseo por cada mes del año",
+        whenEn: "12:00 AM chimes", whenEs: "12 campanadas",
+        shortEn: "Eat 12 grapes on the 12 midnight chimes—one silent wish for every month of the coming year.",
+        shortEs: "Come 12 uvas al ritmo de las 12 campanadas de medianoche: un deseo secreto por cada mes del nuevo año.",
+        originEn: "Brought to Peru from Spain and embraced in every Peruvian home, families count out 12 plump green or red grapes into each person's glass before midnight. Sweet grapes supposedly forecast joyful months, while a sour grape warns of a tricky month ahead!",
+        originEs: "Llegó al Perú desde España y hoy es imprescindible en toda casa peruana. Antes de medianoche se colocan 12 uvas en cada copa: si una uva sabe dulce, augura un mes alegre; si sale ácida, toca tomarlo con humor.",
+        stepsEn: [
+          "Wash and count exactly 12 seedless green or red grapes per person into champagne flutes or small bowls at 11:30 PM.",
+          "As the clock strikes midnight, eat one grape on each chime while making a silent wish for January through December.",
+          "Try to finish all 12 within the first minute—laughing through full cheeks is half the fun!"
+        ],
+        stepsEs: [
+          "Lava y cuenta exactamente 12 uvas sin pepa por persona en copas o cuencos a las 11:30 p. m.",
+          "Al sonar las 12 campanadas, come una uva con cada toque pidiendo un deseo silencioso de enero a diciembre.",
+          "Intenta terminar las 12 en el primer minuto: ¡reírse con los cachetes llenos es parte del encanto!"
+        ],
+        kidEn: "For younger kids, halve the grapes beforehand (or use 12 mini grapes/blueberries) and let them shout one fun wish for each season!",
+        kidEs: "Para los más pequeños, corta las uvas por la mitad (o usa 12 arándanos) y deja que pidan un deseo divertido por cada estación.",
+        propEn: "12 seedless grapes per person + flutes or cups", propEs: "12 uvas sin pepa por persona + copas",
+        wishCueEn: "I want 12 secret wishes—one for every single month of the year!",
+        wishCueEs: "¡Quiero pedir 12 deseos secretos, uno para cada mes del año!"
+      },
+      {
+        id: "underwear", cat: "luck", img: "underwear.jpg",
+        en: "Lucky Yellow Underwear", es: "Ropa Interior Amarilla",
+        subEn: "Ropa Interior de Colores · Sun & Good Energy", subEs: "Amarillo para suerte, rojo para amor",
+        whenEn: "Before midnight", whenEs: "Antes de las 12",
+        shortEn: "Markets across Peru explode in bright yellow for New Year's—wearing new yellow underwear attracts luck, joy, and bright energy.",
+        shortEs: "Los mercados del Perú se tiñen de amarillo: estrenar ropa interior amarilla (mejor si es regalada) atrae suerte, alegría y buena energía.",
+        originEn: "Yellow is THE iconic color of Peruvian New Year—from Lima's Mercado Central to Cusco's stalls, everything turns marigold yellow. Each color carries a wish: Yellow = luck & happiness, Red = love & passion, Green = money & career growth, White = peace & health, Blue = calm. Some Peruvians even wear it inside-out on Dec 31 and flip it right-side out at midnight for a fresh start!",
+        originEs: "El amarillo es el color rey del Año Nuevo peruano. Cada tono tiene su mensaje: Amarillo = suerte y alegría, Rojo = amor y pasión, Verde = dinero y trabajo, Blanco = paz y salud, Azul = serenidad. ¡Muchos la llevan al revés el 31 y la voltean justo a las 12 para atraer un comienzo limpio!",
+        stepsEn: [
+          "Pick a brand-new piece in your lucky color (extra lucky if someone gifts it to you!).",
+          "Classic Peruvian upgrade: wear yellow socks, a yellow ribbon, or yellow pajamas so kids and guests can join in easily.",
+          "Optional pro move: wear it inside-out before midnight, then flip it right-side out after the countdown!"
+        ],
+        stepsEs: [
+          "Elige una prenda nueva del color que quieras atraer (¡da doble suerte si te la regalan!).",
+          "Versión familiar: medias amarillas, cinta amarilla o pijama amarilla para que niños y adultos participen fácil.",
+          "Truco clásico: llevarla al revés antes de medianoche y voltearla al derecho al empezar el año."
+        ],
+        kidEn: "Give every kid a bright yellow party hat, yellow socks, or colored ribbon bracelet matching what they wish for!",
+        kidEs: "Regala a cada niño medias amarillas, un gorrito o una pulsera del color de su deseo.",
+        propEn: "New yellow (or red/green/white) garment or socks", propEs: "Prenda o medias nuevas amarillas (o rojas/verdes)",
+        wishCueEn: "I want to wear bright sunshine yellow (or red for love!) to start the year lucky!",
+        wishCueEs: "¡Quiero estrenar amarillo brillante (o rojo para el amor) y empezar con buena vibra!"
+      },
+      {
+        id: "lentils", cat: "wealth", img: "lentils.jpg",
+        en: "Pockets of Lentils", es: "Las Lentejas de la Abundancia",
+        subEn: "Las Lentejas · Tiny Coins of Prosperity", subEs: "Símbolo de monedas y mesa siempre llena",
+        whenEn: "12:00 AM", whenEs: "Medianoche",
+        shortEn: "Because dried lentils look like tiny gold coins, Peruvians tuck a handful into their pockets—or eat a spoonful—so money never runs dry.",
+        shortEs: "Porque parecen pequeñas monedas doradas, los peruanos guardan lentejas crudas en los bolsillos o comen una cucharada para que nunca falte abundancia.",
+        originEn: "One of the oldest and sweetest family cábalas across Peru: elders pass around a bowl of raw lentils (often paired with white rice for food security) right before midnight. Everyone scoops a handful into their pockets, wallet, or tosses a pinch over their shoulders.",
+        originEs: "Una de las cábalas más queridas: antes de medianoche se pasa un bol con lentejas crudas (muchas veces junto con arroz blanco) y cada familiar guarda un puñado en sus bolsillos o billetera para atraer prosperidad todo el año.",
+        stepsEn: [
+          "Set out a bowl of raw dried lentils (and optional small cloth pouches or envelopes) on the dining table.",
+          "At 11:55 PM, everyone grabs a generous handful to hold in their pocket or wallet during the countdown.",
+          "Keep a few lentils in your wallet into January—or enjoy a warm spoonful of cooked lentils right after midnight!"
+        ],
+        stepsEs: [
+          "Coloca un bol con lentejas crudas (y bolsitas pequeñas si prefieres) sobre la mesa.",
+          "A las 11:55 p. m., cada persona toma un puñado para llevarlo en el bolsillo o la billetera al dar las 12.",
+          "Guarda unas pocas en la billetera durante enero, ¡o come una cucharada de lentejas cocidas tras el brindis!"
+        ],
+        kidEn: "Let kids fill tiny paper envelopes with lentils and draw coins and stars on them as their 'treasure pouches'.",
+        kidEs: "Los niños pueden llenar sobrecitos de papel con lentejas y dibujarles monedas y estrellas como 'bolsitas de tesoro'.",
+        propEn: "1 bowl of raw dried lentils (+ mini envelopes)", propEs: "1 bol de lentejas crudas (+ sobrecitos)",
+        wishCueEn: "I want my pockets and pantry overflowing with coin-like abundance all year!",
+        wishCueEs: "¡Quiero los bolsillos y la despensa llenos de abundancia como monedas doradas!"
+      },
+      {
+        id: "suitcase", cat: "love", img: "suitcase.jpg",
+        en: "Running with a Suitcase", es: "La Vuelta con la Maleta",
+        subEn: "La Maleta · A Year of Adventures", subEs: "Correr la manzana para viajar mucho",
+        whenEn: "12:02 AM", whenEs: "12:02 a. m.",
+        shortEn: "Right at midnight, grab an empty suitcase and dash around the block—the farther and faster you run, the bigger your travels!",
+        shortEs: "Apenas dan las 12, agarra una maleta vacía y sal a correr alrededor de la cuadra: ¡mientras más lejos llegues, más viajarás!",
+        originEn: "Step onto any Peruvian street at 12:02 AM and you'll burst out laughing seeing neighbors jogging past each other rolling suitcases! Legend says the suitcase should be empty (ready to be filled with adventures) and the faster you circle la manzana, the sooner your passport gets stamped.",
+        originEs: "Si sales a la calle en Perú a las 12:02 a. m., verás vecinos corriendo entre risas con maletas con ruedas. Dice la tradición que cuanto más rápido des la vuelta a la manzana, más pronto saldrá tu próximo viaje.",
+        stepsEn: [
+          "Line up rolling suitcases or backpacks right by the front door before 11:55 PM.",
+          "Right after the midnight hugs and 12 grapes, grab a handle and run a lap around the block (or around the house/yard if it's freezing!).",
+          "Bonus fun: shout out the country or city you want to visit while you run!"
+        ],
+        stepsEs: [
+          "Alinea las maletas o mochilas junto a la puerta principal antes de las 11:55 p. m.",
+          "Justo después de los abrazos y las 12 uvas, agarra una maleta y da la vuelta a la cuadra (o por toda la casa si hace frío).",
+          "Extra divertido: ¡grita el país o ciudad que quieres conocer mientras corres!"
+        ],
+        kidEn: "Host a living-room Suitcase Relay Race where each child sprints a lap carrying a mini rolling bag or backpack!",
+        kidEs: "¡Hagan una carrera de relevos con maletitas o mochilas dando vueltas alrededor de la sala!",
+        propEn: "1–3 empty rolling suitcases or backpacks by the door", propEs: "1–3 maletas vacías o mochilas junto a la puerta",
+        wishCueEn: "I want my passport filled with flights, road trips, and epic adventures!",
+        wishCueEs: "¡Quiero llenar el pasaporte de viajes, vuelos y grandes aventuras!"
+      },
+      {
+        id: "potatoes", cat: "wealth", img: "potatoes.jpg",
+        en: "Three Potatoes Under the Bed", es: "Las Tres Papas Bajo la Cama",
+        subEn: "La Cábala de las Papas · Blind Fortune Draw", subEs: "Entera, media pelada y pelada",
+        whenEn: "12:00 AM", whenEs: "Medianoche",
+        shortEn: "Hide three potatoes under a bed or chair—one unpeeled, one half-peeled, one fully peeled—then reach blindly at midnight for your financial forecast!",
+        shortEs: "Coloca tres papas bajo la cama o una silla—una con cáscara, una a medio pelar y otra pelada—y saca una sin mirar a medianoche.",
+        originEn: "Peru is the birthplace of the potato (with over 3,000 native Andean varieties!), so it's only fitting that papas divine the new year! Unpeeled = abundant wealth; Half-peeled = a steady, balanced year with ups and downs; Fully peeled = tighten the belt and save smartly.",
+        originEs: "El Perú es la cuna de la papa (¡más de 3.000 variedades nativas!), así que nada más auténtico para adivinar el año: con cáscara = gran abundancia; media pelada = año estable con altibajos; pelada = toca ahorrar y administrar bien.",
+        stepsEn: [
+          "Prepare 3 similar-sized potatoes: leave 1 completely unpeeled, peel half the skin off the 2nd, and peel the 3rd completely.",
+          "Have someone shuffle and place all 3 under a bed, sofa, or draped chair before midnight.",
+          "At midnight, close your eyes, reach underneath, grab the first potato you touch, and reveal your fortune!"
+        ],
+        stepsEs: [
+          "Prepara 3 papas de tamaño parecido: 1 entera con cáscara, 1 pelada a medias y 1 completamente pelada.",
+          "Que alguien las mezcle y las esconda bajo una cama, sofá o silla antes de las 12.",
+          "A medianoche, cierra los ojos, mete la mano, saca la primera papa que toques y descubre tu suerte."
+        ],
+        kidEn: "Turn it into a family reveal game—everyone takes turns reaching under a cloth-draped chair while the group cheers! (Or play our digital Las Tres Papas game right here!)",
+        kidEs: "¡Háganlo por turnos debajo de una silla cubierta con un mantel mientras todos aplauden! (¡O jueguen aquí en la pestaña de Juegos!)",
+        propEn: "3 potatoes (1 unpeeled, 1 half-peeled, 1 peeled)", propEs: "3 papas (1 entera, 1 media pelada, 1 pelada)",
+        wishCueEn: "I want to reach blindly under the bed and test my money fortune the Andean way!",
+        wishCueEs: "¡Quiero meter la mano a ciegas bajo la cama y descubrir mi fortuna económica!"
+      },
+      {
+        id: "money-shoe", cat: "wealth", img: "money-shoe.jpg",
+        en: "Banknote in the Right Shoe", es: "El Billete en el Zapato Derecho",
+        subEn: "Caminar sobre la Prosperidad", subEs: "Pisar firme hacia un año próspero",
+        whenEn: "11:55 PM", whenEs: "11:55 p. m.",
+        shortEn: "Tuck a folded banknote inside your right shoe—and clutch another in your hand at midnight—to literally step into prosperity.",
+        shortEs: "Coloca un billete doblado dentro de tu zapato derecho—y sostén otro en la mano a las 12—para caminar con prosperidad todo el año.",
+        originEn: "In Peru, stepping into the new year with a crisp Sol, Dollar, or Euro note under your right heel symbolizes walking on a foundation of financial stability. Many families also keep a bay leaf tucked next to a banknote in their wallet!",
+        originEs: "En el Perú, recibir el año con un billete doblado bajo el talón derecho simboliza pisar firme sobre la estabilidad económica. Muchas familias también guardan una hoja de laurel junto a un billete en la billetera.",
+        stepsEn: [
+          "Fold a clean banknote neatly (the bigger the bill, the bigger the legend—even a crisp small note works!).",
+          "Slip it inside your right shoe before the countdown begins.",
+          "Hold a bill or coin in your hand as the clock strikes 12:00 AM, and take your first step of the new year with your right foot!"
+        ],
+        stepsEs: [
+          "Dobla bien un billete limpio (la leyenda dice que cuanto más alto mejor, ¡pero cualquiera sirve!).",
+          "Colócalo dentro de tu zapato derecho antes de empezar la cuenta regresiva.",
+          "Sostén un billete o moneda en la mano a las 12 y da tu primer paso del año con el pie derecho."
+        ],
+        kidEn: "Kids love tucking a shiny gold chocolate coin or a crisp $1 bill inside their right slipper!",
+        kidEs: "A los niños les encanta poner una moneda dorada de chocolate o un billetito limpio en su pantufla derecha.",
+        propEn: "1 crisp banknote (or chocolate coin for kids)", propEs: "1 billete limpio (o moneda de chocolate para niños)",
+        wishCueEn: "I want to literally step forward into financial success on my right foot!",
+        wishCueEs: "¡Quiero entrar literalmente pisando con el pie derecho hacia la prosperidad!"
+      },
+      {
+        id: "under-table", cat: "love", img: "under-table.jpg",
+        en: "Under the Table at Midnight", es: "Debajo de la Mesa a las 12",
+        subEn: "Cábala del Amor · Romance & Marriage", subEs: "Para encontrar pareja o casarse",
+        whenEn: "11:59 PM", whenEs: "11:59 p. m.",
+        shortEn: "Looking for romance—or just a hilarious family photo? Duck underneath the dining table right as the clock hits twelve!",
+        shortEs: "¿Buscas amor—o una foto inolvidable en familia? ¡Métete debajo de la mesa del comedor justo cuando el reloj marque las 12!",
+        originEn: "One of the funniest sights in any Latin American and Peruvian living room at 11:59 PM is watching single cousins, aunts, and friends suddenly scramble under the dining table while still trying to hold their cup of 12 grapes!",
+        originEs: "Una de las escenas más graciosas de cualquier Nochevieja peruana es ver a primos, tías y amigos lanzarse de golpe debajo de la mesa a las 11:59 p. m. ¡sin soltar su copa de 12 uvas!",
+        stepsEn: [
+          "Clear a little legroom under the dining table before 11:55 PM.",
+          "When the 10-second countdown starts, anyone wishing for love, a partner, or a strong relationship dives underneath!",
+          "Eat your 12 grapes under the table and pop back up for the midnight hugs (and the photos!)."
+        ],
+        stepsEs: [
+          "Deja un poco de espacio libre debajo de la mesa antes de las 11:55 p. m.",
+          "Al empezar la cuenta regresiva de 10 segundos, quienes deseen amor o pareja se esconden debajo.",
+          "Come tus 12 uvas ahí abajo y sal entre risas para el abrazo de medianoche."
+        ],
+        kidEn: "Kids can turn the under-table spot into a 'Secret Midnight Fort' to make a wish for awesome new friends!",
+        kidEs: "Los niños pueden convertir el espacio bajo la mesa en un 'fuerte secreto' para pedir nuevos amigos geniales.",
+        propEn: "Dining table + good sense of humor", propEs: "Mesa del comedor + buen sentido del humor",
+        wishCueEn: "I'm ready to duck under the dining table at midnight to invite romance!",
+        wishCueEs: "¡Estoy listo para meterme debajo de la mesa a medianoche y atraer el amor!"
+      },
+      {
+        id: "muneco", cat: "renewal", img: "muneco.jpg",
+        en: "Burning the Old Year Doll", es: "La Quema del Muñeco",
+        subEn: "El Año Viejo · Letting Go of the Past", subEs: "Despedir lo malo y purificar el camino",
+        whenEn: "12:05 AM", whenEs: "12:05 a. m.",
+        shortEn: "Peruvian neighborhoods craft a stuffed 'Año Viejo' effigy out of old clothes and burn it at midnight to leave worries and mistakes behind.",
+        shortEs: "Familias y barrios arman un muñeco del 'Año Viejo' con ropa usada para quemarlo a medianoche y dejar atrás penas y tropiezos.",
+        originEn: "Known across Peru as la quema del muñeco, families stuff old clothes with newspaper—sometimes playfully dressed as the year's biggest headaches or public figures—and set them ablaze at midnight. Today, many eco-conscious families adapt it safely by writing things to let go on paper slips!",
+        originEs: "Conocida en todo el Perú como la quema del muñeco, simboliza cerrar ciclos y purificar el nuevo comienzo. Hoy muchas familias eco-amigables lo adaptan escribiendo en papelitos todo lo que dejan atrás.",
+        stepsEn: [
+          "Give each family member 2–3 small slips of paper to write down worries, habits, or tough moments from the outgoing year.",
+          "Safe home version: fold them up and toss them into an outdoor firepit (with water nearby), tear them into confetti, or burn them right here in our Virtual Muñeco Bonfire!",
+          "Take a deep breath together and welcome a clean slate."
+        ],
+        stepsEs: [
+          "Entrega 2 o 3 papelitos a cada persona para escribir preocupaciones o malos momentos del año que termina.",
+          "Versión segura en casa: quémalos en un brasero exterior con cuidado, rómpelos en confeti o lánzalos aquí en nuestra Fogata Virtual del Muñeco.",
+          "Respiren hondo juntos y reciban el año con hoja en blanco."
+        ],
+        kidEn: "Kids can draw a silly 'Grumpy Old-Year Monster' on paper and rip it up or toss it into our virtual bonfire tab!",
+        kidEs: "Los niños pueden dibujar un 'Monstruo Gruñón del Año Viejo' en papel y romperlo o lanzarlo a la fogata virtual de esta página.",
+        propEn: "Paper slips & pens (or our Virtual Bonfire tab!)", propEs: "Papelitos y lapiceros (¡o nuestra Fogata Virtual!)",
+        wishCueEn: "I want to burn away last year's worries and start with a completely fresh slate!",
+        wishCueEs: "¡Quiero quemar las preocupaciones del año pasado y empezar desde cero!"
+      },
+      {
+        id: "florecimiento", cat: "renewal", img: "florecimiento.jpg",
+        en: "Yellow Flowers & Flowering Bath", es: "Flores Amarillas y Baño de Florecimiento",
+        subEn: "Baño de Florecimiento · Ruda, Petals & Honey", subEs: "Pétalos amarillos, ruda y esencias para renovar energías",
+        whenEn: "Dec 31 afternoon", whenEs: "Tarde del 31",
+        shortEn: "Fresh yellow flowers fill Peruvian homes, while fragrant herbal baths of marigold petals, rue (ruda), and honey wash away old energy.",
+        shortEs: "Ramos de flores amarillas llenan las casas y los baños aromáticos con pétalos, ruda y miel limpian las malas vibras antes de medianoche.",
+        originEn: "From Lima's bustling herbal markets to Cusco and Tarapoto, Dec 31 is famous for baños de florecimiento. Market herbalists bundle fragrant yellow marigolds, chrysanthemums, ruda (rue), cinnamon, and Agua de Florida to rinse away bad luck and invite blooming joy.",
+        originEs: "Desde los mercados limeños hasta Cusco y Tarapoto, el 31 de diciembre las hierberas preparan ramos de flores amarillas, ruda, canela y Agua de Florida para limpiar el cansancio del año y florecer en el siguiente.",
+        stepsEn: [
+          "Place a big, cheerful bouquet of bright yellow flowers (marigolds, sunflowers, or yellow mums) in the center of your home.",
+          "For a spa-style home baño de florecimiento: steep yellow petals, a cinnamon stick, and a spoon of honey in warm water, then pour gently over hands or shoulders after your shower.",
+          "Air out the house before sunset to invite fresh energy in!"
+        ],
+        stepsEs: [
+          "Coloca un ramo alegre de flores amarillas (claveles, girasoles o crisantemos) en el centro de la casa.",
+          "Versión casera tipo spa: infusiona pétalos amarillos, una rama de canela y una cucharada de miel en agua tibia y enjuágate manos u hombros tras la ducha.",
+          "Ventila la casa al atardecer para dejar entrar aire nuevo."
+        ],
+        kidEn: "Make a fragrant 'Lucky Flower Bowl' with kids: float yellow petals and cinnamon sticks in a bowl of warm water by the entryway!",
+        kidEs: "Preparen con los niños un 'cuenco aromático de la suerte' con agua tibia, pétalos amarillos y canela en la entrada.",
+        propEn: "Bouquet of yellow flowers + cinnamon + honey", propEs: "Ramo de flores amarillas + canela + miel",
+        wishCueEn: "I want to wash away bad vibes with fragrant herbs and golden yellow petals!",
+        wishCueEs: "¡Quiero limpiar las malas energías con hierbas aromáticas y flores amarillas!"
+      },
+      {
+        id: "ekeko", cat: "wealth", img: "ekeko.jpg",
+        en: "The Ekeko & Miniatures", es: "El Ekeko y las Miniaturas",
+        subEn: "Dios Andino de la Abundancia · Feria de los Deseos", subEs: "Casitas, billetes y sueños en miniatura",
+        whenEn: "Dec 28–31", whenEs: "28–31 de dic.",
+        shortEn: "The smiling Andean god of abundance carries miniature houses, cars, rice bags, and tiny bills so the real versions arrive in the new year.",
+        shortEs: "El sonriente dios andino de la abundancia carga casitas, autos, sacos de arroz y billetitos en miniatura para que se vuelvan realidad.",
+        originEn: "Born in the Andean Altiplano of Peru and Bolivia, the cheerful mustachioed Ekeko is loaded with tiny alasitas (miniatures) representing dreams—a little house, graduation diploma, car, or suitcase. At Lima's Feria de los Deseos, Peruvians buy miniatures of what they hope to achieve—and traditionally gift the Ekeko a lit cigarette on New Year's Eve.",
+        originEs: "Originario del Altiplano andino, el risueño Ekeko lleva colgadas miniaturas (alasitas) de todo lo que una familia sueña lograr: una casa, un título, un viaje o víveres. En la Feria de los Deseos en Lima la gente compra sus sueños en miniatura.",
+        stepsEn: [
+          "If you have an Ekeko figure, place him in a bright spot and hang tiny paper wishes or miniature charms around him.",
+          "No Ekeko at home? Create a 'Family Miniatures Tray'—everyone draws or places a tiny symbol of one big 2027 goal (a paper house, tiny airplane, book, or heart).",
+          "Post your goal on our Family Wish Wall so everyone remembers to cheer you on!"
+        ],
+        stepsEs: [
+          "Si tienes un Ekeko en casa, colócalo en un lugar luminoso con papelitos de deseos o miniaturas colgadas.",
+          "¿Sin Ekeko? Armen una 'Bandeja de Miniaturas': cada uno dibuja o coloca un objeto diminuto de su gran meta del año (una casita de papel, avioncito, libro o corazón).",
+          "Publica tu sueño en nuestro Muro de Deseos para que toda la familia te apoye."
+        ],
+        kidEn: "Kids love crafting miniature paper 'dream tickets' (a puppy, LEGO set, trip, or soccer ball) to pin near the centerpiece!",
+        kidEs: "A los niños les encanta crear miniaturas o boletitos dibujados de sus sueños (una mascota, un viaje, una pelota) para el centro de mesa.",
+        propEn: "Ekeko figurine or mini paper dream symbols", propEs: "Figura de Ekeko o miniaturas dibujadas en papel",
+        wishCueEn: "I want to hang miniature houses, diplomas, and dreams so they come true for real!",
+        wishCueEs: "¡Quiero colgar casitas y sueños en miniatura para que se vuelvan realidad!"
+      },
+      {
+        id: "coca-leaves", cat: "renewal", img: "coca-leaves.jpg",
+        en: "Andean Gratitude & Coca Leaves", es: "Gratitud Andina y Hojas de Coca",
+        subEn: "K'intu & Pago a la Tierra · Honoring Pachamama", subEs: "Ofrenda de gratitud a la Pachamama",
+        whenEn: "Evening reflection", whenEs: "Reflexión de la noche",
+        shortEn: "In the Andes, three whole coca leaves (a k'intu) are offered with gratitude to Pachamama (Mother Earth) for health, harmony, and guidance.",
+        shortEs: "En los Andes, tres hojas enteras de coca (un k'intu) se ofrecen en agradecimiento a la Pachamama por la salud, la armonía y la guía del nuevo ciclo.",
+        originEn: "Long before midnight fireworks, Andean traditions honor Pachamama and the sacred mountain spirits (Apus) at the turn of the year. Traditional paqos read coca leaves for insight, while families arrange plates of leaves, grains, and gratitude offerings to thank the earth for the year's harvest.",
+        originEs: "En la cosmovisión andina, el cambio de año es un momento sagrado para agradecer a la Pachamama y a los Apus. Los maestros andinos leen las hojas de coca y las familias preparan mesas de gratitud con granos y hojas enteras.",
+        stepsEn: [
+          "Before dinner or midnight, pause for 3 quiet minutes of Andean-style gratitude around the table.",
+          "Pass a sprig of bay leaves, rosemary, or green tea leaves—each person holds 3 leaves (inspired by a k'intu) and names 3 blessings from the past year.",
+          "Place the leaves in a centerpiece bowl with grains of rice and lentils as a family gratitude altar."
+        ],
+        stepsEs: [
+          "Antes de la cena o la medianoche, tómense 3 minutos tranquilos de gratitud en la mesa.",
+          "Pasen hojas de laurel, romero o té verde: cada persona toma 3 hojas (inspirado en un k'intu) y nombra 3 cosas por las que agradece del año que termina.",
+          "Coloquen las hojas en un plato central con arroz y lentejas como altar familiar de gratitud."
+        ],
+        kidEn: "Go around the circle for '3 Leaves, 3 Thank-Yous': one favorite memory, one person who helped you, and one thing you learned!",
+        kidEs: "Hagan la ronda '3 Hojas, 3 Gracias': un recuerdo favorito, alguien que te ayudó y algo nuevo que aprendiste.",
+        propEn: "3 bay/herb leaves per person + gratitude bowl", propEs: "3 hojas de laurel o hierbas por persona + plato",
+        wishCueEn: "I want to pause in Andean gratitude and honor Mother Earth with three leaves!",
+        wishCueEs: "¡Quiero agradecer a la Pachamama en familia con un gesto andino de tres hojas!"
+      },
+      {
+        id: "pork", cat: "feast", img: "pork.jpg",
+        en: "Roasted Pork Feast", es: "Cena de Chancho al Horno",
+        subEn: "Chancho al Horno · Moving Forward!", subEs: "Cerdo en vez de pollo: siempre hacia adelante",
+        whenEn: "New Year's Eve dinner", whenEs: "Cena de Nochevieja",
+        shortEn: "While Christmas features turkey, Peruvian New Year's tables favor crispy roast pork—because pigs root forward, whereas chickens scratch backward!",
+        shortEs: "Mientras Navidad es de pavo, en Año Nuevo manda el chancho al horno: ¡el cerdo empuja hacia adelante, mientras la gallina escarba hacia atrás!",
+        originEn: "One of Peru's most charming culinary superstitions! Families marinate pork loin or lechón in ají panca, garlic, cumin, orange juice, and chicha de jora, roasting it until golden and crackling—often garnished with bright yellow flowers—symbolizing bold forward momentum into the new year.",
+        originEs: "¡Una de las supersticiones culinarias más simpáticas del Perú! El chancho se adoba con ají panca, ajo, comino, naranja y chicha de jora hasta dorar crujiente—muchas veces decorado con flores amarillas—simbolizando avanzar siempre hacia el futuro.",
+        stepsEn: [
+          "Serve crispy roasted pork (chancho al horno, pork belly, or ribs) as the star of your New Year's Eve meal—skipping chicken on Dec 31!",
+          "Pair with classic Peruvian sides: arroz árabe, sweet potato purée (puré de camote), or crisp salsa criolla.",
+          "Before taking the first bite, toast to moving forward together—no scratching backward!"
+        ],
+        stepsEs: [
+          "Sirve cerdo crujiente al horno (pierna, panceta o costillas) como protagonista del 31, evitando el pollo esa noche.",
+          "Acompaña con arroz árabe, puré de camote o una buena salsa criolla.",
+          "Antes del primer bocado, brinden por avanzar siempre hacia adelante."
+        ],
+        kidEn: "Ask the kids at dinner: 'Which animal moves forward and which scratches backward?' Everyone loves the pig-vs-chicken story!",
+        kidEs: "Pregunta a los niños en la mesa: '¿Qué animal avanza hacia adelante y cuál escarba hacia atrás?' ¡Nunca olvidan esta historia!",
+        propEn: "Roast pork centerpiece + Peruvian sides", propEs: "Chancho al horno + guarniciones peruanas",
+        wishCueEn: "I want a New Year's feast that symbolizes charging forward—never scratching backward!",
+        wishCueEs: "¡Quiero una cena que simbolice avanzar hacia adelante y nunca retroceder!"
+      },
+      {
+        id: "paneton", cat: "feast", img: "paneton.jpg",
+        en: "Panetón & Hot Chocolate", es: "Panetón con Chocolate Caliente",
+        subEn: "Sweet Late-Night Classic · Even in Peruvian Summer!", subEs: "El clásico peruano de medianoche (¡incluso en verano!)",
+        whenEn: "12:20 AM & Jan 1", whenEs: "12:20 a. m. y 1 de ene.",
+        shortEn: "Despite December being midsummer in Peru, families slice warm buttery panetón with rich spiced Peruvian cacao hot chocolate right after midnight!",
+        shortEs: "Aunque diciembre sea pleno verano en el Perú, ninguna familia perdona su tajada de panetón con mantequilla y chocolate caliente de cacao peruano.",
+        originEn: "Adopted from Italian immigrants in the 20th century, Peru became one of the world's largest consumers of panetón per capita! Served generously buttered alongside thick, clove-and-cinnamon-scented hot chocolate made from Cusco cacao paste, it's the cozy late-night finale (and Jan 1 breakfast!).",
+        originEs: "Heredado de la migración italiana, el Perú es hoy uno de los mayores consumidores de panetón del mundo. Se disfruta con mantequilla junto a una taza espesa de chocolate de cacao cusqueño con canela y clavo—tanto a medianoche como en el desayuno del 1 de enero.",
+        stepsEn: [
+          "Simmer milk with dark cacao chocolate, a cinnamon stick, 2 whole cloves, and a strip of orange peel until velvety.",
+          "Slice tall wedges of panetón (light toasting + a swipe of salted butter is Peruvian perfection!).",
+          "Serve after the midnight hugs and suitcase sprint while everyone shares their wishes."
+        ],
+        stepsEs: [
+          "Hierve leche con pasta de cacao o chocolate negro, una rama de canela, 2 clavos de olor y una cáscara de naranja.",
+          "Corta tajadas generosas de panetón (¡ligeramente tostado con mantequilla es gloria pura!).",
+          "Sirve después de los abrazos y la carrera de maletas mientras comentan sus deseos."
+        ],
+        kidEn: "Set up a mini 'Panetón & Cocoa Topping Bar' with butter, dulce de leche (manjar blanco), and mini marshmallows!",
+        kidEs: "Armen una mini barra de panetón con mantequilla, manjar blanco y malvaviscos para el chocolate.",
+        propEn: "1 panetón + spiced dark hot chocolate + butter", propEs: "1 panetón + chocolate caliente especiado + mantequilla",
+        wishCueEn: "I want a warm slice of sweet fruit bread and spiced Cusco cacao even in summer!",
+        wishCueEs: "¡Quiero una tajada de pan dulce con frutas y chocolate caliente especiado después de las 12!"
+      },
+      {
+        id: "pisco-toast", cat: "feast", img: "pisco-toast.jpg",
+        en: "Midnight Toast & Pisco Sour", es: "Brindis de Medianoche y Pisco Sour",
+        subEn: "¡Salud y Feliz Año Nuevo! · El Abrazo", subEs: "Espuma de pisco, amargo de Angostura y abrazos",
+        whenEn: "12:00 AM", whenEs: "12:00 a. m.",
+        shortEn: "Raise Peru's national cocktail—a frosty Pisco Sour crowned with Angostura bitters—or chilled bubbly for the joyful midnight abrazo!",
+        shortEs: "Alza un Pisco Sour bien frío coronado con gotas de amargo de Angostura—o champán—para el gran abrazo familiar de ¡Feliz Año Nuevo!",
+        originEn: "Born in Lima in the 1920s, the Pisco Sour (3 parts Pisco, 1 part fresh Key lime juice, 1 part syrup, egg white, shaken hard with ice and topped with 3 drops of Angostura bitters) is Peru's pride. At midnight, glasses clink with '¡Salud!' and the whole family shares el abrazo de medianoche.",
+        originEs: "Nacido en Lima en los años 20, el Pisco Sour (3 partes de pisco, 1 de limón sutil, 1 de jarabe de goma, clara de huevo batida con hielo y 3 gotas de amargo de Angostura) es orgullo nacional. A las 12 chocan las copas con '¡Salud!' y abrazos.",
+        stepsEn: [
+          "Shake Pisco, fresh lime juice, simple syrup, egg white (or aquafaba), and plenty of ice for 15 seconds until frothy; strain and dot with 3 drops of Angostura bitters.",
+          "Make a sparkling kid-friendly 'Chicha Morada Spritz' or ginger-lime mocktail so everyone raises a glass together!",
+          "At 12:00 AM sharp: clink glasses, shout '¡Feliz Año Nuevo!', and hug every single person in the room."
+        ],
+        stepsEs: [
+          "Agita con fuerza 3 partes de pisco, 1 de jugo de limón, 1 de jarabe, clara de huevo y hielo por 15 s; cuela y pon 3 gotas de amargo de Angostura.",
+          "Prepara una chicha morada con gas o limonada festiva sin alcohol para que los niños brinden igual.",
+          "A las 12 en punto: ¡chocan copas, gritan '¡Feliz Año Nuevo!' y se dan el gran abrazo!"
+        ],
+        kidEn: "Let the kids play 'Junior Bartender' serving chilled purple Chicha Morada or sparkling apple cider in fancy glasses!",
+        kidEs: "Los niños pueden ser 'bartenders junior' sirviendo chicha morada con gas o sidra de manzana sin alcohol en copas festivas.",
+        propEn: "Pisco Sour ingredients / chilled bubbly + kid mocktail", propEs: "Ingredientes de Pisco Sour / champán + bebida para niños",
+        wishCueEn: "I want to raise Peru's national lime-and-foam cocktail and hug the whole family at 12!",
+        wishCueEs: "¡Quiero alzar el cóctel bandera del Perú con espuma y amargo de Angostura en el brindis!"
+      }
+    ];
+
+    const UNDERWEAR_COLORS = [
+      { id: "yellow", hex: "#e6b800", bg: "#fff5cc", ink: "#614600", en: "Yellow — Luck, Joy & Sunshine", es: "Amarillo — Suerte, Alegría y Buena Vibra" },
+      { id: "red",    hex: "#c4302b", bg: "#fde3e1", ink: "#6e1512", en: "Red — Love, Passion & Warmth", es: "Rojo — Amor, Pasión y Cariño" },
+      { id: "green",  hex: "#2d7a47", bg: "#e0f2e6", ink: "#154726", en: "Green — Money, Growth & Hope", es: "Verde — Dinero, Trabajo y Esperanza" },
+      { id: "white",  hex: "#b8b0a0", bg: "#faf8f2", ink: "#3d362b", en: "White — Peace, Health & Harmony", es: "Blanco — Paz, Salud y Armonía" },
+      { id: "blue",   hex: "#2b6194", bg: "#e2eef8", ink: "#153657", en: "Blue — Calm, Clarity & Balance", es: "Azul — Calma, Claridad y Equilibrio" }
+    ];
+
+    const FAMILY_DARES = [
+      { en: "Sprint 1 full lap around the dining room rolling a suitcase while shouting your dream destination!", es: "¡Da 1 vuelta completa al comedor rodando una maleta mientras gritas tu destino soñado!" },
+      { en: "Hold a spoonful of raw lentils and balance it across the room without dropping a single 'gold coin'!", es: "¡Cruza la sala equilibrando una cucharada de lentejas crudas sin dejar caer ni una 'monedita'!" },
+      { en: "Lead the whole family in a 10-second Spanish countdown ending in a giant '¡FELIZ AÑO NUEVO!'", es: "¡Dirige a toda la familia en una cuenta regresiva de 10 segundos gritando '¡FELIZ AÑO NUEVO!'" },
+      { en: "Duck under the dining table for 10 seconds and name 3 things you love about the people in this room!", es: "¡Métete debajo de la mesa por 10 segundos y di 3 cosas que amas de la gente en esta sala!" },
+      { en: "Invent a 1-sentence Peruvian midnight toast and clink glasses with every single person here!", es: "¡Inventa un brindis peruano de una frase y choca la copa con cada persona de la sala!" },
+      { en: "Name 5 Peruvian cities, dishes, or landmarks in 10 seconds to unlock bonus Ekeko luck!", es: "¡Nombra 5 ciudades, platos o lugares del Perú en 10 segundos para ganar suerte extra del Ekeko!" },
+      { en: "Put something yellow on your head or shoulder and strike your best 'Prosperous 2027' pose for a photo!", es: "¡Ponte algo amarillo en la cabeza o el hombro y haz tu mejor pose 'Próspero 2027' para una foto!" },
+      { en: "Take your next 5 steps starting strictly with your RIGHT foot—no left-foot starts allowed!", es: "¡Da tus próximos 5 pasos empezando estrictamente con el PIE DERECHO!" },
+      { en: "Mimic how a pig roots forward vs. how a chicken scratches backward so everyone remembers why Peru eats pork!", es: "¡Imita cómo avanza el cerdo vs. cómo escarba la gallina para explicar por qué en Perú se come chancho!" },
+      { en: "Share 3 quick things from this past year you're genuinely grateful for (your own mini k'intu!).", es: "¡Comparte 3 cosas de este año por las que estás agradecido (tu propio mini k'intu)!" }
+    ];
+
+    const TRIVIA_BANK = [
+      {
+        diff: "std",
+        qEn: "Why do many Peruvian families choose roasted pork (chancho) instead of chicken or turkey for New Year's Eve?",
+        qEs: "¿Por qué muchas familias peruanas prefieren chancho al horno en vez de pollo o pavo en Año Nuevo?",
+        optsEn: [
+          "Pigs root forward (symbolizing progress), while chickens scratch backward",
+          "Pigs represent the color gold in Andean folklore",
+          "Turkey is only sold before December 25 in Lima",
+          "Pork cooks faster before the midnight fireworks"
+        ],
+        optsEs: [
+          "El cerdo avanza hacia adelante (progreso), mientras la gallina escarba hacia atrás",
+          "El cerdo representa el color dorado en los Andes",
+          "El pavo solo se vende hasta el 25 de diciembre en Lima",
+          "El chancho se cocina más rápido antes de los fuegos artificiales"
+        ],
+        ans: 0,
+        expEn: "Pigs push forward with their snouts when foraging—symbolizing charging into the future—whereas chickens scratch backward, symbolizing getting stuck in the past!",
+        expEs: "El cerdo empuja hacia adelante al buscar comida (avanzar al futuro), mientras la gallina escarba hacia atrás (quedarse en el pasado)."
+      },
+      {
+        diff: "std",
+        qEn: "In the 'Three Potatoes Under the Bed' (Las Tres Papas) cábala, what does blindly grabbing the UNPEELED potato predict?",
+        qEs: "En la cábala de 'Las Tres Papas', ¿qué augura sacar a ciegas la papa CON CÁSCARA (sin pelar)?",
+        optsEn: [
+          "A year of great financial abundance and wealth",
+          "You will travel to the Andes before June",
+          "A year where you should tighten your belt and save",
+          "You must cook the next family dinner"
+        ],
+        optsEs: [
+          "Un año de gran abundancia económica y prosperidad",
+          "Viajarás a los Andes antes de junio",
+          "Un año ajustado en el que conviene ahorrar",
+          "Te toca cocinar la próxima cena familiar"
+        ],
+        ans: 0,
+        expEn: "Unpeeled = abundant wealth! Half-peeled = a steady, mixed year; fully peeled = tight finances ahead.",
+        expEs: "Con cáscara = gran abundancia; media pelada = año equilibrado; completamente pelada = toca ajustar el cinturón."
+      },
+      {
+        diff: "std",
+        qEn: "Which color dominates Peruvian street markets right before New Year's Eve—for underwear, flowers, and confetti?",
+        qEs: "¿Qué color inunda los mercados peruanos antes de Año Nuevo en ropa interior, flores y cotillón?",
+        optsEn: ["Bright yellow (amarillo)", "Deep purple (morado)", "Forest green (verde)", "Silver & white"],
+        optsEs: ["Amarillo brillante", "Morado intenso", "Verde bosque", "Plateado y blanco"],
+        ans: 0,
+        expEn: "Yellow (amarillo) is the unmistakable signature color of Año Nuevo in Peru, symbolizing sunshine, joy, good luck, and prosperity!",
+        expEs: "El amarillo es el color inconfundible del Año Nuevo peruano: simboliza sol, alegría, buena suerte y prosperidad."
+      },
+      {
+        diff: "std",
+        qEn: "What does running around the block with an empty suitcase (la maleta) at midnight invite?",
+        qEs: "¿Qué busca atraer correr alrededor de la cuadra con una maleta vacía a medianoche?",
+        optsEn: [
+          "A year filled with travel and new adventures",
+          "Moving into a bigger house",
+          "Finding lost items from the previous year",
+          "Faster delivery of gifts from relatives abroad"
+        ],
+        optsEs: [
+          "Un año lleno de viajes y nuevas aventuras",
+          "Mudarse a una casa más grande",
+          "Recuperar objetos perdidos del año anterior",
+          "Recibir más rápido encomiendas del extranjero"
+        ],
+        ans: 0,
+        expEn: "Sprinting around la manzana with an empty suitcase symbolizes opening the door to epic trips—the farther you run, the bigger your travels!",
+        expEs: "Dar la vuelta a la manzana con la maleta vacía atrae viajes y aventuras: ¡cuanto más lejos corras, más viajarás!"
+      },
+      {
+        diff: "std",
+        qEn: "Why do Peruvians keep raw dried lentils (lentejas) in their pockets or wallets at midnight?",
+        qEs: "¿Por qué los peruanos guardan lentejas crudas en los bolsillos o billeteras a medianoche?",
+        optsEn: [
+          "They resemble tiny gold coins, symbolizing wealth and steady income",
+          "They keep moths away from new yellow clothes",
+          "They represent the 12 months of the harvest",
+          "They are tossed into the midnight bonfire for sparks"
+        ],
+        optsEs: [
+          "Se parecen a pequeñas monedas doradas, simbolizando dinero y abundancia",
+          "Protegen la ropa amarilla nueva",
+          "Representan los 12 meses de la cosecha",
+          "Se lanzan al muñeco para hacer chispas"
+        ],
+        ans: 0,
+        expEn: "Round, flat lentils look like tiny coins—carrying a handful at midnight (or eating a spoonful) invites prosperity and a full pantry!",
+        expEs: "Por su forma redonda parecen moneditas: llevar un puñado a las 12 (o comer una cucharada) llama al dinero y a la abundancia."
+      },
+      {
+        diff: "std",
+        qEn: "What is the purpose of burning a life-sized 'muñeco' (Año Viejo doll) at midnight?",
+        qEs: "¿Cuál es el propósito de quemar un muñeco de 'Año Viejo' a medianoche?",
+        optsEn: [
+          "Symbolically burning away the past year's worries, mistakes, and bad luck",
+          "Keeping the neighborhood warm during winter",
+          "Honoring the winning soccer team of the season",
+          "Cooking roasted corn over the embers"
+        ],
+        optsEs: [
+          "Quemar simbólicamente las penas, errores y mala suerte del año que se va",
+          "Calentar el barrio durante el invierno",
+          "Celebrar al equipo campeón de la temporada",
+          "Asar choclos en las brasas"
+        ],
+        ans: 0,
+        expEn: "La quema del muñeco is a cathartic goodbye to the outgoing year's troubles so everyone steps cleanly into the new year (remember: December 31 is actually warm summer in Peru!).",
+        expEs: "La quema del muñeco despide simbólicamente lo malo del año viejo para iniciar renovados (¡además en Perú el 31 es pleno verano!)."
+      },
+      {
+        diff: "std",
+        qEn: "If someone dives underneath the dining table right at 11:59 PM in Peru, what are they hoping to attract?",
+        qEs: "Si alguien se mete debajo de la mesa justo a las 11:59 p. m. en Perú, ¿qué está buscando atraer?",
+        optsEn: [
+          "Love, a romantic partner, or marriage",
+          "Protection from midnight fireworks",
+          "A surprise promotion at work",
+          "Extra luck in card games"
+        ],
+        optsEs: [
+          "Amor, pareja o matrimonio",
+          "Protección contra los fuegos artificiales",
+          "Un ascenso sorpresa en el trabajo",
+          "Suerte extra en los juegos de mesa"
+        ],
+        ans: 0,
+        expEn: "Hiding under the dining table as the clock strikes 12 is the playful classic cábala for finding love or tying the knot in the coming year!",
+        expEs: "Esconderse bajo la mesa a las 12 en punto es la divertidísima cábala para encontrar pareja o casarse en el nuevo año."
+      },
+      {
+        diff: "std",
+        qEn: "Which season is December 31 in Lima and coastal Peru when families sip hot chocolate with panetón?",
+        qEs: "¿Qué estación del año es el 31 de diciembre en Lima y la costa peruana cuando las familias toman chocolate caliente con panetón?",
+        optsEn: [
+          "Warm summer (verano)—and people drink hot chocolate anyway!",
+          "Peak freezing winter",
+          "Crisp autumn harvest",
+          "Early spring thaw"
+        ],
+        optsEs: [
+          "Pleno verano—¡y aun así toman chocolate caliente con panetón!",
+          "Pleno invierno helado",
+          "Otoño fresco de cosecha",
+          "Inicio de la primavera"
+        ],
+        ans: 0,
+        expEn: "Peru is in the Southern Hemisphere, so New Year's Eve is warm summer—many Limeños celebrate on the beach yet still insist on panetón and hot chocolate!",
+        expEs: "Al estar en el hemisferio sur, Año Nuevo cae en verano: muchos celebran en la playa ¡pero igual no perdonan el panetón con chocolate caliente!"
+      },
+      {
+        diff: "pro",
+        qEn: "Who is the cheerful Andean deity loaded with miniature houses, cars, and bags of rice sold at Lima's Feria de los Deseos?",
+        qEs: "¿Quién es el risueño dios andino cargado de casitas, autos y sacos de arroz en miniatura?",
+        optsEn: ["The Ekeko", "Inti Raymi", "Chasqui", "Tumi"],
+        optsEs: ["El Ekeko", "Inti Raymi", "El Chasqui", "El Tumi"],
+        ans: 0,
+        expEn: "The Ekeko is the traditional Altiplano god of abundance! Hanging miniatures (alasitas) on him represents the real-life blessings you hope to receive.",
+        expEs: "El Ekeko es el dios tradicional del Altiplano de la abundancia: las miniaturas (alasitas) representan las metas que deseas materializar."
+      },
+      {
+        diff: "pro",
+        qEn: "In the colored-underwear tradition, what clever 'pro move' do many Peruvians do right at midnight?",
+        qEs: "En la tradición de la ropa interior de colores, ¿qué truco clásico hacen muchos peruanos justo a medianoche?",
+        optsEn: [
+          "Wear it inside-out on Dec 31, then flip it right-side out after midnight",
+          "Soak it in sparkling champagne before putting it on",
+          "Wear three pairs stacked together for luck, love, and money",
+          "Tie it to the handle of their travel suitcase"
+        ],
+        optsEs: [
+          "Usarla al revés el 31 y voltearla al derecho pasada la medianoche",
+          "Rociarla con champán antes de ponérsela",
+          "Usar tres prendas juntas para suerte, amor y dinero",
+          "Amarrarla al asa de la maleta de viaje"
+        ],
+        ans: 0,
+        expEn: "Wearing new yellow underwear inside-out until midnight and flipping it right-side out at 12:00 AM symbolizes turning your fortune around for a fresh start!",
+        expEs: "Llevarla al revés hasta las 12 y voltearla al derecho simboliza dar vuelta a la suerte y estrenar un año renovado."
+      },
+      {
+        diff: "pro",
+        qEn: "Which aromatic herb is most famously bundled with yellow flowers and honey for a Peruvian 'baño de florecimiento'?",
+        qEs: "¿Qué hierba aromática acompaña clásicamente a las flores amarillas y la miel en un 'baño de florecimiento' peruano?",
+        optsEn: ["Ruda (rue)", "Cilantro (culantro)", "Huacatay (black mint)", "Oregano"],
+        optsEs: ["Ruda", "Culantro", "Huacatay", "Orégano"],
+        ans: 0,
+        expEn: "Ruda (rue)—specifically 'ruda macho' and 'ruda hembra'—is prized in Peruvian herbal markets for sweeping away envy and bad energy before midnight!",
+        expEs: "La ruda (macho y hembra) es la hierba estrella de los mercados peruanos para limpiar malas vibras antes de medianoche."
+      },
+      {
+        diff: "pro",
+        qEn: "In the banknote-in-the-shoe cábala, WHICH shoe should hold the folded bill—and which foot should take your first step of the new year?",
+        qEs: "En la cábala del billete en el zapato, ¿en QUÉ zapato se guarda el billete y con qué pie se da el primer paso del año?",
+        optsEn: [
+          "The right shoe—and step forward with your right foot",
+          "The left shoe—closest to the heart",
+          "Both shoes equally, using coins only",
+          "Whichever shoe you put on first that morning"
+        ],
+        optsEs: [
+          "El zapato derecho—y dar el primer paso con el pie derecho",
+          "El zapato izquierdo—más cerca del corazón",
+          "Ambos zapatos por igual, solo con monedas",
+          "El zapato que te pusiste primero esa mañana"
+        ],
+        ans: 0,
+        expEn: "Always the RIGHT shoe and the RIGHT foot ('empezar con el pie derecho') to step confidently into prosperity!",
+        expEs: "Siempre el zapato derecho y empezar literalmente 'con el pie derecho' hacia un año próspero."
+      },
+      {
+        diff: "pro",
+        qEn: "What is the Quechua name for an offering of three intact coca leaves held together in gratitude to Pachamama?",
+        qEs: "¿Cómo se llama en quechua la ofrenda de tres hojas enteras de coca juntas en gratitud a la Pachamama?",
+        optsEn: ["K'intu", "Quipu", "Chullo", "Minka"],
+        optsEs: ["K'intu", "Quipu", "Chullo", "Minka"],
+        ans: 0,
+        expEn: "A k'intu is a trio of flawless coca leaves offered by blowing softly across them (phukuy) in gratitude to Pachamama and the sacred Apus.",
+        expEs: "El k'intu son tres hojas perfectas de coca ofrecidas con un suave soplo (phukuy) de gratitud a la Pachamama y los Apus."
+      },
+      {
+        diff: "pro",
+        qEn: "What finishing garnish crowns a classic Peruvian Pisco Sour at the midnight toast?",
+        qEs: "¿Qué toque final corona un Pisco Sour peruano clásico en el brindis de medianoche?",
+        optsEn: [
+          "3 drops of Angostura bitters on the frothy egg-white foam",
+          "A salted rim with Tajín chili powder",
+          "A sprig of fresh mint and brown sugar",
+          "A float of dark spiced rum"
+        ],
+        optsEs: [
+          "3 gotas de amargo de Angostura sobre la espuma de clara de huevo",
+          "Borde escarchado con sal y ají",
+          "Una ramita de hierbabuena y azúcar rubia",
+          "Un toque de ron añejo flotando encima"
+        ],
+        ans: 0,
+        expEn: "Three drops of aromatic Angostura bitters on the silky egg-white crown balance the bright Key lime and fragrant Peruvian Pisco!",
+        expEs: "Tres gotas de amargo de Angostura sobre la espuma sedosa equilibran el limón sutil y el pisco aromático."
+      }
+    ];
+
+    const PLAN_PHASES = [
+      {
+        id: "prep", tagEn: "Afternoon", tagEs: "Tarde del 31",
+        en: "Market & Home Prep", es: "Compras y Preparación en Casa",
+        tasks: [
+          { id: "np_grapes",  en: "Buy crisp seedless grapes (at least 12 per person + extras!)", es: "Comprar uvas sin pepa (¡mínimo 12 por persona + extras!)" },
+          { id: "np_yellow",  en: "Pick out yellow flowers, yellow socks/underwear, or lucky colored ribbons", es: "Conseguir flores amarillas, ropa interior/medias amarillas o cintas de colores" },
+          { id: "np_pantry",  en: "Check pantry for raw lentils, 3 potatoes, panetón, hot chocolate & Pisco Sour fixings", es: "Verificar lentejas crudas, 3 papas, panetón, chocolate caliente e ingredientes del Pisco Sour" },
+          { id: "np_pork",    en: "Prep New Year's Eve roast pork dinner (moving forward, not scratching backward!)", es: "Preparar la cena de chancho al horno (¡siempre hacia adelante!)" },
+          { id: "np_flowers", en: "Arrange fresh yellow flowers in the center of the house & air out the rooms", es: "Colocar las flores amarillas en el centro de la casa y ventilar los ambientes" }
+        ]
+      },
+      {
+        id: "setup", tagEn: "11:30 PM", tagEs: "11:30 p. m.",
+        en: "Final Cábala Setup", es: "Montaje de Cábalas",
+        tasks: [
+          { id: "np_count12", en: "Wash & count exactly 12 grapes into every person's glass or cup", es: "Lavar y contar exactamente 12 uvas en la copa o vaso de cada persona" },
+          { id: "np_potato3", en: "Prepare 3 potatoes (unpeeled, half-peeled, peeled) and hide under a bed or draped chair", es: "Preparar las 3 papas (entera, media pelada, pelada) y esconderlas bajo una cama o silla" },
+          { id: "np_bags",    en: "Stage empty suitcases or kids' rolling backpacks right beside the front door", es: "Dejar las maletas vacías o mochilas con ruedas listas junto a la puerta" },
+          { id: "np_lentilb", en: "Set out a bowl of raw lentils (+ envelopes) and crisp banknotes for right shoes", es: "Poner el bol de lentejas crudas (+ sobrecitos) y billetes limpios para el zapato derecho" },
+          { id: "np_slips",   en: "Write 2–3 old-year worries on paper slips (or open our Virtual Muñeco Bonfire!)", es: "Escribir 2–3 cosas que dejan atrás en papelitos (¡o abrir la Fogata Virtual!)" }
+        ]
+      },
+      {
+        id: "places", tagEn: "11:55 PM", tagEs: "11:55 p. m.",
+        en: "Places Everyone!", es: "¡Todos a sus Puestos!",
+        tasks: [
+          { id: "np_shoe",    en: "Tuck banknote into right shoe, scoop lentils into pockets & chill the Pisco Sours / bubbly", es: "Guardar el billete en el zapato derecho, lentejas al bolsillo y servir las copas frías" },
+          { id: "np_table",   en: "Hopeful romantics (or giggling kids!) take positions right under the dining table", es: "Quienes buscan amor (¡o los niños!) se ubican debajo de la mesa del comedor" },
+          { id: "np_kintu",   en: "Share 1 quick minute of gratitude around the room before the 10-second countdown", es: "Compartir 1 minuto de gratitud en familia antes de la cuenta regresiva" }
+        ]
+      },
+      {
+        id: "midnight", tagEn: "12:00 AM", tagEs: "12:00 a. m.",
+        en: "¡Feliz Año Nuevo!", es: "¡Feliz Año Nuevo!",
+        tasks: [
+          { id: "np_chimes",  en: "Eat all 12 grapes on the 12 chimes, raise glasses for ¡Salud! & share big family hugs", es: "Comer las 12 uvas con las campanadas, brindar con ¡Salud! y repartir abrazos" },
+          { id: "np_run",     en: "Reach blindly for your potato fortune, then dash around the block with the suitcase!", es: "Sacar la papa a ciegas y salir a dar la vuelta con la maleta" },
+          { id: "np_cocoa",   en: "Release the old year in the Muñeco bonfire, then slice warm panetón & pour hot chocolate!", es: "Despedir el año viejo en la fogata y cerrar con panetón calientito y chocolate" }
+        ]
+      }
+    ];
+
+    const STR = {
+      en: {
+        btn: "Peru New Year",
+        kicker: "Cábalas, Folklore & Family Games",
+        title: "Peruvian New Year",
+        tabTrad: "Traditions", tabGames: "Family Games", tabPlan: "Midnight Plan", tabWishes: "Wishes & Muñeco",
+        ariaTabs: "Peruvian New Year views", ariaPanel: "Peruvian New Year",
+        syncTitle: "Peruvian New Year shared sync status",
+        syncLive: "Shared live", syncing: "Syncing…", syncOffline: "Offline (queued)", savedLocal: "Saved locally",
+        closeAria: "Close tradition details",
+        sketchAria: "View full Peruvian New Year collage",
+        introLead: "Welcome to Año Nuevo Peruano!",
+        introTxt: "Tap any tradition card for its full story, midnight steps, and kids' tip—or toggle 'Doing Tonight' to build your family's live checklist.",
+        doingBtn: "Doing Tonight", addPlanBtn: "+ Tonight's Plan", readMore: "Story & Steps →",
+        whenLabel: "Timing", propLabel: "What you need", originHead: "Story & Meaning",
+        stepsHead: "How to Do It at Home", kidHead: "Kid-Friendly Idea", tapZoom: "Tap photo to zoom",
+        playerLabel: "Playing as", soundOn: "Chimes On", soundOff: "Chimes Off",
+        gPapas: "Las Tres Papas", gUvas: "12 Uvas Blitz", gMatch: "Cábala Match", gTrivia: "NYE Trivia", gTriviaPro: "Trivia Pro", gLeader: "Leaderboard",
+        papasTitle: "Las Tres Papas & Cábala Oracle",
+        papasDesc: "Close your eyes and tap one of the 3 shuffled potatoes hidden under the bed! Your draw reveals your 2027 fortune, lucky underwear color, and tonight's family dare.",
+        bedValance: "Under the Midnight Bed — Pick 1 Blindly!",
+        pickMe: "Tap to reach under",
+        drawAgain: "Shuffle & Draw Again",
+        wallHead: "Family 2027 Fortune Wall",
+        wallEmpty: "No fortunes drawn yet—pick a player above and reach under the bed!",
+        dareLabel: "Tonight's Family Dare",
+        uvasTitle: "12 Uvas Blitz — Midnight Chimes!",
+        uvasDesc: "12 chimes, 12 months! Tap sweet green 🍇 (+100) and golden ✨ (+150) grapes before each bell fades. Dodge sour lemons 🍋 and backward-scratching chickens 🐔!",
+        startBlitz: "Start Midnight Chimes!", playAgain: "Play Again",
+        chimeWord: "Chime", scoreWord: "Score", streakWord: "Streak",
+        matchTitle: "Cábala Match — Pair the Wish to the Tradition",
+        matchDesc: "Tap a New Year's wish on the left, then tap the matching Peruvian tradition photo on the right. Clear all 8 pairs as fast as you can!",
+        newRound: "New Round", matchedCount: "Matched", mistakesWord: "Misses",
+        triviaTitle: "Perú Año Nuevo Trivia", triviaProTitle: "Perú Año Nuevo Trivia Pro",
+        nextQ: "Next Question →", finishQuiz: "See Results",
+        lbTitle: "Peruvian New Year Leaderboard", lbEmpty: "No scores yet—play a game to claim #1!",
+        clearAllLb: "Clear All Scores", clearOne: "Clear",
+        confirmClearLb: "Clear these Peruvian New Year leaderboard scores for everyone?",
+        planIntro: "Check off each step together across phones as midnight approaches!",
+        tonightPicks: "Tonight's Chosen Traditions",
+        noPicksYet: "No traditions starred yet—tap '+ Tonight's Plan' on any card in Traditions!",
+        copyPlan: "Copy Midnight Plan", resetChecks: "Reset Checks", copiedMsg: "Midnight plan copied!",
+        confirmResetPlan: "Clear all Midnight Plan checkmarks?",
+        wishesTitle: "2027 Family Wish Wall",
+        wishesSub: "Pin your wish for the new year—synced live across every phone!",
+        wishPlaceholder: "Write a 2027 wish (e.g. Visit Cusco, learn piano…)",
+        addWishBtn: "Pin Wish",
+        noWishes: "Be the first to pin a 2027 wish for the Ekeko!",
+        bonfireTitle: "Virtual Muñeco Bonfire",
+        bonfireSub: "Write something from the outgoing year you're leaving behind and toss it into the Año Viejo embers!",
+        burnPlaceholder: "Something to leave behind (e.g. traffic jams, burnt toast…)",
+        burnBtn: "Toss in Bonfire!",
+        burnedTotal: (n) => `${n} old-year ${n === 1 ? "worry" : "worries"} banished by the family`,
+        quickBurns: ["Traffic jams", "Rainy Mondays", "Lost keys", "Cold coffee", "Stubbed toes"],
+        summaryLine: (planned, planDone, planTotal, wishes) =>
+          `${planned}/14 traditions picked · ${planDone}/${planTotal} midnight steps · ${wishes} wishes · Tap photos to zoom`
+      },
+      es: {
+        btn: "Año Nuevo Perú",
+        kicker: "Cábalas, Tradiciones y Juegos en Familia",
+        title: "Año Nuevo Peruano",
+        tabTrad: "Tradiciones", tabGames: "Juegos", tabPlan: "Plan 12:00", tabWishes: "Deseos y Muñeco",
+        ariaTabs: "Vistas de Año Nuevo Peruano", ariaPanel: "Año Nuevo Peruano",
+        syncTitle: "Estado de sincronización de Año Nuevo",
+        syncLive: "En vivo", syncing: "Sincronizando…", syncOffline: "Sin conexión (cola)", savedLocal: "Guardado local",
+        closeAria: "Cerrar detalles de la tradición",
+        sketchAria: "Ver collage completo de Año Nuevo Peruano",
+        introLead: "¡Bienvenidos al Año Nuevo Peruano!",
+        introTxt: "Toca cualquier tarjeta para leer su historia, pasos y versión para niños—o marca 'Haremos Hoy' para armar el plan familiar en vivo.",
+        doingBtn: "Haremos Hoy", addPlanBtn: "+ Plan de Hoy", readMore: "Historia y Pasos →",
+        whenLabel: "Momento", propLabel: "Qué necesitas", originHead: "Historia y Significado",
+        stepsHead: "Cómo Hacerlo en Casa", kidHead: "Idea para Niños", tapZoom: "Toca la foto para ampliar",
+        playerLabel: "Jugador", soundOn: "Campanas Sí", soundOff: "Campanas No",
+        gPapas: "Las Tres Papas", gUvas: "12 Uvas Blitz", gMatch: "Emparejar Cábalas", gTrivia: "Trivia Perú", gTriviaPro: "Trivia Pro", gLeader: "Ranking",
+        papasTitle: "Oráculo de Las Tres Papas y Cábalas",
+        papasDesc: "¡Cierra los ojos y toca una de las 3 papas escondidas bajo la cama! Descubre tu fortuna 2027, tu color de la suerte y un reto divertido para hoy.",
+        bedValance: "Bajo la Cama a Medianoche — ¡Elige 1 a Ciegas!",
+        pickMe: "Toca para sacar",
+        drawAgain: "Mezclar y Sacar Otra",
+        wallHead: "Muro Familiar de Fortunas 2027",
+        wallEmpty: "Aún no hay fortunas—elige tu nombre arriba y mete la mano bajo la cama.",
+        dareLabel: "Reto Familiar de Hoy",
+        uvasTitle: "¡12 Uvas Blitz — Campanadas de Medianoche!",
+        uvasDesc: "¡12 campanadas, 12 meses! Toca las uvas dulces 🍇 (+100) y doradas ✨ (+150) antes de que se apague la campana. ¡Evita limones ácidos 🍋 y gallinas 🐔!",
+        startBlitz: "¡Empezar las 12 Campanadas!", playAgain: "Jugar Otra Vez",
+        chimeWord: "Campana", scoreWord: "Puntos", streakWord: "Racha",
+        matchTitle: "Emparejar Cábalas — Une el Deseo con la Tradición",
+        matchDesc: "Toca un deseo de Año Nuevo a la izquierda y luego la foto de la tradición peruana que le corresponde a la derecha. ¡Completa los 8 pares rápido!",
+        newRound: "Nueva Ronda", matchedCount: "Pares", mistakesWord: "Fallos",
+        triviaTitle: "Trivia de Año Nuevo Peruano", triviaProTitle: "Trivia Pro de Año Nuevo Peruano",
+        nextQ: "Siguiente Pregunta →", finishQuiz: "Ver Resultados",
+        lbTitle: "Ranking de Año Nuevo Peruano", lbEmpty: "Aún no hay puntajes—¡juega para tomar el #1!",
+        clearAllLb: "Borrar Ranking", clearOne: "Limpiar",
+        confirmClearLb: "¿Borrar estos puntajes de Año Nuevo para todos?",
+        planIntro: "¡Marquen juntos cada paso desde sus celulares mientras se acercan las 12!",
+        tonightPicks: "Tradiciones Elegidas para Hoy",
+        noPicksYet: "Aún no han marcado tradiciones—toca '+ Plan de Hoy' en cualquier tarjeta.",
+        copyPlan: "Copiar Plan", resetChecks: "Reiniciar Marcas", copiedMsg: "¡Plan de medianoche copiado!",
+        confirmResetPlan: "¿Borrar todas las marcas del Plan de Medianoche?",
+        wishesTitle: "Muro Familiar de Deseos 2027",
+        wishesSub: "Publica tu deseo para el nuevo año—¡sincronizado en vivo en todos los dispositivos!",
+        wishPlaceholder: "Escribe un deseo para 2027 (ej. Viajar a Cusco, aprender guitarra…)",
+        addWishBtn: "Colgar Deseo",
+        noWishes: "¡Sé el primero en colgar un deseo 2027 para el Ekeko!",
+        bonfireTitle: "Fogata Virtual del Muñeco",
+        bonfireSub: "Escribe algo del año que se va y lánzalo a las brasas simbólicas del Año Viejo.",
+        burnPlaceholder: "Algo para dejar atrás (ej. el tráfico, los lunes lluviosos…)",
+        burnBtn: "¡Lanzar a la Fogata!",
+        burnedTotal: (n) => `${n} ${n === 1 ? "preocupación despedida" : "preocupaciones despedidas"} en familia`,
+        quickBurns: ["El tráfico", "Lunes lluviosos", "Llaves perdidas", "Café frío", "Golpes en el pie"],
+        summaryLine: (planned, planDone, planTotal, wishes) =>
+          `${planned}/14 tradiciones elegidas · ${planDone}/${planTotal} pasos de medianoche · ${wishes} deseos · Toca fotos para ampliar`
+      }
+    };
+
+    const MONTHS_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    const MONTHS_ES = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
+
+    const POTATO_OUTCOMES = [
+      {
+        tier: 3, key: "unpeeled", ico: "🥔✨",
+        en: "Unpeeled Potato — Abundance!", es: "Papa con Cáscara — ¡Abundancia!",
+        descEn: "Jackpot! A rich, generous year of financial flow, lucky breaks, and overflowing tables.",
+        descEs: "¡Premio mayor! Un año próspero, generoso y con abundancia en casa."
+      },
+      {
+        tier: 2, key: "half", ico: "🥔⚖️",
+        en: "Half-Peeled Potato — Balanced Year!", es: "Papa Media Pelada — ¡Año Equilibrado!",
+        descEn: "Steady and grounded—some splurges, some smart saving, and great teamwork along the way.",
+        descEs: "Estable y equilibrado: gustos merecidos, buen criterio y logros constantes."
+      },
+      {
+        tier: 1, key: "peeled", ico: "🥔💡",
+        en: "Fully Peeled Potato — Wise Saver!", es: "Papa Pelada — ¡Sabiduría y Ahorro!",
+        descEn: "Time to get clever with budgets—luck rewards creativity, homemade feasts, and bright new ideas!",
+        descEs: "Año de ingenio y ahorro inteligente: la suerte premiará tu creatividad y buenas ideas."
+      }
+    ];
+
+    function getLang() {
+      return document.getElementById("langEsBtn")?.classList.contains("active") ? "es" : "en";
+    }
+    function esc(s) {
+      return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+    function toast(txt) {
+      const el = document.getElementById("toast");
+      if (!el) return;
+      el.textContent = txt;
+      el.classList.add("show");
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => el.classList.remove("show"), 2300);
+    }
+    function openZoom(src, alt, cap) {
+      if (typeof window.openCustomLightbox === "function") window.openCustomLightbox(src, alt, cap);
+    }
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    // Gentle Web Audio midnight bell & game tones
+    let audioCtx = null;
+    let nSound = true;
+    function playTone(freq, dur, type = "sine", vol = 0.08) {
+      if (!nSound) return;
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const o = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        o.type = type;
+        o.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        g.gain.setValueAtTime(vol, audioCtx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.0008, audioCtx.currentTime + dur);
+        o.connect(g); g.connect(audioCtx.destination);
+        o.start(); o.stop(audioCtx.currentTime + dur);
+      } catch (e) {}
+    }
+    function playBell() {
+      playTone(587.33, 0.55, "sine", 0.09);
+      setTimeout(() => playTone(880, 0.4, "triangle", 0.045), 35);
+    }
+
+    // Default state (synced to /nye Durable Object room!)
+    function defaultNyeState() {
+      return {
+        checked: { grapes: true, underwear: true, lentils: true, suitcase: true, potatoes: true, paneton: true, "pisco-toast": true },
+        miseChecked: {},
+        customItems: [],
+        recipeNotes: {},
+        servings: { __burnedCount: 0 },
+        helpers: DEFAULT_PEOPLE.slice(),
+        gameScores: { uvas: [], match: [], quiz: [], quizpro: [] }
+      };
+    }
+    function loadNyeState() {
+      const def = defaultNyeState();
+      try {
+        const raw = localStorage.getItem(NYE_KEY);
+        if (!raw) return def;
+        const p = JSON.parse(raw);
+        return {
+          checked: p && typeof p.checked === "object" && p.checked ? p.checked : def.checked,
+          miseChecked: p && typeof p.miseChecked === "object" && p.miseChecked ? p.miseChecked : {},
+          customItems: Array.isArray(p?.customItems) ? p.customItems : [],
+          recipeNotes: p && typeof p.recipeNotes === "object" && p.recipeNotes ? p.recipeNotes : {},
+          servings: p && typeof p.servings === "object" && p.servings ? p.servings : { __burnedCount: 0 },
+          helpers: Array.isArray(p?.helpers) && p.helpers.length ? p.helpers : DEFAULT_PEOPLE.slice(),
+          gameScores: {
+            uvas: Array.isArray(p?.gameScores?.uvas) ? p.gameScores.uvas : [],
+            match: Array.isArray(p?.gameScores?.match) ? p.gameScores.match : [],
+            quiz: Array.isArray(p?.gameScores?.quiz) ? p.gameScores.quiz : [],
+            quizpro: Array.isArray(p?.gameScores?.quizpro) ? p.gameScores.quizpro : []
+          }
+        };
+      } catch (e) { return def; }
+    }
+    function loadPending() {
+      try { const a = JSON.parse(localStorage.getItem(NYE_PENDING_KEY) || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; }
+    }
+
+    let nState = loadNyeState();
+    let nPending = loadPending();
+    let activeNye = false;
+    let nTab = "traditions"; // "traditions" | "games" | "plan" | "wishes"
+    let nCat = "all";
+    let nGame = "papas"; // "papas" | "uvas" | "match" | "trivia" | "triviapro" | "leaderboard"
+    let nPlayer = DEFAULT_PEOPLE[0];
+    try {
+      const savedP = localStorage.getItem(NYE_PLAYER_KEY);
+      if (savedP && nState.helpers.includes(savedP)) nPlayer = savedP;
+    } catch (e) {}
+    try {
+      const qp = new URLSearchParams(location.search).get("event");
+      if (qp === "nye") activeNye = true;
+      else if (qp !== "christmas" && qp !== "dumplings" && qp !== "roster" && localStorage.getItem(EVENT_KEY) === "nye") activeNye = true;
+    } catch (e) {}
+
+    let openModalId = null;
+    let lastFocusBeforeModal = null;
+    let modalHistoryPushed = false;
+
+    // Game states
+    let papasSlots = shuffle([0, 1, 2]);
+    let papasPickedIdx = null;
+    let papasLastResult = null;
+
+    let uvasState = {
+      running: false, done: false, chime: 0, score: 0, streak: 0, bestStreak: 0,
+      startMs: 0, elapsedSecs: 0, slots: [], monthResults: [], timer: null, tappedThisChime: false, placedMsg: "", lastFlash: ""
+    };
+
+    let matchState = null;
+    let quizState = null;
+    let lastBurnAnim = null;
+
+    function saveState() { try { localStorage.setItem(NYE_KEY, JSON.stringify(nState)); } catch (e) {} }
+    function savePending() { try { localStorage.setItem(NYE_PENDING_KEY, JSON.stringify(nPending)); } catch (e) {} }
+    function savePlayer() { try { localStorage.setItem(NYE_PLAYER_KEY, nPlayer); } catch (e) {} }
+
+    // ===== LIVE SYNC (/nye Durable Object room) =====
+    const clientId = "nc_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 8);
+    let nWs = null, nSyncAvail = null, nReconnectTimer = null, nHeartbeatTimer = null, nReconnectDelay = 1000, nSyncMode = "local", nFlushing = false;
+    let nRenderRaf = null;
+    function scheduleSafeRender() {
+      if (nRenderRaf || !activeNye) return;
+      // Don't clobber active timed 12 Uvas Blitz mid-chime!
+      if (nTab === "games" && nGame === "uvas" && uvasState.running) return;
+      nRenderRaf = requestAnimationFrame(() => { nRenderRaf = null; renderNye(); });
+    }
+    function syncLabel(mode) {
+      const s = STR[getLang()];
+      if (mode === "live") return s.syncLive;
+      if (mode === "connecting") return s.syncing;
+      if (mode === "offline") return nPending.length ? s.syncOffline : s.savedLocal;
+      return s.savedLocal;
+    }
+    function setSyncPill(mode) {
+      nSyncMode = mode;
+      const p = document.getElementById("nyeSyncPill"), l = document.getElementById("nyeSyncLabel");
+      if (p) p.setAttribute("data-sync", mode);
+      if (l) l.textContent = syncLabel(mode);
+    }
+    function clearSyncTimers() {
+      if (nReconnectTimer) { clearTimeout(nReconnectTimer); nReconnectTimer = null; }
+      if (nHeartbeatTimer) { clearInterval(nHeartbeatTimer); nHeartbeatTimer = null; }
+    }
+    function closeSocketQuietly() {
+      if (!nWs) return;
+      const old = nWs; nWs = null;
+      old.onopen = old.onmessage = old.onerror = old.onclose = null;
+      try { old.close(); } catch (e) {}
+    }
+    function applyRemoteSnapshot(remote) {
+      if (!remote || typeof remote !== "object") return;
+      if (remote.checked && typeof remote.checked === "object") nState.checked = { ...remote.checked };
+      if (remote.miseChecked && typeof remote.miseChecked === "object") nState.miseChecked = { ...remote.miseChecked };
+      if (Array.isArray(remote.customItems)) nState.customItems = remote.customItems.slice();
+      if (remote.recipeNotes && typeof remote.recipeNotes === "object") nState.recipeNotes = { ...remote.recipeNotes };
+      if (remote.servings && typeof remote.servings === "object") nState.servings = { ...remote.servings };
+      if (Array.isArray(remote.helpers) && remote.helpers.length) nState.helpers = remote.helpers.slice();
+      if (remote.gameScores && typeof remote.gameScores === "object") {
+        nState.gameScores = {
+          uvas: Array.isArray(remote.gameScores.uvas) ? remote.gameScores.uvas : [],
+          match: Array.isArray(remote.gameScores.match) ? remote.gameScores.match : [],
+          quiz: Array.isArray(remote.gameScores.quiz) ? remote.gameScores.quiz : [],
+          quizpro: Array.isArray(remote.gameScores.quizpro) ? remote.gameScores.quizpro : []
+        };
+      }
+      saveState();
+      scheduleSafeRender();
+    }
+    function applyRemoteOp(op) {
+      if (!op || typeof op !== "object") return;
+      if (op.type === "setMap") {
+        const tgt = op.map === "checked" ? nState.checked : (op.map === "miseChecked" ? nState.miseChecked : (op.map === "servings" ? nState.servings : null));
+        if (!tgt) return;
+        if (op.value === null || op.value === undefined || op.value === false) delete tgt[op.key];
+        else tgt[op.key] = op.value;
+      } else if (op.type === "clearMap") {
+        if (op.map === "checked") nState.checked = {};
+        if (op.map === "miseChecked") nState.miseChecked = {};
+      } else if (op.type === "addCustomItem" && op.item && op.item.id) {
+        if (!nState.customItems.some(x => x.id === op.item.id)) nState.customItems.push(op.item);
+      } else if (op.type === "removeCustomItem") {
+        nState.customItems = nState.customItems.filter(x => x.id !== op.id);
+      } else if (op.type === "setRecipeNote" && op.recipeId) {
+        nState.recipeNotes[op.recipeId] = { rating: Number(op.rating) || 0, note: String(op.note || "") };
+      } else if (op.type === "setGameScores" && op.gameScores) {
+        nState.gameScores = {
+          uvas: Array.isArray(op.gameScores.uvas) ? op.gameScores.uvas : [],
+          match: Array.isArray(op.gameScores.match) ? op.gameScores.match : [],
+          quiz: Array.isArray(op.gameScores.quiz) ? op.gameScores.quiz : [],
+          quizpro: Array.isArray(op.gameScores.quizpro) ? op.gameScores.quizpro : []
+        };
+      } else return;
+      saveState();
+      scheduleSafeRender();
+    }
+    async function postOp(op) {
+      const ctrl = new AbortController();
+      const tid = setTimeout(() => ctrl.abort(), 6000);
+      try {
+        const res = await fetch(`${SYNC_BASE}/op`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ ...op, senderId: clientId }),
+          signal: ctrl.signal
+        });
+        if (!res.ok) return null;
+        return await res.json();
+      } catch (e) { return null; }
+      finally { clearTimeout(tid); }
+    }
+    async function sendOp(op) {
+      if (nSyncAvail === false) return null;
+      const res = await postOp(op);
+      if (res && res.ok) {
+        if (res.gameScores) {
+          nState.gameScores = {
+            uvas: res.gameScores.uvas || [],
+            match: res.gameScores.match || [],
+            quiz: res.gameScores.quiz || [],
+            quizpro: res.gameScores.quizpro || []
+          };
+          saveState();
+        }
+        return res;
+      }
+      nPending.push(op);
+      if (nPending.length > 100) nPending = nPending.slice(-100);
+      savePending();
+      if (nSyncAvail === true) setSyncPill("offline");
+      return null;
+    }
+    async function flushPending() {
+      if (nFlushing || !nPending.length || nSyncAvail !== true) return;
+      nFlushing = true;
+      try {
+        while (nPending.length) {
+          const res = await postOp(nPending[0]);
+          if (!res || !res.ok) break;
+          nPending.shift();
+          savePending();
+        }
+      } finally { nFlushing = false; }
+    }
+    function scheduleReconnect() {
+      if (nReconnectTimer || !activeNye || nSyncAvail !== true) return;
+      const delay = nReconnectDelay;
+      nReconnectDelay = Math.min(30000, nReconnectDelay * 1.8);
+      nReconnectTimer = setTimeout(() => { nReconnectTimer = null; if (activeNye) tryConnectSync(); }, delay);
+    }
+    function connectWS() {
+      closeSocketQuietly();
+      try {
+        const ws = new WebSocket(WS_BASE);
+        nWs = ws;
+        ws.onopen = () => {
+          nReconnectDelay = 1000;
+          setSyncPill("live");
+          flushPending();
+          nHeartbeatTimer = setInterval(() => { if (ws.readyState === WebSocket.OPEN) { try { ws.send("ping"); } catch (e) {} } }, 25000);
+        };
+        ws.onmessage = (ev) => {
+          if (ev.data === "pong") return;
+          try {
+            const msg = JSON.parse(ev.data);
+            if (msg.type === "snapshot" && msg.initialized && msg.state) {
+              if (!nPending.length) applyRemoteSnapshot(msg.state);
+            } else if (msg.type === "op" && msg.senderId !== clientId) {
+              applyRemoteOp(msg.op);
+            }
+          } catch (e) {}
+        };
+        ws.onclose = () => {
+          clearSyncTimers();
+          if (nWs === ws) nWs = null;
+          if (activeNye && nSyncAvail === true) { setSyncPill("offline"); scheduleReconnect(); }
+        };
+        ws.onerror = () => { try { ws.close(); } catch (e) {} };
+      } catch (e) { setSyncPill("offline"); scheduleReconnect(); }
+    }
+    async function tryConnectSync() {
+      if (!activeNye) return;
+      setSyncPill("connecting");
+      try {
+        const res = await fetch(`${SYNC_BASE}/state`, { cache: "no-store" });
+        if (res.status === 404) { nSyncAvail = false; setSyncPill("local"); return; }
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        nSyncAvail = true;
+        if (!data.initialized) {
+          await postOp({ type: "init", state: nState });
+        } else if (data.state) {
+          applyRemoteSnapshot(data.state);
+        }
+        await flushPending();
+        connectWS();
+      } catch (e) {
+        setSyncPill(nSyncAvail === true ? "offline" : "local");
+        if (nSyncAvail === true) scheduleReconnect();
+      }
+    }
+
+    // ===== CHROME & TAB HELPERS =====
+    function updateTabsOverflow() {
+      const wrap = document.getElementById("nyeTabsWrap"), tabs = document.getElementById("nyeTabs");
+      if (!wrap || !tabs) return;
+      const more = tabs.scrollWidth > tabs.clientWidth + 4 && tabs.scrollLeft + tabs.clientWidth < tabs.scrollWidth - 4;
+      wrap.classList.toggle("has-overflow-right", more);
+    }
+    function updateChrome() {
+      const es = getLang() === "es", s = STR[es ? "es" : "en"];
+      document.body.classList.toggle("mode-nye", activeNye);
+      const nBtn = document.getElementById("evtNyeBtn");
+      if (nBtn) { nBtn.textContent = s.btn; nBtn.classList.toggle("active", activeNye); nBtn.setAttribute("aria-pressed", String(activeNye)); }
+      if (activeNye) {
+        document.body.classList.remove("mode-dumplings");
+        document.body.classList.remove("mode-roster");
+        ["evtChristmasBtn", "evtDumplingsBtn", "evtRosterBtn"].forEach(id => {
+          const b = document.getElementById(id);
+          if (b) { b.classList.remove("active"); b.setAttribute("aria-pressed", "false"); }
+        });
+        document.title = es ? "Año Nuevo Peruano — Cábalas, Plan y Juegos" : "Peruvian New Year — Traditions, Plan & Family Games";
+      }
+      const tabsEl = document.getElementById("nyeTabs"), appEl = document.getElementById("nyeApp");
+      const pill = document.getElementById("nyeSyncPill"), lbl = document.getElementById("nyeSyncLabel");
+      const mc = document.getElementById("nyeModalCloseBtn"), sk = document.getElementById("nyeSketchBtn");
+      if (tabsEl) tabsEl.setAttribute("aria-label", s.ariaTabs);
+      if (appEl) appEl.setAttribute("aria-label", s.ariaPanel);
+      if (pill) { pill.setAttribute("title", s.syncTitle); pill.setAttribute("data-sync", nSyncMode); }
+      if (lbl) lbl.textContent = syncLabel(nSyncMode);
+      if (mc) mc.setAttribute("aria-label", s.closeAria);
+      if (sk) { sk.setAttribute("aria-label", s.sketchAria); sk.setAttribute("title", s.sketchAria); }
+    }
+
+    function allPlanIds() { return PLAN_PHASES.flatMap(p => p.tasks.map(t => t.id)); }
+
+    // ===== RENDERERS =====
+    function renderTraditions(es, s) {
+      const list = nCat === "all" ? TRADITIONS : TRADITIONS.filter(t => t.cat === nCat);
+      return `
+        <div class="nye-intro-banner">
+          <div><strong>${esc(s.introLead)}</strong> ${esc(s.introTxt)}</div>
+          <button class="btn-primary" type="button" data-njump="games">${esc(es ? "Ir a los Juegos →" : "Play Family Games →")}</button>
+        </div>
+        <div class="nye-toolbar">
+          <div class="nye-pills" role="group" aria-label="${esc(es ? "Filtrar por categoría" : "Filter by category")}">
+            ${CATEGORIES.map(c => `
+              <button class="nye-pill ${nCat === c.id ? "active" : ""}" type="button" data-ncat="${c.id}" aria-pressed="${nCat === c.id}">
+                ${esc(es ? c.es : c.en)}
+              </button>
+            `).join("")}
+          </div>
+          <div style="font-size:12px; color:var(--ink-muted);">
+            ${esc(es ? "Mostrando" : "Showing")} <strong>${list.length}</strong> / ${TRADITIONS.length}
+          </div>
+        </div>
+        <div class="nye-grid">
+          ${list.map(t => {
+            const on = !!nState.checked[t.id];
+            const catObj = CATEGORIES.find(c => c.id === t.cat);
+            return `
+              <article class="nye-card ${on ? "is-planned" : ""}">
+                <div class="nye-card-media" data-nopen="${t.id}" role="button" tabindex="0" aria-label="${esc(es ? t.es : t.en)}">
+                  <img src="${N_IMG(t.img)}" alt="${esc(es ? t.es : t.en)}" loading="lazy" />
+                  <span class="nye-cat-badge">${esc(catObj ? (es ? catObj.es : catObj.en) : t.cat)}</span>
+                  <span class="nye-time-chip">${esc(es ? t.whenEs : t.whenEn)}</span>
+                </div>
+                <div class="nye-card-body">
+                  <h2 class="nye-card-title">${esc(es ? t.es : t.en)}</h2>
+                  <p class="nye-card-sub">${esc(es ? t.subEs : t.subEn)}</p>
+                  <p class="nye-card-desc">${esc(es ? t.shortEs : t.shortEn)}</p>
+                  <div class="nye-card-foot">
+                    <button class="nye-plan-toggle ${on ? "on" : ""}" type="button" data-nplan="${t.id}" aria-pressed="${on}">
+                      ${on ? "✓ " + esc(s.doingBtn) : esc(s.addPlanBtn)}
+                    </button>
+                    <button class="nye-open-btn" type="button" data-nopen="${t.id}">${esc(s.readMore)}</button>
+                  </div>
+                </div>
+              </article>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    function renderPlayerBar(es, s) {
+      const players = nState.helpers.length ? nState.helpers : DEFAULT_PEOPLE;
+      if (!players.includes(nPlayer)) nPlayer = players[0];
+      return `
+        <div class="nye-player-bar">
+          <div style="display:flex; align-items:center; flex-wrap:wrap; gap:6px;">
+            <label for="nyePlayerSel">${esc(s.playerLabel)}:</label>
+            <select id="nyePlayerSel">
+              ${players.map(p => `<option value="${esc(p)}" ${p === nPlayer ? "selected" : ""}>${esc(p)}</option>`).join("")}
+            </select>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <button class="btn-outline" id="nyeSoundBtn" type="button" aria-pressed="${nSound}">
+              ${nSound ? "🔔 " + esc(s.soundOn) : "🔕 " + esc(s.soundOff)}
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderGamePapas(es, s) {
+      const wallEntries = Object.entries(nState.recipeNotes || {}).filter(([, v]) => v && v.note);
+      return `
+        <div class="nye-game-panel">
+          <h2 style="font-family:var(--serif); font-size:23px; margin:0 0 6px;">${esc(s.papasTitle)}</h2>
+          <p style="font-size:13.5px; color:var(--ink-secondary); margin:0 0 14px;">${esc(s.papasDesc)}</p>
+          <div class="nye-bed-stage">
+            <div class="nye-bed-valance">${esc(s.bedValance)}</div>
+            <div class="nye-potato-row">
+              ${papasSlots.map((outIdx, slotIdx) => {
+                const revealed = papasPickedIdx !== null;
+                const isPick = papasPickedIdx === slotIdx;
+                const o = POTATO_OUTCOMES[outIdx];
+                return `
+                  <button class="nye-potato-card ${isPick ? "picked" : (revealed ? "dimmed" : "")}" type="button" data-npapa="${slotIdx}" ${revealed ? "disabled" : ""}>
+                    <span class="nye-potato-ico">${revealed ? o.ico : "🛏️"}</span>
+                    <span class="nye-potato-lbl">${revealed ? esc(es ? o.es.split(" — ")[0] : o.en.split(" — ")[0]) : esc(`#${slotIdx + 1}`)}</span>
+                    <span class="nye-potato-sub">${revealed ? esc(es ? (o.es.split(" — ")[1] || "") : (o.en.split(" — ")[1] || "")) : esc(s.pickMe)}</span>
+                  </button>
+                `;
+              }).join("")}
+            </div>
+            ${papasPickedIdx !== null ? `
+              <div style="margin-top:14px;">
+                <button class="btn-primary" id="nyePapasResetBtn" type="button">${esc(s.drawAgain)}</button>
+              </div>
+            ` : ""}
+          </div>
+
+          ${papasLastResult ? `
+            <div class="nye-fortune-card" aria-live="polite">
+              <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--pine);">
+                ${esc(papasLastResult.player)} · 2027 ${esc(es ? "Lectura Peruana" : "Peruvian Reading")}
+              </div>
+              <h3 style="font-family:var(--serif); font-size:20px; margin:4px 0 6px;">${papasLastResult.potato.ico} ${esc(es ? papasLastResult.potato.es : papasLastResult.potato.en)}</h3>
+              <p style="font-size:13.5px; margin:0 0 10px; color:var(--ink-secondary);">${esc(es ? papasLastResult.potato.descEs : papasLastResult.potato.descEn)}</p>
+              <div class="nye-fortune-badges">
+                <span class="nye-color-pill" style="background:${papasLastResult.color.bg}; color:${papasLastResult.color.ink};">
+                  <span style="width:10px; height:10px; border-radius:50%; background:${papasLastResult.color.hex}; display:inline-block;"></span>
+                  ${esc(es ? papasLastResult.color.es : papasLastResult.color.en)}
+                </span>
+              </div>
+              <div style="margin-top:8px; padding:9px 12px; background:var(--surface); border-left:3px solid var(--oxblood); font-size:13px;">
+                <strong style="color:var(--oxblood);">${esc(s.dareLabel)}:</strong> ${esc(es ? papasLastResult.dare.es : papasLastResult.dare.en)}
+              </div>
+            </div>
+          ` : ""}
+
+          <h3 style="font-family:var(--serif); font-size:18px; margin:18px 0 8px;">${esc(s.wallHead)} (${wallEntries.length})</h3>
+          ${wallEntries.length ? `
+            <div class="nye-wall-grid">
+              ${wallEntries.map(([who, data]) => {
+                let parsed = null;
+                try { parsed = JSON.parse(data.note); } catch (e) {}
+                const pot = POTATO_OUTCOMES.find(x => x.key === parsed?.p) || POTATO_OUTCOMES[1];
+                const col = UNDERWEAR_COLORS.find(x => x.id === parsed?.c) || UNDERWEAR_COLORS[0];
+                const dare = FAMILY_DARES[parsed?.d || 0] || FAMILY_DARES[0];
+                return `
+                  <div class="nye-wall-card">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                      <strong>${esc(who)}</strong>
+                      <span>${pot.ico}</span>
+                    </div>
+                    <div style="font-weight:600; color:var(--pine);">${esc(es ? pot.es : pot.en)}</div>
+                    <div style="font-size:11.5px; margin:4px 0; color:${col.ink};">● ${esc(es ? col.es : col.en)}</div>
+                    <div style="font-size:11.5px; color:var(--ink-secondary);">${esc(es ? dare.es : dare.en)}</div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          ` : `<div class="rst-empty">${esc(s.wallEmpty)}</div>`}
+        </div>
+      `;
+    }
+
+    function stopUvasTimer() {
+      if (uvasState.timer) { clearTimeout(uvasState.timer); uvasState.timer = null; }
+    }
+    function buildUvasChimeSlots(chimeNum) {
+      const slots = Array.from({ length: 8 }, () => ({ kind: "empty" }));
+      const idxs = shuffle([0, 1, 2, 3, 4, 5, 6, 7]);
+      const isGold = chimeNum === 6 || chimeNum === 12 || Math.random() < 0.25;
+      slots[idxs[0]] = { kind: isGold ? "gold" : "sweet" };
+      // Add 1 or 2 decoys as pace increases
+      slots[idxs[1]] = { kind: Math.random() < 0.5 ? "lemon" : "chicken" };
+      if (chimeNum >= 5) slots[idxs[2]] = { kind: Math.random() < 0.5 ? "chicken" : "lemon" };
+      return slots;
+    }
+    function startUvasBlitz() {
+      stopUvasTimer();
+      uvasState = {
+        running: true, done: false, chime: 0, score: 0, streak: 0, bestStreak: 0,
+        startMs: Date.now(), elapsedSecs: 0, slots: [], monthResults: [], timer: null, tappedThisChime: false, placedMsg: "", lastFlash: ""
+      };
+      nextUvasChime();
+    }
+    function nextUvasChime() {
+      if (!uvasState.running) return;
+      if (uvasState.chime > 0 && !uvasState.tappedThisChime) {
+        uvasState.streak = 0;
+        uvasState.monthResults.push("miss");
+      }
+      if (uvasState.chime >= 12) {
+        finishUvasBlitz();
+        return;
+      }
+      uvasState.chime++;
+      uvasState.tappedThisChime = false;
+      uvasState.lastFlash = "";
+      uvasState.slots = buildUvasChimeSlots(uvasState.chime);
+      playBell();
+      renderNye();
+      const ms = uvasState.chime <= 4 ? 1700 : (uvasState.chime <= 8 ? 1480 : 1280);
+      uvasState.timer = setTimeout(() => nextUvasChime(), ms);
+    }
+    async function finishUvasBlitz() {
+      stopUvasTimer();
+      uvasState.running = false;
+      uvasState.done = true;
+      uvasState.elapsedSecs = Math.max(1, Math.round((Date.now() - uvasState.startMs) / 1000));
+      const es = getLang() === "es";
+      playTone(784, 0.25); setTimeout(() => playTone(1046.5, 0.45), 140);
+      const entry = {
+        player: nPlayer,
+        score: uvasState.score,
+        total: 12,
+        streak: uvasState.bestStreak,
+        secs: uvasState.elapsedSecs,
+        at: new Date().toISOString().slice(0, 10)
+      };
+      // Local optimistic update + remote sync
+      nState.gameScores.uvas.push(entry);
+      nState.gameScores.uvas.sort((a, b) => (b.score - a.score) || (b.streak - a.streak) || ((a.secs || 1e9) - (b.secs || 1e9)));
+      nState.gameScores.uvas = nState.gameScores.uvas.slice(0, 5);
+      const rank = nState.gameScores.uvas.findIndex(x => x.player === entry.player && x.score === entry.score && x.secs === entry.secs) + 1;
+      uvasState.placedMsg = rank > 0
+        ? (es ? `🏆 ¡Entraste al Ranking en el puesto #${rank}!` : `🏆 Ranked #${rank} on the live NYE Leaderboard!`)
+        : "";
+      saveState();
+      renderNye();
+      await sendOp({ type: "recordScore", game: "uvas", entry });
+    }
+
+    function renderGameUvas(es, s) {
+      const months = es ? MONTHS_ES : MONTHS_EN;
+      const curMonth = uvasState.chime >= 1 && uvasState.chime <= 12 ? months[uvasState.chime - 1] : "—";
+      return `
+        <div class="nye-game-panel">
+          <h2 style="font-family:var(--serif); font-size:23px; margin:0 0 6px;">${esc(s.uvasTitle)}</h2>
+          <p style="font-size:13.5px; color:var(--ink-secondary); margin:0 0 14px;">${esc(s.uvasDesc)}</p>
+          <div class="nye-uvas-hud">
+            <div class="nye-uvas-clock">🔔 ${esc(s.chimeWord)} ${uvasState.chime}/12 · ${esc(curMonth)} ${uvasState.lastFlash ? `<span style="margin-left:8px; font-size:14px; font-family:var(--sans); color:#a9f59d;">${esc(uvasState.lastFlash)}</span>` : ""}</div>
+            <div style="display:flex; gap:14px; font-size:13.5px;">
+              <span>${esc(s.scoreWord)}: <strong style="color:#ffd76a;">${uvasState.score}</strong></span>
+              <span>🔥 ${esc(s.streakWord)}: <strong>${uvasState.streak}</strong></span>
+            </div>
+          </div>
+
+          ${!uvasState.running && !uvasState.done ? `
+            <div style="text-align:center; padding:34px 16px; background:var(--surface-subtle); border-radius:4px;">
+              <div style="font-size:46px; margin-bottom:8px;">🍇🔔🥂</div>
+              <p style="margin:0 0 14px; font-size:14px; color:var(--ink-secondary);">
+                ${esc(es ? "Toca cada uva apenas suene la campana. ¡Cuidado con los limones ácidos y las gallinas!" : "Tap each grape as soon as the bell chimes. Watch out for sour lemons & backward chickens!")}
+              </p>
+              <button class="btn-primary" id="nyeUvasStartBtn" type="button">${esc(s.startBlitz)}</button>
+            </div>
+          ` : uvasState.running ? `
+            <div class="nye-uvas-arena">
+              ${uvasState.slots.map((sl, i) => {
+                if (sl.kind === "sweet") return `<button class="nye-uva-slot is-sweet" type="button" data-nuvaslot="${i}" aria-label="Sweet grape">🍇<span class="sub">${esc(es ? "¡Uva!" : "Wish!")}</span></button>`;
+                if (sl.kind === "gold") return `<button class="nye-uva-slot is-gold" type="button" data-nuvaslot="${i}" aria-label="Golden grape">✨🍇<span class="sub">${esc(es ? "Oro!" : "Gold!")}</span></button>`;
+                if (sl.kind === "lemon") return `<button class="nye-uva-slot is-decoy" type="button" data-nuvaslot="${i}" aria-label="Sour lemon">🍋<span class="sub">${esc(es ? "Ácido" : "Sour")}</span></button>`;
+                if (sl.kind === "chicken") return `<button class="nye-uva-slot is-decoy" type="button" data-nuvaslot="${i}" aria-label="Chicken decoy">🐔<span class="sub">${esc(es ? "Atrás" : "Nope")}</span></button>`;
+                return `<div class="nye-uva-slot" aria-hidden="true"></div>`;
+              }).join("")}
+            </div>
+          ` : `
+            <div class="nye-fortune-card">
+              <h3 style="font-family:var(--serif); font-size:21px; margin:0 0 6px;">🎉 ${esc(es ? "¡Feliz Año Nuevo," : "Happy New Year,")} ${esc(nPlayer)}!</h3>
+              <p style="font-size:14px; margin:0 0 6px;">
+                <strong>${uvasState.score} ${esc(es ? "puntos" : "pts")}</strong> · 🔥 ${esc(es ? "Mejor racha" : "Best streak")}: <strong>${uvasState.bestStreak}/12</strong> · ⏱ ${uvasState.elapsedSecs}s
+              </p>
+              ${uvasState.placedMsg ? `<p style="font-weight:700; color:var(--pine); margin:4px 0 10px;">${esc(uvasState.placedMsg)}</p>` : ""}
+              <div style="font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--pine); margin-top:10px;">
+                ${esc(es ? "Tu Pronóstico de 12 Meses:" : "Your 12-Month Grape Forecast:")}
+              </div>
+              <div class="nye-month-strip">
+                ${months.map((m, idx) => {
+                  const r = uvasState.monthResults[idx] || "miss";
+                  const txt = r === "gold" ? (es ? "✨ Súper" : "✨ Lucky!") : (r === "ok" ? (es ? "🍇 Dulce" : "🍇 Sweet") : (es ? "😅 Ácido" : "😅 Tricky"));
+                  return `<div class="nye-month-pill ${r}">${esc(m)}: ${esc(txt)}</div>`;
+                }).join("")}
+              </div>
+              <div style="margin-top:14px; display:flex; gap:8px; flex-wrap:wrap;">
+                <button class="btn-primary" id="nyeUvasStartBtn" type="button">${esc(s.playAgain)}</button>
+                <button class="btn-outline" type="button" data-ngame="leaderboard">${esc(s.gLeader)} →</button>
+              </div>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function initMatchRound() {
+      const picked = shuffle(TRADITIONS).slice(0, 8);
+      matchState = {
+        wishes: shuffle(picked.map(t => t.id)),
+        trads: shuffle(picked.map(t => t.id)),
+        selWish: null, selTrad: null,
+        matched: {}, wrongPair: null, mistakes: 0, startMs: Date.now(), doneSecs: null, placedMsg: ""
+      };
+    }
+    function renderGameMatch(es, s) {
+      if (!matchState) initMatchRound();
+      const doneCount = Object.keys(matchState.matched).length;
+      const done = doneCount === matchState.wishes.length;
+      return `
+        <div class="nye-game-panel">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+            <div>
+              <h2 style="font-family:var(--serif); font-size:23px; margin:0 0 4px;">${esc(s.matchTitle)}</h2>
+              <p style="font-size:13.5px; color:var(--ink-secondary); margin:0;">${esc(s.matchDesc)}</p>
+            </div>
+            <button class="btn-outline" data-nmatch-reset="1" type="button">${esc(s.newRound)}</button>
+          </div>
+          <div style="display:flex; gap:14px; font-size:13px; margin-bottom:12px; color:var(--pine); font-weight:600;">
+            <span>${esc(s.matchedCount)}: ${doneCount}/${matchState.wishes.length}</span>
+            <span>${esc(s.mistakesWord)}: ${matchState.mistakes}</span>
+          </div>
+          ${done ? `
+            <div class="nye-fortune-card">
+              <h3 style="font-family:var(--serif); font-size:20px; margin:0 0 6px;">🎉 ${esc(es ? "¡Todas las cábalas emparejadas!" : "All 8 Cábalas Matched!")}</h3>
+              <p style="margin:0 0 8px; font-size:14px;">
+                ${esc(nPlayer)} · ⏱ <strong>${matchState.doneSecs}s</strong> · ${esc(s.mistakesWord)}: <strong>${matchState.mistakes}</strong>
+              </p>
+              ${matchState.placedMsg ? `<p style="font-weight:700; color:var(--pine); margin:0 0 10px;">${esc(matchState.placedMsg)}</p>` : ""}
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button class="btn-primary" data-nmatch-reset="1" type="button">${esc(s.playAgain)}</button>
+                <button class="btn-outline" type="button" data-ngame="leaderboard">${esc(s.gLeader)} →</button>
+              </div>
+            </div>
+          ` : `
+            <div class="nye-match-grid">
+              <div class="nye-match-col">
+                ${matchState.wishes.map(id => {
+                  const t = TRADITIONS.find(x => x.id === id);
+                  const isM = !!matchState.matched[id];
+                  const isSel = matchState.selWish === id;
+                  const isW = matchState.wrongPair && matchState.wrongPair[0] === id;
+                  return `
+                    <button class="nye-match-item ${isM ? "matched" : (isW ? "wrong" : (isSel ? "selected" : ""))}" type="button" data-nmwish="${id}" ${isM ? "disabled" : ""}>
+                      <span>${isM ? "✓" : "✨"}</span>
+                      <span>${esc(es ? t.wishCueEs : t.wishCueEn)}</span>
+                    </button>
+                  `;
+                }).join("")}
+              </div>
+              <div class="nye-match-col">
+                ${matchState.trads.map(id => {
+                  const t = TRADITIONS.find(x => x.id === id);
+                  const isM = !!matchState.matched[id];
+                  const isSel = matchState.selTrad === id;
+                  const isW = matchState.wrongPair && matchState.wrongPair[1] === id;
+                  return `
+                    <button class="nye-match-item ${isM ? "matched" : (isW ? "wrong" : (isSel ? "selected" : ""))}" type="button" data-nmtrad="${id}" ${isM ? "disabled" : ""}>
+                      <img src="${N_IMG(t.img)}" alt="${esc(es ? t.es : t.en)}" />
+                      <span><strong>${esc(es ? t.es : t.en)}</strong></span>
+                    </button>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function initQuiz(pro) {
+      const pool = pro ? shuffle(TRIVIA_BANK).slice(0, 12) : shuffle(TRIVIA_BANK.filter(q => q.diff === "std")).concat(shuffle(TRIVIA_BANK.filter(q => q.diff === "pro")).slice(0, 2)).slice(0, 8);
+      const questions = pool.map(q => {
+        const order = shuffle([0, 1, 2, 3]);
+        return {
+          q,
+          order,
+          correctPos: order.indexOf(q.ans)
+        };
+      });
+      quizState = {
+        pro, questions, idx: 0, score: 0, streak: 0, bestStreak: 0,
+        picked: null, done: false, startMs: Date.now(), doneSecs: 0, placedMsg: ""
+      };
+    }
+    function renderGameQuiz(es, s, pro) {
+      if (!quizState || quizState.pro !== pro) initQuiz(pro);
+      const title = pro ? s.triviaProTitle : s.triviaTitle;
+      if (quizState.done) {
+        return `
+          <div class="nye-game-panel nye-quiz-card">
+            <h2 style="font-family:var(--serif); font-size:23px; margin:0 0 8px;">${esc(title)}</h2>
+            <div class="nye-fortune-card">
+              <h3 style="font-family:var(--serif); font-size:21px; margin:0 0 6px;">🏆 ${esc(nPlayer)}: ${quizState.score}/${quizState.questions.length}</h3>
+              <p style="font-size:14px; margin:0 0 6px;">
+                🔥 ${esc(es ? "Mejor racha" : "Best streak")}: <strong>${quizState.bestStreak}</strong> · ⏱ <strong>${quizState.doneSecs}s</strong>
+              </p>
+              ${quizState.placedMsg ? `<p style="font-weight:700; color:var(--pine); margin:4px 0 10px;">${esc(quizState.placedMsg)}</p>` : ""}
+              <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+                <button class="btn-primary" id="nyeQuizRestartBtn" type="button">${esc(s.playAgain)}</button>
+                <button class="btn-outline" type="button" data-ngame="leaderboard">${esc(s.gLeader)} →</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+      const cur = quizState.questions[quizState.idx];
+      const opts = es ? cur.q.optsEs : cur.q.optsEn;
+      return `
+        <div class="nye-game-panel nye-quiz-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; font-size:12.5px; color:var(--pine); font-weight:700; text-transform:uppercase; letter-spacing:0.06em;">
+            <span>${esc(title)} · ${quizState.idx + 1}/${quizState.questions.length}</span>
+            <span>${esc(s.scoreWord)}: ${quizState.score} · 🔥 ${quizState.streak}</span>
+          </div>
+          <h2 class="nye-quiz-q">${esc(es ? cur.q.qEs : cur.q.qEn)}</h2>
+          <div class="nye-quiz-opts">
+            ${cur.order.map((origIdx, pos) => {
+              let cls = "";
+              if (quizState.picked !== null) {
+                if (pos === cur.correctPos) cls = "is-right";
+                else if (pos === quizState.picked) cls = "is-wrong";
+              }
+              return `
+                <button class="nye-quiz-opt ${cls}" type="button" data-nqopt="${pos}" ${quizState.picked !== null ? "disabled" : ""}>
+                  ${esc(opts[origIdx])}
+                </button>
+              `;
+            }).join("")}
+          </div>
+          ${quizState.picked !== null ? `
+            <div class="nye-quiz-explain" aria-live="polite">
+              <strong>${quizState.picked === cur.correctPos ? (es ? "¡Correcto!" : "Spot on!") : (es ? "¡Buen intento!" : "Good try!")}</strong>
+              ${esc(es ? cur.q.expEs : cur.q.expEn)}
+            </div>
+            <div style="margin-top:12px;">
+              <button class="btn-primary" id="nyeQuizNextBtn" type="button">
+                ${quizState.idx + 1 < quizState.questions.length ? esc(s.nextQ) : esc(s.finishQuiz)}
+              </button>
+            </div>
+          ` : ""}
+        </div>
+      `;
+    }
+
+    function renderLeaderboard(es, s) {
+      const boards = [
+        { key: "uvas",    title: s.gUvas,      fmt: r => `<strong>${r.score}</strong> pts · 🔥${r.streak || 0} · ${r.secs || "—"}s` },
+        { key: "match",   title: s.gMatch,     fmt: r => `<strong>${r.secs}s</strong>` },
+        { key: "quiz",    title: s.gTrivia,    fmt: r => `<strong>${r.score}/${r.total}</strong> · 🔥${r.streak || 0}${r.secs ? " · " + r.secs + "s" : ""}` },
+        { key: "quizpro", title: s.gTriviaPro, fmt: r => `<strong>${r.score}/${r.total}</strong> · 🔥${r.streak || 0}${r.secs ? " · " + r.secs + "s" : ""}` }
+      ];
+      return `
+        <div class="nye-game-panel">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:14px;">
+            <h2 style="font-family:var(--serif); font-size:23px; margin:0;">🏆 ${esc(s.lbTitle)}</h2>
+            <button class="btn-outline" id="nyeClearAllLbBtn" type="button">${esc(s.clearAllLb)}</button>
+          </div>
+          <div class="nye-lb-grid">
+            ${boards.map(b => {
+              const rows = nState.gameScores[b.key] || [];
+              return `
+                <div class="nye-lb-card">
+                  <h3>
+                    <span>${esc(b.title)}</span>
+                    ${rows.length ? `<button class="nye-open-btn" type="button" data-nclearlb="${b.key}">${esc(s.clearOne)}</button>` : ""}
+                  </h3>
+                  ${rows.length ? rows.map((r, i) => `
+                    <div class="nye-lb-row">
+                      <span>${i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : "#" + (i + 1)} <strong>${esc(r.player)}</strong></span>
+                      <span style="font-variant-numeric:tabular-nums; color:var(--ink-secondary);">${b.fmt(r)}</span>
+                    </div>
+                  `).join("") : `<div style="font-size:12.5px; color:var(--ink-muted); padding:10px 0;">${esc(s.lbEmpty)}</div>`}
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderGames(es, s) {
+      const subPills = [
+        { id: "papas",       ico: "🥔", lbl: s.gPapas },
+        { id: "uvas",        ico: "🍇", lbl: s.gUvas },
+        { id: "match",       ico: "✨", lbl: s.gMatch },
+        { id: "trivia",      ico: "❓", lbl: s.gTrivia },
+        { id: "triviapro",   ico: "⭐", lbl: s.gTriviaPro },
+        { id: "leaderboard", ico: "🏆", lbl: s.gLeader, isLeader: true }
+      ];
+      let body = "";
+      if (nGame === "papas") body = renderGamePapas(es, s);
+      else if (nGame === "uvas") body = renderGameUvas(es, s);
+      else if (nGame === "match") body = renderGameMatch(es, s);
+      else if (nGame === "trivia") body = renderGameQuiz(es, s, false);
+      else if (nGame === "triviapro") body = renderGameQuiz(es, s, true);
+      else body = renderLeaderboard(es, s);
+
+      return `
+        <div class="nye-toolbar">
+          <div class="nye-pills" role="group" aria-label="${esc(es ? "Elegir juego" : "Choose game")}">
+            ${subPills.map(p => `
+              <button class="nye-pill ${p.isLeader ? "is-leader" : ""} ${nGame === p.id ? "active" : ""}" type="button" data-ngame="${p.id}" aria-pressed="${nGame === p.id}">
+                <span>${p.ico}</span><span>${esc(p.lbl)}</span>
+              </button>
+            `).join("")}
+          </div>
+        </div>
+        ${renderPlayerBar(es, s)}
+        ${body}
+      `;
+    }
+
+    function renderPlan(es, s) {
+      const chosen = TRADITIONS.filter(t => nState.checked[t.id]);
+      return `
+        <div class="nye-toolbar">
+          <div style="font-size:13px; color:var(--ink-secondary);">${esc(s.planIntro)}</div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn-outline" id="nyeResetPlanBtn" type="button">${esc(s.resetChecks)}</button>
+            <button class="btn-primary" id="nyeCopyPlanBtn" type="button">${esc(s.copyPlan)}</button>
+          </div>
+        </div>
+
+        <div class="nye-phase-card" style="border-left:3.5px solid var(--nye-teal);">
+          <div class="nye-phase-head">
+            <h2>${esc(s.tonightPicks)} (${chosen.length}/14)</h2>
+            <span class="nye-phase-tag">${esc(es ? "Props & Lista" : "Props Checklist")}</span>
+          </div>
+          ${chosen.length ? `
+            <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); gap:8px;">
+              ${chosen.map(t => `
+                <div style="display:flex; gap:9px; align-items:center; padding:7px 9px; background:var(--bg); border:1px solid var(--border); border-radius:3px;">
+                  <img src="${N_IMG(t.img)}" alt="" style="width:42px; height:34px; object-fit:cover; border-radius:2px; flex-shrink:0;" />
+                  <div style="min-width:0;">
+                    <div style="font-weight:600; font-size:12.5px; color:var(--ink);">${esc(es ? t.es : t.en)}</div>
+                    <div style="font-size:11.5px; color:var(--ink-secondary);">${esc(es ? t.propEs : t.propEn)}</div>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          ` : `<p style="font-size:13px; color:var(--ink-muted); margin:0;">${esc(s.noPicksYet)}</p>`}
+        </div>
+
+        ${PLAN_PHASES.map(ph => `
+          <div class="nye-phase-card">
+            <div class="nye-phase-head">
+              <h2>${esc(es ? ph.es : ph.en)}</h2>
+              <span class="nye-phase-tag">${esc(es ? ph.tagEs : ph.tagEn)}</span>
+            </div>
+            ${ph.tasks.map(tk => {
+              const done = !!nState.miseChecked[tk.id];
+              return `
+                <label class="nye-check-row ${done ? "done" : ""}">
+                  <input type="checkbox" data-nstep="${tk.id}" ${done ? "checked" : ""} />
+                  <span class="nye-check-title" style="font-size:13.5px; line-height:1.45;">${esc(es ? tk.es : tk.en)}</span>
+                </label>
+              `;
+            }).join("")}
+          </div>
+        `).join("")}
+      `;
+    }
+
+    function renderWishes(es, s) {
+      const wishes = (nState.customItems || []).filter(x => x && x.aisle === "wish");
+      const burned = Number(nState.servings?.__burnedCount || 0);
+      const players = nState.helpers.length ? nState.helpers : DEFAULT_PEOPLE;
+      if (!players.includes(nPlayer)) nPlayer = players[0];
+      return `
+        <div class="nye-two-col">
+          <div class="nye-game-panel">
+            <h2 style="font-family:var(--serif); font-size:22px; margin:0 0 4px;">✨ ${esc(s.wishesTitle)}</h2>
+            <p style="font-size:13px; color:var(--ink-secondary); margin:0 0 12px;">${esc(s.wishesSub)}</p>
+            <form id="nyeWishForm" style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+              <select id="nyeWishPlayerSel" style="padding:7px 9px; border:1px solid var(--border-strong); background:var(--surface); border-radius:2px; font-weight:600; font-size:13px;">
+                ${players.map(p => `<option value="${esc(p)}" ${p === nPlayer ? "selected" : ""}>${esc(p)}</option>`).join("")}
+              </select>
+              <input id="nyeWishInput" type="text" maxlength="140" placeholder="${esc(s.wishPlaceholder)}" style="flex:1; min-width:180px; padding:7px 10px; border:1px solid var(--border-strong); background:var(--surface); border-radius:2px; font-size:13.5px;" />
+              <button class="btn-primary" type="submit">${esc(s.addWishBtn)}</button>
+            </form>
+            ${wishes.length ? wishes.slice().reverse().map(w => {
+              const sep = w.text.indexOf("::");
+              const who = sep > -1 ? w.text.slice(0, sep) : "Family";
+              const msg = sep > -1 ? w.text.slice(sep + 2) : w.text;
+              return `
+                <div class="nye-wish-card">
+                  <div>
+                    <div class="nye-wish-who">${esc(who)}</div>
+                    <div class="nye-wish-txt">${esc(msg)}</div>
+                  </div>
+                  <button class="nye-open-btn" type="button" data-ndelwish="${esc(w.id)}" aria-label="${esc(es ? "Eliminar deseo" : "Remove wish")}">&times;</button>
+                </div>
+              `;
+            }).join("") : `<div class="rst-empty">${esc(s.noWishes)}</div>`}
+          </div>
+
+          <div class="nye-bonfire-box">
+            <h2>🔥 ${esc(s.bonfireTitle)}</h2>
+            <p style="font-size:13px; color:#f2dec0; margin:0 0 10px; line-height:1.48;">${esc(s.bonfireSub)}</p>
+            <div class="nye-bonfire-stage" aria-live="polite">
+              <div class="nye-flame" aria-hidden="true">🔥</div>
+              ${lastBurnAnim ? `<div class="nye-burning-note" key="${lastBurnAnim.id}">"${esc(lastBurnAnim.txt)}"</div>` : `<div style="font-size:12.5px; color:#f5d8a8; margin-top:6px;">${esc(es ? "Listo para quemar lo viejo…" : "Ready to burn away the old year…")}</div>`}
+            </div>
+            <form id="nyeBurnForm" style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+              <input id="nyeBurnInput" type="text" maxlength="80" placeholder="${esc(s.burnPlaceholder)}" style="flex:1; min-width:160px; padding:8px 10px; border:1px solid #b57c2a; background:#fdfaf2; color:#241c0f; border-radius:2px; font-size:13px;" />
+              <button class="btn-primary" type="submit" style="background:#d96226; border-color:#f0964a;">${esc(s.burnBtn)}</button>
+            </form>
+            <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px;">
+              ${s.quickBurns.map(q => `<button type="button" data-nqburn="${esc(q)}" style="padding:3px 9px; font-size:11.5px; background:rgba(255,245,214,0.14); color:#ffe5a8; border:1px solid rgba(255,215,106,0.35); border-radius:999px; cursor:pointer;">+ ${esc(q)}</button>`).join("")}
+            </div>
+            <div style="font-size:12px; color:#ffd76a; font-weight:600;">
+              ✨ ${esc(s.burnedTotal(burned))}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderNye() {
+      const es = getLang() === "es", s = STR[es ? "es" : "en"];
+      updateChrome();
+      const kEl = document.getElementById("nyeKicker"), tEl = document.getElementById("nyeTitle"), sumEl = document.getElementById("nyeHeaderSummary");
+      if (kEl) kEl.textContent = s.kicker;
+      if (tEl) tEl.textContent = s.title;
+
+      const plannedCount = TRADITIONS.filter(t => nState.checked[t.id]).length;
+      const planIds = allPlanIds();
+      const planDone = planIds.filter(id => nState.miseChecked[id]).length;
+      const wishCount = (nState.customItems || []).filter(x => x && x.aisle === "wish").length;
+      if (sumEl) sumEl.textContent = s.summaryLine(plannedCount, planDone, planIds.length, wishCount);
+
+      // Update tabs
+      const tabDefs = [
+        ["nyeTabTraditions", "traditions", s.tabTrad, TRADITIONS.length],
+        ["nyeTabGames",      "games",      s.tabGames, 4],
+        ["nyeTabPlan",       "plan",       s.tabPlan, `${planDone}/${planIds.length}`],
+        ["nyeTabWishes",     "wishes",     s.tabWishes, wishCount]
+      ];
+      tabDefs.forEach(([id, key, lbl, cnt]) => {
+        const b = document.getElementById(id);
+        if (!b) return;
+        const on = nTab === key;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-selected", String(on));
+        b.innerHTML = `${esc(lbl)} <span class="tab-count">${esc(cnt)}</span>`;
+      });
+      const app = document.getElementById("nyeApp");
+      if (!app) return;
+      app.setAttribute("aria-labelledby", tabDefs.find(x => x[1] === nTab)?.[0] || "nyeTabTraditions");
+      if (nTab === "traditions") app.innerHTML = renderTraditions(es, s);
+      else if (nTab === "games") app.innerHTML = renderGames(es, s);
+      else if (nTab === "plan") app.innerHTML = renderPlan(es, s);
+      else app.innerHTML = renderWishes(es, s);
+      updateTabsOverflow();
+    }
+
+    // ===== TRADITION DETAIL MODAL =====
+    function renderModal() {
+      const body = document.getElementById("nyeModalBody");
+      const t = TRADITIONS.find(x => x.id === openModalId);
+      if (!body || !t) return;
+      const es = getLang() === "es", s = STR[es ? "es" : "en"];
+      const on = !!nState.checked[t.id];
+      body.innerHTML = `
+        <div class="nye-modal-hero">
+          <div>
+            <img class="nye-modal-img" src="${N_IMG(t.img)}" alt="${esc(es ? t.es : t.en)}" data-nzoom="${N_IMG(t.img)}" data-ncap="${esc(es ? t.es : t.en)}" />
+            <div style="font-size:11px; color:var(--ink-muted); margin-top:4px; text-align:center;">🔍 ${esc(s.tapZoom)}</div>
+          </div>
+          <div>
+            <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--pine); margin-bottom:4px;">
+              ${esc(s.whenLabel)}: ${esc(es ? t.whenEs : t.whenEn)}
+            </div>
+            <h2 id="nyeModalTitle" style="font-family:var(--serif); font-size:24px; margin:0 0 4px; line-height:1.18;">${esc(es ? t.es : t.en)}</h2>
+            <div style="font-size:13px; font-style:italic; color:var(--pine); margin-bottom:10px;">${esc(es ? t.subEs : t.subEn)}</div>
+            <div style="font-size:12.5px; color:var(--ink-secondary); margin-bottom:10px;">
+              <strong>${esc(s.propLabel)}:</strong> ${esc(es ? t.propEs : t.propEn)}
+            </div>
+            <button class="nye-plan-toggle ${on ? "on" : ""}" type="button" data-nplan="${t.id}" aria-pressed="${on}">
+              ${on ? "✓ " + esc(s.doingBtn) : esc(s.addPlanBtn)}
+            </button>
+          </div>
+        </div>
+        <div class="nye-modal-sec">
+          <h3>${esc(s.originHead)}</h3>
+          <p style="font-size:13.8px; line-height:1.58; margin:0; color:var(--ink);">${esc(es ? t.originEs : t.originEn)}</p>
+        </div>
+        <div class="nye-modal-sec">
+          <h3>${esc(s.stepsHead)}</h3>
+          <ol class="nye-modal-steps">
+            ${(es ? t.stepsEs : t.stepsEn).map(st => `<li>${esc(st)}</li>`).join("")}
+          </ol>
+          <div class="nye-kid-box">
+            <strong>${esc(s.kidHead)}:</strong> ${esc(es ? t.kidEs : t.kidEn)}
+          </div>
+        </div>
+      `;
+    }
+    function openModal(id) {
+      openModalId = id;
+      lastFocusBeforeModal = document.activeElement;
+      renderModal();
+      if (!modalHistoryPushed) {
+        try { history.pushState({ nyeModal: id }, ""); modalHistoryPushed = true; } catch (e) {}
+      }
+      document.body.style.overflow = "hidden";
+      document.getElementById("nyeModal")?.classList.add("open");
+      document.getElementById("nyeModalCloseBtn")?.focus();
+    }
+    function finalizeCloseModal() {
+      openModalId = null;
+      modalHistoryPushed = false;
+      document.getElementById("nyeModal")?.classList.remove("open");
+      const lbOpen = document.getElementById("imageLightbox")?.classList.contains("open");
+      const rOpen = document.getElementById("rosterModal")?.classList.contains("open");
+      if (!lbOpen && !rOpen) document.body.style.overflow = "";
+      if (lastFocusBeforeModal && typeof lastFocusBeforeModal.focus === "function" && lastFocusBeforeModal.isConnected) {
+        lastFocusBeforeModal.focus({ preventScroll: true });
+      }
+      lastFocusBeforeModal = null;
+    }
+    function closeModal(fromPop = false) {
+      if (!openModalId) return;
+      if (!fromPop && modalHistoryPushed && history.state && history.state.nyeModal) {
+        modalHistoryPushed = false;
+        history.back();
+        return;
+      }
+      finalizeCloseModal();
+    }
+    window.addEventListener("popstate", () => { if (openModalId) finalizeCloseModal(); });
+
+    // ===== EVENTS =====
+    function activateNye(on) {
+      activeNye = on;
+      if (on) {
+        renderNye();
+        if (nSyncAvail === null || !nWs || nWs.readyState !== WebSocket.OPEN) {
+          nReconnectDelay = 1000;
+          tryConnectSync();
+        }
+      } else {
+        stopUvasTimer();
+        if (openModalId) finalizeCloseModal();
+        clearSyncTimers();
+        closeSocketQuietly();
+        updateChrome();
+      }
+    }
+
+    document.getElementById("evtNyeBtn")?.addEventListener("click", () => activateNye(true));
+    document.getElementById("evtChristmasBtn")?.addEventListener("click", () => activateNye(false));
+    document.getElementById("evtDumplingsBtn")?.addEventListener("click", () => activateNye(false));
+    document.getElementById("evtRosterBtn")?.addEventListener("click", () => activateNye(false));
+
+    document.getElementById("nyeSketchBtn")?.addEventListener("click", () => {
+      const es = getLang() === "es";
+      openZoom(
+        "assets/nye-sketch-full.jpg?v=1",
+        es ? "Tradiciones de Año Nuevo en Perú" : "Peruvian New Year traditions collage",
+        es ? "Año Nuevo Peruano — Cusco, 12 Uvas, Ekeko y Pisco Sour" : "Peruvian New Year — Cusco, 12 Grapes, Ekeko & Pisco Sour"
+      );
+    });
+
+    const nTabsEl = document.getElementById("nyeTabs");
+    nTabsEl?.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-ntab]");
+      if (!b) return;
+      stopUvasTimer(); uvasState.running = false;
+      nTab = b.dataset.ntab;
+      renderNye();
+    });
+    nTabsEl?.addEventListener("scroll", updateTabsOverflow);
+    window.addEventListener("resize", updateTabsOverflow);
+    nTabsEl?.addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      const order = ["traditions", "games", "plan", "wishes"];
+      const idx = order.indexOf(nTab); if (idx === -1) return;
+      e.preventDefault();
+      stopUvasTimer(); uvasState.running = false;
+      nTab = order[(idx + (e.key === "ArrowRight" ? 1 : -1) + order.length) % order.length];
+      renderNye();
+      nTabsEl.querySelector(`[data-ntab="${nTab}"]`)?.focus();
+    });
+
+    function togglePlanTrad(id) {
+      const next = !nState.checked[id];
+      if (next) nState.checked[id] = true; else delete nState.checked[id];
+      saveState();
+      sendOp({ type: "setMap", map: "checked", key: id, value: next ? true : null });
+      renderNye();
+      if (openModalId) renderModal();
+    }
+
+    let burnAnimTimer = null;
+    async function handleBurnSubmit(rawText) {
+      const txt = (rawText || "").trim().slice(0, 80);
+      if (!txt) return;
+      playTone(220, 0.22, "sawtooth", 0.05);
+      setTimeout(() => playTone(440, 0.3, "triangle", 0.05), 110);
+      lastBurnAnim = { id: Date.now(), txt };
+      clearTimeout(burnAnimTimer);
+      burnAnimTimer = setTimeout(() => { lastBurnAnim = null; }, 1650);
+      const nextCount = Number(nState.servings?.__burnedCount || 0) + 1;
+      nState.servings.__burnedCount = nextCount;
+      saveState();
+      renderNye();
+      await sendOp({ type: "setMap", map: "servings", key: "__burnedCount", value: nextCount });
+    }
+
+    const appEl = document.getElementById("nyeApp");
+    appEl?.addEventListener("click", async (e) => {
+      const jmp = e.target.closest("[data-njump]");
+      if (jmp) { nTab = jmp.dataset.njump; renderNye(); return; }
+      const catBtn = e.target.closest("[data-ncat]");
+      if (catBtn) { nCat = catBtn.dataset.ncat; renderNye(); return; }
+      const planBtn = e.target.closest("[data-nplan]");
+      if (planBtn) { togglePlanTrad(planBtn.dataset.nplan); return; }
+      const openEl = e.target.closest("[data-nopen]");
+      if (openEl) { openModal(openEl.dataset.nopen); return; }
+      const gBtn = e.target.closest("[data-ngame]");
+      if (gBtn) { stopUvasTimer(); uvasState.running = false; nGame = gBtn.dataset.ngame; renderNye(); return; }
+      if (e.target.id === "nyeSoundBtn") { nSound = !nSound; renderNye(); return; }
+
+      // Game 1: Las Tres Papas
+      const papaBtn = e.target.closest("[data-npapa]");
+      if (papaBtn && papasPickedIdx === null) {
+        const slotIdx = Number(papaBtn.dataset.npapa);
+        papasPickedIdx = slotIdx;
+        const potato = POTATO_OUTCOMES[papasSlots[slotIdx]];
+        const color = UNDERWEAR_COLORS[Math.floor(Math.random() * UNDERWEAR_COLORS.length)];
+        const dareIdx = Math.floor(Math.random() * FAMILY_DARES.length);
+        const dare = FAMILY_DARES[dareIdx];
+        papasLastResult = { player: nPlayer, potato, color, dare };
+        playTone(potato.tier === 3 ? 880 : (potato.tier === 2 ? 660 : 523), 0.35, "triangle", 0.08);
+        const payload = JSON.stringify({ p: potato.key, c: color.id, d: dareIdx });
+        nState.recipeNotes[nPlayer] = { rating: potato.tier, note: payload };
+        saveState();
+        renderNye();
+        await sendOp({ type: "setRecipeNote", recipeId: nPlayer, rating: potato.tier, note: payload });
+        return;
+      }
+      if (e.target.id === "nyePapasResetBtn") {
+        papasSlots = shuffle([0, 1, 2]);
+        papasPickedIdx = null;
+        renderNye();
+        return;
+      }
+
+      // Game 2: 12 Uvas Blitz
+      if (e.target.id === "nyeUvasStartBtn") { startUvasBlitz(); return; }
+      const uvaSlot = e.target.closest("[data-nuvaslot]");
+      if (uvaSlot && uvasState.running && !uvasState.tappedThisChime) {
+        const idx = Number(uvaSlot.dataset.nuvaslot);
+        const sl = uvasState.slots[idx];
+        if (!sl || sl.kind === "empty") return;
+        uvasState.tappedThisChime = true;
+        stopUvasTimer();
+        if (sl.kind === "sweet" || sl.kind === "gold") {
+          uvasState.streak++;
+          if (uvasState.streak > uvasState.bestStreak) uvasState.bestStreak = uvasState.streak;
+          const bonus = Math.min(60, (uvasState.streak - 1) * 10);
+          const pts = (sl.kind === "gold" ? 150 : 100) + bonus;
+          uvasState.score += pts;
+          uvasState.lastFlash = `+${pts}!`;
+          uvasState.monthResults.push(sl.kind === "gold" ? "gold" : "ok");
+          playTone(sl.kind === "gold" ? 1046.5 : 784, 0.16, "sine", 0.09);
+        } else {
+          uvasState.streak = 0;
+          uvasState.score = Math.max(0, uvasState.score - 50);
+          uvasState.lastFlash = "-50!";
+          uvasState.monthResults.push("miss");
+          playTone(196, 0.22, "sawtooth", 0.07);
+        }
+        uvasState.timer = setTimeout(() => nextUvasChime(), 220);
+        renderNye();
+        return;
+      }
+
+      // Game 3: Cábala Match
+      if (e.target.closest("[data-nmatch-reset]")) { initMatchRound(); renderNye(); return; }
+      const mw = e.target.closest("[data-nmwish]");
+      const mt = e.target.closest("[data-nmtrad]");
+      if ((mw || mt) && matchState) {
+        matchState.wrongPair = null;
+        if (mw) matchState.selWish = mw.dataset.nmwish;
+        if (mt) matchState.selTrad = mt.dataset.nmtrad;
+        if (matchState.selWish && matchState.selTrad) {
+          if (matchState.selWish === matchState.selTrad) {
+            matchState.matched[matchState.selWish] = true;
+            matchState.selWish = null; matchState.selTrad = null;
+            playTone(740, 0.16, "triangle", 0.07);
+            if (Object.keys(matchState.matched).length === matchState.wishes.length) {
+              matchState.doneSecs = Math.max(1, Math.round((Date.now() - matchState.startMs) / 1000));
+              const es = getLang() === "es";
+              const entry = { player: nPlayer, secs: matchState.doneSecs, at: new Date().toISOString().slice(0, 10) };
+              nState.gameScores.match.push(entry);
+              nState.gameScores.match.sort((a, b) => a.secs - b.secs);
+              nState.gameScores.match = nState.gameScores.match.slice(0, 5);
+              const rank = nState.gameScores.match.findIndex(x => x.player === entry.player && x.secs === entry.secs) + 1;
+              matchState.placedMsg = rank > 0 ? (es ? `🏆 ¡Puesto #${rank} en el Ranking!` : `🏆 Ranked #${rank} on the live Leaderboard!`) : "";
+              saveState();
+              renderNye();
+              await sendOp({ type: "recordScore", game: "match", entry });
+              return;
+            }
+          } else {
+            matchState.mistakes++;
+            matchState.wrongPair = [matchState.selWish, matchState.selTrad];
+            matchState.selWish = null; matchState.selTrad = null;
+            playTone(210, 0.2, "sawtooth", 0.06);
+          }
+        }
+        renderNye();
+        return;
+      }
+
+      // Game 4: Trivia
+      const qOpt = e.target.closest("[data-nqopt]");
+      if (qOpt && quizState && quizState.picked === null) {
+        const pos = Number(qOpt.dataset.nqopt);
+        quizState.picked = pos;
+        const cur = quizState.questions[quizState.idx];
+        if (pos === cur.correctPos) {
+          quizState.score++;
+          quizState.streak++;
+          if (quizState.streak > quizState.bestStreak) quizState.bestStreak = quizState.streak;
+          playTone(880, 0.16, "triangle", 0.07);
+        } else {
+          quizState.streak = 0;
+          playTone(220, 0.2, "sawtooth", 0.06);
+        }
+        renderNye();
+        return;
+      }
+      if (e.target.id === "nyeQuizNextBtn" && quizState) {
+        if (quizState.idx + 1 < quizState.questions.length) {
+          quizState.idx++; quizState.picked = null;
+          renderNye();
+        } else {
+          quizState.done = true;
+          quizState.doneSecs = Math.max(1, Math.round((Date.now() - quizState.startMs) / 1000));
+          const es = getLang() === "es";
+          const gKey = quizState.pro ? "quizpro" : "quiz";
+          const entry = {
+            player: nPlayer, score: quizState.score, total: quizState.questions.length,
+            streak: quizState.bestStreak, secs: quizState.doneSecs, at: new Date().toISOString().slice(0, 10)
+          };
+          nState.gameScores[gKey].push(entry);
+          nState.gameScores[gKey].sort((a, b) => (b.score - a.score) || (b.streak - a.streak) || ((a.secs || 1e9) - (b.secs || 1e9)));
+          nState.gameScores[gKey] = nState.gameScores[gKey].slice(0, 5);
+          const rank = nState.gameScores[gKey].findIndex(x => x.player === entry.player && x.score === entry.score && x.secs === entry.secs) + 1;
+          quizState.placedMsg = rank > 0 ? (es ? `🏆 ¡Puesto #${rank} en el Ranking!` : `🏆 Ranked #${rank} on the live Leaderboard!`) : "";
+          saveState();
+          renderNye();
+          await sendOp({ type: "recordScore", game: gKey, entry });
+        }
+        return;
+      }
+      if (e.target.id === "nyeQuizRestartBtn" && quizState) { initQuiz(quizState.pro); renderNye(); return; }
+
+      // Leaderboard clear
+      const clrOne = e.target.closest("[data-nclearlb]");
+      if (clrOne) {
+        if (!confirm(STR[getLang()].confirmClearLb)) return;
+        const gk = clrOne.dataset.nclearlb;
+        nState.gameScores[gk] = [];
+        saveState(); renderNye();
+        await sendOp({ type: "clearGameScores", game: gk });
+        return;
+      }
+      if (e.target.id === "nyeClearAllLbBtn") {
+        if (!confirm(STR[getLang()].confirmClearLb)) return;
+        nState.gameScores = { uvas: [], match: [], quiz: [], quizpro: [] };
+        saveState(); renderNye();
+        await sendOp({ type: "clearGameScores" });
+        return;
+      }
+
+      // Plan buttons
+      if (e.target.id === "nyeResetPlanBtn") {
+        if (!confirm(STR[getLang()].confirmResetPlan)) return;
+        nState.miseChecked = {};
+        saveState(); renderNye();
+        await sendOp({ type: "clearMap", map: "miseChecked" });
+        return;
+      }
+      if (e.target.id === "nyeCopyPlanBtn") {
+        const es = getLang() === "es";
+        const lines = [es ? "AÑO NUEVO PERUANO — PLAN DE MEDIANOCHE" : "PERUVIAN NEW YEAR — MIDNIGHT PLAN"];
+        PLAN_PHASES.forEach(ph => {
+          lines.push("", `${(es ? ph.tagEs : ph.tagEn).toUpperCase()} — ${(es ? ph.es : ph.en).toUpperCase()}`);
+          ph.tasks.forEach(tk => lines.push(`[${nState.miseChecked[tk.id] ? "x" : " "}] ${es ? tk.es : tk.en}`));
+        });
+        const txt = lines.join("\n");
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(() => toast(STR[getLang()].copiedMsg));
+        else toast(STR[getLang()].copiedMsg);
+        return;
+      }
+
+      // Wishes & Bonfire clicks
+      const delW = e.target.closest("[data-ndelwish]");
+      if (delW) {
+        const id = delW.dataset.ndelwish;
+        nState.customItems = nState.customItems.filter(x => x.id !== id);
+        saveState(); renderNye();
+        await sendOp({ type: "removeCustomItem", id });
+        return;
+      }
+      const qBurn = e.target.closest("[data-nqburn]");
+      if (qBurn) { await handleBurnSubmit(qBurn.dataset.nqburn); return; }
+    });
+
+    appEl?.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        const openEl = e.target.closest(".nye-card-media[data-nopen]");
+        if (openEl) { e.preventDefault(); openModal(openEl.dataset.nopen); }
+      }
+    });
+    appEl?.addEventListener("change", (e) => {
+      if (e.target.id === "nyePlayerSel" || e.target.id === "nyeWishPlayerSel") {
+        nPlayer = e.target.value;
+        savePlayer();
+        return;
+      }
+      if (e.target.dataset.nstep) {
+        const id = e.target.dataset.nstep, ck = !!e.target.checked;
+        if (ck) nState.miseChecked[id] = true; else delete nState.miseChecked[id];
+        saveState();
+        sendOp({ type: "setMap", map: "miseChecked", key: id, value: ck ? true : null });
+        renderNye();
+      }
+    });
+    appEl?.addEventListener("submit", async (e) => {
+      if (e.target.id === "nyeWishForm") {
+        e.preventDefault();
+        const inp = document.getElementById("nyeWishInput");
+        const sel = document.getElementById("nyeWishPlayerSel");
+        const raw = (inp?.value || "").trim().slice(0, 140);
+        if (!raw) return;
+        const who = sel ? sel.value : nPlayer;
+        nPlayer = who; savePlayer();
+        const item = { id: "w_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 6), aisle: "wish", text: `${who}::${raw}` };
+        nState.customItems.push(item);
+        inp.value = "";
+        saveState(); renderNye();
+        await sendOp({ type: "addCustomItem", item });
+      } else if (e.target.id === "nyeBurnForm") {
+        e.preventDefault();
+        const inp = document.getElementById("nyeBurnInput");
+        const raw = (inp?.value || "").trim();
+        if (!raw) return;
+        inp.value = "";
+        await handleBurnSubmit(raw);
+      }
+    });
+
+    const modalEl = document.getElementById("nyeModal");
+    modalEl?.addEventListener("click", (e) => {
+      if (e.target === modalEl) { closeModal(); return; }
+      const zoomEl = e.target.closest("[data-nzoom]");
+      if (zoomEl) { openZoom(zoomEl.dataset.nzoom, zoomEl.dataset.ncap || "", zoomEl.dataset.ncap || ""); return; }
+      const planBtn = e.target.closest("[data-nplan]");
+      if (planBtn) { togglePlanTrad(planBtn.dataset.nplan); return; }
+    });
+    document.getElementById("nyeModalCloseBtn")?.addEventListener("click", () => closeModal());
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape") return;
+      if (document.getElementById("imageLightbox")?.classList.contains("open")) return;
+      if (openModalId) closeModal();
+    });
+    document.getElementById("nyeSyncPill")?.addEventListener("click", () => {
+      nSyncAvail = null; nReconnectDelay = 1000; clearSyncTimers(); closeSocketQuietly(); tryConnectSync();
+    });
+    window.addEventListener("online", () => { if (activeNye) { nReconnectDelay = 1000; tryConnectSync(); } });
+    window.addEventListener("offline", () => { if (activeNye && nSyncAvail === true) setSyncPill("offline"); });
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible" && activeNye && (!nWs || nWs.readyState !== WebSocket.OPEN)) {
+        nReconnectDelay = 1000; tryConnectSync();
+      }
+    });
+    ["langEnBtn", "langEsBtn"].forEach(id => {
+      document.getElementById(id)?.addEventListener("click", () => {
+        setTimeout(() => { updateChrome(); if (activeNye) { renderNye(); if (openModalId) renderModal(); } }, 0);
+      });
+    });
+
+    updateChrome();
+    if (activeNye) { renderNye(); tryConnectSync(); }
   })();
   </script>
 </body>
