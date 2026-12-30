@@ -19948,8 +19948,11 @@
         noAdmired: "No admired paintings yet—tap ♡ Admire on any frame to build your shortlist!",
         playerLabel: "Playing / Bidding as",
         gWho: "Who Painted It?", gPair: "Pair the Crop", gCritic: "Fake Critic", gPrice: "Price Is Absurd", gLeader: "Leaderboard",
-        diffEasy: "Crops: Trees & Reflections", diffHard: "Hard: Moon & Sky",
-        confirmSwitchMode: "Switch crop difficulty and discard your current round?",
+        diffLabel: "Mode", diffEasy: "Standard: Trees & Reflections", diffHard: "Hard: Moon & Sky",
+        hardBadge: "Hard",
+        confirmSwitchMode: "Switch difficulty mode and discard your current round?",
+        lbModeNoteStd: "Showing Standard (Trees & Reflections) leaderboards",
+        lbModeNoteHard: "Showing Hard (Moon & Sky) leaderboards · Price Is Absurd is shared",
         whoTitle: "Who Painted It? (Signature-Free Edition)",
         whoDesc: "We zoomed straight into the middle of each painting—zero signatures, zero canvas orientation hints! Can you spot your family's brushwork?",
         pairTitle: "Pair the Crop — 8 Details, 8 Artists",
@@ -19998,8 +20001,11 @@
         noAdmired: "Aún no tienes favoritos—toca ♡ Favorito en cualquier cuadro para armar tu lista.",
         playerLabel: "Jugando / Pujando como",
         gWho: "¿Quién lo Pintó?", gPair: "Emparejar Recortes", gCritic: "Crítico Falso", gPrice: "Precio Absurdo", gLeader: "Ranking",
-        diffEasy: "Recortes: Pinos y Reflejos", diffHard: "Difícil: Luna y Cielo",
-        confirmSwitchMode: "¿Cambiar dificultad de recorte y descartar la ronda actual?",
+        diffLabel: "Modo", diffEasy: "Normal: Pinos y Reflejos", diffHard: "Difícil: Luna y Cielo",
+        hardBadge: "Difícil",
+        confirmSwitchMode: "¿Cambiar el modo de dificultad y descartar la ronda actual?",
+        lbModeNoteStd: "Mostrando rankings Normal (Pinos y Reflejos)",
+        lbModeNoteHard: "Mostrando rankings Difícil (Luna y Cielo) · Precio Absurdo es compartido",
         whoTitle: "¿Quién lo Pintó? (Sin Firmas)",
         whoDesc: "Recortamos el centro de cada cuadro—¡sin firmas y sin pistas de orientación! ¿Reconoces el pincel de tu familia?",
         pairTitle: "Emparejar Recortes — 8 Detalles, 8 Artistas",
@@ -20066,13 +20072,20 @@
       return Math.ceil(curCad + (curCad < 20 ? 1 : curCad * 0.1));
     }
 
+    const SP_SCORE_KEYS = ["whopainted", "whopaintedhard", "spmatch", "spmatchhard", "critic", "critichard", "auction"];
+    function emptySpScores() {
+      return { whopainted: [], whopaintedhard: [], spmatch: [], spmatchhard: [], critic: [], critichard: [], auction: [] };
+    }
+    function cropGameKey(base, mode = sCropMode) {
+      return mode === "b" ? base + "hard" : base;
+    }
     function defaultState() {
       return {
         checked: {},
         recipeNotes: {}, // paintingId -> { rating, note: JSON({ amt, unit, who, at }) }
         tastingVotes: [], // [{ id, name: voterName, top3: ["awardId::paintingId", ...] }]
         helpers: DEFAULT_PEOPLE.slice(),
-        gameScores: { whopainted: [], spmatch: [], critic: [], auction: [] }
+        gameScores: emptySpScores()
       };
     }
     function loadState() {
@@ -20081,17 +20094,14 @@
         const raw = localStorage.getItem(SP_KEY);
         if (!raw) return d;
         const p = JSON.parse(raw);
+        const gs = emptySpScores();
+        SP_SCORE_KEYS.forEach(k => { gs[k] = Array.isArray(p?.gameScores?.[k]) ? p.gameScores[k] : []; });
         return {
           checked: p?.checked && typeof p.checked === "object" ? p.checked : {},
           recipeNotes: p?.recipeNotes && typeof p.recipeNotes === "object" ? p.recipeNotes : {},
           tastingVotes: Array.isArray(p?.tastingVotes) ? p.tastingVotes : [],
           helpers: Array.isArray(p?.helpers) && p.helpers.length ? p.helpers : DEFAULT_PEOPLE.slice(),
-          gameScores: {
-            whopainted: Array.isArray(p?.gameScores?.whopainted) ? p.gameScores.whopainted : [],
-            spmatch: Array.isArray(p?.gameScores?.spmatch) ? p.gameScores.spmatch : [],
-            critic: Array.isArray(p?.gameScores?.critic) ? p.gameScores.critic : [],
-            auction: Array.isArray(p?.gameScores?.auction) ? p.gameScores.auction : []
-          }
+          gameScores: gs
         };
       } catch (e) { return d; }
     }
@@ -20177,12 +20187,9 @@
     function closeWs() { if (!sWs) return; const o = sWs; sWs = null; o.onopen = o.onmessage = o.onerror = o.onclose = null; try { o.close(); } catch (e) {} }
     function applyScores(gs) {
       if (!gs || typeof gs !== "object") return;
-      sState.gameScores = {
-        whopainted: Array.isArray(gs.whopainted) ? gs.whopainted : [],
-        spmatch: Array.isArray(gs.spmatch) ? gs.spmatch : [],
-        critic: Array.isArray(gs.critic) ? gs.critic : [],
-        auction: Array.isArray(gs.auction) ? gs.auction : []
-      };
+      const next = emptySpScores();
+      SP_SCORE_KEYS.forEach(k => { next[k] = Array.isArray(gs[k]) ? gs[k] : []; });
+      sState.gameScores = next;
     }
     function applyRemoteSnapshot(rem) {
       if (!rem || typeof rem !== "object") return;
@@ -20462,15 +20469,9 @@
       const placed = rankText(whoState.placedRank, es);
       return `
         <div class="sp-panel">
-          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px;">
-            <div>
-              <h2 style="font-family:var(--serif); font-size:22px; margin:0 0 4px;">${esc(s.whoTitle)}</h2>
-              <p style="font-size:13px; color:var(--ink-secondary); margin:0;">${esc(s.whoDesc)}</p>
-            </div>
-            <div class="sp-pills">
-              <button class="sp-pill ${sCropMode === "a" ? "active" : ""}" type="button" data-scropmode="a" aria-pressed="${sCropMode === "a"}">${esc(s.diffEasy)}</button>
-              <button class="sp-pill ${sCropMode === "b" ? "active" : ""}" type="button" data-scropmode="b" aria-pressed="${sCropMode === "b"}">${esc(s.diffHard)}</button>
-            </div>
+          <div style="margin-bottom:12px;">
+            <h2 style="font-family:var(--serif); font-size:22px; margin:0 0 4px;">${esc(s.whoTitle)}${sCropMode === "b" ? ` <span class="sp-bid-chip" style="vertical-align:middle;">${esc(s.hardBadge)}</span>` : ""}</h2>
+            <p style="font-size:13px; color:var(--ink-secondary); margin:0;">${esc(s.whoDesc)}</p>
           </div>
           ${whoState.done ? `
             <div class="sp-reveal-box" style="flex-direction:column; align-items:flex-start;">
@@ -20526,13 +20527,14 @@
 
     function initPair() {
       pairState = {
-        crops: shuffle(PAINTINGS.map(p => ({ id: p.id, mode: Math.random() < 0.5 ? "a" : "b" }))),
+        mode: sCropMode,
+        crops: shuffle(PAINTINGS.map(p => ({ id: p.id, mode: sCropMode }))),
         names: shuffle(PAINTINGS.map(p => p.id)),
         selCrop: null, selName: null, matched: {}, wrongPair: null, mistakes: 0, startMs: Date.now(), doneSecs: null, placedRank: 0, donePlayer: ""
       };
     }
     function renderPair(es, s) {
-      if (!pairState) initPair();
+      if (!pairState || pairState.mode !== sCropMode) initPair();
       const doneCount = Object.keys(pairState.matched).length;
       const done = doneCount === PAINTINGS.length;
       const placed = rankText(pairState.placedRank, es);
@@ -20540,7 +20542,7 @@
         <div class="sp-panel">
           <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
             <div>
-              <h2 style="font-family:var(--serif); font-size:22px; margin:0 0 4px;">${esc(s.pairTitle)}</h2>
+              <h2 style="font-family:var(--serif); font-size:22px; margin:0 0 4px;">${esc(s.pairTitle)}${sCropMode === "b" ? ` <span class="sp-bid-chip" style="vertical-align:middle;">${esc(s.hardBadge)}</span>` : ""}</h2>
               <p style="font-size:13px; color:var(--ink-secondary); margin:0;">${esc(s.pairDesc)}</p>
             </div>
             <button class="btn-outline" data-spair-reset="1" type="button">${esc(s.newRound)}</button>
@@ -20593,15 +20595,15 @@
     function initCritic() {
       const qs = shuffle(PAINTINGS).map(p => ({ p, opts: shuffle(PAINTINGS.map(x => x.id)).slice(0, 4) }));
       qs.forEach(q => { if (!q.opts.includes(q.p.id)) q.opts[Math.floor(Math.random() * 4)] = q.p.id; q.opts = shuffle(q.opts); });
-      criticState = { qs, idx: 0, score: 0, streak: 0, bestStreak: 0, picked: null, done: false, startMs: Date.now(), doneSecs: 0, placedRank: 0, donePlayer: "" };
+      criticState = { mode: sCropMode, qs, idx: 0, score: 0, streak: 0, bestStreak: 0, picked: null, done: false, startMs: Date.now(), doneSecs: 0, placedRank: 0, donePlayer: "" };
     }
     function renderCritic(es, s) {
-      if (!criticState) initCritic();
+      if (!criticState || criticState.mode !== sCropMode) initCritic();
       const qs = criticState;
       const placed = rankText(qs.placedRank, es);
       return `
         <div class="sp-panel">
-          <h2 style="font-family:var(--serif); font-size:22px; margin:0 0 4px;">${esc(s.criticTitle)}</h2>
+          <h2 style="font-family:var(--serif); font-size:22px; margin:0 0 4px;">${esc(s.criticTitle)}${sCropMode === "b" ? ` <span class="sp-bid-chip" style="vertical-align:middle;">${esc(s.hardBadge)}</span>` : ""}</h2>
           <p style="font-size:13px; color:var(--ink-secondary); margin:0 0 12px;">${esc(s.criticDesc)}</p>
           ${qs.done ? `
             <div class="sp-reveal-box" style="flex-direction:column; align-items:flex-start;">
@@ -20629,7 +20631,7 @@
                   const p = PAINTINGS.find(x => x.id === id);
                   let cls = "";
                   if (qs.picked) { if (id === cur.p.id) cls = "is-right"; else if (id === qs.picked) cls = "is-wrong"; }
-                  return `<button class="sp-opt-btn ${cls}" type="button" data-scriticopt="${id}" ${qs.picked ? "disabled" : ""} style="display:flex; align-items:center; gap:10px; text-align:left;"><img src="${SP_IMG(`crop-${p.id}-a.jpg`)}" alt="" style="width:48px; height:48px; object-fit:cover; border:2px solid #3c2a42; flex-shrink:0;" /><span>${esc(p.artist)}</span></button>`;
+                  return `<button class="sp-opt-btn ${cls}" type="button" data-scriticopt="${id}" ${qs.picked ? "disabled" : ""} style="display:flex; align-items:center; gap:10px; text-align:left;"><img src="${SP_IMG(`crop-${p.id}-${sCropMode}.jpg`)}" alt="" style="width:48px; height:48px; object-fit:cover; border:2px solid #3c2a42; flex-shrink:0;" /><span>${esc(p.artist)}</span></button>`;
                 }).join("")}
               </div>
               ${qs.picked ? `
@@ -20714,17 +20716,22 @@
     }
 
     function renderLeaderboard(es, s) {
+      const hard = sCropMode === "b";
+      const sfx = hard ? ` (${s.hardBadge})` : "";
       const boards = [
-        { key: "whopainted", title: s.gWho,    fmt: r => `<strong>${r.score}/${r.total}</strong> · 🔥${r.streak || 0}${r.secs ? " · " + r.secs + "s" : ""}` },
-        { key: "spmatch",    title: s.gPair,   fmt: r => `<strong>${r.secs}s</strong>` },
-        { key: "critic",     title: s.gCritic, fmt: r => `<strong>${r.score}/${r.total}</strong> · 🔥${r.streak || 0}${r.secs ? " · " + r.secs + "s" : ""}` },
-        { key: "auction",    title: s.gPrice,  fmt: r => `<strong>${r.score}/${r.total}</strong> · 🔥${r.streak || 0}${r.secs ? " · " + r.secs + "s" : ""}` }
+        { key: cropGameKey("whopainted"), title: s.gWho + sfx,    fmt: r => `<strong>${r.score}/${r.total}</strong> · 🔥${r.streak || 0}${r.secs ? " · " + r.secs + "s" : ""}` },
+        { key: cropGameKey("spmatch"),    title: s.gPair + sfx,   fmt: r => `<strong>${r.secs}s</strong>` },
+        { key: cropGameKey("critic"),     title: s.gCritic + sfx, fmt: r => `<strong>${r.score}/${r.total}</strong> · 🔥${r.streak || 0}${r.secs ? " · " + r.secs + "s" : ""}` },
+        { key: "auction",                 title: s.gPrice,        fmt: r => `<strong>${r.score}/${r.total}</strong> · 🔥${r.streak || 0}${r.secs ? " · " + r.secs + "s" : ""}` }
       ];
-      const any = boards.some(b => (sState.gameScores[b.key] || []).length > 0);
+      const any = SP_SCORE_KEYS.some(k => (sState.gameScores[k] || []).length > 0);
       return `
         <div class="sp-panel">
           <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:14px;">
-            <h2 style="font-family:var(--serif); font-size:22px; margin:0;">🏆 ${esc(s.lbTitle)}</h2>
+            <div>
+              <h2 style="font-family:var(--serif); font-size:22px; margin:0 0 2px;">🏆 ${esc(s.lbTitle)}${hard ? ` <span class="sp-bid-chip" style="vertical-align:middle;">${esc(s.hardBadge)}</span>` : ""}</h2>
+              <div style="font-size:12px; color:var(--ink-muted);">${esc(hard ? s.lbModeNoteHard : s.lbModeNoteStd)}</div>
+            </div>
             <button class="btn-outline" id="spClearAllLbBtn" type="button" ${any ? "" : "disabled"}>${esc(s.clearAll)}</button>
           </div>
           <div class="sp-lb-grid">
@@ -20757,7 +20764,13 @@
       else if (sGame === "price") body = renderPrice(es, s);
       else body = renderLeaderboard(es, s);
       return `
-        <div class="sp-toolbar"><div class="sp-pills" role="group" aria-label="${esc(es ? "Juegos de la Galería S&P" : "S&P Gallery games")}">${pills.map(p => `<button class="sp-pill ${p.isLeader ? "is-leader" : ""} ${sGame === p.id ? "active" : ""}" type="button" data-sgame="${p.id}" aria-pressed="${sGame === p.id}"><span>${p.ico}</span><span>${esc(p.lbl)}</span></button>`).join("")}</div></div>
+        <div class="sp-toolbar" style="justify-content:space-between;">
+          <div class="sp-pills" role="group" aria-label="${esc(es ? "Juegos de la Galería S&P" : "S&P Gallery games")}">${pills.map(p => `<button class="sp-pill ${p.isLeader ? "is-leader" : ""} ${sGame === p.id ? "active" : ""}" type="button" data-sgame="${p.id}" aria-pressed="${sGame === p.id}"><span>${p.ico}</span><span>${esc(p.lbl)}</span></button>`).join("")}</div>
+          <div class="sp-pills" role="group" aria-label="${esc(s.diffLabel)}">
+            <button class="sp-pill ${sCropMode === "a" ? "active" : ""}" type="button" data-scropmode="a" aria-pressed="${sCropMode === "a"}">${esc(s.diffEasy)}</button>
+            <button class="sp-pill ${sCropMode === "b" ? "is-leader active" : ""}" type="button" data-scropmode="b" aria-pressed="${sCropMode === "b"}">${esc(s.diffHard)}</button>
+          </div>
+        </div>
         ${renderPlayerBar(es, s)}
         ${body}
       `;
@@ -21056,10 +21069,11 @@
       if (cm) {
         const nextMode = cm.dataset.scropmode;
         if (nextMode !== sCropMode) {
-          if (whoState && !whoState.done && (whoState.idx > 0 || whoState.picked)) {
-            if (!confirm(STR[getLang()].confirmSwitchMode)) return;
-          }
-          sCropMode = nextMode; initWho(); renderSp();
+          const inProgWho = sGame === "who" && whoState && !whoState.done && (whoState.idx > 0 || whoState.picked);
+          const inProgPair = sGame === "pair" && pairState && pairState.doneSecs === null && (Object.keys(pairState.matched).length > 0 || pairState.mistakes > 0);
+          const inProgCritic = sGame === "critic" && criticState && !criticState.done && (criticState.idx > 0 || criticState.picked);
+          if ((inProgWho || inProgPair || inProgCritic) && !confirm(STR[getLang()].confirmSwitchMode)) return;
+          sCropMode = nextMode; initWho(); initPair(); initCritic(); renderSp();
         }
         return;
       }
@@ -21077,12 +21091,13 @@
         if (whoState.idx + 1 < whoState.qs.length) { whoState.idx++; whoState.picked = null; renderSp(); }
         else {
           const run = whoState;
+          const gk = cropGameKey("whopainted", run.mode);
           run.done = true; run.donePlayer = sPlayer; run.doneSecs = Math.max(1, Math.round((Date.now() - (run.startMs || Date.now())) / 1000));
           const entry = { player: run.donePlayer, score: run.score, total: run.qs.length, streak: run.bestStreak, secs: run.doneSecs, at: new Date().toISOString().slice(0, 10) };
-          sState.gameScores.whopainted.push(entry); sState.gameScores.whopainted.sort((a, b) => (b.score - a.score) || ((b.streak || 0) - (a.streak || 0)) || ((a.secs || 1e9) - (b.secs || 1e9))); sState.gameScores.whopainted = sState.gameScores.whopainted.slice(0, 5);
-          run.placedRank = rankIdx(sState.gameScores.whopainted, entry); saveState(); renderSp();
-          const res = await sendOp({ type: "recordScore", game: "whopainted", entry });
-          if (res?.gameScores && whoState === run && run.done) { run.placedRank = rankIdx(sState.gameScores.whopainted, entry); renderSp(); }
+          sState.gameScores[gk].push(entry); sState.gameScores[gk].sort((a, b) => (b.score - a.score) || ((b.streak || 0) - (a.streak || 0)) || ((a.secs || 1e9) - (b.secs || 1e9))); sState.gameScores[gk] = sState.gameScores[gk].slice(0, 5);
+          run.placedRank = rankIdx(sState.gameScores[gk], entry); saveState(); renderSp();
+          const res = await sendOp({ type: "recordScore", game: gk, entry });
+          if (res?.gameScores && whoState === run && run.done) { run.placedRank = rankIdx(sState.gameScores[gk], entry); renderSp(); }
         }
         return;
       }
@@ -21101,12 +21116,13 @@
             pairState.matched[pairState.selCrop] = true; pairState.selCrop = null; pairState.selName = null;
             if (Object.keys(pairState.matched).length === PAINTINGS.length) {
               const run = pairState;
+              const gk = cropGameKey("spmatch", run.mode);
               run.doneSecs = Math.max(1, Math.round((Date.now() - run.startMs) / 1000)); run.donePlayer = sPlayer;
               const entry = { player: run.donePlayer, secs: run.doneSecs, at: new Date().toISOString().slice(0, 10) };
-              sState.gameScores.spmatch.push(entry); sState.gameScores.spmatch.sort((a, b) => (a.secs || 1e9) - (b.secs || 1e9)); sState.gameScores.spmatch = sState.gameScores.spmatch.slice(0, 5);
-              run.placedRank = rankIdx(sState.gameScores.spmatch, entry); saveState(); renderSp();
-              const res = await sendOp({ type: "recordScore", game: "spmatch", entry });
-              if (res?.gameScores && pairState === run && run.doneSecs !== null) { run.placedRank = rankIdx(sState.gameScores.spmatch, entry); renderSp(); }
+              sState.gameScores[gk].push(entry); sState.gameScores[gk].sort((a, b) => (a.secs || 1e9) - (b.secs || 1e9)); sState.gameScores[gk] = sState.gameScores[gk].slice(0, 5);
+              run.placedRank = rankIdx(sState.gameScores[gk], entry); saveState(); renderSp();
+              const res = await sendOp({ type: "recordScore", game: gk, entry });
+              if (res?.gameScores && pairState === run && run.doneSecs !== null) { run.placedRank = rankIdx(sState.gameScores[gk], entry); renderSp(); }
               return;
             }
           } else { pairState.mistakes++; pairState.wrongPair = [pairState.selCrop, pairState.selName]; pairState.selCrop = null; pairState.selName = null; }
@@ -21127,12 +21143,13 @@
         if (criticState.idx + 1 < criticState.qs.length) { criticState.idx++; criticState.picked = null; renderSp(); }
         else {
           const run = criticState;
+          const gk = cropGameKey("critic", run.mode);
           run.done = true; run.donePlayer = sPlayer; run.doneSecs = Math.max(1, Math.round((Date.now() - (run.startMs || Date.now())) / 1000));
           const entry = { player: run.donePlayer, score: run.score, total: run.qs.length, streak: run.bestStreak, secs: run.doneSecs, at: new Date().toISOString().slice(0, 10) };
-          sState.gameScores.critic.push(entry); sState.gameScores.critic.sort((a, b) => (b.score - a.score) || ((b.streak || 0) - (a.streak || 0)) || ((a.secs || 1e9) - (b.secs || 1e9))); sState.gameScores.critic = sState.gameScores.critic.slice(0, 5);
-          run.placedRank = rankIdx(sState.gameScores.critic, entry); saveState(); renderSp();
-          const res = await sendOp({ type: "recordScore", game: "critic", entry });
-          if (res?.gameScores && criticState === run && run.done) { run.placedRank = rankIdx(sState.gameScores.critic, entry); renderSp(); }
+          sState.gameScores[gk].push(entry); sState.gameScores[gk].sort((a, b) => (b.score - a.score) || ((b.streak || 0) - (a.streak || 0)) || ((a.secs || 1e9) - (b.secs || 1e9))); sState.gameScores[gk] = sState.gameScores[gk].slice(0, 5);
+          run.placedRank = rankIdx(sState.gameScores[gk], entry); saveState(); renderSp();
+          const res = await sendOp({ type: "recordScore", game: gk, entry });
+          if (res?.gameScores && criticState === run && run.done) { run.placedRank = rankIdx(sState.gameScores[gk], entry); renderSp(); }
         }
         return;
       }
@@ -21170,7 +21187,7 @@
       }
       if (e.target.id === "spClearAllLbBtn") {
         if (!confirm(STR[getLang()].confirmClearAll)) return;
-        sState.gameScores = { whopainted: [], spmatch: [], critic: [], auction: [] }; saveState(); renderSp(); await sendOp({ type: "clearGameScores" }); return;
+        sState.gameScores = emptySpScores(); saveState(); renderSp(); await sendOp({ type: "clearGameScores" }); return;
       }
       // Remove single ballot
       const dv = e.target.closest("[data-sdelvote]");
