@@ -20076,9 +20076,22 @@
       return Math.ceil(curCad + (curCad < 20 ? 1 : curCad * 0.1));
     }
 
-    const SP_SCORE_KEYS = ["whopainted", "whopaintedhard", "spmatch", "spmatchhard", "critic", "critichard", "auction"];
+    const SP_SCORE_KEYS = ["whopainted", "whopaintedhard", "spmatch", "spmatchhard", "critic", "auction"];
     function emptySpScores() {
-      return { whopainted: [], whopaintedhard: [], spmatch: [], spmatchhard: [], critic: [], critichard: [], auction: [] };
+      return { whopainted: [], whopaintedhard: [], spmatch: [], spmatchhard: [], critic: [], auction: [] };
+    }
+    function mergeCriticScores(a, b) {
+      const seen = new Set();
+      const out = [];
+      for (const r of [...(Array.isArray(a) ? a : []), ...(Array.isArray(b) ? b : [])]) {
+        if (!r || typeof r !== "object") continue;
+        const key = `${r.player || ""}|${r.score ?? ""}|${r.total ?? ""}|${r.streak ?? ""}|${r.secs ?? ""}|${r.at || ""}`;
+        if (seen.has(key)) continue;
+        seen.add(key);
+        out.push(r);
+      }
+      out.sort((x, y) => ((y.score || 0) - (x.score || 0)) || ((y.streak || 0) - (x.streak || 0)) || ((x.secs || 1e9) - (y.secs || 1e9)));
+      return out.slice(0, 5);
     }
     function cropGameKey(base, mode = sCropMode) {
       return mode === "b" ? base + "hard" : base;
@@ -20100,6 +20113,7 @@
         const p = JSON.parse(raw);
         const gs = emptySpScores();
         SP_SCORE_KEYS.forEach(k => { gs[k] = Array.isArray(p?.gameScores?.[k]) ? p.gameScores[k] : []; });
+        gs.critic = mergeCriticScores(p?.gameScores?.critic, p?.gameScores?.critichard);
         return {
           checked: p?.checked && typeof p.checked === "object" ? p.checked : {},
           recipeNotes: p?.recipeNotes && typeof p.recipeNotes === "object" ? p.recipeNotes : {},
@@ -20193,6 +20207,7 @@
       if (!gs || typeof gs !== "object") return;
       const next = emptySpScores();
       SP_SCORE_KEYS.forEach(k => { next[k] = Array.isArray(gs[k]) ? gs[k] : []; });
+      next.critic = mergeCriticScores(gs.critic, gs.critichard);
       sState.gameScores = next;
     }
     function applyRemoteSnapshot(rem) {
@@ -20599,15 +20614,15 @@
     function initCritic() {
       const qs = shuffle(PAINTINGS).map(p => ({ p, opts: shuffle(PAINTINGS.map(x => x.id)).slice(0, 4) }));
       qs.forEach(q => { if (!q.opts.includes(q.p.id)) q.opts[Math.floor(Math.random() * 4)] = q.p.id; q.opts = shuffle(q.opts); });
-      criticState = { mode: sCropMode, qs, idx: 0, score: 0, streak: 0, bestStreak: 0, picked: null, done: false, startMs: Date.now(), doneSecs: 0, placedRank: 0, donePlayer: "" };
+      criticState = { qs, idx: 0, score: 0, streak: 0, bestStreak: 0, picked: null, done: false, startMs: Date.now(), doneSecs: 0, placedRank: 0, donePlayer: "" };
     }
     function renderCritic(es, s) {
-      if (!criticState || criticState.mode !== sCropMode) initCritic();
+      if (!criticState) initCritic();
       const qs = criticState;
       const placed = rankText(qs.placedRank, es);
       return `
         <div class="sp-panel">
-          <h2 style="font-family:var(--serif); font-size:22px; margin:0 0 4px;">${esc(s.criticTitle)}${sCropMode === "b" ? ` <span class="sp-bid-chip" style="vertical-align:middle;">${esc(s.hardBadge)}</span>` : ""}</h2>
+          <h2 style="font-family:var(--serif); font-size:22px; margin:0 0 4px;">${esc(s.criticTitle)}</h2>
           <p style="font-size:13px; color:var(--ink-secondary); margin:0 0 12px;">${esc(s.criticDesc)}</p>
           ${qs.done ? `
             <div class="sp-reveal-box" style="flex-direction:column; align-items:flex-start;">
@@ -20635,7 +20650,7 @@
                   const p = PAINTINGS.find(x => x.id === id);
                   let cls = "";
                   if (qs.picked) { if (id === cur.p.id) cls = "is-right"; else if (id === qs.picked) cls = "is-wrong"; }
-                  return `<button class="sp-opt-btn ${cls}" type="button" data-scriticopt="${id}" ${qs.picked ? "disabled" : ""} style="display:flex; align-items:center; gap:10px; text-align:left;"><img src="${SP_IMG(`crop-${p.id}-${sCropMode}.jpg`)}" alt="" style="width:48px; height:48px; object-fit:cover; border:2px solid #3c2a42; flex-shrink:0;" /><span>${esc(p.artist)}</span></button>`;
+                  return `<button class="sp-opt-btn ${cls}" type="button" data-scriticopt="${id}" ${qs.picked ? "disabled" : ""} style="display:flex; align-items:center; gap:10px; text-align:left;"><img src="${SP_IMG(`crop-${p.id}-a.jpg`)}" alt="" style="width:48px; height:48px; object-fit:cover; border:2px solid #3c2a42; flex-shrink:0;" /><span>${esc(p.artist)}</span></button>`;
                 }).join("")}
               </div>
               ${qs.picked ? `
@@ -20730,8 +20745,7 @@
       ];
       const hardBoards = [
         { key: "whopaintedhard", title: `${s.gWho} (${s.hardBadge})`,    fmt: fmtScore },
-        { key: "spmatchhard",    title: `${s.gPair} (${s.hardBadge})`,   fmt: fmtSecs },
-        { key: "critichard",     title: `${s.gCritic} (${s.hardBadge})`, fmt: fmtScore }
+        { key: "spmatchhard",    title: `${s.gPair} (${s.hardBadge})`,   fmt: fmtSecs }
       ];
       const renderCard = (b, isHard) => {
         const rows = sState.gameScores[b.key] || [];
@@ -21086,9 +21100,8 @@
         if (nextMode !== sCropMode) {
           const inProgWho = sGame === "who" && whoState && !whoState.done && (whoState.idx > 0 || whoState.picked);
           const inProgPair = sGame === "pair" && pairState && pairState.doneSecs === null && (Object.keys(pairState.matched).length > 0 || pairState.mistakes > 0);
-          const inProgCritic = sGame === "critic" && criticState && !criticState.done && (criticState.idx > 0 || criticState.picked);
-          if ((inProgWho || inProgPair || inProgCritic) && !confirm(STR[getLang()].confirmSwitchMode)) return;
-          sCropMode = nextMode; initWho(); initPair(); initCritic(); renderSp();
+          if ((inProgWho || inProgPair) && !confirm(STR[getLang()].confirmSwitchMode)) return;
+          sCropMode = nextMode; initWho(); initPair(); renderSp();
         }
         return;
       }
@@ -21158,13 +21171,12 @@
         if (criticState.idx + 1 < criticState.qs.length) { criticState.idx++; criticState.picked = null; renderSp(); }
         else {
           const run = criticState;
-          const gk = cropGameKey("critic", run.mode);
           run.done = true; run.donePlayer = sPlayer; run.doneSecs = Math.max(1, Math.round((Date.now() - (run.startMs || Date.now())) / 1000));
           const entry = { player: run.donePlayer, score: run.score, total: run.qs.length, streak: run.bestStreak, secs: run.doneSecs, at: new Date().toISOString().slice(0, 10) };
-          sState.gameScores[gk].push(entry); sState.gameScores[gk].sort((a, b) => (b.score - a.score) || ((b.streak || 0) - (a.streak || 0)) || ((a.secs || 1e9) - (b.secs || 1e9))); sState.gameScores[gk] = sState.gameScores[gk].slice(0, 5);
-          run.placedRank = rankIdx(sState.gameScores[gk], entry); saveState(); renderSp();
-          const res = await sendOp({ type: "recordScore", game: gk, entry });
-          if (res?.gameScores && criticState === run && run.done) { run.placedRank = rankIdx(sState.gameScores[gk], entry); renderSp(); }
+          sState.gameScores.critic.push(entry); sState.gameScores.critic.sort((a, b) => (b.score - a.score) || ((b.streak || 0) - (a.streak || 0)) || ((a.secs || 1e9) - (b.secs || 1e9))); sState.gameScores.critic = sState.gameScores.critic.slice(0, 5);
+          run.placedRank = rankIdx(sState.gameScores.critic, entry); saveState(); renderSp();
+          const res = await sendOp({ type: "recordScore", game: "critic", entry });
+          if (res?.gameScores && criticState === run && run.done) { run.placedRank = rankIdx(sState.gameScores.critic, entry); renderSp(); }
         }
         return;
       }
