@@ -19951,8 +19951,10 @@
         diffLabel: "Mode", diffEasy: "Standard: Trees & Reflections", diffHard: "Hard: Moon & Sky",
         hardBadge: "Hard",
         confirmSwitchMode: "Switch difficulty mode and discard your current round?",
-        lbModeNoteStd: "Showing Standard (Trees & Reflections) leaderboards",
-        lbModeNoteHard: "Showing Hard (Moon & Sky) leaderboards · Price Is Absurd is shared",
+        lbModeNoteStd: "Showing all Standard & Hard leaderboards",
+        lbModeNoteHard: "Showing all Standard & Hard leaderboards",
+        lbSectionStd: "Standard · Trees & Reflections",
+        lbSectionHard: "Hard · Moon & Sky",
         whoTitle: "Who Painted It? (Signature-Free Edition)",
         whoDesc: "We zoomed straight into the middle of each painting—zero signatures, zero canvas orientation hints! Can you spot your family's brushwork?",
         pairTitle: "Pair the Crop — 8 Details, 8 Artists",
@@ -20004,8 +20006,10 @@
         diffLabel: "Modo", diffEasy: "Normal: Pinos y Reflejos", diffHard: "Difícil: Luna y Cielo",
         hardBadge: "Difícil",
         confirmSwitchMode: "¿Cambiar el modo de dificultad y descartar la ronda actual?",
-        lbModeNoteStd: "Mostrando rankings Normal (Pinos y Reflejos)",
-        lbModeNoteHard: "Mostrando rankings Difícil (Luna y Cielo) · Precio Absurdo es compartido",
+        lbModeNoteStd: "Mostrando todos los rankings Normal y Difícil",
+        lbModeNoteHard: "Mostrando todos los rankings Normal y Difícil",
+        lbSectionStd: "Normal · Pinos y Reflejos",
+        lbSectionHard: "Difícil · Luna y Cielo",
         whoTitle: "¿Quién lo Pintó? (Sin Firmas)",
         whoDesc: "Recortamos el centro de cada cuadro—¡sin firmas y sin pistas de orientación! ¿Reconoces el pincel de tu familia?",
         pairTitle: "Emparejar Recortes — 8 Detalles, 8 Artistas",
@@ -20716,34 +20720,45 @@
     }
 
     function renderLeaderboard(es, s) {
-      const hard = sCropMode === "b";
-      const sfx = hard ? ` (${s.hardBadge})` : "";
-      const boards = [
-        { key: cropGameKey("whopainted"), title: s.gWho + sfx,    fmt: r => `<strong>${r.score}/${r.total}</strong> · 🔥${r.streak || 0}${r.secs ? " · " + r.secs + "s" : ""}` },
-        { key: cropGameKey("spmatch"),    title: s.gPair + sfx,   fmt: r => `<strong>${r.secs}s</strong>` },
-        { key: cropGameKey("critic"),     title: s.gCritic + sfx, fmt: r => `<strong>${r.score}/${r.total}</strong> · 🔥${r.streak || 0}${r.secs ? " · " + r.secs + "s" : ""}` },
-        { key: "auction",                 title: s.gPrice,        fmt: r => `<strong>${r.score}/${r.total}</strong> · 🔥${r.streak || 0}${r.secs ? " · " + r.secs + "s" : ""}` }
+      const fmtScore = r => `<strong>${r.score}/${r.total}</strong> · 🔥${r.streak || 0}${r.secs ? " · " + r.secs + "s" : ""}`;
+      const fmtSecs = r => `<strong>${r.secs}s</strong>`;
+      const stdBoards = [
+        { key: "whopainted", title: s.gWho,    fmt: fmtScore },
+        { key: "spmatch",    title: s.gPair,   fmt: fmtSecs },
+        { key: "critic",     title: s.gCritic, fmt: fmtScore },
+        { key: "auction",    title: s.gPrice,  fmt: fmtScore }
       ];
+      const hardBoards = [
+        { key: "whopaintedhard", title: `${s.gWho} (${s.hardBadge})`,    fmt: fmtScore },
+        { key: "spmatchhard",    title: `${s.gPair} (${s.hardBadge})`,   fmt: fmtSecs },
+        { key: "critichard",     title: `${s.gCritic} (${s.hardBadge})`, fmt: fmtScore }
+      ];
+      const renderCard = (b, isHard) => {
+        const rows = sState.gameScores[b.key] || [];
+        return `
+          <div class="sp-lb-card"${isHard ? ' style="border-top-color:var(--oxblood);"' : ""}>
+            <h3><span>${esc(b.title)}</span>${rows.length ? `<button class="sp-clear-lb-btn" type="button" data-sclearlb="${b.key}" data-sclearname="${esc(b.title)}">${esc(s.clearOne)}</button>` : ""}</h3>
+            ${rows.length ? rows.map((r, i) => `<div class="sp-lb-row"><span>${i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : "#" + (i + 1)} <strong>${esc(r.player)}</strong></span><span style="font-variant-numeric:tabular-nums;">${b.fmt(r)}</span></div>`).join("") : `<div style="font-size:12.5px; color:var(--ink-muted); padding:8px 0;">${esc(s.lbEmpty)}</div>`}
+          </div>
+        `;
+      };
       const any = SP_SCORE_KEYS.some(k => (sState.gameScores[k] || []).length > 0);
       return `
         <div class="sp-panel">
           <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:14px;">
             <div>
-              <h2 style="font-family:var(--serif); font-size:22px; margin:0 0 2px;">🏆 ${esc(s.lbTitle)}${hard ? ` <span class="sp-bid-chip" style="vertical-align:middle;">${esc(s.hardBadge)}</span>` : ""}</h2>
-              <div style="font-size:12px; color:var(--ink-muted);">${esc(hard ? s.lbModeNoteHard : s.lbModeNoteStd)}</div>
+              <h2 style="font-family:var(--serif); font-size:22px; margin:0 0 2px;">🏆 ${esc(s.lbTitle)}</h2>
+              <div style="font-size:12px; color:var(--ink-muted);">${esc(s.lbModeNoteStd)}</div>
             </div>
             <button class="btn-outline" id="spClearAllLbBtn" type="button" ${any ? "" : "disabled"}>${esc(s.clearAll)}</button>
           </div>
+          <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--pine); margin:0 0 8px;">${esc(s.lbSectionStd)}</div>
           <div class="sp-lb-grid">
-            ${boards.map(b => {
-              const rows = sState.gameScores[b.key] || [];
-              return `
-                <div class="sp-lb-card">
-                  <h3><span>${esc(b.title)}</span>${rows.length ? `<button class="sp-clear-lb-btn" type="button" data-sclearlb="${b.key}" data-sclearname="${esc(b.title)}">${esc(s.clearOne)}</button>` : ""}</h3>
-                  ${rows.length ? rows.map((r, i) => `<div class="sp-lb-row"><span>${i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : "#" + (i + 1)} <strong>${esc(r.player)}</strong></span><span style="font-variant-numeric:tabular-nums;">${b.fmt(r)}</span></div>`).join("") : `<div style="font-size:12.5px; color:var(--ink-muted); padding:8px 0;">${esc(s.lbEmpty)}</div>`}
-                </div>
-              `;
-            }).join("")}
+            ${stdBoards.map(b => renderCard(b, false)).join("")}
+          </div>
+          <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--oxblood); margin:18px 0 8px;">${esc(s.lbSectionHard)}</div>
+          <div class="sp-lb-grid">
+            ${hardBoards.map(b => renderCard(b, true)).join("")}
           </div>
         </div>
       `;
