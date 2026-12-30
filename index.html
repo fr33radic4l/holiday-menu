@@ -3271,6 +3271,24 @@
     @media (max-width: 480px) {
       .event-btn { padding: 5px 8px; font-size: 10.5px; letter-spacing: 0.04em; }
     }
+    @media (max-width: 560px) {
+      .event-switcher {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        width: 100%;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+      .event-switcher::-webkit-scrollbar { display: none; }
+      .event-btn {
+        flex-shrink: 0;
+        white-space: nowrap;
+        min-height: 36px;
+        padding: 6px 11px;
+        display: inline-flex;
+        align-items: center;
+      }
+    }
     /* Fixed per-page theme colors (never shift based on which page is open!) */
     .event-btn[data-event="christmas"] {
       background: #eaf0ec;
@@ -5959,7 +5977,7 @@
       align-items: center;
       justify-content: center;
       padding: 18px;
-      z-index: 1100;
+      z-index: 120;
     }
     .nye-modal-backdrop.open { display: flex; }
     .nye-modal-sheet {
@@ -6704,7 +6722,7 @@
     .sp-intro strong { color: var(--ink); }
     .sp-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(292px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(292px, 100%), 1fr));
       gap: 20px;
     }
     .sp-card {
@@ -6734,12 +6752,32 @@
     }
     .sp-frame-btn img {
       width: 100%;
-      aspect-ratio: 4 / 5;
+      aspect-ratio: 3 / 4;
       object-fit: cover;
       display: block;
       background: #e9e4ef;
     }
     .sp-frame-btn.is-landscape img { aspect-ratio: 4 / 3; }
+    .sp-open-btn {
+      color: var(--pine);
+      font-size: 12.5px;
+      font-weight: 600;
+      background: none;
+      border: none;
+      padding: 6px 4px;
+      cursor: pointer;
+    }
+    .sp-open-btn:hover { text-decoration: underline; }
+    .sp-frame-btn:focus-visible,
+    .sp-pill:focus-visible,
+    .sp-opt-btn:focus-visible,
+    .sp-match-item:focus-visible,
+    .sp-modal-close:focus-visible,
+    .sp-thumb-btn:focus-visible,
+    .sp-open-btn:focus-visible {
+      outline: 2px solid var(--pine);
+      outline-offset: 2px;
+    }
     .sp-placard {
       display: flex;
       flex-direction: column;
@@ -6748,9 +6786,10 @@
     }
     .sp-lot-row {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 4px 8px;
       font-size: 10.5px;
       font-weight: 700;
       letter-spacing: 0.08em;
@@ -6924,7 +6963,21 @@
       grid-template-columns: 1fr 1fr;
       gap: 14px;
     }
-    @media (max-width: 640px) { .sp-match-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 640px) {
+      .sp-match-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+      .sp-match-item { padding: 6px 7px; gap: 6px; font-size: 12.5px; }
+      .sp-match-item img { width: 58px; height: 58px; }
+      .sp-pair-hint { display: none; }
+    }
+    .sp-thumb-btn {
+      padding: 0;
+      border: none;
+      background: none;
+      cursor: zoom-in;
+      border-radius: 2px;
+      display: block;
+      flex-shrink: 0;
+    }
     .sp-match-item {
       display: flex;
       align-items: center;
@@ -6943,6 +6996,69 @@
     .sp-match-item.selected { border-color: var(--pine); background: var(--pine-soft); }
     .sp-match-item.matched { border-color: #2f6b3c; background: #e3f2e5; opacity: 0.72; cursor: default; }
     .sp-match-item.wrong { border-color: var(--oxblood); background: var(--oxblood-soft); }
+    .sp-pair-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 24px;
+      height: 20px;
+      padding: 0 5px;
+      border-radius: 2px;
+      background: var(--pine-soft);
+      color: var(--pine);
+      font-size: 11px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .sp-ballot-list {
+      margin-top: 16px;
+      padding: 12px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+    }
+    .sp-ballot-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
+    .sp-ballot-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 8px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-strong);
+      border-radius: 2px;
+      font-size: 12.5px;
+      color: var(--ink);
+    }
+    .sp-ballot-del {
+      background: none;
+      border: none;
+      color: var(--oxblood);
+      font-weight: 700;
+      font-size: 14px;
+      line-height: 1;
+      padding: 0 2px;
+      cursor: pointer;
+    }
+    .sp-sort-sel {
+      padding: 5px 9px;
+      border: 1px solid var(--border-strong);
+      border-radius: 2px;
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-family: var(--sans);
+    }
+    .sp-clear-lb-btn {
+      background: none;
+      border: none;
+      color: var(--pine);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 2px;
+    }
+    .sp-clear-lb-btn:hover { background: var(--pine-soft); }
 
     /* Auction & Awards */
     .sp-auction-row {
@@ -6956,11 +7072,11 @@
       border-radius: 3px;
       margin-bottom: 10px;
     }
-    @media (max-width: 620px) { .sp-auction-row { grid-template-columns: 54px 1fr; } .sp-auction-ctrl { grid-column: 1 / -1; } }
-    .sp-auction-thumb { width: 64px; height: 76px; object-fit: cover; border: 3px solid #3c2a42; cursor: zoom-in; }
+    @media (max-width: 620px) { .sp-auction-row { grid-template-columns: 54px 1fr; } .sp-auction-ctrl { grid-column: 1 / -1; } .sp-auction-ctrl input { flex: 1 !important; width: auto !important; min-width: 110px; } }
+    .sp-auction-thumb { width: 64px; height: 76px; object-fit: cover; border: 3px solid #3c2a42; display: block; }
     .sp-award-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
       gap: 14px;
     }
     .sp-award-card {
@@ -6983,7 +7099,7 @@
     .sp-vote-row:last-child { border-bottom: none; }
     .sp-lb-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
       gap: 14px;
     }
     .sp-lb-card {
@@ -7006,7 +7122,7 @@
       align-items: center;
       justify-content: center;
       padding: 18px;
-      z-index: 1100;
+      z-index: 120;
     }
     .sp-modal-backdrop.open { display: flex; }
     .sp-modal-sheet {
@@ -7044,7 +7160,19 @@
     }
     @media (max-width: 640px) { .sp-modal-grid { grid-template-columns: 1fr; } .sp-modal-sheet { padding: 16px; } }
     @media print {
-      body.mode-sp .nav-bar, body.mode-sp .sp-toolbar, body.mode-sp .sp-modal-backdrop, body.mode-sp .sp-player-bar, body.mode-sp .sp-intro button { display: none !important; }
+      body.mode-sp .nav-bar,
+      body.mode-sp .sp-toolbar,
+      body.mode-sp .sp-modal-backdrop,
+      body.mode-sp .sp-player-bar,
+      body.mode-sp .sp-intro button,
+      body.mode-sp .sp-card-foot,
+      body.mode-sp .sp-auction-ctrl,
+      body.mode-sp #spClearVotesBtn,
+      body.mode-sp #spBallotForm button[type="submit"],
+      body.mode-sp #spClearAllLbBtn,
+      body.mode-sp [data-sclearlb],
+      body.mode-sp [data-sdelvote] { display: none !important; }
+      body.mode-sp .sp-frame-btn { border: 2px solid #555 !important; box-shadow: none !important; padding: 6px !important; }
       body.mode-sp .sp-card, body.mode-sp .sp-award-card, body.mode-sp .sp-lb-card { break-inside: avoid; }
     }
   </style>
@@ -7155,7 +7283,7 @@
           <button class="tab-btn active" id="spTabGallery" type="button" role="tab" aria-selected="true" aria-controls="spApp" data-stab="gallery">Exhibition <span class="tab-count" id="spGalCount">8</span></button>
           <button class="tab-btn" id="spTabGames" type="button" role="tab" aria-selected="false" aria-controls="spApp" data-stab="games">Art Games <span class="tab-count" id="spGamesCount">4</span></button>
           <button class="tab-btn" id="spTabAuction" type="button" role="tab" aria-selected="false" aria-controls="spApp" data-stab="auction">Live Auction <span class="tab-count" id="spAucCount">0</span></button>
-          <button class="tab-btn" id="spTabAwards" type="button" role="tab" aria-selected="false" aria-controls="spApp" data-stab="awards">Awards <span class="tab-count" id="spAwardCount">5</span></button>
+          <button class="tab-btn" id="spTabAwards" type="button" role="tab" aria-selected="false" aria-controls="spApp" data-stab="awards">Awards <span class="tab-count" id="spAwardCount">0</span></button>
         </div>
       </div>
       <div class="tabs-scroll-wrap" id="nyeTabsWrap">
@@ -19788,11 +19916,15 @@
     ];
 
     const CURRENCIES = [
-      { id: "cad",     en: "CAD ($)",         es: "CAD ($)" },
-      { id: "mono",    en: "Monopoly $",      es: "Dinero Monopoly" },
-      { id: "chores",  en: "Dishes Shifts",   es: "Turnos de Platos" },
-      { id: "brownie", en: "Brownie Points",  es: "Puntos Brownie" }
+      { id: "cad",     en: "CAD ($)",         es: "CAD ($)",          rate: 1 },
+      { id: "mono",    en: "Monopoly $",      es: "Dinero Monopoly",  rate: 0.1 },
+      { id: "chores",  en: "Dishes Shifts",   es: "Turnos de Platos", rate: 50 },
+      { id: "brownie", en: "Brownie Points",  es: "Puntos Brownie",   rate: 0.1 }
     ];
+    const CURR_RATES = { cad: 1, mono: 0.1, brownie: 0.1, chores: 50 };
+    function bidToCad(amt, unit = "cad") {
+      return (Number(amt) || 0) * (CURR_RATES[unit] || 1);
+    }
 
     const STR = {
       en: {
@@ -19808,10 +19940,16 @@
         introLead: "Welcome to the Sip & Paint Salon!",
         introTxt: "8 masterpieces. 1 shared reference painting. Wildly questionable appraisals. Tap any frame to zoom full-screen, read the placard, bid in the live auction, or test your eye on signature-free cropped games!",
         lotPrefix: "Lot", startBid: "Est. Bid", openPlacard: "Placard & Bid →", bidBtn: "Raise Bid",
-        currentBid: "Top Bid", noBids: "No bids yet", totalVal: "Total Gallery Valuation",
+        currentBid: "Top Bid", noBids: "No bids yet",
+        totalValEst: "Est. Catalog Valuation", totalValLive: "Live Bids (CAD-equiv.)",
+        liveEqNote: "1 Dishes Shift ≈ $50 · 10 M$/Brownie pts ≈ $1",
+        sortLabel: "Sort", sortLot: "Lot #", sortArtist: "Artist", sortEst: "Est. Bid", sortBid: "Top Bid",
+        admiredOnly: "Admired Only",
+        noAdmired: "No admired paintings yet—tap ♡ Admire on any frame to build your shortlist!",
         playerLabel: "Playing / Bidding as",
         gWho: "Who Painted It?", gPair: "Pair the Crop", gCritic: "Fake Critic", gPrice: "Price Is Absurd", gLeader: "Leaderboard",
         diffEasy: "Crops: Trees & Reflections", diffHard: "Hard: Moon & Sky",
+        confirmSwitchMode: "Switch crop difficulty and discard your current round?",
         whoTitle: "Who Painted It? (Signature-Free Edition)",
         whoDesc: "We zoomed straight into the middle of each painting—zero signatures, zero canvas orientation hints! Can you spot your family's brushwork?",
         pairTitle: "Pair the Crop — 8 Details, 8 Artists",
@@ -19829,11 +19967,15 @@
         aucTitle: "Live Family Auction House",
         aucSub: "Outbid your relatives in real time! Select your paddle name and currency below—zero real money required (unless someone bids dishes).",
         placeBidBtn: "Bid!", bidPlaced: (p, amt) => `${p} bid ${amt}!`,
+        bidTooLow: (curStr) => `Bid must beat current top bid (${curStr} equiv.)!`,
         awardTitle: "Exhibition Awards & People's Choice",
         awardSub: "Cast your ballot across 5 prestigious completely-made-up categories. Live synced across all phones!",
-        submitVote: "Cast My Ballot", voteSaved: "Ballot recorded!", clearMyVotes: "Clear All Ballots",
+        submitVote: "Cast My Ballot", updateVote: "Update My Ballot", voteSaved: "Ballot recorded!", clearMyVotes: "Clear All Ballots",
+        pickAtLeastOne: "Pick at least one category before submitting your ballot!",
+        submittedBallots: "Submitted Ballots",
+        removeBallotAria: (n) => `Remove ballot by ${n}`,
         confirmClearVotes: "Clear all gallery award ballots for everyone?",
-        summaryLine: (bids, ballots) => `8 original canvases · ${bids} active auction lots · ${ballots} ballots · Tap any frame to zoom`
+        summaryLine: (bids, ballots) => `8 original canvases · ${bids} active auction ${bids === 1 ? "lot" : "lots"} · ${ballots} ${ballots === 1 ? "ballot" : "ballots"} · Tap any frame to zoom`
       },
       es: {
         btn: "Galería S&P",
@@ -19848,10 +19990,16 @@
         introLead: "¡Bienvenidos al Salón de Sip & Paint!",
         introTxt: "8 obras maestras. 1 mismo cuadro de referencia. Tasaciones absurdamente distintas. Toca cualquier marco para ampliar, lee la ficha, puja en la subasta en vivo ¡o adivina el autor sin ver la firma!",
         lotPrefix: "Lote", startBid: "Puja Est.", openPlacard: "Ficha y Puja →", bidBtn: "Subir Puja",
-        currentBid: "Puja Mayor", noBids: "Sin pujas", totalVal: "Valoración Total de la Galería",
+        currentBid: "Puja Mayor", noBids: "Sin pujas",
+        totalValEst: "Valoración de Catálogo", totalValLive: "Pujas en Vivo (equiv. CAD)",
+        liveEqNote: "1 Turno Platos ≈ $50 · 10 M$/pts Brownie ≈ $1",
+        sortLabel: "Ordenar", sortLot: "Lote #", sortArtist: "Artista", sortEst: "Puja Est.", sortBid: "Puja Mayor",
+        admiredOnly: "Solo Favoritos",
+        noAdmired: "Aún no tienes favoritos—toca ♡ Favorito en cualquier cuadro para armar tu lista.",
         playerLabel: "Jugando / Pujando como",
         gWho: "¿Quién lo Pintó?", gPair: "Emparejar Recortes", gCritic: "Crítico Falso", gPrice: "Precio Absurdo", gLeader: "Ranking",
         diffEasy: "Recortes: Pinos y Reflejos", diffHard: "Difícil: Luna y Cielo",
+        confirmSwitchMode: "¿Cambiar dificultad de recorte y descartar la ronda actual?",
         whoTitle: "¿Quién lo Pintó? (Sin Firmas)",
         whoDesc: "Recortamos el centro de cada cuadro—¡sin firmas y sin pistas de orientación! ¿Reconoces el pincel de tu familia?",
         pairTitle: "Emparejar Recortes — 8 Detalles, 8 Artistas",
@@ -19869,11 +20017,15 @@
         aucTitle: "Casa de Subastas Familiar en Vivo",
         aucSub: "¡Supera la puja de tu familia en tiempo real! Elige tu nombre y moneda abajo (no se cobra dinero real… salvo si apuestas lavar platos).",
         placeBidBtn: "¡Pujar!", bidPlaced: (p, amt) => `¡${p} pujó ${amt}!`,
+        bidTooLow: (curStr) => `¡La puja debe superar la actual (${curStr} equiv.)!`,
         awardTitle: "Premios de la Exposición y Voto Popular",
         awardSub: "Vota en 5 categorías totalmente inventadas. ¡Sincronizado en vivo en todos los celulares!",
-        submitVote: "Emitir mi Voto", voteSaved: "¡Voto registrado!", clearMyVotes: "Borrar Votos",
+        submitVote: "Emitir mi Voto", updateVote: "Actualizar mi Voto", voteSaved: "¡Voto registrado!", clearMyVotes: "Borrar Votos",
+        pickAtLeastOne: "¡Elige al menos una categoría antes de enviar tu voto!",
+        submittedBallots: "Votos Registrados",
+        removeBallotAria: (n) => `Eliminar voto de ${n}`,
         confirmClearVotes: "¿Borrar todos los votos de premios para todos?",
-        summaryLine: (bids, ballots) => `8 lienzos originales · ${bids} lotes con puja · ${ballots} votos · Toca cualquier marco para ampliar`
+        summaryLine: (bids, ballots) => `8 lienzos originales · ${bids} ${bids === 1 ? "lote con puja" : "lotes con puja"} · ${ballots} ${ballots === 1 ? "voto" : "votos"} · Toca cualquier marco para ampliar`
       }
     };
 
@@ -19881,15 +20033,37 @@
     function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
     function cssEsc(v) { return (typeof CSS !== "undefined" && typeof CSS.escape === "function") ? CSS.escape(String(v)) : String(v).replace(/["\\]/g, "\\$&"); }
     function shuffle(arr) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
-    function toast(txt) { const el = document.getElementById("toast"); if (!el) return; el.textContent = txt; el.classList.add("show"); clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove("show"), 2300); }
+    function toast(txt) { const el = document.getElementById("toast"); if (!el) return; el.textContent = txt; el.classList.add("show"); clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove("show"), 2500); }
     function openZoom(src, alt, cap) { if (typeof window.openCustomLightbox === "function") window.openCustomLightbox(src, alt, cap); }
-    function fmtMoney(n, unitId = "cad") {
+    function voterVoteId(name) {
+      const slug = String(name || "family").toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "") || "family";
+      return "sv_" + slug;
+    }
+    function fmtMoney(n, unitId = "cad", es = false) {
       const v = Number(n) || 0;
       const numStr = v % 1 === 0 ? v.toLocaleString("en-US") : v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
       if (unitId === "mono") return `M$${numStr}`;
-      if (unitId === "chores") return `${numStr} ${numStr === "1" ? "shift" : "shifts"}`;
+      if (unitId === "chores") {
+        if (es) return `${numStr} ${v === 1 ? "turno" : "turnos"}`;
+        return `${numStr} ${v === 1 ? "shift" : "shifts"}`;
+      }
       if (unitId === "brownie") return `${numStr} pts`;
       return `$${numStr}`;
+    }
+    function suggestedBid(p, bid, unit) {
+      const rate = CURR_RATES[unit] || 1;
+      if (!bid) {
+        if (unit === "chores") return Math.max(1, Math.min(5, Math.ceil((p.startBid || 10) / 100000) || 1));
+        if (unit === "brownie" || unit === "mono") return Math.max(50, Math.round(Math.min(1000, p.startBid) / rate));
+        return Math.max(1, Math.round(p.startBid));
+      }
+      const curCad = bidToCad(bid.amt, bid.unit);
+      if (unit === "chores") return Math.max(1, Math.floor(curCad / rate) + 1);
+      if (unit === "brownie" || unit === "mono") {
+        const next = curCad / rate;
+        return Math.max(10, Math.ceil(next + (next < 100 ? 10 : next * 0.1)));
+      }
+      return Math.ceil(curCad + (curCad < 20 ? 1 : curCad * 0.1));
     }
 
     function defaultState() {
@@ -19930,6 +20104,8 @@
     let sGame = "who"; // "who" | "pair" | "critic" | "price" | "leaderboard"
     let sCropMode = "a"; // "a" (trees/reflections) | "b" (moon/sky hard)
     let sCurrency = "cad";
+    let sSort = "lot"; // "lot" | "artist" | "est" | "bid"
+    let sFilterAdmired = false;
     let sPlayer = DEFAULT_PEOPLE[0];
     try {
       const sp = localStorage.getItem(SP_PLAYER_KEY);
@@ -19943,6 +20119,19 @@
 
     let openModalId = null, lastFocus = null, lastTriggerId = null, modalHistoryPushed = false;
     let draftBallot = {}; // awardId -> paintingId
+    function loadDraftForPlayer(name) {
+      const vid = voterVoteId(name);
+      const existing = (sState.tastingVotes || []).find(v => v.id === vid || v.name === name);
+      const next = {};
+      if (existing && Array.isArray(existing.top3)) {
+        existing.top3.forEach(tok => {
+          const [aid, pid] = String(tok).split("::");
+          if (aid && pid) next[aid] = pid;
+        });
+      }
+      draftBallot = next;
+    }
+    loadDraftForPlayer(sPlayer);
 
     // Game states
     let whoState = null;
@@ -20062,7 +20251,7 @@
       return any;
     }
     function scheduleReconnect() {
-      if (sRecTimer || !activeSp || sSyncAvail !== true) return;
+      if (sRecTimer || !activeSp || sSyncAvail === false) return;
       const d = sRecDelay; sRecDelay = Math.min(30000, sRecDelay * 1.8);
       sRecTimer = setTimeout(() => { sRecTimer = null; if (activeSp) tryConnectSync(); }, d);
     }
@@ -20101,7 +20290,13 @@
         sSyncAvail = true;
         if (!data.initialized) {
           const ir = await postOp({ type: "init", state: sState });
-          if (ir && ir.applied === false && ir.snapshot?.state && !sPending.length) applyRemoteSnapshot(ir.snapshot.state);
+          if (ir && ir.ok && ir.applied !== false) {
+            // init uploaded our full local state including pending edits; clear queue
+            sPending = [];
+            savePending();
+          } else if (ir && ir.applied === false && ir.snapshot?.state && !sPending.length) {
+            applyRemoteSnapshot(ir.snapshot.state);
+          }
         } else if (data.state && !sPending.length) {
           applyRemoteSnapshot(data.state);
         }
@@ -20110,7 +20305,10 @@
           try { const fr = await fetch(`${SYNC_BASE}/state`, { cache: "no-store" }); if (fr.ok) { const fj = await fr.json(); if (fj.initialized && fj.state) applyRemoteSnapshot(fj.state); } } catch (e) {}
         }
         connectWS();
-      } catch (e) { setSyncPill(sSyncAvail === true ? "offline" : "local"); if (sSyncAvail === true) scheduleReconnect(); }
+      } catch (e) {
+        setSyncPill(sSyncAvail === true || sPending.length ? "offline" : "local");
+        scheduleReconnect();
+      }
     }
 
     // ===== CHROME =====
@@ -20164,56 +20362,104 @@
     }
 
     // ===== RENDER: EXHIBITION =====
+    function getSortedGallery() {
+      let list = sFilterAdmired ? PAINTINGS.filter(p => !!sState.checked[p.id]) : PAINTINGS.slice();
+      if (sSort === "artist") list.sort((a, b) => a.artist.localeCompare(b.artist));
+      else if (sSort === "est") list.sort((a, b) => b.startBid - a.startBid);
+      else if (sSort === "bid") list.sort((a, b) => {
+        const ba = parseBid(a.id), bb = parseBid(b.id);
+        return (bb ? bidToCad(bb.amt, bb.unit) : -1) - (ba ? bidToCad(ba.amt, ba.unit) : -1) || (a.lot.localeCompare(b.lot));
+      });
+      else list.sort((a, b) => a.lot.localeCompare(b.lot));
+      return list;
+    }
+
     function renderGallery(es, s) {
+      const items = getSortedGallery();
+      const likedCount = PAINTINGS.filter(p => !!sState.checked[p.id]).length;
       return `
         <div class="sp-intro">
           <div><strong>${esc(s.introLead)}</strong> ${esc(s.introTxt)}</div>
           <button class="btn-primary" type="button" data-sjump="games">${esc(es ? "Jugar Sin Firmas →" : "Guess Without Signatures →")}</button>
         </div>
-        <div class="sp-grid">
-          ${PAINTINGS.map(p => {
-            const bid = parseBid(p.id);
-            const liked = !!sState.checked[p.id];
-            return `
-              <article class="sp-card">
-                <button class="sp-frame-btn ${p.landscape ? "is-landscape" : ""}" type="button" data-szoom="${SP_IMG(p.img)}" data-scap="${esc(es ? p.titleEs : p.titleEn)} — ${esc(p.artist)}" aria-label="${esc(es ? "Ampliar" : "Zoom")}: ${esc(es ? p.titleEs : p.titleEn)}">
-                  <img src="${SP_IMG(p.img)}" alt="${esc(es ? p.titleEs : p.titleEn)} by ${esc(p.artist)}" loading="lazy" />
-                </button>
-                <div class="sp-placard">
-                  <div class="sp-lot-row">
-                    <span>${esc(s.lotPrefix)} ${p.lot}</span>
-                    <span class="sp-bid-chip">${esc(s.startBid)}: ${esc(es ? p.bidLabelEs : p.bidLabelEn)}</span>
-                  </div>
-                  <h2 class="sp-title">${esc(es ? p.titleEs : p.titleEn)}</h2>
-                  <p class="sp-artist">${esc(p.artist)}${p.landscape ? ` · <span style="font-weight:400; font-style:italic;">(${esc(es ? "¡Horizontal!" : "Landscape Rebel")})</span>` : ""}</p>
-                  <p class="sp-medium">${esc(es ? p.medEs : p.medEn)}</p>
-                  <p class="sp-blurb">${esc(es ? p.blurbEs : p.blurbEn)}</p>
-                  ${bid ? `<div style="font-size:12px; color:#2f6b3c; font-weight:600; margin-bottom:4px;">🔨 ${esc(s.currentBid)}: ${esc(fmtMoney(bid.amt, bid.unit))} (${esc(bid.who)})</div>` : ""}
-                  <div class="sp-card-foot">
-                    <button class="sp-pill ${liked ? "active" : ""}" type="button" data-slike="${p.id}" aria-pressed="${liked}">${liked ? "♥ " : "♡ "}${esc(es ? "Favorito" : "Admire")}</button>
-                    <button class="nye-open-btn" style="color:var(--pine); font-weight:600; background:none; border:none; cursor:pointer;" type="button" data-sopen="${p.id}">${esc(s.openPlacard)}</button>
-                  </div>
-                </div>
-              </article>
-            `;
-          }).join("")}
+        <div class="sp-toolbar" style="justify-content:space-between;">
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <label for="spSortSel" style="font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--pine);">${esc(s.sortLabel)}:</label>
+            <select id="spSortSel" class="sp-sort-sel">
+              <option value="lot" ${sSort === "lot" ? "selected" : ""}>${esc(s.sortLot)}</option>
+              <option value="artist" ${sSort === "artist" ? "selected" : ""}>${esc(s.sortArtist)}</option>
+              <option value="est" ${sSort === "est" ? "selected" : ""}>${esc(s.sortEst)}</option>
+              <option value="bid" ${sSort === "bid" ? "selected" : ""}>${esc(s.sortBid)}</option>
+            </select>
+          </div>
+          <button class="sp-pill ${sFilterAdmired ? "active" : ""}" type="button" id="spFilterAdmiredBtn" aria-pressed="${sFilterAdmired}">${sFilterAdmired ? "♥ " : "♡ "}${esc(s.admiredOnly)} (${likedCount})</button>
         </div>
+        ${items.length === 0 ? `
+          <div class="sp-panel" style="text-align:center; padding:28px 18px; color:var(--ink-secondary);">
+            <div style="font-size:28px; margin-bottom:6px;">♡</div>
+            <div>${esc(s.noAdmired)}</div>
+          </div>
+        ` : `
+          <div class="sp-grid">
+            ${items.map(p => {
+              const bid = parseBid(p.id);
+              const liked = !!sState.checked[p.id];
+              return `
+                <article class="sp-card">
+                  <button class="sp-frame-btn ${p.landscape ? "is-landscape" : ""}" type="button" data-szoom="${SP_IMG(p.img)}" data-scap="${esc(es ? p.titleEs : p.titleEn)} — ${esc(p.artist)}" aria-label="${esc(es ? "Ampliar" : "Zoom")}: ${esc(es ? p.titleEs : p.titleEn)}">
+                    <img src="${SP_IMG(p.img)}" alt="${esc(es ? p.titleEs : p.titleEn)} ${es ? "por" : "by"} ${esc(p.artist)}" loading="lazy" />
+                  </button>
+                  <div class="sp-placard">
+                    <div class="sp-lot-row">
+                      <span>${esc(s.lotPrefix)} ${p.lot}</span>
+                      <span class="sp-bid-chip">${esc(s.startBid)}: ${esc(es ? p.bidLabelEs : p.bidLabelEn)}</span>
+                    </div>
+                    <h2 class="sp-title">${esc(es ? p.titleEs : p.titleEn)}</h2>
+                    <p class="sp-artist">${esc(p.artist)}${p.landscape ? ` · <span style="font-weight:400; font-style:italic;">(${esc(es ? "¡Horizontal!" : "Landscape Rebel")})</span>` : ""}</p>
+                    <p class="sp-medium">${esc(es ? p.medEs : p.medEn)}</p>
+                    <p class="sp-blurb">${esc(es ? p.blurbEs : p.blurbEn)}</p>
+                    ${bid ? `<div style="font-size:12px; color:#2f6b3c; font-weight:600; margin-bottom:4px;">🔨 ${esc(s.currentBid)}: ${esc(fmtMoney(bid.amt, bid.unit, es))} (${esc(bid.who)})</div>` : ""}
+                    <div class="sp-card-foot">
+                      <button class="sp-pill ${liked ? "active" : ""}" type="button" data-slike="${p.id}" aria-pressed="${liked}">${liked ? "♥ " : "♡ "}${esc(es ? "Favorito" : "Admire")}</button>
+                      <button class="sp-open-btn" type="button" data-sopen="${p.id}">${esc(s.openPlacard)}</button>
+                    </div>
+                  </div>
+                </article>
+              `;
+            }).join("")}
+          </div>
+        `}
       `;
     }
 
     // ===== GAMES =====
-    function rankMsg(board, entry, es) {
+    function rankIdx(board, entry) {
       let i = board.indexOf(entry);
       if (i === -1) i = board.findIndex(x => x.player === entry.player && (entry.score === undefined || x.score === entry.score) && (entry.streak === undefined || x.streak === entry.streak) && (entry.secs === undefined || x.secs === entry.secs));
-      return i >= 0 ? (es ? `🏆 ¡Puesto #${i + 1} en el Ranking!` : `🏆 Ranked #${i + 1} on the live Leaderboard!`) : "";
+      return i >= 0 ? i + 1 : 0;
+    }
+    function rankText(rank, es) {
+      if (!rank) return "";
+      return es ? `🏆 ¡Puesto #${rank} en el Ranking!` : `🏆 Ranked #${rank} on the live Leaderboard!`;
+    }
+    function neutralizeBlurb(raw, es) {
+      let txt = raw.replace(/['"](?:SB ♥ JB|RV'26|JB|AJ|NB|Ryan P\.|Y\.Z\.|Emelie)['"]/g, "'[REDACTED]'");
+      if (es) {
+        txt = txt
+          .replace(/\besta visionaria\b/gi, "quien firmó")
+          .replace(/\bEl ÚNICO artista\b/g, "Quien firmó con más audacia")
+          .replace(/\bel único artista\b/gi, "quien firmó con más audacia");
+      }
+      return txt;
     }
 
     function initWho() {
       const qs = shuffle(PAINTINGS).map(p => ({ p, opts: shuffle(PAINTINGS.map(x => x.id)) }));
-      whoState = { mode: sCropMode, qs, idx: 0, score: 0, streak: 0, bestStreak: 0, picked: null, done: false, startMs: null, doneSecs: 0, placedMsg: "", donePlayer: "" };
+      whoState = { mode: sCropMode, qs, idx: 0, score: 0, streak: 0, bestStreak: 0, picked: null, done: false, startMs: Date.now(), doneSecs: 0, placedRank: 0, donePlayer: "" };
     }
     function renderWho(es, s) {
       if (!whoState || whoState.mode !== sCropMode) initWho();
+      const placed = rankText(whoState.placedRank, es);
       return `
         <div class="sp-panel">
           <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px;">
@@ -20222,15 +20468,15 @@
               <p style="font-size:13px; color:var(--ink-secondary); margin:0;">${esc(s.whoDesc)}</p>
             </div>
             <div class="sp-pills">
-              <button class="sp-pill ${sCropMode === "a" ? "active" : ""}" type="button" data-scropmode="a">${esc(s.diffEasy)}</button>
-              <button class="sp-pill ${sCropMode === "b" ? "active" : ""}" type="button" data-scropmode="b">${esc(s.diffHard)}</button>
+              <button class="sp-pill ${sCropMode === "a" ? "active" : ""}" type="button" data-scropmode="a" aria-pressed="${sCropMode === "a"}">${esc(s.diffEasy)}</button>
+              <button class="sp-pill ${sCropMode === "b" ? "active" : ""}" type="button" data-scropmode="b" aria-pressed="${sCropMode === "b"}">${esc(s.diffHard)}</button>
             </div>
           </div>
           ${whoState.done ? `
             <div class="sp-reveal-box" style="flex-direction:column; align-items:flex-start;">
               <h3 style="font-family:var(--serif); font-size:21px; margin:0;">🎨 ${esc(whoState.donePlayer || sPlayer)}: ${whoState.score}/${whoState.qs.length}</h3>
               <div>🔥 ${esc(s.streakWord)}: <strong>${whoState.bestStreak}</strong> · ⏱ <strong>${whoState.doneSecs}s</strong></div>
-              ${whoState.placedMsg ? `<div style="font-weight:700; color:var(--pine);">${esc(whoState.placedMsg)}</div>` : ""}
+              ${placed ? `<div style="font-weight:700; color:var(--pine);">${esc(placed)}</div>` : ""}
               <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:6px;">
                 <button class="btn-primary" id="spWhoRestartBtn" type="button">${esc(s.playAgain)}</button>
                 <button class="btn-outline" type="button" data-sgame="leaderboard">${esc(s.gLeader)} →</button>
@@ -20264,7 +20510,7 @@
                     <div class="sp-reveal-box">
                       <img src="${SP_IMG(cur.p.img)}" alt="${esc(cur.p.artist)}" />
                       <div>
-                        <strong>${whoState.picked === cur.p.id ? (es ? "¡Ojo de curador!" : "Curator's eye!") : (es ? "Era de " + cur.p.artist + "!" : "That was " + cur.p.artist + "!")}</strong>
+                        <strong>${whoState.picked === cur.p.id ? (es ? "¡Ojo de curador!" : "Curator's eye!") : (es ? "¡Era de " + cur.p.artist + "!" : "That was " + cur.p.artist + "!")}</strong>
                         <div style="margin-top:3px;"><em>${esc(es ? cur.p.titleEs : cur.p.titleEn)}</em> — ${esc(es ? cur.p.clueEs : cur.p.clueEn)}</div>
                         <button class="btn-primary" id="spWhoNextBtn" type="button" style="margin-top:8px;">${whoState.idx + 1 < whoState.qs.length ? esc(s.nextQ) : esc(s.seeResults)}</button>
                       </div>
@@ -20282,13 +20528,14 @@
       pairState = {
         crops: shuffle(PAINTINGS.map(p => ({ id: p.id, mode: Math.random() < 0.5 ? "a" : "b" }))),
         names: shuffle(PAINTINGS.map(p => p.id)),
-        selCrop: null, selName: null, matched: {}, wrongPair: null, mistakes: 0, startMs: null, doneSecs: null, placedMsg: "", donePlayer: ""
+        selCrop: null, selName: null, matched: {}, wrongPair: null, mistakes: 0, startMs: Date.now(), doneSecs: null, placedRank: 0, donePlayer: ""
       };
     }
     function renderPair(es, s) {
       if (!pairState) initPair();
       const doneCount = Object.keys(pairState.matched).length;
       const done = doneCount === PAINTINGS.length;
+      const placed = rankText(pairState.placedRank, es);
       return `
         <div class="sp-panel">
           <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
@@ -20305,8 +20552,8 @@
           ${done ? `
             <div class="sp-reveal-box" style="flex-direction:column; align-items:flex-start;">
               <h3 style="font-family:var(--serif); font-size:20px; margin:0;">🎉 ${esc(pairState.donePlayer || sPlayer)} · ⏱ ${pairState.doneSecs}s · ${esc(s.missesWord)}: ${pairState.mistakes}</h3>
-              ${pairState.placedMsg ? `<div style="font-weight:700; color:var(--pine);">${esc(pairState.placedMsg)}</div>` : ""}
-              <div style="display:flex; gap:8px; margin-top:6px;">
+              ${placed ? `<div style="font-weight:700; color:var(--pine);">${esc(placed)}</div>` : ""}
+              <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:6px;">
                 <button class="btn-primary" data-spair-reset="1" type="button">${esc(s.playAgain)}</button>
                 <button class="btn-outline" type="button" data-sgame="leaderboard">${esc(s.gLeader)} →</button>
               </div>
@@ -20314,12 +20561,14 @@
           ` : `
             <div class="sp-match-grid">
               <div style="display:flex; flex-direction:column; gap:8px;">
-                ${pairState.crops.map(c => {
+                ${pairState.crops.map((c, i) => {
                   const isM = !!pairState.matched[c.id], isSel = pairState.selCrop === c.id, isW = pairState.wrongPair && pairState.wrongPair[0] === c.id;
+                  const lbl = isM ? `${PAINTINGS.find(x => x.id === c.id).artist}` : `${es ? "Detalle" : "Detail"} #${i + 1}`;
                   return `
-                    <button class="sp-match-item ${isM ? "matched" : (isW ? "wrong" : (isSel ? "selected" : ""))}" type="button" data-spcrop="${c.id}" ${isM ? "disabled" : ""}>
+                    <button class="sp-match-item ${isM ? "matched" : (isW ? "wrong" : (isSel ? "selected" : ""))}" type="button" data-spcrop="${c.id}" aria-label="${esc(lbl)}" aria-pressed="${isSel}" ${isM ? "disabled" : ""}>
                       <img src="${SP_IMG(`crop-${c.id}-${c.mode}.jpg`)}" alt="" />
-                      <span>${isM ? `✓ ${esc(PAINTINGS.find(x => x.id === c.id).artist)}` : esc(es ? "Recorte sin firma" : "Unsigned Detail")}</span>
+                      <span class="sp-pair-num">${isM ? "✓" : "#" + (i + 1)}</span>
+                      <span class="sp-pair-hint">${isM ? esc(PAINTINGS.find(x => x.id === c.id).artist) : esc(es ? "Recorte sin firma" : "Unsigned Detail")}</span>
                     </button>
                   `;
                 }).join("")}
@@ -20329,7 +20578,7 @@
                   const art = PAINTINGS.find(x => x.id === id);
                   const isM = !!pairState.matched[id], isSel = pairState.selName === id, isW = pairState.wrongPair && pairState.wrongPair[1] === id;
                   return `
-                    <button class="sp-match-item ${isM ? "matched" : (isW ? "wrong" : (isSel ? "selected" : ""))}" type="button" data-spname="${id}" ${isM ? "disabled" : ""} style="min-height:68px; font-weight:600;">
+                    <button class="sp-match-item ${isM ? "matched" : (isW ? "wrong" : (isSel ? "selected" : ""))}" type="button" data-spname="${id}" aria-pressed="${isSel}" ${isM ? "disabled" : ""} style="min-height:68px; font-weight:600;">
                       <span>${isM ? "✓" : "🎨"}</span><span>${esc(art.artist)}</span>
                     </button>
                   `;
@@ -20344,26 +20593,29 @@
     function initCritic() {
       const qs = shuffle(PAINTINGS).map(p => ({ p, opts: shuffle(PAINTINGS.map(x => x.id)).slice(0, 4) }));
       qs.forEach(q => { if (!q.opts.includes(q.p.id)) q.opts[Math.floor(Math.random() * 4)] = q.p.id; q.opts = shuffle(q.opts); });
-      criticState = { qs, idx: 0, score: 0, streak: 0, bestStreak: 0, picked: null, done: false, startMs: null, doneSecs: 0, placedMsg: "", donePlayer: "" };
+      criticState = { qs, idx: 0, score: 0, streak: 0, bestStreak: 0, picked: null, done: false, startMs: Date.now(), doneSecs: 0, placedRank: 0, donePlayer: "" };
     }
     function renderCritic(es, s) {
       if (!criticState) initCritic();
       const qs = criticState;
+      const placed = rankText(qs.placedRank, es);
       return `
         <div class="sp-panel">
           <h2 style="font-family:var(--serif); font-size:22px; margin:0 0 4px;">${esc(s.criticTitle)}</h2>
           <p style="font-size:13px; color:var(--ink-secondary); margin:0 0 12px;">${esc(s.criticDesc)}</p>
           ${qs.done ? `
             <div class="sp-reveal-box" style="flex-direction:column; align-items:flex-start;">
-              <h3 style="font-family:var(--serif); font-size:20px; margin:0;">🧐 ${esc(qs.donePlayer || sPlayer)}: ${qs.score}/${qs.qs.length} · ⏱ ${qs.doneSecs}s</h3>
-              ${qs.placedMsg ? `<div style="font-weight:700; color:var(--pine);">${esc(qs.placedMsg)}</div>` : ""}
-              <button class="btn-primary" id="spCriticRestartBtn" type="button" style="margin-top:6px;">${esc(s.playAgain)}</button>
+              <h3 style="font-family:var(--serif); font-size:20px; margin:0;">🧐 ${esc(qs.donePlayer || sPlayer)}: ${qs.score}/${qs.qs.length}</h3>
+              <div>🔥 ${esc(s.streakWord)}: <strong>${qs.bestStreak}</strong> · ⏱ <strong>${qs.doneSecs}s</strong></div>
+              ${placed ? `<div style="font-weight:700; color:var(--pine);">${esc(placed)}</div>` : ""}
+              <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:6px;">
+                <button class="btn-primary" id="spCriticRestartBtn" type="button">${esc(s.playAgain)}</button>
+                <button class="btn-outline" type="button" data-sgame="leaderboard">${esc(s.gLeader)} →</button>
+              </div>
             </div>
           ` : (() => {
             const cur = qs.qs[qs.idx];
-            // Strip exact artist signature quotes so the blurb doesn't trivially leak initials
-            const rawBlurb = es ? cur.p.blurbEs : cur.p.blurbEn;
-            const cleanBlurb = rawBlurb.replace(/['"](?:SB ♥ JB|RV'26|JB|AJ|NB|Ryan P\.|Y\.Z\.|Emelie)['"]/g, "'[REDACTED]'");
+            const cleanBlurb = neutralizeBlurb(es ? cur.p.blurbEs : cur.p.blurbEn, es);
             return `
               <div style="display:flex; justify-content:space-between; font-size:12.5px; font-weight:700; color:var(--pine); margin-bottom:10px;">
                 <span>${qs.idx + 1}/${qs.qs.length}</span>
@@ -20377,10 +20629,19 @@
                   const p = PAINTINGS.find(x => x.id === id);
                   let cls = "";
                   if (qs.picked) { if (id === cur.p.id) cls = "is-right"; else if (id === qs.picked) cls = "is-wrong"; }
-                  return `<button class="sp-opt-btn ${cls}" type="button" data-scriticopt="${id}" ${qs.picked ? "disabled" : ""} style="display:flex; align-items:center; gap:10px; text-align:left;"><img src="${SP_IMG(`crop-${p.id}-a.jpg`)}" alt="" style="width:48px; height:48px; object-fit:cover; border:2px solid #3c2a42; flex-shrink:0;" /><span>${esc(p.artist)}<br><small style="font-weight:400; color:var(--ink-muted);">${esc(es ? p.titleEs : p.titleEn)}</small></span></button>`;
+                  return `<button class="sp-opt-btn ${cls}" type="button" data-scriticopt="${id}" ${qs.picked ? "disabled" : ""} style="display:flex; align-items:center; gap:10px; text-align:left;"><img src="${SP_IMG(`crop-${p.id}-a.jpg`)}" alt="" style="width:48px; height:48px; object-fit:cover; border:2px solid #3c2a42; flex-shrink:0;" /><span>${esc(p.artist)}</span></button>`;
                 }).join("")}
               </div>
-              ${qs.picked ? `<button class="btn-primary" id="spCriticNextBtn" type="button" style="margin-top:12px;">${qs.idx + 1 < qs.qs.length ? esc(s.nextQ) : esc(s.seeResults)}</button>` : ""}
+              ${qs.picked ? `
+                <div class="sp-reveal-box">
+                  <img src="${SP_IMG(cur.p.img)}" alt="${esc(cur.p.artist)}" />
+                  <div>
+                    <strong>${qs.picked === cur.p.id ? (es ? "¡Crítico certificado!" : "Certified art critic!") : (es ? "¡Era de " + cur.p.artist + "!" : "That was " + cur.p.artist + "!")}</strong>
+                    <div style="margin-top:3px;"><em>${esc(es ? cur.p.titleEs : cur.p.titleEn)}</em> — ${esc(es ? cur.p.clueEs : cur.p.clueEn)}</div>
+                    <button class="btn-primary" id="spCriticNextBtn" type="button" style="margin-top:8px;">${qs.idx + 1 < qs.qs.length ? esc(s.nextQ) : esc(s.seeResults)}</button>
+                  </div>
+                </div>
+              ` : ""}
             `;
           })()}
         </div>
@@ -20392,20 +20653,25 @@
         const wrong = shuffle(PAINTINGS.filter(x => x.id !== p.id)).slice(0, 3).map(x => x.id);
         return { p, opts: shuffle([p.id, ...wrong]) };
       });
-      priceState = { qs, idx: 0, score: 0, streak: 0, bestStreak: 0, picked: null, done: false, startMs: null, doneSecs: 0, placedMsg: "", donePlayer: "" };
+      priceState = { qs, idx: 0, score: 0, streak: 0, bestStreak: 0, picked: null, done: false, startMs: Date.now(), doneSecs: 0, placedRank: 0, donePlayer: "" };
     }
     function renderPrice(es, s) {
       if (!priceState) initPrice();
       const qs = priceState;
+      const placed = rankText(qs.placedRank, es);
       return `
         <div class="sp-panel">
           <h2 style="font-family:var(--serif); font-size:22px; margin:0 0 4px;">${esc(s.priceTitle)}</h2>
           <p style="font-size:13px; color:var(--ink-secondary); margin:0 0 12px;">${esc(s.priceDesc)}</p>
           ${qs.done ? `
             <div class="sp-reveal-box" style="flex-direction:column; align-items:flex-start;">
-              <h3 style="font-family:var(--serif); font-size:20px; margin:0;">💰 ${esc(qs.donePlayer || sPlayer)}: ${qs.score}/${qs.qs.length} · ⏱ ${qs.doneSecs}s</h3>
-              ${qs.placedMsg ? `<div style="font-weight:700; color:var(--pine);">${esc(qs.placedMsg)}</div>` : ""}
-              <button class="btn-primary" id="spPriceRestartBtn" type="button" style="margin-top:6px;">${esc(s.playAgain)}</button>
+              <h3 style="font-family:var(--serif); font-size:20px; margin:0;">💰 ${esc(qs.donePlayer || sPlayer)}: ${qs.score}/${qs.qs.length}</h3>
+              <div>🔥 ${esc(s.streakWord)}: <strong>${qs.bestStreak}</strong> · ⏱ <strong>${qs.doneSecs}s</strong></div>
+              ${placed ? `<div style="font-weight:700; color:var(--pine);">${esc(placed)}</div>` : ""}
+              <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:6px;">
+                <button class="btn-primary" id="spPriceRestartBtn" type="button">${esc(s.playAgain)}</button>
+                <button class="btn-outline" type="button" data-sgame="leaderboard">${esc(s.gLeader)} →</button>
+              </div>
             </div>
           ` : (() => {
             const cur = qs.qs[qs.idx];
@@ -20429,7 +20695,16 @@
                       return `<button class="sp-opt-btn ${cls}" type="button" data-spriceopt="${id}" ${qs.picked ? "disabled" : ""}>${esc(es ? o.bidLabelEs : o.bidLabelEn)}</button>`;
                     }).join("")}
                   </div>
-                  ${qs.picked ? `<button class="btn-primary" id="spPriceNextBtn" type="button" style="margin-top:12px;">${qs.idx + 1 < qs.qs.length ? esc(s.nextQ) : esc(s.seeResults)}</button>` : ""}
+                  ${qs.picked ? `
+                    <div class="sp-reveal-box">
+                      <img src="${SP_IMG(cur.p.img)}" alt="${esc(cur.p.artist)}" />
+                      <div>
+                        <strong>${qs.picked === cur.p.id ? (es ? "¡Tasador estrella!" : "Master appraiser!") : (es ? "¡Valor oficial: " + cur.p.bidLabelEs + "!" : "Official appraisal: " + cur.p.bidLabelEn)}</strong>
+                        <div style="margin-top:3px;"><em>${esc(es ? cur.p.titleEs : cur.p.titleEn)}</em> — ${esc(cur.p.artist)}</div>
+                        <button class="btn-primary" id="spPriceNextBtn" type="button" style="margin-top:8px;">${qs.idx + 1 < qs.qs.length ? esc(s.nextQ) : esc(s.seeResults)}</button>
+                      </div>
+                    </div>
+                  ` : ""}
                 </div>
               </div>
             `;
@@ -20457,7 +20732,7 @@
               const rows = sState.gameScores[b.key] || [];
               return `
                 <div class="sp-lb-card">
-                  <h3><span>${esc(b.title)}</span>${rows.length ? `<button type="button" data-sclearlb="${b.key}" data-sclearname="${esc(b.title)}" style="background:none; border:none; color:var(--pine); font-size:12px; font-weight:600; cursor:pointer;">${esc(s.clearOne)}</button>` : ""}</h3>
+                  <h3><span>${esc(b.title)}</span>${rows.length ? `<button class="sp-clear-lb-btn" type="button" data-sclearlb="${b.key}" data-sclearname="${esc(b.title)}">${esc(s.clearOne)}</button>` : ""}</h3>
                   ${rows.length ? rows.map((r, i) => `<div class="sp-lb-row"><span>${i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : "#" + (i + 1)} <strong>${esc(r.player)}</strong></span><span style="font-variant-numeric:tabular-nums;">${b.fmt(r)}</span></div>`).join("") : `<div style="font-size:12.5px; color:var(--ink-muted); padding:8px 0;">${esc(s.lbEmpty)}</div>`}
                 </div>
               `;
@@ -20482,7 +20757,7 @@
       else if (sGame === "price") body = renderPrice(es, s);
       else body = renderLeaderboard(es, s);
       return `
-        <div class="sp-toolbar"><div class="sp-pills" role="group">${pills.map(p => `<button class="sp-pill ${p.isLeader ? "is-leader" : ""} ${sGame === p.id ? "active" : ""}" type="button" data-sgame="${p.id}" aria-pressed="${sGame === p.id}"><span>${p.ico}</span><span>${esc(p.lbl)}</span></button>`).join("")}</div></div>
+        <div class="sp-toolbar"><div class="sp-pills" role="group" aria-label="${esc(es ? "Juegos de la Galería S&P" : "S&P Gallery games")}">${pills.map(p => `<button class="sp-pill ${p.isLeader ? "is-leader" : ""} ${sGame === p.id ? "active" : ""}" type="button" data-sgame="${p.id}" aria-pressed="${sGame === p.id}"><span>${p.ico}</span><span>${esc(p.lbl)}</span></button>`).join("")}</div></div>
         ${renderPlayerBar(es, s)}
         ${body}
       `;
@@ -20491,30 +20766,35 @@
     // ===== LIVE AUCTION =====
     function renderAuction(es, s) {
       const totalEst = PAINTINGS.reduce((sum, p) => sum + p.startBid, 0);
-      const totalLive = PAINTINGS.reduce((sum, p) => { const b = parseBid(p.id); return sum + (b && b.unit === "cad" ? b.amt : 0); }, 0);
-      const ranked = PAINTINGS.slice().sort((a, b) => (parseBid(b.id)?.amt || 0) - (parseBid(a.id)?.amt || 0));
+      const liveBids = PAINTINGS.map(p => parseBid(p.id)).filter(Boolean);
+      const totalLive = liveBids.reduce((sum, b) => sum + bidToCad(b.amt, b.unit), 0);
+      const hasLive = liveBids.length > 0;
       return `
         <div class="sp-intro">
           <div><strong>${esc(s.aucTitle)}</strong><br>${esc(s.aucSub)}</div>
           <div style="text-align:right; font-variant-numeric:tabular-nums;">
-            <div style="font-size:11px; text-transform:uppercase; letter-spacing:0.06em; color:var(--pine); font-weight:700;">${esc(s.totalVal)}</div>
-            <div style="font-family:var(--serif); font-size:21px; font-weight:600; color:var(--ink);">$${(totalLive > 0 ? totalLive : totalEst).toLocaleString("en-US", { maximumFractionDigits: 2 })}</div>
+            <div style="font-size:11px; text-transform:uppercase; letter-spacing:0.06em; color:var(--pine); font-weight:700;">${esc(hasLive ? s.totalValLive : s.totalValEst)}</div>
+            <div style="font-family:var(--serif); font-size:21px; font-weight:600; color:var(--ink);">$${(hasLive ? totalLive : totalEst).toLocaleString("en-US", { maximumFractionDigits: 2 })}</div>
+            <div style="font-size:11px; color:var(--ink-muted);">${esc(hasLive ? `${s.totalValEst}: $${totalEst.toLocaleString("en-US", { maximumFractionDigits: 2 })}` : s.liveEqNote)}</div>
           </div>
         </div>
         ${renderPlayerBar(es, s, true)}
-        ${ranked.map(p => {
+        ${PAINTINGS.map(p => {
           const bid = parseBid(p.id);
+          const ph = suggestedBid(p, bid, sCurrency);
           return `
             <div class="sp-auction-row">
-              <img class="sp-auction-thumb" src="${SP_IMG(p.img)}" alt="${esc(p.artist)}" data-szoom="${SP_IMG(p.img)}" data-scap="${esc(es ? p.titleEs : p.titleEn)} — ${esc(p.artist)}" />
+              <button class="sp-thumb-btn" type="button" data-szoom="${SP_IMG(p.img)}" data-scap="${esc(es ? p.titleEs : p.titleEn)} — ${esc(p.artist)}" aria-label="${esc(es ? "Ampliar" : "Zoom")}: ${esc(es ? p.titleEs : p.titleEn)} ${es ? "por" : "by"} ${esc(p.artist)}">
+                <img class="sp-auction-thumb" src="${SP_IMG(p.img)}" alt="" />
+              </button>
               <div style="min-width:0;">
                 <div style="font-size:11px; font-weight:700; color:var(--pine); text-transform:uppercase; letter-spacing:0.06em;">${esc(s.lotPrefix)} ${p.lot} · ${esc(p.artist)}</div>
                 <div style="font-family:var(--serif); font-size:18px; color:var(--ink);">${esc(es ? p.titleEs : p.titleEn)}</div>
                 <div style="font-size:12px; color:var(--ink-muted);">${esc(s.startBid)}: ${esc(es ? p.bidLabelEs : p.bidLabelEn)}</div>
-                ${bid ? `<div style="font-size:13px; color:#2f6b3c; font-weight:700; margin-top:2px;">🔨 ${esc(fmtMoney(bid.amt, bid.unit))} — ${esc(bid.who)}</div>` : `<div style="font-size:12px; color:var(--ink-muted); margin-top:2px;">${esc(s.noBids)}</div>`}
+                ${bid ? `<div style="font-size:13px; color:#2f6b3c; font-weight:700; margin-top:2px;">🔨 ${esc(fmtMoney(bid.amt, bid.unit, es))} — ${esc(bid.who)}</div>` : `<div style="font-size:12px; color:var(--ink-muted); margin-top:2px;">${esc(s.noBids)}</div>`}
               </div>
               <form class="sp-auction-ctrl" data-sbidform="${p.id}" style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
-                <input type="number" step="any" min="0.01" max="999999999999" aria-label="${esc(es ? "Monto de puja" : "Bid amount")}" placeholder="${bid ? Math.ceil(bid.amt + (bid.amt < 20 ? 1 : bid.amt * 0.1)) : Math.max(1, Math.round(p.startBid))}" style="width:120px; padding:6px 8px; border:1px solid var(--border-strong); border-radius:2px; font-size:13px; background:var(--surface);" />
+                <input type="number" step="any" min="0.01" max="999999999999" aria-label="${esc(es ? "Monto de puja" : "Bid amount")} (${esc(es ? p.titleEs : p.titleEn)})" placeholder="${ph}" style="width:120px; padding:6px 8px; border:1px solid var(--border-strong); border-radius:2px; font-size:13px; background:var(--surface);" />
                 <button class="btn-primary" type="submit">${esc(s.placeBidBtn)}</button>
               </form>
             </div>
@@ -20533,6 +20813,8 @@
           if (counts[aid] && pid) counts[aid][pid] = (counts[aid][pid] || 0) + 1;
         });
       });
+      const myVid = voterVoteId(sPlayer);
+      const hasMyVote = (sState.tastingVotes || []).some(v => v.id === myVid || v.name === sPlayer);
       return `
         <div class="sp-intro">
           <div><strong>${esc(s.awardTitle)}</strong><br>${esc(s.awardSub)}</div>
@@ -20559,12 +20841,76 @@
               `;
             }).join("")}
           </div>
-          <div style="margin-top:14px;"><button class="btn-primary" type="submit">${esc(s.submitVote)}</button></div>
+          <div style="margin-top:14px;"><button class="btn-primary" type="submit">${esc(hasMyVote ? s.updateVote : s.submitVote)}</button></div>
         </form>
+        ${(sState.tastingVotes || []).length ? `
+          <div class="sp-ballot-list">
+            <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--pine);">${esc(s.submittedBallots)} (${sState.tastingVotes.length})</div>
+            <div class="sp-ballot-chips">
+              ${sState.tastingVotes.map(v => `
+                <span class="sp-ballot-chip">
+                  <span><strong>${esc(v.name)}</strong> · ${(v.top3 || []).length}</span>
+                  <button class="sp-ballot-del" type="button" data-sdelvote="${esc(v.id)}" aria-label="${esc(s.removeBallotAria(v.name))}" title="${esc(s.removeBallotAria(v.name))}">×</button>
+                </span>
+              `).join("")}
+            </div>
+          </div>
+        ` : ""}
       `;
     }
 
+    function captureSpFocusAndDraft() {
+      const app = document.getElementById("spApp");
+      if (!app) return null;
+      const drafts = {};
+      app.querySelectorAll("[data-sbidform]").forEach(f => {
+        const inp = f.querySelector("input");
+        if (inp && inp.value !== "") {
+          drafts[f.dataset.sbidform] = inp.value;
+        }
+      });
+      const ae = document.activeElement;
+      if (!ae || (!app.contains(ae) && !document.getElementById("spTabs")?.contains(ae))) {
+        return { drafts, focusSel: null };
+      }
+      let focusSel = null, selStart = null, selEnd = null;
+      if (ae.id) focusSel = `#${cssEsc(ae.id)}`;
+      else if (ae.dataset?.sopen) focusSel = `[data-sopen="${cssEsc(ae.dataset.sopen)}"]`;
+      else if (ae.dataset?.slike) focusSel = `[data-slike="${cssEsc(ae.dataset.slike)}"]`;
+      else if (ae.dataset?.saward) focusSel = `[data-saward="${cssEsc(ae.dataset.saward)}"]`;
+      else if (ae.dataset?.sgame) focusSel = `[data-sgame="${cssEsc(ae.dataset.sgame)}"]`;
+      else if (ae.dataset?.scropmode) focusSel = `[data-scropmode="${cssEsc(ae.dataset.scropmode)}"]`;
+      else if (ae.dataset?.sdelvote) focusSel = `[data-sdelvote="${cssEsc(ae.dataset.sdelvote)}"]`;
+      else if (ae.tagName === "INPUT") {
+        const pf = ae.closest("[data-sbidform]");
+        if (pf) {
+          focusSel = `[data-sbidform="${cssEsc(pf.dataset.sbidform)}"] input`;
+          try { selStart = ae.selectionStart; selEnd = ae.selectionEnd; } catch (e) {}
+        }
+      }
+      return { drafts, focusSel, selStart, selEnd };
+    }
+    function restoreSpFocusAndDraft(snap) {
+      if (!snap) return;
+      const app = document.getElementById("spApp");
+      if (!app) return;
+      Object.entries(snap.drafts || {}).forEach(([pid, val]) => {
+        const inp = app.querySelector(`[data-sbidform="${cssEsc(pid)}"] input`);
+        if (inp) inp.value = val;
+      });
+      if (snap.focusSel && !openModalId) {
+        const el = document.querySelector(snap.focusSel);
+        if (el && typeof el.focus === "function") {
+          try { el.focus({ preventScroll: true }); } catch (e) {}
+          if (typeof snap.selStart === "number" && typeof el.setSelectionRange === "function") {
+            try { el.setSelectionRange(snap.selStart, snap.selEnd ?? snap.selStart); } catch (e) {}
+          }
+        }
+      }
+    }
+
     function renderSp() {
+      const snap = captureSpFocusAndDraft();
       const es = getLang() === "es", s = STR[es ? "es" : "en"];
       updateChrome();
       const kEl = document.getElementById("spKicker"), tEl = document.getElementById("spTitle"), sumEl = document.getElementById("spHeaderSummary");
@@ -20592,6 +20938,8 @@
       else if (sTab === "games") app.innerHTML = renderGames(es, s);
       else if (sTab === "auction") app.innerHTML = renderAuction(es, s);
       else app.innerHTML = renderAwards(es, s);
+      restoreSpFocusAndDraft(snap);
+      if (openModalId) renderModal();
       updateTabsOverflow();
     }
 
@@ -20616,7 +20964,7 @@
             <div style="padding:10px 12px; background:var(--sp-brass-soft); border:1px solid #dcc48e; border-radius:3px; margin-bottom:12px;">
               <div style="font-size:11px; text-transform:uppercase; letter-spacing:0.06em; color:#6b4e14; font-weight:700;">${esc(s.startBid)}</div>
               <div style="font-family:var(--serif); font-size:19px; font-weight:600; color:#4f3708;">${esc(es ? p.bidLabelEs : p.bidLabelEn)}</div>
-              ${bid ? `<div style="font-size:12.5px; color:#2f6b3c; font-weight:700; margin-top:4px;">🔨 ${esc(s.currentBid)}: ${esc(fmtMoney(bid.amt, bid.unit))} (${esc(bid.who)})</div>` : ""}
+              ${bid ? `<div style="font-size:12.5px; color:#2f6b3c; font-weight:700; margin-top:4px;">🔨 ${esc(s.currentBid)}: ${esc(fmtMoney(bid.amt, bid.unit, es))} (${esc(bid.who)})</div>` : ""}
             </div>
             <button class="btn-primary" type="button" data-sjump-modal="auction">${esc(s.bidBtn)} →</button>
           </div>
@@ -20658,7 +21006,25 @@
     });
 
     const spTabs = document.getElementById("spTabs");
-    spTabs?.addEventListener("click", (e) => { const b = e.target.closest("[data-stab]"); if (!b) return; sTab = b.dataset.stab; renderSp(); });
+    spTabs?.addEventListener("click", (e) => { const b = e.target.closest("[data-stab]"); if (!b) return; sTab = b.dataset.stab; if (sTab === "awards") loadDraftForPlayer(sPlayer); renderSp(); });
+    spTabs?.addEventListener("keydown", (e) => {
+      const tabs = Array.from(spTabs.querySelectorAll("[data-stab]"));
+      const curIdx = tabs.findIndex(t => t === document.activeElement);
+      if (curIdx === -1) return;
+      let nextIdx = -1;
+      if (e.key === "ArrowRight") nextIdx = (curIdx + 1) % tabs.length;
+      else if (e.key === "ArrowLeft") nextIdx = (curIdx - 1 + tabs.length) % tabs.length;
+      else if (e.key === "Home") nextIdx = 0;
+      else if (e.key === "End") nextIdx = tabs.length - 1;
+      if (nextIdx >= 0) {
+        e.preventDefault();
+        const nb = tabs[nextIdx];
+        sTab = nb.dataset.stab;
+        if (sTab === "awards") loadDraftForPlayer(sPlayer);
+        renderSp();
+        nb.focus();
+      }
+    });
     spTabs?.addEventListener("scroll", updateTabsOverflow);
     window.addEventListener("resize", updateTabsOverflow);
 
@@ -20667,7 +21033,15 @@
       const zm = e.target.closest("[data-szoom]");
       if (zm) { openZoom(zm.dataset.szoom, zm.dataset.scap || "", zm.dataset.scap || ""); return; }
       const jmp = e.target.closest("[data-sjump]");
-      if (jmp) { sTab = jmp.dataset.sjump; renderSp(); return; }
+      if (jmp) {
+        sTab = jmp.dataset.sjump;
+        if (sTab === "awards") loadDraftForPlayer(sPlayer);
+        renderSp();
+        const focusId = sTab === "games" ? "spTabGames" : sTab === "auction" ? "spTabAuction" : sTab === "awards" ? "spTabAwards" : "spTabGallery";
+        document.getElementById(focusId)?.focus({ preventScroll: true });
+        return;
+      }
+      if (e.target.closest("#spFilterAdmiredBtn")) { sFilterAdmired = !sFilterAdmired; renderSp(); return; }
       const op = e.target.closest("[data-sopen]");
       if (op) { openModal(op.dataset.sopen); return; }
       const lk = e.target.closest("[data-slike]");
@@ -20679,7 +21053,16 @@
       const gm = e.target.closest("[data-sgame]");
       if (gm) { sGame = gm.dataset.sgame; renderSp(); return; }
       const cm = e.target.closest("[data-scropmode]");
-      if (cm) { sCropMode = cm.dataset.scropmode; initWho(); renderSp(); return; }
+      if (cm) {
+        const nextMode = cm.dataset.scropmode;
+        if (nextMode !== sCropMode) {
+          if (whoState && !whoState.done && (whoState.idx > 0 || whoState.picked)) {
+            if (!confirm(STR[getLang()].confirmSwitchMode)) return;
+          }
+          sCropMode = nextMode; initWho(); renderSp();
+        }
+        return;
+      }
 
       // Who Painted It
       const wo = e.target.closest("[data-swhoopt]");
@@ -20693,12 +21076,13 @@
       if (e.target.id === "spWhoNextBtn" && whoState) {
         if (whoState.idx + 1 < whoState.qs.length) { whoState.idx++; whoState.picked = null; renderSp(); }
         else {
-          whoState.done = true; whoState.donePlayer = sPlayer; whoState.doneSecs = Math.max(1, Math.round((Date.now() - (whoState.startMs || Date.now())) / 1000));
-          const entry = { player: whoState.donePlayer, score: whoState.score, total: whoState.qs.length, streak: whoState.bestStreak, secs: whoState.doneSecs, at: new Date().toISOString().slice(0, 10) };
-          sState.gameScores.whopainted.push(entry); sState.gameScores.whopainted.sort((a, b) => (b.score - a.score) || (b.streak - a.streak) || (a.secs - b.secs)); sState.gameScores.whopainted = sState.gameScores.whopainted.slice(0, 5);
-          whoState.placedMsg = rankMsg(sState.gameScores.whopainted, entry, getLang() === "es"); saveState(); renderSp();
+          const run = whoState;
+          run.done = true; run.donePlayer = sPlayer; run.doneSecs = Math.max(1, Math.round((Date.now() - (run.startMs || Date.now())) / 1000));
+          const entry = { player: run.donePlayer, score: run.score, total: run.qs.length, streak: run.bestStreak, secs: run.doneSecs, at: new Date().toISOString().slice(0, 10) };
+          sState.gameScores.whopainted.push(entry); sState.gameScores.whopainted.sort((a, b) => (b.score - a.score) || ((b.streak || 0) - (a.streak || 0)) || ((a.secs || 1e9) - (b.secs || 1e9))); sState.gameScores.whopainted = sState.gameScores.whopainted.slice(0, 5);
+          run.placedRank = rankIdx(sState.gameScores.whopainted, entry); saveState(); renderSp();
           const res = await sendOp({ type: "recordScore", game: "whopainted", entry });
-          if (res?.gameScores && whoState.done) { whoState.placedMsg = rankMsg(sState.gameScores.whopainted, entry, getLang() === "es"); renderSp(); }
+          if (res?.gameScores && whoState === run && run.done) { run.placedRank = rankIdx(sState.gameScores.whopainted, entry); renderSp(); }
         }
         return;
       }
@@ -20716,12 +21100,13 @@
           if (pairState.selCrop === pairState.selName) {
             pairState.matched[pairState.selCrop] = true; pairState.selCrop = null; pairState.selName = null;
             if (Object.keys(pairState.matched).length === PAINTINGS.length) {
-              pairState.doneSecs = Math.max(1, Math.round((Date.now() - pairState.startMs) / 1000)); pairState.donePlayer = sPlayer;
-              const entry = { player: pairState.donePlayer, secs: pairState.doneSecs, at: new Date().toISOString().slice(0, 10) };
-              sState.gameScores.spmatch.push(entry); sState.gameScores.spmatch.sort((a, b) => a.secs - b.secs); sState.gameScores.spmatch = sState.gameScores.spmatch.slice(0, 5);
-              pairState.placedMsg = rankMsg(sState.gameScores.spmatch, entry, getLang() === "es"); saveState(); renderSp();
+              const run = pairState;
+              run.doneSecs = Math.max(1, Math.round((Date.now() - run.startMs) / 1000)); run.donePlayer = sPlayer;
+              const entry = { player: run.donePlayer, secs: run.doneSecs, at: new Date().toISOString().slice(0, 10) };
+              sState.gameScores.spmatch.push(entry); sState.gameScores.spmatch.sort((a, b) => (a.secs || 1e9) - (b.secs || 1e9)); sState.gameScores.spmatch = sState.gameScores.spmatch.slice(0, 5);
+              run.placedRank = rankIdx(sState.gameScores.spmatch, entry); saveState(); renderSp();
               const res = await sendOp({ type: "recordScore", game: "spmatch", entry });
-              if (res?.gameScores && pairState.doneSecs !== null) { pairState.placedMsg = rankMsg(sState.gameScores.spmatch, entry, getLang() === "es"); renderSp(); }
+              if (res?.gameScores && pairState === run && run.doneSecs !== null) { run.placedRank = rankIdx(sState.gameScores.spmatch, entry); renderSp(); }
               return;
             }
           } else { pairState.mistakes++; pairState.wrongPair = [pairState.selCrop, pairState.selName]; pairState.selCrop = null; pairState.selName = null; }
@@ -20741,12 +21126,13 @@
       if (e.target.id === "spCriticNextBtn" && criticState) {
         if (criticState.idx + 1 < criticState.qs.length) { criticState.idx++; criticState.picked = null; renderSp(); }
         else {
-          criticState.done = true; criticState.donePlayer = sPlayer; criticState.doneSecs = Math.max(1, Math.round((Date.now() - (criticState.startMs || Date.now())) / 1000));
-          const entry = { player: criticState.donePlayer, score: criticState.score, total: criticState.qs.length, streak: criticState.bestStreak, secs: criticState.doneSecs, at: new Date().toISOString().slice(0, 10) };
-          sState.gameScores.critic.push(entry); sState.gameScores.critic.sort((a, b) => (b.score - a.score) || (b.streak - a.streak) || (a.secs - b.secs)); sState.gameScores.critic = sState.gameScores.critic.slice(0, 5);
-          criticState.placedMsg = rankMsg(sState.gameScores.critic, entry, getLang() === "es"); saveState(); renderSp();
+          const run = criticState;
+          run.done = true; run.donePlayer = sPlayer; run.doneSecs = Math.max(1, Math.round((Date.now() - (run.startMs || Date.now())) / 1000));
+          const entry = { player: run.donePlayer, score: run.score, total: run.qs.length, streak: run.bestStreak, secs: run.doneSecs, at: new Date().toISOString().slice(0, 10) };
+          sState.gameScores.critic.push(entry); sState.gameScores.critic.sort((a, b) => (b.score - a.score) || ((b.streak || 0) - (a.streak || 0)) || ((a.secs || 1e9) - (b.secs || 1e9))); sState.gameScores.critic = sState.gameScores.critic.slice(0, 5);
+          run.placedRank = rankIdx(sState.gameScores.critic, entry); saveState(); renderSp();
           const res = await sendOp({ type: "recordScore", game: "critic", entry });
-          if (res?.gameScores && criticState.done) { criticState.placedMsg = rankMsg(sState.gameScores.critic, entry, getLang() === "es"); renderSp(); }
+          if (res?.gameScores && criticState === run && run.done) { run.placedRank = rankIdx(sState.gameScores.critic, entry); renderSp(); }
         }
         return;
       }
@@ -20764,12 +21150,13 @@
       if (e.target.id === "spPriceNextBtn" && priceState) {
         if (priceState.idx + 1 < priceState.qs.length) { priceState.idx++; priceState.picked = null; renderSp(); }
         else {
-          priceState.done = true; priceState.donePlayer = sPlayer; priceState.doneSecs = Math.max(1, Math.round((Date.now() - (priceState.startMs || Date.now())) / 1000));
-          const entry = { player: priceState.donePlayer, score: priceState.score, total: priceState.qs.length, streak: priceState.bestStreak, secs: priceState.doneSecs, at: new Date().toISOString().slice(0, 10) };
-          sState.gameScores.auction.push(entry); sState.gameScores.auction.sort((a, b) => (b.score - a.score) || (b.streak - a.streak) || (a.secs - b.secs)); sState.gameScores.auction = sState.gameScores.auction.slice(0, 5);
-          priceState.placedMsg = rankMsg(sState.gameScores.auction, entry, getLang() === "es"); saveState(); renderSp();
+          const run = priceState;
+          run.done = true; run.donePlayer = sPlayer; run.doneSecs = Math.max(1, Math.round((Date.now() - (run.startMs || Date.now())) / 1000));
+          const entry = { player: run.donePlayer, score: run.score, total: run.qs.length, streak: run.bestStreak, secs: run.doneSecs, at: new Date().toISOString().slice(0, 10) };
+          sState.gameScores.auction.push(entry); sState.gameScores.auction.sort((a, b) => (b.score - a.score) || ((b.streak || 0) - (a.streak || 0)) || ((a.secs || 1e9) - (b.secs || 1e9))); sState.gameScores.auction = sState.gameScores.auction.slice(0, 5);
+          run.placedRank = rankIdx(sState.gameScores.auction, entry); saveState(); renderSp();
           const res = await sendOp({ type: "recordScore", game: "auction", entry });
-          if (res?.gameScores && priceState.done) { priceState.placedMsg = rankMsg(sState.gameScores.auction, entry, getLang() === "es"); renderSp(); }
+          if (res?.gameScores && priceState === run && run.done) { run.placedRank = rankIdx(sState.gameScores.auction, entry); renderSp(); }
         }
         return;
       }
@@ -20785,53 +21172,63 @@
         if (!confirm(STR[getLang()].confirmClearAll)) return;
         sState.gameScores = { whopainted: [], spmatch: [], critic: [], auction: [] }; saveState(); renderSp(); await sendOp({ type: "clearGameScores" }); return;
       }
+      // Remove single ballot
+      const dv = e.target.closest("[data-sdelvote]");
+      if (dv) {
+        const vid = dv.dataset.sdelvote;
+        sState.tastingVotes = (sState.tastingVotes || []).filter(v => v.id !== vid);
+        loadDraftForPlayer(sPlayer);
+        saveState(); renderSp();
+        await sendOp({ type: "removeVote", id: vid });
+        return;
+      }
       if (e.target.id === "spClearVotesBtn") {
         if (!confirm(STR[getLang()].confirmClearVotes)) return;
-        const old = sState.tastingVotes.slice();
-        sState.tastingVotes = []; saveState(); renderSp();
-        for (const v of old) await sendOp({ type: "removeVote", id: v.id });
+        sState.tastingVotes = []; draftBallot = {}; saveState(); renderSp();
+        await sendOp({ type: "clearVotes" });
         return;
       }
     });
 
     appEl?.addEventListener("change", (e) => {
-      if (e.target.id === "spPlayerSel") { sPlayer = e.target.value; savePlayer(); }
-      else if (e.target.id === "spCurrSel") { sCurrency = e.target.value; }
+      if (e.target.id === "spPlayerSel") { sPlayer = e.target.value; savePlayer(); loadDraftForPlayer(sPlayer); if (sTab === "awards") renderSp(); }
+      else if (e.target.id === "spCurrSel") { sCurrency = e.target.value; renderSp(); }
+      else if (e.target.id === "spSortSel") { sSort = e.target.value; renderSp(); }
       else if (e.target.dataset.saward) { draftBallot[e.target.dataset.saward] = e.target.value; }
     });
     appEl?.addEventListener("submit", async (e) => {
       const bf = e.target.closest("[data-sbidform]");
       if (bf) {
         e.preventDefault();
+        const es = getLang() === "es", s = STR[es ? "es" : "en"];
         const pid = bf.dataset.sbidform;
         const inp = bf.querySelector("input");
         const val = parseFloat(inp?.value || "");
         if (!Number.isFinite(val) || val <= 0) return;
+        const cur = parseBid(pid);
+        if (cur && bidToCad(val, sCurrency) <= bidToCad(cur.amt, cur.unit)) {
+          toast(s.bidTooLow(fmtMoney(cur.amt, cur.unit, es)));
+          return;
+        }
         const payload = JSON.stringify({ amt: val, unit: sCurrency, who: sPlayer, at: new Date().toISOString().slice(0, 10) });
         sState.recipeNotes[pid] = { rating: 5, note: payload };
+        if (inp) inp.value = "";
         saveState(); renderSp();
-        toast(STR[getLang()].bidPlaced(sPlayer, fmtMoney(val, sCurrency)));
+        toast(s.bidPlaced(sPlayer, fmtMoney(val, sCurrency, es)));
         await sendOp({ type: "setRecipeNote", rid: pid, rating: 5, note: payload });
         return;
       }
       if (e.target.id === "spBallotForm") {
         e.preventDefault();
+        const s = STR[getLang()];
         const picks = AWARDS.filter(a => draftBallot[a.id]).map(a => `${a.id}::${draftBallot[a.id]}`);
-        if (!picks.length) return;
-        const vote = { id: "sv_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 6), name: sPlayer, top3: picks.slice(0, 3) };
-        // Note: Worker's tastingVotes accepts up to 3 picks per ballot; send in 2 clean ballots if >3
-        if (picks.length <= 3) {
-          sState.tastingVotes.push(vote); saveState(); renderSp(); toast(STR[getLang()].voteSaved);
-          await sendOp({ type: "addVote", vote });
-        } else {
-          const v1 = { id: vote.id + "_a", name: sPlayer, top3: picks.slice(0, 3) };
-          const v2 = { id: vote.id + "_b", name: sPlayer, top3: picks.slice(3, 5) };
-          sState.tastingVotes.push(v1, v2); saveState(); renderSp(); toast(STR[getLang()].voteSaved);
-          await sendOp({ type: "addVote", vote: v1 });
-          await sendOp({ type: "addVote", vote: v2 });
-        }
-        draftBallot = {};
-        renderSp();
+        if (!picks.length) { toast(s.pickAtLeastOne); return; }
+        const vid = voterVoteId(sPlayer);
+        const vote = { id: vid, name: sPlayer, top3: picks.slice(0, 5) };
+        sState.tastingVotes = (sState.tastingVotes || []).filter(v => v.id !== vid && v.name !== sPlayer);
+        sState.tastingVotes.push(vote);
+        saveState(); renderSp(); toast(s.voteSaved);
+        await sendOp({ type: "addVote", vote });
       }
     });
 
@@ -20841,7 +21238,16 @@
       const zm = e.target.closest("[data-szoom]");
       if (zm) { openZoom(zm.dataset.szoom, zm.dataset.scap || "", zm.dataset.scap || ""); return; }
       const jm = e.target.closest("[data-sjump-modal]");
-      if (jm) { closeModal(); sTab = jm.dataset.sjumpModal; renderSp(); }
+      if (jm) {
+        const target = jm.dataset.sjumpModal;
+        lastFocus = null;
+        closeModal();
+        sTab = target;
+        if (sTab === "awards") loadDraftForPlayer(sPlayer);
+        renderSp();
+        const focusId = target === "auction" ? "spTabAuction" : target === "games" ? "spTabGames" : target === "awards" ? "spTabAwards" : "spTabGallery";
+        document.getElementById(focusId)?.focus({ preventScroll: true });
+      }
     });
     document.getElementById("spModalCloseBtn")?.addEventListener("click", () => closeModal());
     document.addEventListener("keydown", (e) => {
