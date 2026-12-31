@@ -16664,6 +16664,7 @@
         roomsHeading: "Rooms, Stairs & Entryway (Parallel Split Tasks)", bathsHeading: "Bathrooms (Split for Parallel Work)",
         peopleLabel: "Filter:", all: "All", unassigned: "Unassigned", addPh: "+ Name", addAria: "Add person name", addBtn: "Add",
         hideDone: "Hide Done", showAll: "Show All", clearDone: "Clear Done", clearAssign: "Clear Assignees",
+        cheatBtn: "Cheat Sheet PNG", cheatDone: "Downloaded cleaning cheat sheet (PNG).", cheatErr: "Could not generate cheat sheet image.",
         unassignedOpt: "Unassigned", assignedTo: "Assigned to:", markDone: "Mark Done", doneLabel: "Done",
         tapCriteria: "Tap for photos, bottles & steps", whatToDo: "Step-by-Step Instructions", grabLabel: "Grab These Supplies",
         successCriteria: "Success Criteria — Check Every Box", allCritDone: (t) => `All ${t}/${t} criteria checked!`,
@@ -16728,6 +16729,7 @@
         roomsHeading: "Salas, Escaleras y Entrada (Tareas Paralelas)", bathsHeading: "Baños (Divididos en Paralelo)",
         peopleLabel: "Filtrar:", all: "Todos", unassigned: "Sin asignar", addPh: "+ Nombre", addAria: "Añadir nombre", addBtn: "Añadir",
         hideDone: "Ocultar hechas", showAll: "Mostrar todo", clearDone: "Limpiar marcas", clearAssign: "Quitar asignaciones",
+        cheatBtn: "Hoja Resumen PNG", cheatDone: "Hoja resumen de limpieza descargada (PNG).", cheatErr: "No se pudo generar la imagen.",
         unassignedOpt: "Sin asignar", assignedTo: "Asignado a:", markDone: "Marcar hecho", doneLabel: "Hecho",
         tapCriteria: "Toca para ver fotos, botes y pasos", whatToDo: "Instrucciones Paso a Paso", grabLabel: "Productos a Usar",
         successCriteria: "Criterios de Éxito — Marca Cada Punto", allCritDone: (t) => `¡Todos los ${t}/${t} criterios marcados!`,
@@ -17933,6 +17935,7 @@
         <div class="rst-toolbar">
           <div style="font-size:13px; color:var(--ink-secondary); font-variant-numeric:tabular-nums;">${esc(toolbarStatusParts.join(" · "))}${hardCnt ? ` · <strong style="color:var(--oxblood);">⚠ ${hardCnt} ${esc(es ? (hardCnt === 1 ? "solape" : "solapes") : (hardCnt === 1 ? "overlap" : "overlaps"))}</strong>` : ""}${softCnt ? ` · <strong style="color:#8a5607;">${softCnt} ${esc(es ? (softCnt === 1 ? "por compartir" : "por compartir") : (softCnt === 1 ? "task share needed" : "task shares needed"))}</strong>` : ""}</div>
           <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button class="btn-outline" id="rstCheatSheetBtn" type="button" style="display:inline-flex;align-items:center;gap:5px;"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v7.5M4.8 7.2 8 10.4l3.2-3.2M2.5 13h11"/></svg>${esc(s.cheatBtn)}</button>
             ${rTab !== "schedule" ? `<button class="btn-outline" id="rstHideDoneBtn" type="button" aria-pressed="${rHideDone}">${esc(rHideDone ? s.showAll : s.hideDone)}</button>` : ""}
             <button class="btn-outline" id="rstClearDoneBtn" type="button" data-vip-gate="1" ${!anyDone ? "disabled" : ""}>${esc(s.clearDone)}</button>
             <button class="btn-outline" id="rstClearAssignBtn" type="button" data-vip-gate="1" ${!anyAssign ? "disabled" : ""}>${esc(s.clearAssign)}</button>
@@ -18267,6 +18270,7 @@
       if (ob) { openModal(ob.dataset.ropen); return; }
       const fl = e.target.closest("[data-rfilter]");
       if (fl) { rPersonFilter = fl.dataset.rfilter; renderRoster(); return; }
+      if (e.target.closest("#rstCheatSheetBtn")) { exportCheatSheetPng(); return; }
       if (e.target.id === "rstHideDoneBtn") { rHideDone = !rHideDone; renderRoster(); return; }
       if (e.target.id === "rstClearDoneBtn") {
         window.vipAuth.require(async () => {
@@ -18353,6 +18357,650 @@
       else if (e.target.dataset.rcoadd) handleCoAddChange(e.target);
       else if (e.target.dataset.rdone) handleDoneChange(e.target);
     });
+    // === Single-Page PNG Cheat Sheet Exporter (Option B: Grab & Go, Balanced Masonry, No Times) ===
+    function buildCheatSheetModel() {
+      const es = getLang() === "es";
+      const sched = computeSchedule(rStartTime, rBufferMin);
+      const zoneById = new Map(ZONES.map(z => [z.id, z]));
+      const taskById = new Map(TASKS.map(t => [t.id, t]));
+      const KIT_ORDER = { tidy: 0, dust: 1, glass: 2, vac: 3, mop: 4, "bath-marble": 5, "bath-ceramic": 6 };
+      const TASK_ORDER = {
+        tidy: 0, dusting: 1, glass: 2, vacuuming: 3, mopping: 4,
+        "bath-vanity": 0, "bath-shower": 1, "bath-tub": 2, "bath-toilet": 3, "bath-floor": 4
+      };
+      const KIT_LABEL = es
+        ? { tidy: "Ordenar", dust: "Kit Polvo", glass: "Cristales", vac: "Shark Vac", mop: "Mopa", "bath-marble": "Kit Mármol", "bath-ceramic": "Kit Baño" }
+        : { tidy: "Tidy", dust: "Dust Kit", glass: "Glass", vac: "Shark Vac", mop: "Floor Mop", "bath-marble": "Marble Kit", "bath-ceramic": "Bath Kit" };
+      const KIT_COLOR = {
+        tidy: "#636e78", dust: "#4a6c87", glass: "#2c748a", vac: "#1f4b6e", mop: "#2b676e",
+        "bath-marble": "#8a4b58", "bath-ceramic": "#8a3a3a"
+      };
+      const BATH_TASK_SHORT = es
+        ? { "bath-vanity": "Lavabo", "bath-shower": "Ducha", "bath-tub": "Bañera", "bath-toilet": "WC", "bath-floor": "Suelo" }
+        : { "bath-vanity": "Vanity", "bath-shower": "Shower", "bath-tub": "Tub", "bath-toilet": "Toilet", "bath-floor": "Floor" };
+      const CLOTH_STYLE = {
+        red:    { hex: "#b91c1c", glyph: "R",               shape: "circle", halo: true },
+        blue:   { hex: "#2563eb", glyph: es ? "A" : "B",    shape: "circle", halo: false },
+        yellow: { hex: "#ca8a04", glyph: es ? "Am" : "Y",   shape: "circle", halo: false },
+        green:  { hex: "#16a34a", glyph: es ? "V" : "G",    shape: "circle", halo: false },
+        pad:    { hex: "#2b676e", glyph: "P",               shape: "square", halo: false },
+        dry:    null
+      };
+      const KIT_HINT = es
+        ? { glass: "Windex + papel", mop: "Bona / Shark", dust_green: "Vim · encimeras" }
+        : { glass: "Windex + towel", mop: "Bona / Shark", dust_green: "Vim · counters" };
+
+      const isMarbleTask = (zId, tId) => {
+        if (zId === "bath-ensuite") return true;
+        if (zId === "bath-second") return true; // conservative: protects herringbone marble floor & vanity
+        return zId === "living-room" && tId === "dusting";
+      };
+
+      const allItems = [];
+      let unassignedCount = 0;
+      for (const b of sched.allBars) {
+        const k = taskKey(b.zoneId, b.taskId);
+        const z = zoneById.get(b.zoneId);
+        const t = taskById.get(b.taskId);
+        if (!z || !t) continue;
+        const kitKey = b.res === "dust2" ? "dust" : b.res; // merge Dust #1/#2 (timeless grab-and-go)
+        const ci = getClothInfo(b.zoneId, b.taskId);
+        const clothKey = ci ? ci.cloth : "";
+        const prim = rState.taskAssign[k] || "";
+        const cos = getCoAssignees(k);
+        if (!prim && !cos.length) unassignedCount++;
+        const isBath = kitKey === "bath-marble" || kitKey === "bath-ceramic";
+        allItems.push({
+          key: k, zoneId: b.zoneId, taskId: b.taskId,
+          zoneLabel: es ? (z.shortEs || z.es) : (z.shortEn || z.en),
+          kitKey, kitLabel: KIT_LABEL[kitKey] || kitKey, kitColor: KIT_COLOR[kitKey] || "#56738c",
+          isBath, taskLabel: isBath ? (BATH_TASK_SHORT[b.taskId] || (es ? t.es : t.en)) : "",
+          clothKey, clothStyle: CLOTH_STYLE[clothKey] || null,
+          hint: (kitKey === "dust" && clothKey === "green") ? KIT_HINT.dust_green : (KIT_HINT[kitKey] || ""),
+          marble: isMarbleTask(b.zoneId, b.taskId),
+          prim, cos
+        });
+      }
+
+      const groupEntries = (entries) => {
+        const map = new Map();
+        for (const e of entries) {
+          const it = e.item;
+          const gk = `${e.role}|${it.kitKey}|${it.taskId}|${it.clothKey}`;
+          if (!map.has(gk)) {
+            map.set(gk, {
+              role: e.role, kitKey: it.kitKey, kitLabel: it.kitLabel, kitColor: it.kitColor,
+              isBath: it.isBath, taskId: it.taskId, taskLabel: it.taskLabel,
+              clothKey: it.clothKey, clothStyle: it.clothStyle, hint: it.hint,
+              rooms: []
+            });
+          }
+          map.get(gk).rooms.push({ label: it.zoneLabel, marble: it.marble, partners: e.partners, role: e.role });
+        }
+        return Array.from(map.values()).sort((a, b) => {
+          if (a.role !== b.role) return a.role === "lead" ? -1 : 1;
+          const ko = (KIT_ORDER[a.kitKey] ?? 99) - (KIT_ORDER[b.kitKey] ?? 99);
+          if (ko !== 0) return ko;
+          const to = (TASK_ORDER[a.taskId] ?? 99) - (TASK_ORDER[b.taskId] ?? 99);
+          if (to !== 0) return to;
+          // Yellow dusting before green kitchen dusting for consistency
+          return a.clothKey.localeCompare(b.clothKey);
+        });
+      };
+
+      const cards = [];
+      const idlePeople = [];
+      for (const person of rState.helpers) {
+        const entries = [];
+        for (const it of allItems) {
+          if (it.prim === person) {
+            entries.push({ item: it, role: "lead", partners: it.cos.filter(x => x !== person) });
+          } else if (it.cos.includes(person)) {
+            const leadName = it.prim ? [it.prim] : [];
+            const others = it.cos.filter(x => x !== person);
+            entries.push({ item: it, role: "help", partners: [...leadName, ...others] });
+          }
+        }
+        if (!entries.length) { idlePeople.push(person); continue; }
+        const leadN = entries.filter(e => e.role === "lead").length;
+        const helpN = entries.filter(e => e.role === "help").length;
+        const groups = groupEntries(entries);
+        cards.push({ name: person, isUnassigned: false, leadN, helpN, groups });
+      }
+
+      if (unassignedCount > 0) {
+        const uEntries = allItems.filter(it => !it.prim && !it.cos.length).map(it => ({ item: it, role: "lead", partners: [] }));
+        cards.push({
+          name: es ? "Sin asignar" : "Unassigned",
+          isUnassigned: true, leadN: uEntries.length, helpN: 0,
+          groups: groupEntries(uEntries)
+        });
+      }
+
+      return { es, totalTasks: allItems.length, totalPeople: rState.helpers.length - idlePeople.length, unassignedCount, idlePeople, cards, CLOTH_STYLE };
+    }
+
+    function csRoundRect(ctx, x, y, w, h, r) {
+      const rr = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + rr, y);
+      ctx.arcTo(x + w, y, x + w, y + h, rr);
+      ctx.arcTo(x + w, y + h, x, y + h, rr);
+      ctx.arcTo(x, y + h, x, y, rr);
+      ctx.arcTo(x, y, x + w, y, rr);
+      ctx.closePath();
+    }
+
+    function csTruncate(ctx, text, maxW) {
+      if (ctx.measureText(text).width <= maxW) return text;
+      const ell = "…";
+      let lo = 0, hi = text.length;
+      while (lo < hi) {
+        const mid = (lo + hi + 1) >> 1;
+        if (ctx.measureText(text.slice(0, mid) + ell).width <= maxW) lo = mid;
+        else hi = mid - 1;
+      }
+      return lo > 0 ? text.slice(0, lo) + ell : ell;
+    }
+
+    function renderCheatSheetCanvas(model) {
+      const { es, cards, idlePeople, totalTasks, totalPeople, unassignedCount, CLOTH_STYLE } = model;
+      const SERIF = '"Iowan Old Style", "Palatino Linotype", Georgia, serif';
+      const SANS = 'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+      const W = 1520, PAD_X = 24, PAD_Y = 20, GAP = 12;
+      const cols = Math.min(4, Math.max(1, cards.length));
+      const colW = (W - PAD_X * 2 - GAP * (cols - 1)) / cols;
+      const innerW = colW - 18; // 9px card horizontal padding
+      const grpInnerW = innerW - 14; // 7px group horizontal padding
+
+      const scratchCanvas = document.createElement("canvas");
+      scratchCanvas.width = 4; scratchCanvas.height = 4;
+      const mctx = scratchCanvas.getContext("2d");
+
+      const CHIP_H = 22, CHIP_GAP_X = 5, CHIP_GAP_Y = 4;
+      const drawClothMarker = (ctx, x, cy, cs, size) => {
+        const s = size || 15;
+        const w = cs.glyph.length > 1 ? s + 5 : s;
+        ctx.save();
+        if (cs.halo) {
+          ctx.fillStyle = "#ffffff";
+          csRoundRect(ctx, x - 1.5, cy - s / 2 - 1.5, w + 3, s + 3, cs.shape === "square" ? 5 : (s + 3) / 2);
+          ctx.fill();
+        }
+        ctx.fillStyle = cs.hex;
+        csRoundRect(ctx, x, cy - s / 2, w, s, cs.shape === "square" ? 4 : s / 2);
+        ctx.fill();
+        ctx.fillStyle = "#ffffff";
+        ctx.font = `800 ${cs.glyph.length > 1 ? 8.5 : 9.5}px ${SANS}`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(cs.glyph, x + w / 2, cy + 0.5);
+        ctx.restore();
+        return w;
+      };
+
+      const measureChip = (ctx, r) => {
+        ctx.font = `700 11.5px ${SANS}`;
+        let w = 12 + ctx.measureText(r.label).width;
+        if (r.marble) w += 4 + 14;
+        if (r.partners && r.partners.length) {
+          const pTxt = (r.role === "lead" ? "+" : (es ? "c/" : "w/") + " ") + r.partners.join(", ");
+          ctx.font = `700 10px ${SANS}`;
+          w += 5 + ctx.measureText(pTxt).width;
+        }
+        return { w: Math.min(grpInnerW, w), pTxt: r.partners && r.partners.length ? (r.role === "lead" ? "+" : (es ? "c/" : "w/") + " ") + r.partners.join(", ") : "" };
+      };
+
+      const layoutCard = (card) => {
+        const groups = card.groups.map(g => {
+          const lines = [[]];
+          let lx = 0;
+          for (const r of g.rooms) {
+            const mc = measureChip(mctx, r);
+            if (lines[lines.length - 1].length > 0 && lx + mc.w > grpInnerW) {
+              lines.push([]);
+              lx = 0;
+            }
+            lines[lines.length - 1].push({ r, w: mc.w, pTxt: mc.pTxt });
+            lx += mc.w + CHIP_GAP_X;
+          }
+          const h = 6 + 18 + 5 + lines.length * CHIP_H + (lines.length - 1) * CHIP_GAP_Y + 6;
+          return { ...g, lines, h };
+        });
+        const hasLead = groups.some(g => g.role === "lead");
+        const hasHelp = groups.some(g => g.role === "help");
+        let bodyH = 8 + 8; // top + bottom padding
+        groups.forEach((g, i) => {
+          if (i > 0) bodyH += 6;
+          if (hasLead && hasHelp && g.role === "help" && groups[i - 1].role === "lead") bodyH += 16;
+          bodyH += g.h;
+        });
+        const headH = 34;
+        return { ...card, groups, hasLead, hasHelp, headH, totalH: headH + bodyH };
+      };
+
+      const laidCards = cards.map(layoutCard);
+      // Balanced greedy LPT packing (tallest cards first -> shortest column)
+      const sorted = laidCards.slice().sort((a, b) => b.totalH - a.totalH || a.name.localeCompare(b.name));
+      const columns = Array.from({ length: cols }, () => ({ h: 0, cards: [] }));
+      for (const c of sorted) {
+        let best = columns[0];
+        for (let i = 1; i < columns.length; i++) if (columns[i].h < best.h) best = columns[i];
+        best.cards.push(c);
+        best.h += c.totalH + (best.cards.length > 1 ? GAP : 0);
+      }
+      const maxColH = Math.max(0, ...columns.map(c => c.h));
+
+      // Legend items (wrapped dynamically for EN/ES)
+      const legendItems = [
+        { type: "lbl", text: es ? "PAÑOS:" : "CLOTHS:" },
+        { type: "cs", cs: CLOTH_STYLE.red, text: es ? "WC" : "Toilet" },
+        { type: "cs", cs: CLOTH_STYLE.blue, text: es ? "Cristal" : "Glass" },
+        { type: "cs", cs: CLOTH_STYLE.yellow, text: es ? "Polvo/Mármol" : "Dust/Marble" },
+        { type: "cs", cs: CLOTH_STYLE.green, text: es ? "Cocina" : "Kitchen" },
+        { type: "cs", cs: CLOTH_STYLE.pad, text: es ? "Mopa" : "Mop pad" },
+        { type: "sep" },
+        { type: "marble", text: es ? "Mármol (agua + jabón)" : "Marble (soap + water)" },
+        { type: "sep" },
+        { type: "partner", isHelp: false, pill: es ? "+Nombre" : "+Name", text: es ? "Co-tarea" : "Co-task" },
+        { type: "partner", isHelp: true, pill: es ? "c/ Nombre" : "w/ Name", text: es ? "Apoyando" : "Helping" }
+      ];
+      const legMaxW = W - PAD_X * 2 - 24;
+      const legLines = [[]];
+      let legX = 0;
+      for (const li of legendItems) {
+        let lw = 0;
+        mctx.font = `700 10.5px ${SANS}`;
+        if (li.type === "lbl") lw = mctx.measureText(li.text).width + 4;
+        else if (li.type === "sep") lw = 10;
+        else if (li.type === "cs") lw = (li.cs.glyph.length > 1 ? 20 : 15) + 4 + mctx.measureText(li.text).width;
+        else if (li.type === "marble") lw = 15 + 4 + mctx.measureText(li.text).width;
+        else if (li.type === "partner") lw = (mctx.measureText(li.pill).width + 10) + 4 + mctx.measureText(li.text).width;
+        if (legLines[legLines.length - 1].length && legX + lw > legMaxW) { legLines.push([]); legX = 0; }
+        legLines[legLines.length - 1].push({ ...li, w: lw });
+        legX += lw + 12;
+      }
+      const legH = legLines.length * 22 + 12;
+
+      const hdrH = 44;
+      const footerTxt = es
+        ? "NO mezclar sprays (lejía / CLR / Lysol)  ·  SIN CLR, Vim ni Windex en Mármol (M)  ·  Toallitas a la basura (¡nunca al WC!)  ·  Arriba → abajo, seco → húmedo"
+        : "NEVER mix sprays (bleach / CLR / Lysol)  ·  NO CLR, Vim or Windex on Marble (M)  ·  Trash all wipes (never flush!)  ·  Top → bottom, dry → wet";
+      mctx.font = `700 11px ${SANS}`;
+      const fWords = footerTxt.split("  ·  ");
+      const fLines = [];
+      let curF = "";
+      for (const part of fWords) {
+        const cand = curF ? `${curF}  ·  ${part}` : part;
+        if (curF && mctx.measureText(cand).width > W - PAD_X * 2 - 28) { fLines.push(curF); curF = part; }
+        else curF = cand;
+      }
+      if (curF) fLines.push(curF);
+      const footerH = fLines.length * 18 + 16;
+
+      const idleH = idlePeople.length ? 20 : 0;
+      const H = Math.ceil(PAD_Y + hdrH + 10 + legH + (idleH ? 6 + idleH : 0) + 12 + (maxColH || 80) + 12 + footerH + PAD_Y);
+
+      // HiDPI scale clamped for iOS Safari's ~16.7M pixel canvas cap
+      let scale = 2;
+      if (W * scale > 4096) scale = 4096 / W;
+      if (H * scale > 4096) scale = Math.min(scale, 4096 / H);
+      if (W * scale * H * scale > 15500000) scale = Math.min(scale, Math.sqrt(15500000 / (W * H)));
+      scale = Math.max(1, scale);
+
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.round(W * scale);
+      canvas.height = Math.round(H * scale);
+      const ctx = canvas.getContext("2d");
+      ctx.scale(scale, scale);
+
+      // Background
+      ctx.fillStyle = "#eef3f7";
+      ctx.fillRect(0, 0, W, H);
+
+      // Header (NO times!)
+      let y = PAD_Y;
+      ctx.fillStyle = "#1f4b6e";
+      ctx.font = `700 10px ${SANS}`;
+      ctx.textAlign = "left";
+      ctx.textBaseline = "top";
+      ctx.fillText(es ? "TURNOS DE LIMPIEZA · GUÍA RÁPIDA" : "CLEANER ROSTER · GRAB & GO CHEAT SHEET", PAD_X, y);
+      ctx.fillStyle = "#1a2a36";
+      ctx.font = `700 26px ${SERIF}`;
+      ctx.fillText(es ? "Quién Limpia Qué" : "Who Cleans What", PAD_X, y + 13);
+
+      const metaParts = [
+        `${totalPeople} ${es ? (totalPeople === 1 ? "persona" : "personas") : (totalPeople === 1 ? "person" : "people")}`,
+        `${totalTasks} ${es ? "tareas" : "tasks"}`
+      ];
+      if (unassignedCount > 0) metaParts.push(`${unassignedCount} ${es ? "sin asignar" : "unassigned"}`);
+      ctx.fillStyle = "#506474";
+      ctx.font = `700 13px ${SANS}`;
+      ctx.textAlign = "right";
+      ctx.fillText(metaParts.join(" · "), W - PAD_X, y + 22);
+
+      // Header rule
+      ctx.fillStyle = "#1f4b6e";
+      ctx.fillRect(PAD_X, y + hdrH - 2, W - PAD_X * 2, 2);
+      y += hdrH + 10;
+
+      // Legend box (symbol key only)
+      ctx.fillStyle = "#fcfdff";
+      csRoundRect(ctx, PAD_X, y, W - PAD_X * 2, legH, 8);
+      ctx.fill();
+      ctx.strokeStyle = "#c7d5e0";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      legLines.forEach((line, liIdx) => {
+        const cy = y + 6 + liIdx * 22 + 11;
+        let x = PAD_X + 12;
+        for (const it of line) {
+          ctx.textAlign = "left";
+          ctx.textBaseline = "middle";
+          if (it.type === "lbl") {
+            ctx.fillStyle = "#506474";
+            ctx.font = `800 9.5px ${SANS}`;
+            ctx.fillText(it.text, x, cy + 0.5);
+          } else if (it.type === "sep") {
+            ctx.fillStyle = "#c7d5e0";
+            ctx.fillText("|", x + 2, cy);
+          } else if (it.type === "cs") {
+            const mw = drawClothMarker(ctx, x, cy, it.cs, 14.5);
+            ctx.fillStyle = "#1a2a36";
+            ctx.font = `600 10.5px ${SANS}`;
+            ctx.textAlign = "left";
+            ctx.fillText(it.text, x + mw + 4, cy + 0.5);
+          } else if (it.type === "marble") {
+            ctx.fillStyle = "#8a2c3e";
+            csRoundRect(ctx, x, cy - 7, 15, 14, 3);
+            ctx.fill();
+            ctx.fillStyle = "#fff";
+            ctx.font = `800 9px ${SANS}`;
+            ctx.textAlign = "center";
+            ctx.fillText("M", x + 7.5, cy + 0.5);
+            ctx.fillStyle = "#1a2a36";
+            ctx.font = `600 10.5px ${SANS}`;
+            ctx.textAlign = "left";
+            ctx.fillText(it.text, x + 19, cy + 0.5);
+          } else if (it.type === "partner") {
+            ctx.font = `700 9.5px ${SANS}`;
+            const pw = ctx.measureText(it.pill).width + 10;
+            ctx.fillStyle = it.isHelp ? "#fdf3dc" : "#e6f2f3";
+            csRoundRect(ctx, x, cy - 8, pw, 16, 4);
+            ctx.fill();
+            ctx.strokeStyle = it.isHelp ? "#e4c686" : "#b5d5da";
+            ctx.lineWidth = 1;
+            ctx.stroke();
+            ctx.fillStyle = it.isHelp ? "#7c4d06" : "#1e606b";
+            ctx.textAlign = "center";
+            ctx.fillText(it.pill, x + pw / 2, cy + 0.5);
+            ctx.fillStyle = "#1a2a36";
+            ctx.font = `600 10.5px ${SANS}`;
+            ctx.textAlign = "left";
+            ctx.fillText(it.text, x + pw + 4, cy + 0.5);
+          }
+          x += it.w + 12;
+        }
+      });
+      y += legH;
+
+      if (idlePeople.length) {
+        y += 6;
+        ctx.fillStyle = "#506474";
+        ctx.font = `600 11px ${SANS}`;
+        ctx.textAlign = "left";
+        ctx.textBaseline = "middle";
+        ctx.fillText(`${es ? "Sin tareas asignadas:" : "No tasks assigned:"} ${idlePeople.join(", ")}`, PAD_X + 4, y + idleH / 2);
+        y += idleH;
+      }
+      y += 12;
+
+      // Empty state fallback
+      if (!cards.length) {
+        ctx.fillStyle = "#fcfdff";
+        csRoundRect(ctx, PAD_X, y, W - PAD_X * 2, 80, 10);
+        ctx.fill();
+        ctx.strokeStyle = "#c7d5e0";
+        ctx.stroke();
+        ctx.fillStyle = "#506474";
+        ctx.font = `600 14px ${SANS}`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(es ? "Aún no hay tareas asignadas." : "No tasks assigned yet.", W / 2, y + 40);
+      }
+
+      // Draw 4-column masonry cards
+      const gridTop = y;
+      columns.forEach((col, ci) => {
+        const cx = PAD_X + ci * (colW + GAP);
+        let cy = gridTop;
+        for (const card of col.cards) {
+          // Card container
+          ctx.fillStyle = "#fcfdff";
+          csRoundRect(ctx, cx, cy, colW, card.totalH, 10);
+          ctx.fill();
+          ctx.strokeStyle = card.isUnassigned ? "#c9b38c" : "#c7d5e0";
+          ctx.lineWidth = 1;
+          ctx.stroke();
+
+          // Card header
+          ctx.save();
+          csRoundRect(ctx, cx, cy, colW, card.headH, 10);
+          ctx.clip();
+          ctx.fillStyle = card.isUnassigned ? "#7c5821" : "#1f4b6e";
+          ctx.fillRect(cx, cy, colW, card.headH + 10);
+          ctx.restore();
+
+          const statTxt = card.isUnassigned
+            ? `${card.leadN} ${es ? "pend." : "open"}`
+            : `${card.leadN} ${es ? "líder" : "lead"}${card.helpN ? ` · ${card.helpN} ${es ? "apoyo" : "help"}` : ""}`;
+          ctx.font = `600 10.5px ${SANS}`;
+          const statW = ctx.measureText(statTxt).width;
+          ctx.fillStyle = "rgba(255,255,255,0.9)";
+          ctx.textAlign = "right";
+          ctx.textBaseline = "middle";
+          ctx.fillText(statTxt, cx + colW - 12, cy + card.headH / 2 + 0.5);
+
+          ctx.fillStyle = "#ffffff";
+          ctx.font = `700 17.5px ${SERIF}`;
+          ctx.textAlign = "left";
+          ctx.fillText(csTruncate(ctx, card.name, colW - 24 - statW - 10), cx + 12, cy + card.headH / 2 + 0.5);
+
+          // Card body groups
+          let gy = cy + card.headH + 8;
+          card.groups.forEach((g, gi) => {
+            if (gi > 0) gy += 6;
+            if (card.hasLead && card.hasHelp && g.role === "help" && card.groups[gi - 1].role === "lead") {
+              // Single subtle HELPING divider line
+              const divTxt = es ? "APOYANDO" : "HELPING";
+              ctx.font = `800 8.5px ${SANS}`;
+              const dw = ctx.measureText(divTxt).width;
+              ctx.strokeStyle = "#e0c588";
+              ctx.lineWidth = 1;
+              ctx.beginPath();
+              ctx.moveTo(cx + 9, gy + 6);
+              ctx.lineTo(cx + 9 + (innerW - dw - 12) / 2, gy + 6);
+              ctx.moveTo(cx + 9 + (innerW + dw + 12) / 2, gy + 6);
+              ctx.lineTo(cx + 9 + innerW, gy + 6);
+              ctx.stroke();
+              ctx.fillStyle = "#8a5200";
+              ctx.textAlign = "center";
+              ctx.textBaseline = "middle";
+              ctx.fillText(divTxt, cx + colW / 2, gy + 6.5);
+              gy += 16;
+            }
+
+            const gx = cx + 9;
+            const isHelp = g.role === "help";
+            ctx.fillStyle = isHelp ? "#fff9ed" : "#f3f7fa";
+            csRoundRect(ctx, gx, gy, innerW, g.h, 7);
+            ctx.fill();
+            ctx.strokeStyle = isHelp ? "#e5cb94" : "#d5e0e9";
+            ctx.lineWidth = 1;
+            ctx.stroke();
+
+            // Group header row: cloth marker + kit pill + (bath task name OR quiet hint) + ×N badge (only if >1)
+            const hcy = gy + 6 + 9;
+            let hx = gx + 7;
+            if (g.clothStyle) {
+              const mw = drawClothMarker(ctx, hx, hcy, g.clothStyle, 14.5);
+              hx += mw + 5;
+            }
+            ctx.font = `700 10px ${SANS}`;
+            const kpw = ctx.measureText(g.kitLabel).width + 12;
+            ctx.fillStyle = g.kitColor;
+            csRoundRect(ctx, hx, hcy - 8.5, kpw, 17, 8.5);
+            ctx.fill();
+            ctx.fillStyle = "#ffffff";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText(g.kitLabel, hx + kpw / 2, hcy + 0.5);
+            hx += kpw + 6;
+
+            // Right-side count badge ONLY if > 1 room
+            let rightEdge = gx + innerW - 7;
+            if (g.rooms.length > 1) {
+              const cntTxt = `×${g.rooms.length}`;
+              ctx.font = `800 9.5px ${SANS}`;
+              const cw = ctx.measureText(cntTxt).width + 9;
+              ctx.fillStyle = "#ffffff";
+              csRoundRect(ctx, rightEdge - cw, hcy - 7.5, cw, 15, 7.5);
+              ctx.fill();
+              ctx.strokeStyle = isHelp ? "#dfc386" : "#c7d5e0";
+              ctx.lineWidth = 1;
+              ctx.stroke();
+              ctx.fillStyle = isHelp ? "#7c4d06" : "#3a5468";
+              ctx.textAlign = "center";
+              ctx.fillText(cntTxt, rightEdge - cw / 2, hcy + 0.5);
+              rightEdge -= cw + 6;
+            }
+
+            const availHeader = rightEdge - hx;
+            if (g.isBath && g.taskLabel && availHeader > 20) {
+              ctx.fillStyle = "#1a2a36";
+              ctx.font = `700 11.5px ${SANS}`;
+              ctx.textAlign = "left";
+              ctx.fillText(csTruncate(ctx, g.taskLabel, availHeader), hx, hcy + 0.5);
+            } else if (g.hint && availHeader > 42) {
+              ctx.fillStyle = "#5c7080";
+              ctx.font = `600 9.5px ${SANS}`;
+              ctx.textAlign = "right";
+              ctx.fillText(csTruncate(ctx, g.hint, availHeader), rightEdge, hcy + 0.5);
+            }
+
+            // Room chips
+            let ry = gy + 6 + 18 + 5;
+            for (const line of g.lines) {
+              let rx = gx + 7;
+              for (const item of line) {
+                const { r, w, pTxt } = item;
+                ctx.fillStyle = "#ffffff";
+                csRoundRect(ctx, rx, ry, w, CHIP_H, 5);
+                ctx.fill();
+                ctx.strokeStyle = isHelp ? "#e3cc9d" : "#cbd8e3";
+                ctx.lineWidth = 1;
+                ctx.stroke();
+
+                let tx = rx + 6;
+                const tcy = ry + CHIP_H / 2 + 0.5;
+                let pW = 0;
+                if (pTxt) { ctx.font = `700 10px ${SANS}`; pW = ctx.measureText(pTxt).width + 5; }
+                ctx.fillStyle = "#1a2a36";
+                ctx.font = `700 11.5px ${SANS}`;
+                ctx.textAlign = "left";
+                ctx.textBaseline = "middle";
+                const maxRoomW = w - 12 - (r.marble ? 18 : 0) - pW;
+                const rLabel = csTruncate(ctx, r.label, Math.max(24, maxRoomW));
+                ctx.fillText(rLabel, tx, tcy);
+                tx += ctx.measureText(rLabel).width;
+
+                if (r.marble) {
+                  tx += 4;
+                  ctx.fillStyle = "#8a2c3e";
+                  csRoundRect(ctx, tx, tcy - 7, 14, 13.5, 3);
+                  ctx.fill();
+                  ctx.fillStyle = "#ffffff";
+                  ctx.font = `800 8.5px ${SANS}`;
+                  ctx.textAlign = "center";
+                  ctx.fillText("M", tx + 7, tcy);
+                  tx += 14;
+                }
+                if (pTxt) {
+                  tx += 5;
+                  ctx.fillStyle = r.role === "lead" ? "#1e606b" : "#8a5200";
+                  ctx.font = `700 10px ${SANS}`;
+                  ctx.textAlign = "left";
+                  ctx.fillText(csTruncate(ctx, pTxt, Math.max(12, rx + w - 5 - tx)), tx, tcy);
+                }
+                rx += w + CHIP_GAP_X;
+              }
+              ry += CHIP_H + CHIP_GAP_Y;
+            }
+            gy += g.h;
+          });
+          cy += card.totalH + GAP;
+        }
+      });
+
+      // Footer safety bar
+      const fy = gridTop + (maxColH || 80) + 12;
+      ctx.fillStyle = "#1f4b6e";
+      csRoundRect(ctx, PAD_X, fy, W - PAD_X * 2, footerH, 8);
+      ctx.fill();
+      ctx.fillStyle = "#f2f7fb";
+      ctx.font = `700 11px ${SANS}`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      fLines.forEach((line, idx) => {
+        ctx.fillText(line, W / 2, fy + 8 + idx * 18 + 9);
+      });
+
+      return canvas;
+    }
+
+    async function exportCheatSheetPng() {
+      const btn = document.getElementById("rstCheatSheetBtn");
+      const s = STR[getLang()];
+      if (btn) btn.disabled = true;
+      let canvas = null;
+      try {
+        if (document.fonts && document.fonts.ready) {
+          try { await document.fonts.ready; } catch (e) {}
+        }
+        const model = buildCheatSheetModel();
+        canvas = renderCheatSheetCanvas(model);
+        const filename = `cleaning-cheat-sheet-${model.es ? "es" : "en"}.png`;
+        const triggerDownload = (url, revoke) => {
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          if (revoke) setTimeout(() => URL.revokeObjectURL(url), 10000);
+        };
+        if (typeof canvas.toBlob === "function") {
+          const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
+          if (blob) {
+            triggerDownload(URL.createObjectURL(blob), true);
+            showRstToast(s.cheatDone);
+            return;
+          }
+        }
+        triggerDownload(canvas.toDataURL("image/png"), false);
+        showRstToast(s.cheatDone);
+      } catch (err) {
+        console.error("Cheat sheet export failed:", err);
+        showRstToast(s.cheatErr);
+      } finally {
+        if (canvas) { canvas.width = 0; canvas.height = 0; }
+        if (btn) btn.disabled = false;
+      }
+    }
+
+    window.exportRosterCheatSheetPng = exportCheatSheetPng;
+
     const modalEl = document.getElementById("rosterModal");
     modalEl?.addEventListener("click", (e) => {
       if (e.target === modalEl) { closeModal(); return; }
