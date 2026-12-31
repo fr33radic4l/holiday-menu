@@ -242,6 +242,7 @@
     input:focus-visible,
     select:focus-visible,
     textarea:focus-visible,
+    summary:focus-visible,
     [tabindex="0"]:focus-visible {
       outline: 2px solid var(--pine);
       outline-offset: 2px;
@@ -3472,7 +3473,7 @@
       background: #1f4b6e;
     }
     body.mode-roster .rst-tl-bar.res-tidy {
-      background: #536b80;
+      background: #636e78;
     }
     body.mode-roster .rst-tl-bar.res-glass {
       background: #2c748a;
@@ -3481,7 +3482,7 @@
       background: #56738c;
     }
     body.mode-roster .rst-tl-bar.res-dust2 {
-      background: #3e6380;
+      background: #2e5f80;
     }
     body.mode-roster .rst-tl-bar.res-bath-ceramic {
       background: #8a3a3a;
@@ -4159,11 +4160,13 @@
     }
     .rst-task-row {
       display: grid;
-      grid-template-columns: auto minmax(0, 1fr) 264px;
-      grid-template-areas: "check info assign";
+      grid-template-columns: auto minmax(0, 1fr);
+      grid-template-areas:
+        "check info"
+        "empty assign";
       align-items: start;
-      gap: 6px 12px;
-      padding: 11px 4px;
+      gap: 7px 10px;
+      padding: 11px 2px;
       border-bottom: 1px solid var(--surface-subtle);
     }
     .rst-task-row:last-child { border-bottom: none; }
@@ -4215,15 +4218,19 @@
       font-size: 11px;
       color: var(--ink-muted);
       line-height: 1.25;
-      white-space: nowrap;
+    }
+    .rst-task-row .rst-tap-hint {
+      display: block;
+      width: 100%;
     }
     .rst-assign-group {
       grid-area: assign;
       display: flex;
       flex-direction: column;
-      align-items: flex-end;
+      align-items: stretch;
       gap: 5px;
       min-width: 0;
+      width: 100%;
     }
     .rst-assign-line {
       display: grid;
@@ -4235,33 +4242,42 @@
       width: 100%;
       max-width: none;
       min-width: 0;
-      height: 32px;
+      height: 34px;
       padding: 0 24px 0 8px;
       font-size: 12.5px;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
     }
-    .rst-co-add {
-      height: 32px;
-      width: 100%;
-      max-width: none;
-      min-width: 0;
+    .rst-assign-line .assign-select.rst-co-add {
       padding: 0 22px 0 8px;
       font-size: 12px;
       color: var(--ink-secondary);
       border-style: dashed;
       background-color: var(--surface);
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
     }
-    .rst-co-add.has-helper {
+    .rst-assign-line .assign-select.rst-co-add.has-helper,
+    .rst-modal-assign-co .assign-select.rst-co-add.has-helper {
       border-style: solid;
       border-color: #9bbbd0;
       background-color: var(--pine-soft);
       color: var(--pine);
       font-weight: 600;
+    }
+    .rst-modal-assign-top label.rst-modal-lead-lbl {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      flex: 1 1 160px;
+      min-width: 0;
+      max-width: 100%;
+    }
+    .rst-modal-assign-top label.rst-modal-lead-lbl .assign-select {
+      flex: 1 1 auto;
+      min-width: 0;
+      max-width: 100%;
+      width: 100%;
     }
     .rst-soft-pill {
       display: inline-flex;
@@ -4288,50 +4304,17 @@
       color: #6b4305;
     }
     .rst-conflict-banner.is-soft .rst-conflict-fix-btn {
-      background: #b57b14;
-      border-color: #b57b14;
+      background: #8a5607;
+      border-color: #8a5607;
+      color: #ffffff;
+    }
+    .rst-conflict-banner.is-soft .rst-conflict-link {
+      color: #6b4305;
     }
     .rst-tl-bar.res-soft-conflict {
-      box-shadow: 0 0 0 2px #f6e7c1, 0 0 0 3px #c98a1c;
+      box-shadow: inset 0 0 0 2px #f6e7c1, inset 0 0 0 3px #c98a1c;
     }
-    .rst-co-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 4px;
-      justify-content: flex-end;
-    }
-    .rst-co-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-      padding: 2px 3px 2px 7px;
-      border-radius: 999px;
-      background: var(--pine-soft);
-      border: 1px solid #b8cdda;
-      color: var(--pine);
-      font-size: 11.5px;
-      font-weight: 600;
-      line-height: 1.2;
-    }
-    .rst-co-del {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 20px;
-      height: 20px;
-      border: none;
-      border-radius: 50%;
-      background: transparent;
-      color: var(--pine);
-      font-size: 14px;
-      line-height: 1;
-      cursor: pointer;
-      padding: 0;
-    }
-    .rst-co-del:hover {
-      background: rgba(31, 75, 110, 0.14);
-    }
-    .rst-shared-pill, .rst-paired-pill {
+    .rst-paired-pill {
       display: inline-flex;
       align-items: center;
       gap: 3px;
@@ -4340,14 +4323,10 @@
       padding: 1px 6px;
       border-radius: 2px;
       white-space: nowrap;
-    }
-    .rst-shared-pill {
-      background: #e3eef6;
-      color: #1f4b6e;
-      border: 1px solid #b9cfdf;
-    }
-    .rst-paired-pill {
       background: #e2f0ee;
+      color: #1f5c54;
+      border: 1px solid #b2d4cf;
+    }
       color: #1f5c54;
       border: 1px solid #b2d4cf;
     }
@@ -4568,6 +4547,7 @@
     .rst-tl-bar:hover { filter: brightness(1.08); }
     .rst-tl-bar:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; z-index: 5; }
     .rst-tl-bar.res-dust { background: #6b5322; }
+    .rst-tl-bar.res-dust2 { background: #2e5f80; }
     .rst-tl-bar.res-vac { background: var(--pine); }
     .rst-tl-bar.res-bath { background: #7a2e2e; }
     .rst-tl-bar.res-mop { background: #1f3a2f; }
@@ -4826,26 +4806,23 @@
         padding: 12px 2px;
       }
       .rst-task-row input[type="checkbox"] {
-        width: 20px;
-        height: 20px;
-        margin-top: 1px;
+        width: 24px;
+        height: 24px;
+        margin-top: 0;
       }
       .rst-task-title { font-size: 15px; line-height: 1.25; }
       .rst-task-sub { gap: 5px 6px; }
       .rst-task-row .rst-tap-hint { font-size: 11.5px; display: block; width: 100%; }
       .rst-assign-group { align-items: stretch; width: 100%; }
       .rst-assign-line { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px; }
-      .rst-assign-line .assign-select { width: 100%; max-width: none; min-width: 0; height: 36px; font-size: 13px; }
-      .rst-co-add { width: 100%; max-width: none; min-width: 0; height: 36px; font-size: 12.5px; }
-      .rst-co-list { justify-content: flex-start; }
-      .rst-co-chip { padding: 3px 4px 3px 9px; font-size: 12px; }
-      .rst-co-del { width: 24px; height: 24px; font-size: 15px; }
+      .rst-assign-line .assign-select,
+      .rst-assign-line .assign-select.rst-co-add { width: 100%; max-width: none; min-width: 0; height: 38px; font-size: 16px; }
       .rst-modal-sheet { padding: 18px 16px 16px; }
       .rst-helper-wrap { height: 34px; }
       .rst-helper-btn { padding: 0 12px; font-size: 12.5px; }
       .rst-helper-del { width: 32px; font-size: 15px; }
       .rst-add-helper-form input,
-      .rst-add-helper-form button { height: 34px; font-size: 12.5px; }
+      .rst-add-helper-form button { height: 38px; font-size: 16px; }
     }
     @media print {
       .rst-toolbar, .rst-helpers-bar, .rst-modal-backdrop, .rst-tap-hint {
@@ -4865,6 +4842,10 @@
       body.mode-roster .rst-card {
         padding: 10px 12px;
         break-inside: avoid;
+      }
+      body.mode-roster .rst-task-row {
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        grid-template-areas: "check info assign";
       }
       body.mode-roster .rst-assign-group { display: none !important; }
       body.mode-roster .rst-print-assignee {
@@ -5818,12 +5799,13 @@
       .wheel-layout { grid-template-columns: 1fr; }
       .wheel-canvas-wrap { width: 256px; height: 256px; }
       #choreWheelCanvas { width: 248px; height: 248px; }
-      .rst-modal-room-stack { display: grid; grid-template-columns: 1fr 1fr; }
-      .rst-modal-room-img { width: 100%; height: auto; aspect-ratio: 3 / 4; }
-      .rst-modal-room-img.is-secondary { width: 100%; height: auto; aspect-ratio: 3 / 4; }
+      .rst-modal-room-stack.has-two { display: grid; grid-template-columns: 1fr 1fr; }
+      .rst-modal-room-stack:not(.has-two) .rst-modal-room-img { width: 100%; max-width: 220px; height: auto; aspect-ratio: 3 / 4; }
+      .rst-modal-room-stack.has-two .rst-modal-room-img { width: 100%; height: auto; aspect-ratio: 3 / 4; }
+      .rst-modal-room-stack.has-two { padding-right: 36px; }
       .rst-tl-time-input { height: 36px; font-size: 16px; }
       .rst-sched-mode button { min-height: 34px; padding: 6px 12px; }
-      .rst-task-row .assign-select { min-height: 36px; font-size: 13.5px; }
+      .rst-task-row .assign-select { min-height: 38px; font-size: 16px; }
       .rst-add-helper-form { margin-left: 0; flex: 1 1 100%; }
       .rst-add-helper-form input { flex: 1; min-width: 120px; }
       .wheel-player-pill { padding: 7px 12px; font-size: 12.5px; }
@@ -7496,7 +7478,7 @@
           <button class="tab-btn active" id="rstTabWheel" type="button" role="tab" aria-selected="true" aria-controls="rosterApp" data-rtab="wheel">Spin &amp; Assign <span class="tab-count" id="rstWheelCount">0</span></button>
           <button class="tab-btn" id="rstTabZones" type="button" role="tab" aria-selected="false" aria-controls="rosterApp" data-rtab="zones">By Zone <span class="tab-count" id="rstZonesCount">13</span></button>
           <button class="tab-btn" id="rstTabTasks" type="button" role="tab" aria-selected="false" aria-controls="rosterApp" data-rtab="tasks">By Task <span class="tab-count" id="rstTasksCount">10</span></button>
-          <button class="tab-btn" id="rstTabSchedule" type="button" role="tab" aria-selected="false" aria-controls="rosterApp" data-rtab="schedule">Schedule <span class="tab-count" id="rstSchedCount">7</span></button>
+          <button class="tab-btn" id="rstTabSchedule" type="button" role="tab" aria-selected="false" aria-controls="rosterApp" data-rtab="schedule">Schedule <span class="tab-count" id="rstSchedCount">8</span></button>
           <button class="tab-btn" id="rstTabSupplies" type="button" role="tab" aria-selected="false" aria-controls="rosterApp" data-rtab="supplies">Supplies <span class="tab-count" id="rstSupCount">20</span></button>
         </div>
       </div>
@@ -15886,9 +15868,9 @@
     };
 
     const RESOURCES = [
-      { id: "tidy", cls: "res-tidy", color: "#536b80", en: "Tidy & Baskets", es: "Orden y Cestos", subEn: "Clear floors first", subEs: "Despejar suelos" },
+      { id: "tidy", cls: "res-tidy", color: "#636e78", en: "Tidy & Baskets", es: "Orden y Cestos", subEn: "Clear floors first", subEs: "Despejar suelos" },
       { id: "dust", cls: "res-dust", color: "#56738c", en: "Dusting Kit 1", es: "Kit de Polvo 1", subEn: "Swiffer, Pledge, Method #1", subEs: "Swiffer, Pledge, Method #1" },
-      { id: "dust2", cls: "res-dust2", color: "#3e6380", en: "Dusting Kit 2", es: "Kit de Polvo 2", subEn: "Swiffer, Pledge, Method #2", subEs: "Swiffer, Pledge, Method #2" },
+      { id: "dust2", cls: "res-dust2", color: "#2e5f80", en: "Dusting Kit 2", es: "Kit de Polvo 2", subEn: "Swiffer, Pledge, Method #2", subEs: "Swiffer, Pledge, Method #2" },
       { id: "glass", cls: "res-glass", color: "#2c748a", en: "Glass Kit", es: "Kit Cristales", subEn: "Windex + paper towel", subEs: "Windex + papel" },
       { id: "vac", cls: "res-vac", color: "#1f4b6e", en: "Shark Vacuum / Broom", es: "Shark / Escoba", subEn: "Slow edge passes", subEs: "Pasadas lentas" },
       { id: "mop", cls: "res-mop", color: "#2b676e", en: "Floor Mops", es: "Mopas / Fregona", subEn: "Bona / Shark / Bucket", subEs: "Bona / Shark / Cubo" },
@@ -16009,18 +15991,21 @@
             if (a.start < b.end + gapMin && b.start < a.end + gapMin) {
               const overlapMin = Math.max(0, Math.min(a.end, b.end) - Math.max(a.start, b.start));
               const ka = taskKey(a.zoneId, a.taskId), kb = taskKey(b.zoneId, b.taskId);
-              const covered = getCoAssignees(ka, taskAssign).length > 0 || getCoAssignees(kb, taskAssign).length > 0;
+              const pa = getTaskPeople(ka, taskAssign), pb = getTaskPeople(kb, taskAssign);
+              const team = new Set([...pa, ...pb]);
+              // Real coverage requires >=2 distinct people across the pair AND at least one genuinely shared task
+              const covered = (pa.length > 1 || pb.length > 1) && team.size >= 2;
               if (covered) {
                 pairedPairs.push({ who, a, b, ka, kb, overlapMin });
-                addHit(pairedByKey, ka, kb, b, overlapMin);
-                addHit(pairedByKey, kb, ka, a, overlapMin);
+                if (pa.length > 1) addHit(pairedByKey, ka, kb, b, overlapMin);
+                if (pb.length > 1) addHit(pairedByKey, kb, ka, a, overlapMin);
               } else {
                 unsharedForWho.push({ who, a, b, ka, kb, overlapMin });
               }
             }
           }
         }
-        // Soften warnings when a person only has 1-2 unshared overlapping tasks!
+        // Soften warnings when a person only has 1-2 unshared overlapping pairs!
         if (unsharedForWho.length > 0 && unsharedForWho.length <= 2) {
           for (const p of unsharedForWho) {
             softPairs.push(p);
@@ -16034,6 +16019,32 @@
             addHit(conflictByKey, p.ka, p.kb, p.b, p.overlapMin);
             addHit(conflictByKey, p.kb, p.ka, p.a, p.overlapMin);
           }
+        }
+      }
+      // Headcount check: catch impossible clusters where N simultaneous tasks have < N distinct people
+      const events = [];
+      for (const b of sched.allBars) {
+        const k = taskKey(b.zoneId, b.taskId);
+        if (getTaskPeople(k, taskAssign).length === 0) continue;
+        events.push({ t: b.start, type: 1, b, k });
+        events.push({ t: b.end + gapMin, type: -1, b, k });
+      }
+      events.sort((x, y) => (x.t - y.t) || (x.type - y.type));
+      const active = new Map();
+      for (const ev of events) {
+        if (ev.type === 1) {
+          active.set(ev.k, ev.b);
+          const distinct = new Set();
+          for (const ak of active.keys()) for (const p of getTaskPeople(ak, taskAssign)) distinct.add(p);
+          if (active.size > distinct.size) {
+            for (const ak of active.keys()) {
+              if (!conflictByKey.has(ak) && !softByKey.has(ak)) {
+                addHit(softByKey, ak, ev.k, ev.b, 0);
+              }
+            }
+          }
+        } else {
+          active.delete(ev.k);
         }
       }
       return { barByKey, byPerson, conflictByKey, softByKey, pairedByKey, conflictPairs, softPairs, pairedPairs, conflictPeople };
@@ -16093,10 +16104,12 @@
         softConflictWarn: (n) => `${n} minor overlap${n === 1 ? "" : "s"} — task share needed`,
         softShareBadge: "Task share needed",
         conflictFixBtn: "Fix Overlaps", conflictOverlap: "⚠ Overlap",
-        pairedBadge: "Shared", sharedBadge: (n) => `Shared · ${n}`,
+        pairedBadge: "Shared",
         addCoPh: "+ Helper", clearCoOpt: "— No helper —", addCoAria: (z, t) => `Helper for ${z} · ${t}`,
-        coAssignLabel: "Helper:", removeCoAria: (n) => `Remove helper ${n}`,
-        coAddedToast: (n) => `Helper set to ${n}`, coRemovedToast: (n) => `Helper removed`,
+        coAssignLabel: "Helper:",
+        coAddedToast: (n) => `Helper set to ${n}`, coRemovedToast: () => `Helper removed`,
+        softModalTitle: "Task share needed:",
+        legendConflict: "Overlap", legendSoft: "Task share needed",
         conflictBusy: (t) => `busy ${t}`, conflictInternalWarn: "Internal overlap: marble bath floors run at the same time as Level 1 hardwood mopping.",
         conflictWheelWarn: (txt) => `⚠ Overlaps with ${txt} — Re-spin recommended!`,
         conflictFixedToast: (n, rem) => rem ? `Fixed ${n} overlap(s); ${rem} remain (add more active helpers)` : `Fixed ${n} overlap(s) — schedule is conflict-free!`,
@@ -16155,10 +16168,12 @@
         softConflictWarn: (n) => `${n} solape${n === 1 ? "" : "s"} menor${n === 1 ? "" : "es"} — compartir tarea`,
         softShareBadge: "Compartir tarea",
         conflictFixBtn: "Arreglar Solapes", conflictOverlap: "⚠ Solape",
-        pairedBadge: "Compartida", sharedBadge: (n) => `Compartida · ${n}`,
+        pairedBadge: "Compartida",
         addCoPh: "+ Apoyo", clearCoOpt: "— Sin apoyo —", addCoAria: (z, t) => `Apoyo para ${z} · ${t}`,
-        coAssignLabel: "Apoyo:", removeCoAria: (n) => `Quitar apoyo ${n}`,
-        coAddedToast: (n) => `Apoyo: ${n}`, coRemovedToast: (n) => `Apoyo quitado`,
+        coAssignLabel: "Apoyo:",
+        coAddedToast: (n) => `Apoyo: ${n}`, coRemovedToast: () => `Apoyo quitado`,
+        softModalTitle: "Compartir tarea:",
+        legendConflict: "Solape", legendSoft: "Compartir tarea",
         conflictBusy: (t) => `ocupado ${t}`, conflictInternalWarn: "Solape interno: los suelos de baño de mármol coinciden con fregar madera en Nivel 1.",
         conflictWheelWarn: (txt) => `⚠ Se solapa con ${txt} — ¡recomendamos volver a girar!`,
         conflictFixedToast: (n, rem) => rem ? `Se corrigieron ${n} solape(s); quedan ${rem} (activa más personas)` : `¡${n} solape(s) corregido(s) — horario sin conflictos!`,
@@ -16340,9 +16355,9 @@
           if (wPool === "rooms" && z.group !== "rooms") continue;
           if (wPool === "baths" && z.group !== "baths") continue;
           const keys = z.tasks.map(tid => taskKey(z.id, tid));
-          const allAssigned = keys.every(k => !!rState.taskAssign[k]);
+          const allAssigned = keys.every(k => getTaskPeople(k).length > 0);
           if (wPool === "unassigned" && allAssigned) continue;
-          const targetKeys = wPool === "unassigned" ? keys.filter(k => !rState.taskAssign[k]) : keys;
+          const targetKeys = wPool === "unassigned" ? keys.filter(k => getTaskPeople(k).length === 0) : keys;
           const totalDur = targetKeys.reduce((s, k) => s + (durMap[k] || 10), 0);
           items.push({ id: "bundle::" + z.id, zone: z, keys: targetKeys, label: es ? z.es : z.en, sub: `${targetKeys.length} ${es ? "tareas" : "tasks"} · ${totalDur}m`, dur: totalDur });
         }
@@ -16352,7 +16367,7 @@
           if (wPool === "baths" && z.group !== "baths") continue;
           for (const tid of z.tasks) {
             const k = taskKey(z.id, tid);
-            if (wPool === "unassigned" && rState.taskAssign[k]) continue;
+            if (wPool === "unassigned" && getTaskPeople(k).length > 0) continue;
             const t = findTask(tid);
             const dur = durMap[k] || 10;
             items.push({ id: k, zone: z, keys: [k], label: `${es ? z.es : z.en} · ${es ? t.es : t.en}`, sub: `${dur}m`, dur });
@@ -16924,7 +16939,13 @@
       for (const b of sc.allBars) durMap[taskKey(b.zoneId, b.taskId)] = b.dur;
       const minsBy = {};
       for (const h of players) minsBy[h] = 0;
-      for (const [k, who] of Object.entries(am)) if (!isCoKey(k) && minsBy[who] !== undefined) minsBy[who] += durMap[k] || 10;
+      for (const p of allChorePairs()) {
+        const k = taskKey(p.zone.id, p.task.id);
+        const people = getTaskPeople(k, am);
+        if (!people.length) continue;
+        const share = (durMap[k] || 10) / people.length;
+        for (const who of people) if (minsBy[who] !== undefined) minsBy[who] += share;
+      }
       const maxM = Math.max(10, ...eligible.map(i => minsBy[players[i]] || 0));
       const weights = eligible.map(i => Math.max(0.2, (maxM - (minsBy[players[i]] || 0)) + 20));
       const sum = weights.reduce((a, b) => a + b, 0);
@@ -16983,7 +17004,7 @@
       const es = getLang() === "es", s = STR[es ? "es" : "en"];
       const players = rState.helpers.filter(h => wActivePlayers.has(h));
       const pool = getWheelPool();
-      const assignedTotal = Object.keys(rState.taskAssign).filter(k => !isCoKey(k)).length;
+      const assignedTotal = allChorePairs().filter(p => getTaskPeople(taskKey(p.zone.id, p.task.id)).length > 0).length;
       const current = pool.find(x => x.id === wCurrentItemId) || pool[0] || null;
       if (current) wCurrentItemId = current.id;
       const stats = getPlayerMinutes();
@@ -17089,7 +17110,7 @@
       const byPerson = cf.byPerson;
       const totalMins = sched.endMin - sched.startMin;
       const stepPct = ((30 / sched.spanMin) * 100).toFixed(4) + "%";
-      const minTrackPx = Math.max(780, Math.round(sched.spanMin * 3.8));
+      const minTrackPx = Math.max(840, Math.round(sched.spanMin * 4.4));
 
       const ticks = [];
       for (let m = sched.startMin; m <= sched.axisEnd; m += 30) {
@@ -17104,7 +17125,8 @@
         const dim = mode === "resource" && rPersonFilter !== "All" && !matchesPersonOnly(b.zoneId, b.taskId);
         const left = ((b.start - sched.startMin) / sched.spanMin) * 100;
         const width = (b.dur / sched.spanMin) * 100;
-        const isNarrow = width < 4.8;
+        const estPx = (width / 100) * (minTrackPx - 140);
+        const isNarrow = estPx < 44;
         const zShort = es ? z.shortEs : z.shortEn;
         const tShort = es ? t.shortEs : t.shortEn;
         const showTaskInTitle = (b.res === "bath-marble" || b.res === "bath-ceramic");
@@ -17112,7 +17134,8 @@
         const subTxt = mode === "person" ? (people.length > 1 ? `${tShort} · +${people.length - 1}` : tShort) : (whoStr || `${b.dur}m`);
         const isConflict = cf.conflictByKey.has(k);
         const isSoftConflict = !isConflict && cf.softByKey?.has(k);
-        const titleAttr = `${es ? z.es : z.en} · ${es ? t.es : t.en} (${fmtHM(b.start)}–${fmtHM(b.end)}, ${b.dur}m)${whoStr ? " · " + whoStr : ""}`;
+        const statusNote = isConflict ? ` · ${s.conflictOverlap}` : (isSoftConflict ? ` · ${s.softShareBadge}` : "");
+        const titleAttr = `${es ? z.es : z.en} · ${es ? t.es : t.en} (${fmtHM(b.start)}–${fmtHM(b.end)}, ${b.dur}m)${whoStr ? " · " + whoStr : ""}${statusNote}`;
         return `<button type="button" class="rst-tl-bar ${res.cls}${done ? " is-done" : ""}${dim ? " is-dim" : ""}${isNarrow ? " is-narrow" : ""}${isConflict ? " res-conflict" : (isSoftConflict ? " res-soft-conflict" : "")}" style="top:${topPx}px; left:${left.toFixed(2)}%; width:${Math.max(2.1, width).toFixed(2)}%;" data-ropen="${esc(k)}" title="${esc(titleAttr)}" aria-label="${esc(titleAttr)}"><span class="rst-tl-bar-title">${done ? "✓ " : ""}${esc(titleTxt)}</span><span class="rst-tl-bar-sub">${esc(subTxt)}</span></button>`;
       };
 
@@ -17153,7 +17176,7 @@
         let peopleList = Object.keys(byPerson).sort();
         if (rPersonFilter !== "All" && rPersonFilter !== "Unassigned") peopleList = peopleList.filter(p => p === rPersonFilter);
         const groups = peopleList.map(name => ({ name, bars: byPerson[name] }));
-        const unassignedCount = sched.allBars.filter(b => !rState.taskAssign[taskKey(b.zoneId, b.taskId)]).length;
+        const unassignedCount = sched.allBars.filter(b => getTaskPeople(taskKey(b.zoneId, b.taskId)).length === 0).length;
         rowsHtml = groups.length ? groups.map(g => {
           const total = g.bars.reduce((acc, b) => acc + b.dur, 0);
           const { placed, laneCount } = packSubLanes(g.bars);
@@ -17177,23 +17200,32 @@
           </div>`).join("");
       }
 
-      const allWarnPairs = cf.conflictPairs.length ? cf.conflictPairs : (cf.softPairs || []);
-      const isSoftBanner = cf.conflictPairs.length === 0 && (cf.softPairs || []).length > 0;
-      const conflictBannerHtml = allWarnPairs.length ? `
-        <div class="rst-conflict-banner${isSoftBanner ? " is-soft" : ""}" role="alert">
+      const hardPairs = cf.conflictPairs || [];
+      const softPairs = cf.softPairs || [];
+      const renderPairList = (pairs) => `
+        <ul class="rst-conflict-pairs">
+          ${pairs.slice(0, 8).map(cp => {
+            const za = findZone(cp.a.zoneId), ta = findTask(cp.a.taskId);
+            const zb = findZone(cp.b.zoneId), tb = findTask(cp.b.taskId);
+            return `<li><strong>${esc(cp.who)}:</strong> <button type="button" class="rst-conflict-link" data-ropen="${esc(cp.ka)}">${esc(es ? za.shortEs : za.shortEn)} · ${esc(es ? ta.shortEs : ta.shortEn)}</button> (${fmtHM(cp.a.start)}–${fmtHM(cp.a.end)}) ↔ <button type="button" class="rst-conflict-link" data-ropen="${esc(cp.kb)}">${esc(es ? zb.shortEs : zb.shortEn)} · ${esc(es ? tb.shortEs : tb.shortEn)}</button> (${fmtHM(cp.b.start)}–${fmtHM(cp.b.end)})</li>`;
+          }).join("")}
+          ${pairs.length > 8 ? `<li>+${pairs.length - 8} ${esc(es ? "más" : "more")}…</li>` : ""}
+        </ul>`;
+      const conflictBannerHtml = (hardPairs.length ? `
+        <div class="rst-conflict-banner" role="region" aria-label="${esc(s.conflictModalTitle)}">
           <div class="rst-conflict-head">
-            <strong>${esc(isSoftBanner ? s.softConflictWarn(allWarnPairs.length) : s.conflictWarn(allWarnPairs.length))}</strong>
+            <strong>${esc(s.conflictWarn(hardPairs.length))}</strong>
             <button type="button" class="rst-conflict-fix-btn" id="rstFixConflictsBtn">${esc(s.conflictFixBtn)}</button>
           </div>
-          <ul class="rst-conflict-pairs">
-            ${allWarnPairs.slice(0, 8).map(cp => {
-              const za = findZone(cp.a.zoneId), ta = findTask(cp.a.taskId);
-              const zb = findZone(cp.b.zoneId), tb = findTask(cp.b.taskId);
-              return `<li><strong>${esc(cp.who)}:</strong> <button type="button" class="rst-conflict-link" data-ropen="${esc(cp.ka)}">${esc(es ? za.shortEs : za.shortEn)} · ${esc(es ? ta.shortEs : ta.shortEn)}</button> (${fmtHM(cp.a.start)}–${fmtHM(cp.a.end)}) ↔ <button type="button" class="rst-conflict-link" data-ropen="${esc(cp.kb)}">${esc(es ? zb.shortEs : zb.shortEn)} · ${esc(es ? tb.shortEs : tb.shortEn)}</button> (${fmtHM(cp.b.start)}–${fmtHM(cp.b.end)})</li>`;
-            }).join("")}
-            ${allWarnPairs.length > 8 ? `<li>+${allWarnPairs.length - 8} ${esc(es ? "más" : "more")}…</li>` : ""}
-          </ul>
-        </div>` : "";
+          ${renderPairList(hardPairs)}
+        </div>` : "") + (softPairs.length ? `
+        <div class="rst-conflict-banner is-soft" role="region" aria-label="${esc(s.softModalTitle)}">
+          <div class="rst-conflict-head">
+            <strong>${esc(s.softConflictWarn(softPairs.length))}</strong>
+            <button type="button" class="rst-conflict-fix-btn" id="rstFixConflictsBtn">${esc(s.conflictFixBtn)}</button>
+          </div>
+          ${renderPairList(softPairs)}
+        </div>` : "");
 
       return `
         ${conflictBannerHtml}
@@ -17215,6 +17247,8 @@
           <div class="rst-tl-scroll"><div class="rst-tl-inner" style="min-width:${minTrackPx}px;"><div class="rst-tl-axis"><span></span><div class="rst-tl-ticks">${ticks.join("")}</div></div>${rowsHtml}</div></div>
           <div class="rst-tl-legend">
             ${RESOURCES.map(res => `<span><span class="rst-tl-swatch" style="background:${res.color};"></span>${esc(es ? res.es : res.en)}</span>`).join("")}
+            <span><span class="rst-tl-swatch" style="background:transparent; border:2px solid var(--oxblood);"></span>${esc(s.legendConflict)}</span>
+            <span><span class="rst-tl-swatch" style="background:transparent; border:2px solid #c98a1c;"></span>${esc(s.legendSoft)}</span>
             <span style="margin-left:auto; font-size:11px; color:var(--ink-muted);">${esc(s.schedHint)}</span>
           </div>
         </div>
@@ -17262,7 +17296,7 @@
       for (const p of allPairs) {
         const k = taskKey(p.zone.id, p.task.id);
         if (rState.miseChecked[k]) doneCount++;
-        if (rState.taskAssign[k]) assignedCount++;
+        if (getTaskPeople(k).length > 0) assignedCount++;
       }
       const filterTag = rPersonFilter === "All" ? "" : (rPersonFilter === "Unassigned" ? s.unassigned : rPersonFilter);
       const hdr = document.getElementById("rstHeaderSummary");
@@ -17310,11 +17344,17 @@
       const sched = computeSchedule(rStartTime);
       const conflicts = analyzeConflicts(sched, rState.taskAssign, 0);
       const anyDone = doneCount > 0 || Object.keys(rState.checked).length > 0;
-      const anyAssign = assignedCount > 0;
+      const anyAssign = Object.keys(rState.taskAssign).length > 0;
+      const toolbarStatusParts = [
+        `${ZONES.length} ${es ? "zonas" : "zones"}`,
+        `${allPairs.length} ${es ? "tareas paralelas" : "parallel tasks"}`
+      ];
+      const hardCnt = conflicts.conflictPairs.length;
+      const softCnt = conflicts.softPairs ? conflicts.softPairs.length : 0;
 
       const toolbar = `
         <div class="rst-toolbar">
-          <div style="font-size:13px; color:var(--ink-secondary); font-variant-numeric:tabular-nums;">${ZONES.length} ${esc(es ? "zonas" : "zones")} · ${allPairs.length} ${esc(es ? "tareas paralelas" : "parallel tasks")}${conflicts.conflictPairs.length ? ` · <strong style="color:var(--oxblood);">⚠ ${conflicts.conflictPairs.length} ${esc(es ? "solape(s)" : "overlap(s)")}</strong>` : (conflicts.softPairs?.length ? ` · <strong style="color:#8a5607;">${conflicts.softPairs.length} ${esc(es ? "por compartir" : "task share needed")}</strong>` : "")}</div>
+          <div style="font-size:13px; color:var(--ink-secondary); font-variant-numeric:tabular-nums;">${esc(toolbarStatusParts.join(" · "))}${hardCnt ? ` · <strong style="color:var(--oxblood);">⚠ ${hardCnt} ${esc(es ? (hardCnt === 1 ? "solape" : "solapes") : (hardCnt === 1 ? "overlap" : "overlaps"))}</strong>` : ""}${softCnt ? ` · <strong style="color:#8a5607;">${softCnt} ${esc(es ? (softCnt === 1 ? "por compartir" : "por compartir") : (softCnt === 1 ? "task share needed" : "task shares needed"))}</strong>` : ""}</div>
           <div style="display:flex; flex-wrap:wrap; gap:8px;">
             ${rTab !== "schedule" ? `<button class="btn-outline" id="rstHideDoneBtn" type="button" aria-pressed="${rHideDone}">${esc(rHideDone ? s.showAll : s.hideDone)}</button>` : ""}
             <button class="btn-outline" id="rstClearDoneBtn" type="button" ${!anyDone ? "disabled" : ""}>${esc(s.clearDone)}</button>
@@ -17409,8 +17449,8 @@
       const modalSoftHits = modalHardHits.length ? [] : (cf.softByKey?.get(openModalKey) || []);
       const modalHits = modalHardHits.length ? modalHardHits : modalSoftHits;
       const modalConfHtml = modalHits.length ? `
-        <div class="rst-conflict-banner${modalSoftHits.length ? " is-soft" : ""}" role="alert" style="margin-bottom:10px;">
-          <strong>${esc(modalSoftHits.length ? s.softShareBadge : s.conflictModalTitle)}</strong>
+        <div class="rst-conflict-banner${modalSoftHits.length ? " is-soft" : ""}" role="region" aria-label="${esc(modalSoftHits.length ? s.softModalTitle : s.conflictModalTitle)}" style="margin-bottom:10px;">
+          <strong>${esc(modalSoftHits.length ? s.softModalTitle : s.conflictModalTitle)}</strong>
           <ul class="rst-conflict-pairs">${modalHits.map(h => {
             const oz = findZone(h.bar.zoneId), ot = findTask(h.bar.taskId);
             return `<li>${esc(es ? oz.shortEs : oz.shortEn)} · ${esc(es ? ot.shortEs : ot.shortEn)} (${fmtHM(h.bar.start)}–${fmtHM(h.bar.end)}) <button type="button" class="rst-conflict-link" data-ropen="${esc(h.otherKey)}">${esc(s.conflictViewBtn)}</button></li>`;
@@ -17420,7 +17460,7 @@
 
       body.innerHTML = `
         <div class="rst-modal-hero">
-          <div class="rst-modal-room-stack">
+          <div class="rst-modal-room-stack${zone.img2 ? " has-two" : ""}">
             <button type="button" class="rst-zoom-btn" data-rst-zoom="${R_IMG(zone.img)}" data-rst-cap="${esc(es ? zone.es : zone.en)}"><img class="rst-modal-room-img" src="${R_IMG(zone.img)}" alt="" /></button>
             ${zone.img2 ? `<button type="button" class="rst-zoom-btn" data-rst-zoom="${R_IMG(zone.img2)}" data-rst-cap="${esc(es ? zone.es : zone.en)} (2)"><img class="rst-modal-room-img is-secondary" src="${R_IMG(zone.img2)}" alt="" /></button>` : ""}
           </div>
@@ -17430,7 +17470,7 @@
             <div class="rst-modal-controls" style="margin-bottom:0; padding:8px 10px;">
               <div class="rst-modal-assign-box">
                 <div class="rst-modal-assign-top">
-                  <label style="display:inline-flex; align-items:center; gap:6px; font-size:12.5px;"><span>${esc(s.assignedTo)}</span>${renderAssignSelect(zone, task, true, sc, cf)}</label>
+                  <label class="rst-modal-lead-lbl"><span>${esc(s.assignedTo)}</span>${renderAssignSelect(zone, task, true, sc, cf)}</label>
                   <label style="display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:600; cursor:pointer; margin-left:auto;"><input type="checkbox" data-rdone="${esc(openModalKey)}" ${done ? "checked" : ""} style="width:16px; height:16px; accent-color:var(--pine);" /><span>${esc(done ? s.doneLabel : s.markDone)}</span></label>
                 </div>
                 <div class="rst-modal-assign-co">
@@ -17487,53 +17527,71 @@
       renderRoster(); rTabsEl.querySelector(`[data-rtab="${rTab}"]`)?.focus();
     });
 
+    function promoteFirstCoToPrimary(k, ops) {
+      const cos = getCoAssignees(k);
+      if (!cos.length) return;
+      const promoted = cos[0];
+      const ck = coKey(k, promoted);
+      rState.taskAssign[k] = promoted;
+      delete rState.taskAssign[ck];
+      ops.push({ type: "setMap", map: "taskAssign", key: k, value: promoted });
+      ops.push({ type: "setMap", map: "taskAssign", key: ck, value: null });
+    }
+    function clearCoForPrimary(k, name, ops) {
+      const ck = coKey(k, name);
+      if (rState.taskAssign[ck]) {
+        delete rState.taskAssign[ck];
+        ops.push({ type: "setMap", map: "taskAssign", key: ck, value: null });
+      }
+    }
+    function clearAllCo(k, ops) {
+      const prefix = k + CO_SEP;
+      for (const ek of Object.keys(rState.taskAssign)) {
+        if (ek.startsWith(prefix)) {
+          delete rState.taskAssign[ek];
+          ops.push({ type: "setMap", map: "taskAssign", key: ek, value: null });
+        }
+      }
+    }
+
     async function handleAssignChange(el) {
       const k = el.dataset.rassign, val = el.value.trim();
       const ops = [];
       if (val) {
         rState.taskAssign[k] = val;
         ops.push({ type: "setMap", map: "taskAssign", key: k, value: val });
-        // Promote out of secondary list if already co-assigned
-        const ck = coKey(k, val);
-        if (rState.taskAssign[ck]) {
-          delete rState.taskAssign[ck];
-          ops.push({ type: "setMap", map: "taskAssign", key: ck, value: null });
-        }
+        clearCoForPrimary(k, val, ops);
       } else {
         delete rState.taskAssign[k];
         ops.push({ type: "setMap", map: "taskAssign", key: k, value: null });
+        // Prevent orphaned helper by promoting it to primary if one exists
+        promoteFirstCoToPrimary(k, ops);
       }
       saveState(); renderRoster(); if (openModalKey) renderModal();
       await sendOpsBatch(ops);
     }
     async function handleCoAddChange(el) {
       const k = el.dataset.rcoadd, val = el.value.trim();
-      const prefix = k + CO_SEP;
       const ops = [];
-      // Single helper slot per task: remove any existing ::co:: entries for k
-      for (const existingKey of Object.keys(rState.taskAssign)) {
-        if (existingKey.startsWith(prefix)) {
-          delete rState.taskAssign[existingKey];
-          ops.push({ type: "setMap", map: "taskAssign", key: existingKey, value: null });
+      const hadCo = getCoAssignees(k).length > 0;
+      clearAllCo(k, ops);
+      if (val) {
+        if (!rState.taskAssign[k]) {
+          // Never leave an orphaned helper on an unassigned task
+          rState.taskAssign[k] = val;
+          ops.push({ type: "setMap", map: "taskAssign", key: k, value: val });
+          showRstToast(STR[getLang()].assignedTo + " " + val);
+        } else if (val !== rState.taskAssign[k]) {
+          const ck = coKey(k, val);
+          rState.taskAssign[ck] = val;
+          ops.push({ type: "setMap", map: "taskAssign", key: ck, value: val });
+          showRstToast(STR[getLang()].coAddedToast(val));
         }
-      }
-      if (val && val !== rState.taskAssign[k]) {
-        const ck = coKey(k, val);
-        rState.taskAssign[ck] = val;
-        ops.push({ type: "setMap", map: "taskAssign", key: ck, value: val });
-        showRstToast(STR[getLang()].coAddedToast(val));
-      } else {
-        showRstToast(STR[getLang()].coRemovedToast(""));
+      } else if (hadCo) {
+        showRstToast(STR[getLang()].coRemovedToast());
       }
       saveState(); renderRoster(); if (openModalKey) renderModal();
-      await sendOpsBatch(ops);
-    }
-    function handleCoRemove(ck) {
-      const name = rState.taskAssign[ck] || ck.split(CO_SEP)[1] || "";
-      delete rState.taskAssign[ck];
-      saveState(); sendOp({ type: "setMap", map: "taskAssign", key: ck, value: null });
-      if (name) showRstToast(STR[getLang()].coRemovedToast(name));
-      renderRoster(); if (openModalKey) renderModal();
+      if (ops.length) await sendOpsBatch(ops);
     }
     function handleDoneChange(el) {
       const k = el.dataset.rdone, ck = !!el.checked;
@@ -17552,7 +17610,12 @@
         const { name, item } = wWinner;
         if (!rState.helpers.includes(name) || !wActivePlayers.has(name)) { wWinner = null; renderRoster(); return; }
         wWinner = null; wCurrentItemId = null;
-        const ops = item.keys.map(k => { rState.taskAssign[k] = name; return { type: "setMap", map: "taskAssign", key: k, value: name }; });
+        const ops = [];
+        for (const k of item.keys) {
+          rState.taskAssign[k] = name;
+          ops.push({ type: "setMap", map: "taskAssign", key: k, value: name });
+          clearCoForPrimary(k, name, ops);
+        }
         saveState(); renderRoster();
         await sendOpsBatch(ops);
         return;
@@ -17563,9 +17626,12 @@
         if (!players.length || !pool.length) return;
         if (!confirm(STR[getLang()].confirmAutoDraft(pool.length))) return;
         const schedOnce = computeSchedule(rStartTime);
-        // Clear overwritten keys first so fairness reflects final result, not stale pre-draft assignments!
-        for (const item of pool) for (const k of item.keys) delete rState.taskAssign[k];
         const ops = [];
+        // Clear overwritten keys (including stale helpers) first so fairness reflects final result!
+        for (const item of pool) for (const k of item.keys) {
+          delete rState.taskAssign[k];
+          clearAllCo(k, ops);
+        }
         for (const item of pool) {
           const idx = pickFairIndex(players, item, schedOnce, rState.taskAssign);
           const name = players[idx];
@@ -17585,12 +17651,12 @@
         let fixed = 0;
         for (let pass = 0; pass < 60; pass++) {
           const cfNow = analyzeConflicts(schedOnce, rState.taskAssign, 0);
-          if (!cfNow.conflictPairs.length) break;
-          const cp = cfNow.conflictPairs[0];
-          // Prefer moving the non-done, shorter task
+          const poolPairs = cfNow.conflictPairs.length ? cfNow.conflictPairs : (cfNow.softPairs || []);
+          if (!poolPairs.length) break;
+          const cp = poolPairs[0];
           const aDone = !!rState.miseChecked[cp.ka], bDone = !!rState.miseChecked[cp.kb];
           const moveKey = (bDone && !aDone) ? cp.ka : (aDone && !bDone ? cp.kb : (cp.a.dur <= cp.b.dur ? cp.ka : cp.kb));
-          const curWho = rState.taskAssign[moveKey];
+          const curWho = rState.taskAssign[moveKey] || cp.who;
           const candidates = activeList.filter(h => h !== curWho);
           if (!candidates.length) break;
           const pickIdx = pickFairIndex(candidates, { keys: [moveKey] }, schedOnce, rState.taskAssign);
@@ -17600,15 +17666,15 @@
           if (nextOv >= curOv) break;
           rState.taskAssign[moveKey] = nextWho;
           ops.push({ type: "setMap", map: "taskAssign", key: moveKey, value: nextWho });
+          clearCoForPrimary(moveKey, nextWho, ops);
           fixed++;
         }
         if (fixed > 0) { saveState(); renderRoster(); await sendOpsBatch(ops); }
-        const rem = analyzeConflicts(schedOnce, rState.taskAssign, 0).conflictPairs.length;
+        const cfAfter = analyzeConflicts(schedOnce, rState.taskAssign, 0);
+        const rem = cfAfter.conflictPairs.length + (cfAfter.softPairs ? cfAfter.softPairs.length : 0);
         showRstToast(STR[getLang()].conflictFixedToast(fixed, rem));
         return;
       }
-      const codel = e.target.closest("[data-rcodel]");
-      if (codel) { handleCoRemove(codel.dataset.rcodel); return; }
       const wp = e.target.closest("[data-wplayer]");
       if (wp && !wSpinning) {
         const n = wp.dataset.wplayer;
@@ -17629,9 +17695,19 @@
         rState.helpers = rState.helpers.filter(x => x !== name);
         wActivePlayers.delete(name);
         if (wWinner && wWinner.name === name) wWinner = null;
-        for (const k of Object.keys(rState.taskAssign)) if (rState.taskAssign[k] === name) delete rState.taskAssign[k];
+        const promoOps = [];
+        for (const k of Object.keys(rState.taskAssign)) {
+          if (rState.taskAssign[k] === name) delete rState.taskAssign[k];
+        }
+        for (const p of allChorePairs()) {
+          const tk = taskKey(p.zone.id, p.task.id);
+          if (!rState.taskAssign[tk]) promoteFirstCoToPrimary(tk, promoOps);
+        }
         if (rPersonFilter === name) rPersonFilter = "All";
-        saveState(); sendOp({ type: "removeHelper", name }); renderRoster(); return;
+        saveState();
+        await sendOp({ type: "removeHelper", name });
+        if (promoOps.length) await sendOpsBatch(promoOps);
+        renderRoster(); return;
       }
       if (e.target.id === "rstHideDoneBtn") { rHideDone = !rHideDone; renderRoster(); return; }
       if (e.target.id === "rstClearDoneBtn") {
@@ -17677,8 +17753,15 @@
         const keys = getFloorKeys(fl, actId, rFloorInclBaths);
         const ops = [];
         for (const k of keys) {
-          if (val) rState.taskAssign[k] = val; else delete rState.taskAssign[k];
-          ops.push({ type: "setMap", map: "taskAssign", key: k, value: val || null });
+          if (val) {
+            rState.taskAssign[k] = val;
+            ops.push({ type: "setMap", map: "taskAssign", key: k, value: val });
+            clearCoForPrimary(k, val, ops);
+          } else {
+            delete rState.taskAssign[k];
+            ops.push({ type: "setMap", map: "taskAssign", key: k, value: null });
+            promoteFirstCoToPrimary(k, ops);
+          }
         }
         saveState(); renderRoster(); if (openModalKey) renderModal();
         const actLabel = actId === "vacuuming" ? s.floorVacLabel : s.floorMopLabel;
@@ -17710,8 +17793,6 @@
       if (e.target === modalEl) { closeModal(); return; }
       const openJump = e.target.closest("[data-ropen]");
       if (openJump) { openModalKey = openJump.dataset.ropen; renderModal(); return; }
-      const codel = e.target.closest("[data-rcodel]");
-      if (codel) { handleCoRemove(codel.dataset.rcodel); return; }
       const zoomEl = e.target.closest("[data-rst-zoom]");
       if (zoomEl) { openZoom(zoomEl.dataset.rstZoom, zoomEl.dataset.rstCap || "", zoomEl.dataset.rstCap || ""); return; }
       if (e.target.id === "rstModalMarkDoneBtn" && openModalKey) {
