@@ -8020,7 +8020,6 @@
         "clearMap",
         "clearVotes",
         "clearGameScores",
-        "removeHelper",
         "removeVote",
         "resetCook"
       ]);
@@ -8151,7 +8150,7 @@
         title.textContent = reason ? t("VIP Unlock Required", "Se requiere acceso VIP") : t("VIP Login", "Acceso VIP");
         const desc = reason
           ? t(`Enter the VIP password to ${reason}. Normal edits and games don't need a password.`, `Ingresa la contraseña VIP para ${reason}. Los cambios normales y juegos no la necesitan.`)
-          : t("Enter the VIP password to unlock clearing, resetting, and removing people or votes on this device.", "Ingresa la contraseña VIP para habilitar el borrado, reinicio y eliminación de personas o votos en este dispositivo.");
+          : t("Enter the VIP password to unlock clearing, resetting, and deleting votes on this device.", "Ingresa la contraseña VIP para habilitar el borrado, reinicio y eliminación de votos en este dispositivo.");
 
         content.innerHTML = `
           <p class="vip-modal-desc">${escapeAttr(desc)}</p>
@@ -9617,7 +9616,7 @@
           customItems: Array.isArray(parsed.customItems) ? parsed.customItems : [],
           hideChecked: Boolean(parsed.hideChecked),
           cookProgress: (parsed.cookProgress && typeof parsed.cookProgress === "object") ? parsed.cookProgress : {},
-          helpers: Array.isArray(parsed.helpers) ? parsed.helpers : base.helpers.slice(),
+          helpers: base.helpers.slice(),
           taskAssign: (parsed.taskAssign && typeof parsed.taskAssign === "object") ? parsed.taskAssign : {},
           dishAssign: (parsed.dishAssign && typeof parsed.dishAssign === "object") ? parsed.dishAssign : {},
           dinnerTime: typeof parsed.dinnerTime === "string" && /^\d{2}:\d{2}$/.test(parsed.dinnerTime) ? parsed.dinnerTime : "18:00",
@@ -13489,7 +13488,6 @@
       const chips = state.helpers.map(h => `
         <span class="helper-chip-wrap ${window.miseHelperFilter === h ? "active" : ""}">
           <button type="button" class="helper-chip-btn" data-filter-helper="${escapeHtml(h)}" aria-pressed="${window.miseHelperFilter === h}">${escapeHtml(h)}</button>
-          <button type="button" class="helper-chip-del" data-del-helper="${escapeHtml(h)}" title="${escapeHtml(L("Remove", "Quitar"))}" aria-label="${escapeHtml(L("Remove", "Quitar") + " " + h)}">×</button>
         </span>`).join("");
       return `
         <div class="mise-controls-row">
@@ -13517,8 +13515,6 @@
               <button type="button" class="helper-chip-btn" data-filter-helper="" aria-pressed="${!window.miseHelperFilter}">${escapeHtml(L("All", "Todo"))}</button>
             </span>
             ${chips}
-            <input type="text" class="helper-add-input" id="newHelperInput" placeholder="${escapeHtml(L("+ Name", "+ Nombre"))}" aria-label="${escapeHtml(L("Add chef name", "Añadir nombre del chef"))}" />
-            <button type="button" class="btn-outline" id="addHelperBtn" style="padding:2px 8px; font-size:11px;" aria-label="${escapeHtml(L("Add chef", "Añadir chef"))}">+</button>
           </div>
         </div>`;
     };
@@ -13941,17 +13937,6 @@
       }
     }
 
-    function addHelperFromInput() {
-      const inp = document.getElementById("newHelperInput");
-      const name = (inp && inp.value || "").trim().slice(0, 24);
-      if (name && !state.helpers.includes(name)) {
-        state.helpers.push(name);
-        saveState();
-        if (window.menuSync) window.menuSync.sendOp({ type: "addHelper", name });
-        renderMise();
-      }
-    }
-
     function toggleCookStep(rid, idx) {
       if (!state.cookProgress[rid]) state.cookProgress[rid] = { ings: {}, steps: {} };
       if (state.cookProgress[rid].steps[idx]) delete state.cookProgress[rid].steps[idx];
@@ -14106,30 +14091,6 @@
         renderMise();
         return;
       }
-      const dh = e.target.closest("[data-del-helper]");
-      if (dh) {
-        const name = dh.dataset.delHelper;
-        window.vipAuth.require(() => {
-          const msg = L(`Remove "${name}" and clear their assigned tasks and dishes for everyone?`, `¿Quitar a "${name}" y borrar sus tareas y platos asignados para todos?`);
-          if (typeof window.confirm === "function" && !window.confirm(msg)) return;
-          state.helpers = state.helpers.filter(x => x !== name);
-          Object.keys(state.taskAssign).forEach(k => { if (state.taskAssign[k] === name) delete state.taskAssign[k]; });
-          Object.keys(state.dishAssign).forEach(k => { if (state.dishAssign[k] === name) delete state.dishAssign[k]; });
-          if (window.miseHelperFilter === name) {
-            window.miseHelperFilter = "";
-            try { localStorage.removeItem(ME_KEY); } catch (err) {}
-          }
-          saveState();
-          if (window.menuSync) window.menuSync.sendOp({ type: "removeHelper", name });
-          renderMise();
-          renderMenu();
-        }, { reason: L(`remove "${name}" and clear their assignments`, `quitar a "${name}" y borrar sus asignaciones`) });
-        return;
-      }
-      if (e.target.id === "addHelperBtn") {
-        addHelperFromInput();
-        return;
-      }
       const dv = e.target.closest("[data-del-vote]");
       if (dv) {
         const idx = Number(dv.dataset.delVote);
@@ -14157,10 +14118,6 @@
         const [rid, idx] = e.target.dataset.cookStep.split(":");
         toggleCookStep(rid, idx);
         return;
-      }
-      if (e.key === "Enter" && e.target.id === "newHelperInput") {
-        e.preventDefault();
-        addHelperFromInput();
       }
     });
 
@@ -14335,9 +14292,7 @@
     }
 
     function refreshMisePreservingFocus() {
-      const helperDraft = captureInputDraft("newHelperInput");
       renderMise();
-      restoreInputDraft("newHelperInput", helperDraft);
     }
 
     function refreshGalleryPreservingFocus(targetMode) {
@@ -14382,7 +14337,7 @@
       state.miseChecked = (s.miseChecked && typeof s.miseChecked === "object") ? { ...s.miseChecked } : {};
       state.customItems = Array.isArray(s.customItems) ? s.customItems.slice() : [];
       state.cookProgress = (s.cookProgress && typeof s.cookProgress === "object") ? s.cookProgress : {};
-      state.helpers = Array.isArray(s.helpers) ? s.helpers.slice() : ["Simon", "Jahaida", "Yang", "Nandeep", "Karim", "Charo", "Emelie", "Ryan", "AJ"];
+      state.helpers = ["Simon", "Jahaida", "Yang", "Nandeep", "Karim", "Charo", "Emelie", "Ryan", "AJ"];
       state.taskAssign = (s.taskAssign && typeof s.taskAssign === "object") ? { ...s.taskAssign } : {};
       state.dishAssign = (s.dishAssign && typeof s.dishAssign === "object") ? { ...s.dishAssign } : {};
       state.dinnerTime = typeof s.dinnerTime === "string" && /^\d{2}:\d{2}$/.test(s.dinnerTime) ? s.dinnerTime : "18:00";
@@ -14502,35 +14457,9 @@
           }
           break;
         }
-        case "addHelper": {
-          if (op.name && !state.helpers.includes(op.name)) {
-            state.helpers.push(op.name);
-            saveState();
-            refreshMisePreservingFocus();
-            if (galleryMode !== "board") refreshGalleryPreservingFocus(null);
-            if (activeModalId && !isTypingNoteFor(activeModalId)) {
-              const r = RECIPES.find(x => x.id === activeModalId);
-              if (r) renderModalContent(r);
-            }
-          }
-          break;
-        }
+        case "addHelper":
         case "removeHelper": {
-          state.helpers = state.helpers.filter(x => x !== op.name);
-          Object.keys(state.taskAssign).forEach(k => { if (state.taskAssign[k] === op.name) delete state.taskAssign[k]; });
-          Object.keys(state.dishAssign).forEach(k => { if (state.dishAssign[k] === op.name) delete state.dishAssign[k]; });
-          if (window.miseHelperFilter === op.name) {
-            window.miseHelperFilter = "";
-            try { localStorage.removeItem(ME_KEY); } catch (err) {}
-          }
-          saveState();
-          refreshMisePreservingFocus();
-          renderMenu();
-          if (galleryMode !== "board") refreshGalleryPreservingFocus(null);
-          if (activeModalId && !isTypingNoteFor(activeModalId)) {
-            const r = RECIPES.find(x => x.id === activeModalId);
-            if (r) renderModalContent(r);
-          }
+          // People list is locked across all pages.
           break;
         }
         case "setDinnerTime": {
@@ -16902,7 +16831,7 @@
         if (raw) {
           const p = JSON.parse(raw);
           return {
-            helpers: Array.isArray(p.helpers) ? p.helpers.slice(0, 40) : DEFAULT_PEOPLE.slice(),
+            helpers: DEFAULT_PEOPLE.slice(),
             taskAssign: p.taskAssign && typeof p.taskAssign === "object" ? p.taskAssign : {},
             miseChecked: p.miseChecked && typeof p.miseChecked === "object" ? p.miseChecked : {},
             checked: p.checked && typeof p.checked === "object" ? p.checked : {}
@@ -17142,7 +17071,7 @@
       if (!snap || !snap.initialized || !snap.state) return;
       const st = snap.state;
       const prevSet = new Set(rState.helpers);
-      rState.helpers = Array.isArray(st.helpers) ? st.helpers.slice(0, 40) : DEFAULT_PEOPLE.slice();
+      rState.helpers = DEFAULT_PEOPLE.slice();
       for (const h of rState.helpers) if (!prevSet.has(h)) wActivePlayers.add(h);
       for (const p of Array.from(wActivePlayers)) if (!rState.helpers.includes(p)) wActivePlayers.delete(p);
       rState.taskAssign = st.taskAssign && typeof st.taskAssign === "object" ? { ...st.taskAssign } : {};
@@ -17159,14 +17088,7 @@
       if (op.type === "setMap" && (op.map === "taskAssign" || op.map === "miseChecked" || op.map === "checked")) {
         if (op.value === null || op.value === undefined) delete rState[op.map][op.key]; else rState[op.map][op.key] = op.value;
       } else if (op.type === "clearMap" && (op.map === "miseChecked" || op.map === "checked" || op.map === "taskAssign")) { rState[op.map] = {}; wWinner = null; }
-      else if (op.type === "addHelper" && op.name) { if (!rState.helpers.includes(op.name) && rState.helpers.length < 40) { rState.helpers.push(op.name); wActivePlayers.add(op.name); } }
-      else if (op.type === "removeHelper" && op.name) {
-        rState.helpers = rState.helpers.filter(x => x !== op.name);
-        wActivePlayers.delete(op.name);
-        if (wWinner && wWinner.name === op.name) wWinner = null;
-        for (const k of Object.keys(rState.taskAssign)) if (rState.taskAssign[k] === op.name) delete rState.taskAssign[k];
-        if (rPersonFilter === op.name) rPersonFilter = "All";
-      } else if (op.type === "setDinnerTime" && /^\d{2}:\d{2}$/.test(op.value || "")) { rStartTime = op.value; saveStartTime(); }
+      else if (op.type === "addHelper" || op.type === "removeHelper") { return; } else if (op.type === "setDinnerTime" && /^\d{2}:\d{2}$/.test(op.value || "")) { rStartTime = op.value; saveStartTime(); }
       saveState();
       if (activeRoster && !wSpinning) scheduleRemoteRender();
     }
@@ -17253,8 +17175,7 @@
     function captureFocus(container) {
       if (!container) return null;
       const active = document.activeElement;
-      const draftInp = container.querySelector("#rstAddHelperInput");
-      const draft = draftInp ? { value: draftInp.value, start: draftInp.selectionStart, end: draftInp.selectionEnd } : null;
+      const draft = null;
       let focusSel = null;
       if (active && container.contains(active)) {
         if (active.id) focusSel = `#${active.id}`;
@@ -17270,14 +17191,10 @@
     }
     function restoreFocus(container, snap) {
       if (!container || !snap) return;
-      if (snap.draft) { const inp = container.querySelector("#rstAddHelperInput"); if (inp && snap.draft.value) inp.value = snap.draft.value; }
       if (snap.focusSel) {
         const el = container.querySelector(snap.focusSel);
         if (el && typeof el.focus === "function") {
           el.focus({ preventScroll: true });
-          if (snap.focusSel === "#rstAddHelperInput" && snap.draft && typeof el.setSelectionRange === "function" && snap.draft.start !== null) {
-            try { el.setSelectionRange(snap.draft.start, snap.draft.end); } catch (e) {}
-          }
         }
       }
     }
@@ -17998,8 +17915,7 @@
           <span class="rst-helpers-label">${esc(s.peopleLabel)}</span>
           <span class="rst-helper-wrap ${rPersonFilter === "All" ? "active" : ""}"><button class="rst-helper-btn" type="button" data-rfilter="All" aria-pressed="${rPersonFilter === "All"}">${esc(s.all)}</button></span>
           <span class="rst-helper-wrap ${rPersonFilter === "Unassigned" ? "active" : ""}"><button class="rst-helper-btn" type="button" data-rfilter="Unassigned" aria-pressed="${rPersonFilter === "Unassigned"}">${esc(s.unassigned)}</button></span>
-          ${rState.helpers.map(h => `<span class="rst-helper-wrap ${rPersonFilter === h ? "active" : ""}"><button class="rst-helper-btn" type="button" data-rfilter="${esc(h)}" aria-pressed="${rPersonFilter === h}">${esc(h)}</button><button class="rst-helper-del" type="button" data-rdelhelper="${esc(h)}" aria-label="${esc(es ? "Eliminar " + h : "Remove " + h)}">&times;</button></span>`).join("")}
-          <form class="rst-add-helper-form" id="rstAddHelperForm"><input id="rstAddHelperInput" type="text" maxlength="24" placeholder="${esc(s.addPh)}" aria-label="${esc(s.addAria)}" /><button class="btn-outline" type="submit">${esc(s.addBtn)}</button></form>
+          ${rState.helpers.map(h => `<span class="rst-helper-wrap ${rPersonFilter === h ? "active" : ""}"><button class="rst-helper-btn" type="button" data-rfilter="${esc(h)}" aria-pressed="${rPersonFilter === h}">${esc(h)}</button></span>`).join("")}
         </div>`;
 
       const sched = computeSchedule(rStartTime);
@@ -18351,30 +18267,6 @@
       if (ob) { openModal(ob.dataset.ropen); return; }
       const fl = e.target.closest("[data-rfilter]");
       if (fl) { rPersonFilter = fl.dataset.rfilter; renderRoster(); return; }
-      const dl = e.target.closest("[data-rdelhelper]");
-      if (dl) {
-        const name = dl.dataset.rdelhelper;
-        window.vipAuth.require(async () => {
-          if (!confirm(STR[getLang()].confirmRemoveHelper(name))) return;
-          rState.helpers = rState.helpers.filter(x => x !== name);
-          wActivePlayers.delete(name);
-          if (wWinner && wWinner.name === name) wWinner = null;
-          const promoOps = [];
-          for (const k of Object.keys(rState.taskAssign)) {
-            if (rState.taskAssign[k] === name) delete rState.taskAssign[k];
-          }
-          for (const p of allChorePairs()) {
-            const tk = taskKey(p.zone.id, p.task.id);
-            if (!rState.taskAssign[tk]) promoteFirstCoToPrimary(tk, promoOps);
-          }
-          if (rPersonFilter === name) rPersonFilter = "All";
-          saveState();
-          await sendOp({ type: "removeHelper", name });
-          if (promoOps.length) await sendOpsBatch(promoOps);
-          renderRoster();
-        }, { reason: getLang() === "es" ? `quitar a "${name}" de Turnos de Limpieza` : `remove "${name}" from the Cleaner Roster` });
-        return;
-      }
       if (e.target.id === "rstHideDoneBtn") { rHideDone = !rHideDone; renderRoster(); return; }
       if (e.target.id === "rstClearDoneBtn") {
         window.vipAuth.require(async () => {
@@ -18461,15 +18353,6 @@
       else if (e.target.dataset.rcoadd) handleCoAddChange(e.target);
       else if (e.target.dataset.rdone) handleDoneChange(e.target);
     });
-    appEl?.addEventListener("submit", (e) => {
-      if (e.target.id !== "rstAddHelperForm") return;
-      e.preventDefault();
-      const inp = document.getElementById("rstAddHelperInput"), name = (inp?.value || "").trim().slice(0, 24);
-      if (!name) return;
-      if (!rState.helpers.includes(name) && rState.helpers.length < 40) { rState.helpers.push(name); wActivePlayers.add(name); }
-      inp.value = ""; saveState(); sendOp({ type: "addHelper", name }); renderRoster();
-    });
-
     const modalEl = document.getElementById("rosterModal");
     modalEl?.addEventListener("click", (e) => {
       if (e.target === modalEl) { closeModal(); return; }
@@ -19408,7 +19291,7 @@
           customItems: Array.isArray(p?.customItems) ? p.customItems : [],
           recipeNotes: p && typeof p.recipeNotes === "object" && p.recipeNotes ? p.recipeNotes : {},
           servings: p && typeof p.servings === "object" && p.servings ? p.servings : { __burnedCount: 0 },
-          helpers: Array.isArray(p?.helpers) && p.helpers.length ? p.helpers : DEFAULT_PEOPLE.slice(),
+          helpers: DEFAULT_PEOPLE.slice(),
           gameScores: {
             uvas: Array.isArray(p?.gameScores?.uvas) ? p.gameScores.uvas : [],
             match: Array.isArray(p?.gameScores?.match) ? p.gameScores.match : [],
@@ -19523,7 +19406,7 @@
       if (Array.isArray(remote.customItems)) nState.customItems = remote.customItems.slice();
       if (remote.recipeNotes && typeof remote.recipeNotes === "object") nState.recipeNotes = { ...remote.recipeNotes };
       if (remote.servings && typeof remote.servings === "object") nState.servings = { ...remote.servings };
-      if (Array.isArray(remote.helpers) && remote.helpers.length) nState.helpers = remote.helpers.slice();
+      nState.helpers = DEFAULT_PEOPLE.slice();
       if (remote.gameScores && typeof remote.gameScores === "object") {
         nState.gameScores = {
           uvas: Array.isArray(remote.gameScores.uvas) ? remote.gameScores.uvas : [],
@@ -21251,7 +21134,7 @@
           checked: p?.checked && typeof p.checked === "object" ? p.checked : {},
           recipeNotes: p?.recipeNotes && typeof p.recipeNotes === "object" ? p.recipeNotes : {},
           tastingVotes: Array.isArray(p?.tastingVotes) ? p.tastingVotes : [],
-          helpers: Array.isArray(p?.helpers) && p.helpers.length ? p.helpers : DEFAULT_PEOPLE.slice(),
+          helpers: DEFAULT_PEOPLE.slice(),
           gameScores: gs
         };
       } catch (e) { return d; }
@@ -21348,7 +21231,7 @@
       if (rem.checked && typeof rem.checked === "object") sState.checked = { ...rem.checked };
       if (rem.recipeNotes && typeof rem.recipeNotes === "object") sState.recipeNotes = { ...rem.recipeNotes };
       if (Array.isArray(rem.tastingVotes)) sState.tastingVotes = rem.tastingVotes.slice();
-      if (Array.isArray(rem.helpers) && rem.helpers.length) sState.helpers = rem.helpers.slice();
+      sState.helpers = DEFAULT_PEOPLE.slice();
       if (rem.gameScores) applyScores(rem.gameScores);
       saveState(); scheduleRender();
     }
