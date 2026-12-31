@@ -4284,6 +4284,487 @@
       .dmp-masthead .masthead-title-block,
       .rst-masthead .masthead-title-block { max-width: 78%; }
     }
+    /* === Cleaner Roster Interactive Dashboard Tab === */
+    @media (min-width: 1040px) {
+      body.mode-roster.rst-dash-wide .container {
+        max-width: 1440px;
+      }
+    }
+    .rst-dash-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 14px;
+      padding: 11px 14px;
+      background: #fcfdff;
+      border: 1px solid #c7d5e0;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+    .rst-dash-summary {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      font-weight: 700;
+      color: #1a2a36;
+      font-variant-numeric: tabular-nums;
+    }
+    .rst-dash-summary-sub {
+      color: #506474;
+      font-weight: 600;
+      font-size: 12.5px;
+    }
+    .rst-dash-prog-wrap {
+      display: inline-block;
+      width: 108px;
+      height: 7px;
+      border-radius: 999px;
+      background: #dde7f0;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .rst-dash-prog-fill {
+      display: block;
+      height: 100%;
+      background: #256c57;
+      border-radius: 999px;
+      transition: width 0.2s ease;
+    }
+    .rst-dash-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .rst-dash-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+      padding: 9px 12px;
+      background: #fcfdff;
+      border: 1px solid #c7d5e0;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+    .rst-dash-filters {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px 5px;
+      flex: 1 1 260px;
+      min-width: 0;
+    }
+    .rst-dash-filters .rst-helper-btn {
+      padding: 4px 9px;
+      font-size: 12px;
+    }
+    .rst-dash-filters .rst-helper-wrap:has(.rst-helper-btn:focus-visible) {
+      outline: 2px solid #1f4b6e;
+      outline-offset: 2px;
+    }
+    .rst-dash-filters .rst-helper-btn:focus-visible {
+      outline: none;
+    }
+    .rst-dash-ctrl-lbl {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #506474;
+      margin-right: 2px;
+    }
+    .rst-dash-sort {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .rst-dash-sort-seg {
+      display: inline-flex;
+      border: 1px solid #c7d5e0;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #eef3f7;
+    }
+    .rst-dash-sort-btn {
+      border: none;
+      background: transparent;
+      color: #365166;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 10px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .rst-dash-sort-btn + .rst-dash-sort-btn {
+      border-left: 1px solid #c7d5e0;
+    }
+    .rst-dash-sort-btn.active {
+      background: #1f4b6e;
+      color: #ffffff;
+    }
+    .rst-dash-sort-btn:focus-visible {
+      outline: 2px solid #1f4b6e;
+      outline-offset: -2px;
+    }
+    .rst-dash-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 12px;
+      padding: 8px 12px;
+      background: #fcfdff;
+      border: 1px solid #c7d5e0;
+      border-radius: 9px;
+      margin-bottom: 12px;
+      font-size: 11px;
+      color: #1a2a36;
+    }
+    .rst-dash-leg-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .rst-dash-leg-sep {
+      color: #c7d5e0;
+    }
+    .rst-dash-cmark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 15px;
+      height: 15px;
+      padding: 0 3px;
+      border-radius: 999px;
+      font-size: 9px;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .rst-dash-cmark.is-sq { border-radius: 4px; }
+    .rst-dash-cmark.is-halo { box-shadow: 0 0 0 1.5px #fff; }
+    .rst-dash-marble {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 15px;
+      height: 14px;
+      border-radius: 3px;
+      background: #8a2c3e;
+      color: #fff;
+      font-size: 8.5px;
+      font-weight: 800;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .rst-dash-partner {
+      display: inline-block;
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: #e6f2f3;
+      color: #1e606b;
+      border: 1px solid #b5d5da;
+      white-space: nowrap;
+      line-height: 1.25;
+    }
+    .rst-dash-partner.is-help {
+      background: #fdf3dc;
+      color: #7c4d06;
+      border-color: #e4c686;
+    }
+    .rst-dash-idle {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #506474;
+      margin: -4px 2px 10px;
+    }
+    .rst-dash-masonry {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .rst-dash-masonry.is-single {
+      justify-content: center;
+    }
+    .rst-dash-col {
+      flex: 1 1 0;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .rst-dash-masonry.is-single .rst-dash-col {
+      flex: 0 1 560px;
+    }
+    .rst-dash-card {
+      background: #fcfdff;
+      border: 1px solid #c7d5e0;
+      border-radius: 10px;
+      overflow: hidden;
+      min-width: 0;
+    }
+    .rst-dash-card.is-unassigned {
+      border-color: #c9b38c;
+    }
+    .rst-dash-card-head {
+      position: relative;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px 10px;
+      background: #1f4b6e;
+      color: #fff;
+    }
+    .rst-dash-card.is-unassigned .rst-dash-card-head {
+      background: #7c5821;
+    }
+    .rst-dash-card-name {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .rst-dash-card-stat {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.92);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+    .rst-dash-done-pill {
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.18);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+    }
+    .rst-dash-done-pill.all-done {
+      background: #e6f7f0;
+      color: #14533e;
+    }
+    .rst-dash-card-bar {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 3px;
+      background: rgba(255,255,255,0.2);
+    }
+    .rst-dash-card-bar > span {
+      display: block;
+      height: 100%;
+      background: #6ee7b7;
+      transition: width 0.2s ease;
+    }
+    .rst-dash-card-body {
+      padding: 8px 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .rst-dash-divider {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 8.5px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      color: #8a5200;
+      padding: 1px 0;
+    }
+    .rst-dash-divider::before,
+    .rst-dash-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: #e0c588;
+    }
+    .rst-dash-grp {
+      background: #f3f7fa;
+      border: 1px solid #d5e0e9;
+      border-radius: 7px;
+      padding: 6px 7px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .rst-dash-grp.is-help {
+      background: #fff9ed;
+      border-color: #e5cb94;
+    }
+    .rst-dash-grp.is-grp-done {
+      background: #eef6f3;
+      border-color: #b8d7cb;
+    }
+    .rst-dash-grp-head {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-bottom: 5px;
+      min-width: 0;
+    }
+    .rst-dash-kit {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      color: #fff;
+      white-space: nowrap;
+      line-height: 1.25;
+      flex-shrink: 0;
+    }
+    .rst-dash-task {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #1a2a36;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .rst-dash-hint {
+      margin-left: auto;
+      font-size: 9.5px;
+      font-weight: 600;
+      color: #5c7080;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .rst-dash-cnt {
+      margin-left: auto;
+      font-size: 9.5px;
+      font-weight: 800;
+      color: #3a5468;
+      background: #fff;
+      border: 1px solid #c7d5e0;
+      border-radius: 999px;
+      padding: 1px 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .rst-dash-hint + .rst-dash-cnt { margin-left: 0; }
+    .rst-dash-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .rst-dash-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1.5px solid #c4d3df;
+      background: #ffffff;
+      color: #1a2a36;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.2;
+      cursor: pointer;
+      max-width: 100%;
+      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease, transform 0.08s ease;
+    }
+    .rst-dash-chip:hover {
+      border-color: #1f4b6e;
+      background: #f5f9fc;
+    }
+    .rst-dash-chip:active {
+      transform: scale(0.97);
+    }
+    .rst-dash-chip:focus-visible {
+      outline: 2px solid #1f4b6e;
+      outline-offset: 2px;
+    }
+    .rst-dash-chip-chk {
+      display: none;
+      width: 12px;
+      height: 12px;
+      flex-shrink: 0;
+    }
+    .rst-dash-chip .rst-dash-chip-p {
+      font-size: 10px;
+      font-weight: 700;
+      color: #1e606b;
+      white-space: nowrap;
+    }
+    .rst-dash-chip.is-help-chip .rst-dash-chip-p {
+      color: #8a5200;
+    }
+    .rst-dash-chip.is-done {
+      background: #256c57;
+      border-color: #1a5141;
+      color: #ffffff;
+    }
+    .rst-dash-chip.is-done:hover {
+      background: #1f5d4b;
+      border-color: #143f32;
+    }
+    .rst-dash-chip.is-done .rst-dash-chip-chk {
+      display: block;
+    }
+    .rst-dash-chip.is-done .rst-dash-chip-p {
+      color: rgba(255,255,255,0.9);
+      font-weight: 600;
+    }
+    .rst-dash-chip.is-done .rst-dash-marble {
+      box-shadow: 0 0 0 1px rgba(255,255,255,0.72);
+    }
+    .rst-dash-chip-lbl {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .rst-dash-footer {
+      margin-top: 12px;
+      padding: 9px 14px;
+      background: #1f4b6e;
+      color: #f2f7fb;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.45;
+    }
+    @media (max-width: 680px) {
+      .rst-dash-controls { padding: 8px 10px; }
+      .rst-dash-filters {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        padding: 2px 18px 4px 2px;
+        -webkit-mask-image: linear-gradient(to right, #000 0%, #000 88%, transparent 100%);
+        mask-image: linear-gradient(to right, #000 0%, #000 88%, transparent 100%);
+      }
+      .rst-dash-filters .rst-helper-wrap { flex-shrink: 0; }
+      .rst-dash-sort { width: 100%; justify-content: space-between; }
+      .rst-dash-sort-seg { flex: 1; display: flex; }
+      .rst-dash-sort-btn { flex: 1; font-size: 12px; padding: 7px 6px; text-align: center; }
+      .rst-dash-leg-sep { display: none; }
+      .rst-dash-legend { gap: 5px 9px; padding: 7px 10px; font-size: 10.5px; }
+      .rst-dash-chips { gap: 6px 7px; }
+      .rst-dash-chip { min-height: 40px; padding: 7px 11px; font-size: 13px; }
+      .rst-dash-chip .rst-dash-chip-p { font-size: 11px; }
+      .rst-dash-card-name { font-size: 19px; }
+    }
     .rst-toolbar {
       display: flex;
       flex-wrap: wrap;
@@ -5075,8 +5556,19 @@
       .rst-add-helper-form button { height: 38px; font-size: 16px; }
     }
     @media print {
-      .rst-toolbar, .rst-helpers-bar, .rst-modal-backdrop, .rst-tap-hint {
+      .rst-toolbar, .rst-helpers-bar, .rst-modal-backdrop, .rst-tap-hint,
+      .rst-dash-toolbar, .rst-dash-controls {
         display: none !important;
+      }
+      body.mode-roster .rst-dash-card,
+      body.mode-roster .rst-dash-grp {
+        break-inside: avoid;
+      }
+      .rst-dash-card-head, .rst-dash-kit, .rst-dash-cmark, .rst-dash-marble,
+      .rst-dash-chip.is-done, .rst-dash-footer, .rst-dash-done-pill.all-done,
+      .rst-dash-card-bar > span {
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
       }
       body.mode-roster .nav-bar {
         display: none !important;
@@ -7755,7 +8247,8 @@
       </div>
       <div class="tabs-scroll-wrap" id="rosterTabsWrap">
         <div class="tabs" id="rosterTabs" role="tablist" aria-label="Cleaner Roster views">
-          <button class="tab-btn active" id="rstTabWheel" type="button" role="tab" aria-selected="true" aria-controls="rosterApp" data-rtab="wheel">Spin &amp; Assign <span class="tab-count" id="rstWheelCount">0</span></button>
+          <button class="tab-btn active" id="rstTabDash" type="button" role="tab" aria-selected="true" aria-controls="rosterApp" data-rtab="dashboard">Dashboard <span class="tab-count" id="rstDashCount">0/54</span></button>
+          <button class="tab-btn" id="rstTabWheel" type="button" role="tab" aria-selected="false" aria-controls="rosterApp" data-rtab="wheel">Spin &amp; Assign <span class="tab-count" id="rstWheelCount">0</span></button>
           <button class="tab-btn" id="rstTabZones" type="button" role="tab" aria-selected="false" aria-controls="rosterApp" data-rtab="zones">By Zone <span class="tab-count" id="rstZonesCount">13</span></button>
           <button class="tab-btn" id="rstTabTasks" type="button" role="tab" aria-selected="false" aria-controls="rosterApp" data-rtab="tasks">By Task <span class="tab-count" id="rstTasksCount">10</span></button>
           <button class="tab-btn" id="rstTabSchedule" type="button" role="tab" aria-selected="false" aria-controls="rosterApp" data-rtab="schedule">Schedule <span class="tab-count" id="rstSchedCount">8</span></button>
@@ -7920,7 +8413,7 @@
     <!-- DUMPLINGS DAY APP (COMPLETELY SEPARATE FROM CHRISTMAS MENU) -->
     <section id="dumplingsApp" role="tabpanel" aria-labelledby="dmpTabRecipes" aria-label="Dumplings Day planner"></section>
     <!-- CLEANER ROSTER APP (COMPLETELY SEPARATE FROM CHRISTMAS & DUMPLINGS) -->
-    <section id="rosterApp" role="tabpanel" aria-labelledby="rstTabWheel" aria-label="Cleaner Roster"></section>
+    <section id="rosterApp" role="tabpanel" aria-labelledby="rstTabDash" aria-label="Cleaner Roster"></section>
 
     <section id="nyeApp" role="tabpanel" aria-labelledby="nyeTabTraditions" aria-label="Peruvian New Year"></section>
 
@@ -16660,7 +17153,9 @@
     const STR = {
       en: {
         btn: "Cleaner Roster", kicker: "House Standards, Supplies & Chore Wheel", title: "Cleaner Roster",
-        tabWheel: "Spin & Assign", tabZones: "By Zone", tabTasks: "By Task", tabSchedule: "Schedule", tabSupplies: "Supplies",
+        tabDash: "Dashboard", tabWheel: "Spin & Assign", tabZones: "By Zone", tabTasks: "By Task", tabSchedule: "Schedule", tabSupplies: "Supplies",
+        dashSortLbl: "Sort:", dashSortBal: "Balanced", dashSortAlpha: "A–Z", dashSortRem: "Most left",
+        dashTapHint: "Tap a room to mark done", dashTodo: "To do", dashDone: "Done", dashAllDone: "All done!",
         roomsHeading: "Rooms, Stairs & Entryway (Parallel Split Tasks)", bathsHeading: "Bathrooms (Split for Parallel Work)",
         peopleLabel: "Filter:", all: "All", unassigned: "Unassigned", addPh: "+ Name", addAria: "Add person name", addBtn: "Add",
         hideDone: "Hide Done", showAll: "Show All", clearDone: "Clear Done", clearAssign: "Clear Assignees",
@@ -16725,7 +17220,9 @@
       },
       es: {
         btn: "Turnos de Limpieza", kicker: "Estándares, Productos y Ruleta", title: "Turnos de Limpieza",
-        tabWheel: "Ruleta", tabZones: "Por Zona", tabTasks: "Por Tarea", tabSchedule: "Horario", tabSupplies: "Productos",
+        tabDash: "Resumen", tabWheel: "Ruleta", tabZones: "Por Zona", tabTasks: "Por Tarea", tabSchedule: "Horario", tabSupplies: "Productos",
+        dashSortLbl: "Orden:", dashSortBal: "Equilibrado", dashSortAlpha: "A–Z", dashSortRem: "Pendientes",
+        dashTapHint: "Toca una zona para marcarla", dashTodo: "Pendiente", dashDone: "Hecho", dashAllDone: "¡Todo hecho!",
         roomsHeading: "Salas, Escaleras y Entrada (Tareas Paralelas)", bathsHeading: "Baños (Divididos en Paralelo)",
         peopleLabel: "Filtrar:", all: "Todos", unassigned: "Sin asignar", addPh: "+ Nombre", addAria: "Añadir nombre", addBtn: "Añadir",
         hideDone: "Ocultar hechas", showAll: "Mostrar todo", clearDone: "Limpiar marcas", clearAssign: "Quitar asignaciones",
@@ -16874,7 +17371,9 @@
     let rState = loadState();
     let rStartTime = loadStartTime();
     let rPending = loadPending();
-    let rTab = "wheel";
+    let rTab = "dashboard";
+    let rDashSort = "balanced";
+    let rDashHideDone = false;
     let rSchedMode = "resource";
     let rPersonFilter = "All";
     let rHideDone = false;
@@ -17154,6 +17653,7 @@
     function updateChrome() {
       const es = getLang() === "es", s = STR[es ? "es" : "en"];
       document.body.classList.toggle("mode-roster", activeRoster);
+      document.body.classList.toggle("rst-dash-wide", activeRoster && rTab === "dashboard");
       const rBtn = document.getElementById("evtRosterBtn");
       if (rBtn) { rBtn.textContent = s.btn; rBtn.classList.toggle("active", activeRoster); rBtn.setAttribute("aria-pressed", String(activeRoster)); }
       if (activeRoster) {
@@ -17177,26 +17677,42 @@
     function captureFocus(container) {
       if (!container) return null;
       const active = document.activeElement;
-      const draft = null;
+      const fBar = container.querySelector(".rst-dash-filters");
+      const filterScrollLeft = fBar ? fBar.scrollLeft : 0;
       let focusSel = null;
+      let isDashChip = false;
       if (active && container.contains(active)) {
         if (active.id) focusSel = `#${active.id}`;
         else if (active.dataset) {
-          for (const k of ["rdone", "rassign", "rcoadd", "ropen", "rsub", "rfilter", "rsmode", "rfloorAssign", "wplayer"]) if (active.dataset[k]) {
-            const attr = k === "rfloorAssign" ? "rfloor-assign" : k;
-            focusSel = `[data-${attr}="${cssEsc(active.dataset[k])}"]`;
-            break;
+          if (active.dataset.rdashId) {
+            focusSel = `[data-rdash-id="${cssEsc(active.dataset.rdashId)}"]`;
+            isDashChip = true;
+          } else {
+            for (const k of ["rdone", "rdashDone", "rdashSort", "rassign", "rcoadd", "ropen", "rsub", "rfilter", "rsmode", "rfloorAssign", "wplayer"]) if (active.dataset[k]) {
+              const attr = k === "rfloorAssign" ? "rfloor-assign" : (k === "rdashDone" ? "rdash-done" : (k === "rdashSort" ? "rdash-sort" : k));
+              focusSel = `[data-${attr}="${cssEsc(active.dataset[k])}"]`;
+              break;
+            }
           }
         }
       }
-      return { draft, focusSel };
+      return { focusSel, filterScrollLeft, isDashChip };
     }
     function restoreFocus(container, snap) {
       if (!container || !snap) return;
+      const fBar = container.querySelector(".rst-dash-filters");
+      if (fBar && snap.filterScrollLeft) fBar.scrollLeft = snap.filterScrollLeft;
       if (snap.focusSel) {
-        const el = container.querySelector(snap.focusSel);
+        let el = container.querySelector(snap.focusSel);
+        if (!el && snap.isDashChip) el = container.querySelector("#rstDashHideDoneBtn");
         if (el && typeof el.focus === "function") {
           el.focus({ preventScroll: true });
+        }
+      }
+      if (fBar) {
+        const activeBtn = fBar.querySelector(".rst-helper-btn[aria-pressed='true']");
+        if (activeBtn && typeof activeBtn.scrollIntoView === "function" && fBar.scrollWidth > fBar.clientWidth) {
+          try { activeBtn.scrollIntoView({ inline: "nearest", block: "nearest" }); } catch (e) {}
         }
       }
     }
@@ -17883,6 +18399,7 @@
       if (hdr) hdr.innerHTML = s.summaryTpl(doneCount, allPairs.length, assignedCount, esc(filterTag));
 
       const tabDefs = [
+        ["rstTabDash", "dashboard", s.tabDash, `${doneCount}/${allPairs.length}`, "rstDashCount"],
         ["rstTabWheel", "wheel", s.tabWheel, allPairs.length - assignedCount, "rstWheelCount"],
         ["rstTabZones", "zones", s.tabZones, ZONES.length, "rstZonesCount"],
         ["rstTabTasks", "tasks", s.tabTasks, TASKS.length, "rstTasksCount"],
@@ -17896,13 +18413,15 @@
         el.classList.toggle("active", rTab === key);
         el.setAttribute("aria-selected", String(rTab === key));
       }
+      document.body.classList.toggle("rst-dash-wide", activeRoster && rTab === "dashboard");
 
       const app = document.getElementById("rosterApp");
       if (!app) return;
-      const ariaMap = { wheel: "rstTabWheel", zones: "rstTabZones", tasks: "rstTabTasks", schedule: "rstTabSchedule", supplies: "rstTabSupplies" };
-      app.setAttribute("aria-labelledby", ariaMap[rTab] || "rstTabWheel");
+      const ariaMap = { dashboard: "rstTabDash", wheel: "rstTabWheel", zones: "rstTabZones", tasks: "rstTabTasks", schedule: "rstTabSchedule", supplies: "rstTabSupplies" };
+      app.setAttribute("aria-labelledby", ariaMap[rTab] || "rstTabDash");
       const focusSnap = captureFocus(app);
 
+      if (rTab === "dashboard") { app.innerHTML = renderDashboardView(); restoreFocus(app, focusSnap); updateRosterTabsOverflow(); return; }
       if (rTab === "supplies") { app.innerHTML = renderSuppliesView(); restoreFocus(app, focusSnap); updateRosterTabsOverflow(); return; }
       if (rTab === "wheel") {
         app.innerHTML = renderWheelView();
@@ -17935,7 +18454,6 @@
         <div class="rst-toolbar">
           <div style="font-size:13px; color:var(--ink-secondary); font-variant-numeric:tabular-nums;">${esc(toolbarStatusParts.join(" · "))}${hardCnt ? ` · <strong style="color:var(--oxblood);">⚠ ${hardCnt} ${esc(es ? (hardCnt === 1 ? "solape" : "solapes") : (hardCnt === 1 ? "overlap" : "overlaps"))}</strong>` : ""}${softCnt ? ` · <strong style="color:#8a5607;">${softCnt} ${esc(es ? (softCnt === 1 ? "por compartir" : "por compartir") : (softCnt === 1 ? "task share needed" : "task shares needed"))}</strong>` : ""}</div>
           <div style="display:flex; flex-wrap:wrap; gap:8px;">
-            <button class="btn-outline" id="rstCheatSheetBtn" type="button" style="display:inline-flex;align-items:center;gap:5px;"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v7.5M4.8 7.2 8 10.4l3.2-3.2M2.5 13h11"/></svg>${esc(s.cheatBtn)}</button>
             ${rTab !== "schedule" ? `<button class="btn-outline" id="rstHideDoneBtn" type="button" aria-pressed="${rHideDone}">${esc(rHideDone ? s.showAll : s.hideDone)}</button>` : ""}
             <button class="btn-outline" id="rstClearDoneBtn" type="button" data-vip-gate="1" ${!anyDone ? "disabled" : ""}>${esc(s.clearDone)}</button>
             <button class="btn-outline" id="rstClearAssignBtn" type="button" data-vip-gate="1" ${!anyAssign ? "disabled" : ""}>${esc(s.clearAssign)}</button>
@@ -18100,7 +18618,7 @@
     window.addEventListener("resize", updateRosterTabsOverflow);
     rTabsEl?.addEventListener("keydown", (e) => {
       if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
-      const order = ["wheel", "zones", "tasks", "schedule", "supplies"];
+      const order = ["dashboard", "wheel", "zones", "tasks", "schedule", "supplies"];
       const idx = order.indexOf(rTab); if (idx === -1) return;
       e.preventDefault();
       rTab = order[(idx + (e.key === "ArrowRight" ? 1 : -1) + order.length) % order.length];
@@ -18271,6 +18789,20 @@
       const fl = e.target.closest("[data-rfilter]");
       if (fl) { rPersonFilter = fl.dataset.rfilter; renderRoster(); return; }
       if (e.target.closest("#rstCheatSheetBtn")) { exportCheatSheetPng(); return; }
+      if (e.target.id === "rstDashHideDoneBtn") { rDashHideDone = !rDashHideDone; renderRoster(); return; }
+      const dSortBtn = e.target.closest("[data-rdash-sort]");
+      if (dSortBtn) { rDashSort = dSortBtn.dataset.rdashSort; renderRoster(); return; }
+      const dChipBtn = e.target.closest("[data-rdash-done]");
+      if (dChipBtn) {
+        const k = dChipBtn.dataset.rdashDone;
+        const next = !rState.miseChecked[k];
+        if (next) rState.miseChecked[k] = true; else delete rState.miseChecked[k];
+        saveState();
+        sendOp({ type: "setMap", map: "miseChecked", key: k, value: next ? true : null });
+        renderRoster();
+        if (openModalKey === k) renderModal();
+        return;
+      }
       if (e.target.id === "rstHideDoneBtn") { rHideDone = !rHideDone; renderRoster(); return; }
       if (e.target.id === "rstClearDoneBtn") {
         window.vipAuth.require(async () => {
@@ -18381,8 +18913,8 @@
       const CLOTH_STYLE = {
         red:    { hex: "#b91c1c", glyph: "R",               shape: "circle", halo: true },
         blue:   { hex: "#2563eb", glyph: es ? "A" : "B",    shape: "circle", halo: false },
-        yellow: { hex: "#ca8a04", glyph: es ? "Am" : "Y",   shape: "circle", halo: false },
-        green:  { hex: "#16a34a", glyph: es ? "V" : "G",    shape: "circle", halo: false },
+        yellow: { hex: "#a16207", glyph: es ? "Am" : "Y",   shape: "circle", halo: false },
+        green:  { hex: "#15803d", glyph: es ? "V" : "G",    shape: "circle", halo: false },
         pad:    { hex: "#2b676e", glyph: "P",               shape: "square", halo: false },
         dry:    null
       };
@@ -18435,7 +18967,7 @@
               rooms: []
             });
           }
-          map.get(gk).rooms.push({ label: it.zoneLabel, marble: it.marble, partners: e.partners, role: e.role });
+          map.get(gk).rooms.push({ key: it.key, label: it.zoneLabel, marble: it.marble, partners: e.partners, role: e.role });
         }
         return Array.from(map.values()).sort((a, b) => {
           if (a.role !== b.role) return a.role === "lead" ? -1 : 1;
@@ -19000,6 +19532,216 @@
     }
 
     window.exportRosterCheatSheetPng = exportCheatSheetPng;
+
+    // === Live Interactive Dashboard Tab (same Grab & Go model, responsive 4/2/1 masonry, live tick-off) ===
+    function getDashCols() {
+      const w = window.innerWidth || 1200;
+      if (w >= 1040) return 4;
+      if (w >= 680) return 2;
+      return 1;
+    }
+
+    function estimateDashCardHeight(card) {
+      let h = 42;
+      let prevRole = "";
+      for (const g of card.groups) {
+        if (prevRole === "lead" && g.role === "help") h += 18;
+        const chipRows = Math.max(1, Math.ceil(g.rooms.reduce((acc, r) => acc + r.label.length * 7 + (r.marble ? 20 : 0) + (r.partners.length ? 48 : 0) + 22, 0) / 270));
+        h += 38 + chipRows * 28;
+        prevRole = g.role;
+      }
+      return h;
+    }
+
+    function renderDashboardView() {
+      const es = getLang() === "es", s = STR[es ? "es" : "en"];
+      const model = buildCheatSheetModel();
+      const { CLOTH_STYLE, totalTasks, totalPeople, unassignedCount, idlePeople } = model;
+
+      // Global live done count (unique tasks across all 54 tasks)
+      const allUniqueKeys = new Set();
+      let doneUnique = 0;
+      for (const z of ZONES) for (const tid of z.tasks) {
+        const k = taskKey(z.id, tid);
+        if (allUniqueKeys.has(k)) continue;
+        allUniqueKeys.add(k);
+        if (rState.miseChecked[k]) doneUnique++;
+      }
+      const pct = totalTasks ? Math.round((doneUnique / totalTasks) * 100) : 0;
+
+      // Apply dashboard display filter + hideDone (NEVER mutates PNG export!)
+      let visibleCards = model.cards.map(c => {
+        let totalCard = 0, doneCard = 0;
+        const groups = [];
+        for (const g of c.groups) {
+          let gTotal = g.rooms.length, gDone = 0;
+          const rooms = [];
+          for (const r of g.rooms) {
+            totalCard++;
+            const isDone = !!rState.miseChecked[r.key];
+            if (isDone) { doneCard++; gDone++; }
+            if (!rDashHideDone || !isDone) rooms.push({ ...r, done: isDone });
+          }
+          if (rooms.length) groups.push({ ...g, rooms, gTotal, gDone, allDone: gDone === gTotal });
+        }
+        return { ...c, groups, totalCard, doneCard, remCard: totalCard - doneCard };
+      });
+
+      if (rPersonFilter === "Unassigned") {
+        visibleCards = visibleCards.filter(c => c.isUnassigned);
+      } else if (rPersonFilter !== "All") {
+        visibleCards = visibleCards.filter(c => c.name === rPersonFilter);
+      }
+      const hadMatchingCards = visibleCards.length > 0;
+      if (rDashHideDone) {
+        visibleCards = visibleCards.filter(c => c.groups.length > 0);
+      }
+
+      // Sorting & keep resize tracker fresh across tab switches/rotations
+      rDashLastCols = getDashCols();
+      const isSingle = visibleCards.length === 1;
+      let cols = isSingle ? 1 : Math.min(rDashLastCols, Math.max(1, visibleCards.length));
+      const columns = Array.from({ length: cols }, () => ({ h: 0, cards: [] }));
+      if (rDashSort === "alpha") {
+        visibleCards.sort((a, b) => (a.isUnassigned ? 1 : 0) - (b.isUnassigned ? 1 : 0) || a.name.localeCompare(b.name));
+        visibleCards.forEach((c, i) => columns[i % cols].cards.push(c));
+      } else if (rDashSort === "remaining") {
+        visibleCards.sort((a, b) => b.remCard - a.remCard || a.name.localeCompare(b.name));
+        visibleCards.forEach((c, i) => columns[i % cols].cards.push(c));
+      } else {
+        // Balanced masonry: tallest card into shortest column
+        visibleCards.sort((a, b) => estimateDashCardHeight(b) - estimateDashCardHeight(a) || a.name.localeCompare(b.name));
+        for (const c of visibleCards) {
+          let best = columns[0];
+          for (let i = 1; i < columns.length; i++) if (columns[i].h < best.h) best = columns[i];
+          best.cards.push(c);
+          best.h += estimateDashCardHeight(c) + 12;
+        }
+      }
+
+      const chkSvg = '<svg class="rst-dash-chip-chk" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7.4 5.6 10.5 11.5 3.6"/></svg>';
+      const dlSvg = '<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v7.5M4.8 7.2 8 10.4l3.2-3.2M2.5 13h11"/></svg>';
+      const cmark = (cs, extraCls = "", decorative = false) => cs ? `<span class="rst-dash-cmark${cs.shape === "square" ? " is-sq" : ""}${cs.halo ? " is-halo" : ""} ${extraCls}" style="background:${cs.hex}"${decorative ? ' aria-hidden="true"' : ""}>${esc(cs.glyph)}</span>` : "";
+
+      const toolbar = `
+        <div class="rst-dash-toolbar">
+          <div class="rst-dash-summary">
+            <span>${doneUnique}/${totalTasks} ${esc(es ? "completadas" : "done")} (${pct}%)</span>
+            <span class="rst-dash-prog-wrap" role="progressbar" aria-label="${esc(es ? "Progreso de limpieza" : "Cleaning progress")}" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-valuetext="${doneUnique}/${totalTasks} (${pct}%)"><span class="rst-dash-prog-fill" style="width:${pct}%"></span></span>
+            <span class="rst-dash-summary-sub">${totalPeople} ${esc(es ? (totalPeople === 1 ? "persona" : "personas") : (totalPeople === 1 ? "person" : "people"))}${unassignedCount ? ` · ${unassignedCount} ${esc(es ? "sin asignar" : "unassigned")}` : ""} · ${esc(s.dashTapHint)}</span>
+          </div>
+          <div class="rst-dash-actions">
+            <button class="btn-outline" id="rstDashHideDoneBtn" type="button" aria-pressed="${rDashHideDone}">${esc(rDashHideDone ? s.showAll : s.hideDone)}</button>
+            <button class="btn-outline" id="rstCheatSheetBtn" type="button" style="display:inline-flex;align-items:center;gap:5px;">${dlSvg}${esc(s.cheatBtn)}</button>
+          </div>
+        </div>`;
+
+      const controls = `
+        <div class="rst-dash-controls">
+          <div class="rst-dash-filters" role="group" aria-label="${esc(es ? "Filtrar por persona" : "Filter by person")}">
+            <span class="rst-dash-ctrl-lbl" aria-hidden="true">${esc(s.peopleLabel)}</span>
+            <span class="rst-helper-wrap ${rPersonFilter === "All" ? "active" : ""}"><button class="rst-helper-btn" type="button" data-rfilter="All" aria-pressed="${rPersonFilter === "All"}">${esc(s.all)}</button></span>
+            ${(unassignedCount || rPersonFilter === "Unassigned") ? `<span class="rst-helper-wrap ${rPersonFilter === "Unassigned" ? "active" : ""}"><button class="rst-helper-btn" type="button" data-rfilter="Unassigned" aria-pressed="${rPersonFilter === "Unassigned"}">${esc(s.unassigned)}</button></span>` : ""}
+            ${rState.helpers.map(h => `<span class="rst-helper-wrap ${rPersonFilter === h ? "active" : ""}"><button class="rst-helper-btn" type="button" data-rfilter="${esc(h)}" aria-pressed="${rPersonFilter === h}">${esc(h)}</button></span>`).join("")}
+          </div>
+          <div class="rst-dash-sort">
+            <span class="rst-dash-ctrl-lbl" aria-hidden="true">${esc(s.dashSortLbl)}</span>
+            <div class="rst-dash-sort-seg" role="group" aria-label="${esc(es ? "Ordenar personas" : "Sort people")}">
+              <button class="rst-dash-sort-btn ${rDashSort === "balanced" ? "active" : ""}" type="button" data-rdash-sort="balanced" aria-pressed="${rDashSort === "balanced"}">${esc(s.dashSortBal)}</button>
+              <button class="rst-dash-sort-btn ${rDashSort === "alpha" ? "active" : ""}" type="button" data-rdash-sort="alpha" aria-pressed="${rDashSort === "alpha"}">${esc(s.dashSortAlpha)}</button>
+              <button class="rst-dash-sort-btn ${rDashSort === "remaining" ? "active" : ""}" type="button" data-rdash-sort="remaining" aria-pressed="${rDashSort === "remaining"}">${esc(s.dashSortRem)}</button>
+            </div>
+          </div>
+        </div>`;
+
+      const legend = `
+        <div class="rst-dash-legend">
+          <span class="rst-dash-ctrl-lbl">${esc(es ? "Paños:" : "Cloths:")}</span>
+          <span class="rst-dash-leg-item">${cmark(CLOTH_STYLE.red, "", true)} ${esc(es ? "WC" : "Toilet")}</span>
+          <span class="rst-dash-leg-item">${cmark(CLOTH_STYLE.blue, "", true)} ${esc(es ? "Cristal" : "Glass")}</span>
+          <span class="rst-dash-leg-item">${cmark(CLOTH_STYLE.yellow, "", true)} ${esc(es ? "Polvo/Mármol" : "Dust/Marble")}</span>
+          <span class="rst-dash-leg-item">${cmark(CLOTH_STYLE.green, "", true)} ${esc(es ? "Cocina" : "Kitchen")}</span>
+          <span class="rst-dash-leg-item">${cmark(CLOTH_STYLE.pad, "", true)} ${esc(es ? "Mopa" : "Mop pad")}</span>
+          <span class="rst-dash-leg-sep" aria-hidden="true">|</span>
+          <span class="rst-dash-leg-item"><span class="rst-dash-marble" aria-hidden="true">M</span> ${esc(es ? "Mármol" : "Marble")}</span>
+          <span class="rst-dash-leg-sep" aria-hidden="true">|</span>
+          <span class="rst-dash-leg-item"><span class="rst-dash-partner">${esc(es ? "+Nombre" : "+Name")}</span> ${esc(es ? "Co-tarea" : "Co-task")}</span>
+          <span class="rst-dash-leg-item"><span class="rst-dash-partner is-help">${esc(es ? "c/ Nombre" : "w/ Name")}</span> ${esc(es ? "Apoyo" : "Helping")}</span>
+          <span class="rst-dash-leg-sep" aria-hidden="true">|</span>
+          <span class="rst-dash-leg-item"><span class="rst-dash-chip" style="pointer-events:none;padding:2px 6px;font-size:10px;min-height:0;">${esc(s.dashTodo)}</span></span>
+          <span class="rst-dash-leg-item"><span class="rst-dash-chip is-done" style="pointer-events:none;padding:2px 6px;font-size:10px;min-height:0;">${chkSvg}${esc(s.dashDone)}</span></span>
+        </div>`;
+
+      const renderCard = (card, cardIdx) => {
+        const cardPct = card.totalCard ? Math.round((card.doneCard / card.totalCard) * 100) : 0;
+        const allDone = card.totalCard > 0 && card.doneCard === card.totalCard;
+        const headId = `rdash-card-${cardIdx}`;
+        const statMeta = card.isUnassigned
+          ? `${card.leadN} ${es ? "pend." : "open"}`
+          : `${card.leadN} ${es ? "líder" : "lead"}${card.helpN ? ` · ${card.helpN} ${es ? "apoyo" : "help"}` : ""}`;
+        let prevRole = "";
+        const bodyHtml = card.groups.map(g => {
+          const div = (prevRole === "lead" && g.role === "help")
+            ? `<div class="rst-dash-divider">${esc(es ? "APOYANDO" : "HELPING")}</div>`
+            : "";
+          prevRole = g.role;
+          const isHelp = g.role === "help";
+          const chipsHtml = g.rooms.map(r => {
+            const pTxt = r.partners && r.partners.length ? (r.role === "lead" ? "+" : (es ? "c/" : "w/") + " ") + r.partners.join(", ") : "";
+            const chipId = `${card.name}|${g.role}|${r.key}`;
+            const ariaTxt = `${r.label}${g.isBath && g.taskLabel ? " · " + g.taskLabel : " · " + g.kitLabel}${r.marble ? (es ? " (Mármol)" : " (Marble)") : ""}${pTxt ? " " + pTxt : ""}${r.done ? (es ? " — hecho" : " — done") : ""}`;
+            return `<button class="rst-dash-chip${isHelp ? " is-help-chip" : ""}${r.done ? " is-done" : ""}" type="button" data-rdash-done="${esc(r.key)}" data-rdash-id="${esc(chipId)}" aria-pressed="${r.done}" aria-label="${esc(ariaTxt)}">${chkSvg}<span class="rst-dash-chip-lbl">${esc(r.label)}</span>${r.marble ? '<span class="rst-dash-marble" aria-hidden="true">M</span>' : ""}${pTxt ? `<span class="rst-dash-chip-p">${esc(pTxt)}</span>` : ""}</button>`;
+          }).join("");
+          const cntBadge = (rDashHideDone && g.gDone > 0)
+            ? `<span class="rst-dash-cnt">${g.rooms.length}/${g.gTotal}</span>`
+            : (g.gTotal > 1 ? `<span class="rst-dash-cnt">×${g.gTotal}</span>` : "");
+          return `${div}<div class="rst-dash-grp${isHelp ? " is-help" : ""}${g.allDone ? " is-grp-done" : ""}">
+            <div class="rst-dash-grp-head">
+              ${cmark(g.clothStyle)}
+              <span class="rst-dash-kit" style="background:${g.kitColor}">${esc(g.kitLabel)}</span>
+              ${g.isBath && g.taskLabel ? `<span class="rst-dash-task">${esc(g.taskLabel)}</span>` : ""}
+              ${!g.isBath && g.hint ? `<span class="rst-dash-hint">${esc(g.hint)}</span>` : ""}
+              ${cntBadge}
+            </div>
+            <div class="rst-dash-chips">${chipsHtml}</div>
+          </div>`;
+        }).join("");
+        return `<section class="rst-dash-card${card.isUnassigned ? " is-unassigned" : ""}" aria-labelledby="${headId}">
+          <div class="rst-dash-card-head">
+            <h2 class="rst-dash-card-name" id="${headId}">${esc(card.name)}</h2>
+            <div class="rst-dash-card-stat"><span>${esc(statMeta)}</span><span class="rst-dash-done-pill${allDone ? " all-done" : ""}">${allDone ? "✓ " : ""}${card.doneCard}/${card.totalCard}</span></div>
+            <div class="rst-dash-card-bar"><span style="width:${cardPct}%"></span></div>
+          </div>
+          <div class="rst-dash-card-body">${bodyHtml}</div>
+        </section>`;
+      };
+
+      const idleNote = idlePeople.length && rPersonFilter === "All"
+        ? `<div class="rst-dash-idle">${esc(es ? "Sin tareas asignadas:" : "No tasks assigned:")} ${esc(idlePeople.join(", "))}</div>`
+        : "";
+
+      let cardSeq = 0;
+      const gridHtml = visibleCards.length
+        ? `<div class="rst-dash-masonry${isSingle ? " is-single" : ""}">${columns.map(col => `<div class="rst-dash-col">${col.cards.map(c => renderCard(c, cardSeq++)).join("")}</div>`).join("")}</div>`
+        : `<div class="rst-empty">${esc(rDashHideDone && hadMatchingCards ? s.dashAllDone : s.emptyMsg)}</div>`;
+
+      const footer = `<div class="rst-dash-footer">${esc(es
+        ? "NO mezclar sprays (lejía / CLR / Lysol)  ·  SIN CLR, Vim ni Windex en Mármol (M)  ·  Toallitas a la basura (¡nunca al WC!)  ·  Arriba → abajo, seco → húmedo"
+        : "NEVER mix sprays (bleach / CLR / Lysol)  ·  NO CLR, Vim or Windex on Marble (M)  ·  Trash all wipes (never flush!)  ·  Top → bottom, dry → wet")}</div>`;
+
+      return toolbar + controls + legend + idleNote + gridHtml + footer;
+    }
+
+    let rDashLastCols = getDashCols();
+    let rDashResizeT = null;
+    window.addEventListener("resize", () => {
+      if (!activeRoster || rTab !== "dashboard") return;
+      const nextCols = getDashCols();
+      if (nextCols === rDashLastCols) return;
+      rDashLastCols = nextCols;
+      clearTimeout(rDashResizeT);
+      rDashResizeT = setTimeout(() => { if (activeRoster && rTab === "dashboard") renderRoster(); }, 100);
+    });
 
     const modalEl = document.getElementById("rosterModal");
     modalEl?.addEventListener("click", (e) => {
