@@ -4159,7 +4159,7 @@
     }
     .rst-task-row {
       display: grid;
-      grid-template-columns: auto minmax(0, 1fr) auto;
+      grid-template-columns: auto minmax(0, 1fr) 264px;
       grid-template-areas: "check info assign";
       align-items: start;
       gap: 6px 12px;
@@ -4226,28 +4226,73 @@
       min-width: 0;
     }
     .rst-assign-line {
-      display: flex;
-      align-items: center;
-      gap: 5px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 6px;
       width: 100%;
-      justify-content: flex-end;
     }
     .rst-assign-line .assign-select {
-      max-width: 175px;
-      min-width: 112px;
+      width: 100%;
+      max-width: none;
+      min-width: 0;
       height: 32px;
-      padding: 0 26px 0 8px;
+      padding: 0 24px 0 8px;
       font-size: 12.5px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
     .rst-co-add {
       height: 32px;
-      max-width: 106px;
-      min-width: 82px;
-      padding: 0 22px 0 7px;
+      width: 100%;
+      max-width: none;
+      min-width: 0;
+      padding: 0 22px 0 8px;
       font-size: 12px;
       color: var(--ink-secondary);
       border-style: dashed;
       background-color: var(--surface);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .rst-co-add.has-helper {
+      border-style: solid;
+      border-color: #9bbbd0;
+      background-color: var(--pine-soft);
+      color: var(--pine);
+      font-weight: 600;
+    }
+    .rst-soft-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 2px;
+      background: #fef5e2;
+      color: #8a5607;
+      border: 1px solid #e5c989;
+      white-space: nowrap;
+    }
+    .assign-select.is-soft-conflict {
+      border-color: #d9a441;
+      background-color: #fffaf0;
+      color: #7c4d06;
+    }
+    .rst-conflict-banner.is-soft {
+      background: #fef8ea;
+      border-color: #e5c989;
+      border-left-color: #c98a1c;
+      color: #6b4305;
+    }
+    .rst-conflict-banner.is-soft .rst-conflict-fix-btn {
+      background: #b57b14;
+      border-color: #b57b14;
+    }
+    .rst-tl-bar.res-soft-conflict {
+      box-shadow: 0 0 0 2px #f6e7c1, 0 0 0 3px #c98a1c;
     }
     .rst-co-list {
       display: flex;
@@ -4789,9 +4834,9 @@
       .rst-task-sub { gap: 5px 6px; }
       .rst-task-row .rst-tap-hint { font-size: 11.5px; display: block; width: 100%; }
       .rst-assign-group { align-items: stretch; width: 100%; }
-      .rst-assign-line { justify-content: flex-start; gap: 6px; }
-      .rst-assign-line .assign-select { flex: 1 1 auto; max-width: none; min-width: 0; height: 36px; font-size: 13.5px; }
-      .rst-co-add { flex: 0 0 auto; height: 36px; max-width: 118px; font-size: 12.5px; }
+      .rst-assign-line { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px; }
+      .rst-assign-line .assign-select { width: 100%; max-width: none; min-width: 0; height: 36px; font-size: 13px; }
+      .rst-co-add { width: 100%; max-width: none; min-width: 0; height: 36px; font-size: 12.5px; }
       .rst-co-list { justify-content: flex-start; }
       .rst-co-chip { padding: 3px 4px 3px 9px; font-size: 12px; }
       .rst-co-del { width: 24px; height: 24px; font-size: 15px; }
@@ -15944,8 +15989,10 @@
         }
       }
       const conflictByKey = new Map();
+      const softByKey = new Map();
       const pairedByKey = new Map();
       const conflictPairs = [];
+      const softPairs = [];
       const pairedPairs = [];
       const conflictPeople = new Set();
       const addHit = (map, k, otherKey, bar, overlapMin) => {
@@ -15954,6 +16001,7 @@
       };
       for (const [who, list] of Object.entries(byPerson)) {
         list.sort((a, b) => a.start - b.start);
+        const unsharedForWho = [];
         for (let i = 0; i < list.length; i++) {
           for (let j = i + 1; j < list.length; j++) {
             const a = list[i], b = list[j];
@@ -15961,22 +16009,34 @@
             if (a.start < b.end + gapMin && b.start < a.end + gapMin) {
               const overlapMin = Math.max(0, Math.min(a.end, b.end) - Math.max(a.start, b.start));
               const ka = taskKey(a.zoneId, a.taskId), kb = taskKey(b.zoneId, b.taskId);
-              const bothShared = getTaskPeople(ka, taskAssign).length > 1 && getTaskPeople(kb, taskAssign).length > 1;
-              if (bothShared) {
+              const covered = getCoAssignees(ka, taskAssign).length > 0 || getCoAssignees(kb, taskAssign).length > 0;
+              if (covered) {
                 pairedPairs.push({ who, a, b, ka, kb, overlapMin });
                 addHit(pairedByKey, ka, kb, b, overlapMin);
                 addHit(pairedByKey, kb, ka, a, overlapMin);
               } else {
-                conflictPeople.add(who);
-                conflictPairs.push({ who, a, b, ka, kb, overlapMin });
-                addHit(conflictByKey, ka, kb, b, overlapMin);
-                addHit(conflictByKey, kb, ka, a, overlapMin);
+                unsharedForWho.push({ who, a, b, ka, kb, overlapMin });
               }
             }
           }
         }
+        // Soften warnings when a person only has 1-2 unshared overlapping tasks!
+        if (unsharedForWho.length > 0 && unsharedForWho.length <= 2) {
+          for (const p of unsharedForWho) {
+            softPairs.push(p);
+            addHit(softByKey, p.ka, p.kb, p.b, p.overlapMin);
+            addHit(softByKey, p.kb, p.ka, p.a, p.overlapMin);
+          }
+        } else if (unsharedForWho.length > 2) {
+          conflictPeople.add(who);
+          for (const p of unsharedForWho) {
+            conflictPairs.push(p);
+            addHit(conflictByKey, p.ka, p.kb, p.b, p.overlapMin);
+            addHit(conflictByKey, p.kb, p.ka, p.a, p.overlapMin);
+          }
+        }
       }
-      return { barByKey, byPerson, conflictByKey, pairedByKey, conflictPairs, pairedPairs, conflictPeople };
+      return { barByKey, byPerson, conflictByKey, softByKey, pairedByKey, conflictPairs, softPairs, pairedPairs, conflictPeople };
     }
 
     function checkCandidateConflicts(who, candidateKeys, sched, taskAssign, gapMin = 0) {
@@ -16030,11 +16090,13 @@
         schedHint: "Top-down: Tidy → Dust (2 kits) → Glass → Shark Vac → Mop. Marble & Ceramic baths run in parallel. Tap any bar for photo & guide.",
         routeHeading: "Handover Route by Shared Tool", routeHeadingPer: "Individual Chore Lists",
         conflictWarn: (n) => `⚠️ ${n} overlapping assignment${n === 1 ? "" : "s"} detected — add a helper to share or reassign!`,
+        softConflictWarn: (n) => `${n} minor overlap${n === 1 ? "" : "s"} — task share needed`,
+        softShareBadge: "Task share needed",
         conflictFixBtn: "Fix Overlaps", conflictOverlap: "⚠ Overlap",
-        pairedBadge: "Paired", sharedBadge: (n) => `Shared · ${n}`,
-        addCoPh: "+ Helper", addCoAria: (z, t) => `Add secondary helper for ${z} · ${t}`,
-        coAssignLabel: "Sharing with:", removeCoAria: (n) => `Remove helper ${n}`,
-        coAddedToast: (n) => `Added ${n} as helper`, coRemovedToast: (n) => `Removed ${n} from shared task`,
+        pairedBadge: "Shared", sharedBadge: (n) => `Shared · ${n}`,
+        addCoPh: "+ Helper", clearCoOpt: "— No helper —", addCoAria: (z, t) => `Helper for ${z} · ${t}`,
+        coAssignLabel: "Helper:", removeCoAria: (n) => `Remove helper ${n}`,
+        coAddedToast: (n) => `Helper set to ${n}`, coRemovedToast: (n) => `Helper removed`,
         conflictBusy: (t) => `busy ${t}`, conflictInternalWarn: "Internal overlap: marble bath floors run at the same time as Level 1 hardwood mopping.",
         conflictWheelWarn: (txt) => `⚠ Overlaps with ${txt} — Re-spin recommended!`,
         conflictFixedToast: (n, rem) => rem ? `Fixed ${n} overlap(s); ${rem} remain (add more active helpers)` : `Fixed ${n} overlap(s) — schedule is conflict-free!`,
@@ -16090,11 +16152,13 @@
         schedHint: "Orden: Recoger → Polvo (2 kits) → Cristales → Shark → Fregar. Mármol y Cerámica van en paralelo. Toca un bloque para ver guía.",
         routeHeading: "Ruta de Entrega por Herramienta", routeHeadingPer: "Listas Individuales",
         conflictWarn: (n) => `⚠️ ${n} solape${n === 1 ? "" : "s"} de horario detectado${n === 1 ? "" : "s"} — ¡añade un apoyo para compartir o reasigna!`,
+        softConflictWarn: (n) => `${n} solape${n === 1 ? "" : "s"} menor${n === 1 ? "" : "es"} — compartir tarea`,
+        softShareBadge: "Compartir tarea",
         conflictFixBtn: "Arreglar Solapes", conflictOverlap: "⚠ Solape",
-        pairedBadge: "En pareja", sharedBadge: (n) => `Compartida · ${n}`,
-        addCoPh: "+ Apoyo", addCoAria: (z, t) => `Añadir apoyo secundario para ${z} · ${t}`,
-        coAssignLabel: "Compartida con:", removeCoAria: (n) => `Quitar apoyo ${n}`,
-        coAddedToast: (n) => `${n} añadido como apoyo`, coRemovedToast: (n) => `${n} quitado de la tarea compartida`,
+        pairedBadge: "Compartida", sharedBadge: (n) => `Compartida · ${n}`,
+        addCoPh: "+ Apoyo", clearCoOpt: "— Sin apoyo —", addCoAria: (z, t) => `Apoyo para ${z} · ${t}`,
+        coAssignLabel: "Apoyo:", removeCoAria: (n) => `Quitar apoyo ${n}`,
+        coAddedToast: (n) => `Apoyo: ${n}`, coRemovedToast: (n) => `Apoyo quitado`,
         conflictBusy: (t) => `ocupado ${t}`, conflictInternalWarn: "Solape interno: los suelos de baño de mármol coinciden con fregar madera en Nivel 1.",
         conflictWheelWarn: (txt) => `⚠ Se solapa con ${txt} — ¡recomendamos volver a girar!`,
         conflictFixedToast: (n, rem) => rem ? `Se corrigieron ${n} solape(s); quedan ${rem} (activa más personas)` : `¡${n} solape(s) corregido(s) — horario sin conflictos!`,
@@ -16557,7 +16621,8 @@
       const es = getLang() === "es", s = STR[es ? "es" : "en"], k = taskKey(zone.id, task.id), cur = rState.taskAssign[k] || "";
       const sc = sched || computeSchedule(rStartTime);
       const cf = conflicts || analyzeConflicts(sc, rState.taskAssign, 0);
-      const hasConf = cf.conflictByKey.has(k);
+      const hasHard = cf.conflictByKey.has(k);
+      const hasSoft = !hasHard && cf.softByKey?.has(k);
       const names = rState.helpers.slice(); if (cur && !names.includes(cur)) names.push(cur);
       const aria = `${s.assignedTo} ${es ? zone.es : zone.en} · ${es ? task.es : task.en}`;
       const opts = names.map(h => {
@@ -16566,7 +16631,8 @@
         const label = busy ? `${h} (${s.conflictBusy(`${fmtHM(busy.start)}–${fmtHM(busy.end)}`)})` : h;
         return `<option value="${esc(h)}" ${cur === h ? "selected" : ""}>${esc(label)}</option>`;
       }).join("");
-      return `<select class="assign-select${hasConf ? " is-conflict" : ""}" data-rassign="${esc(k)}" aria-label="${esc(aria)}"${inModal ? ' style="font-size:13px; padding:4px 8px;"' : ""}><option value="">${esc(s.unassignedOpt)}</option>${opts}</select>`;
+      const cls = `assign-select${hasHard ? " is-conflict" : (hasSoft ? " is-soft-conflict" : "")}`;
+      return `<select class="${cls}" data-rassign="${esc(k)}" aria-label="${esc(aria)}"${inModal ? ' style="font-size:13px; padding:4px 8px;"' : ""}><option value="">${esc(s.unassignedOpt)}</option>${opts}</select>`;
     }
 
     function getFloorKeys(floor, actId, includeBaths = rFloorInclBaths) {
@@ -16708,38 +16774,36 @@
 
     function renderCoAddSelect(zone, task, sched) {
       const es = getLang() === "es", s = STR[es ? "es" : "en"], k = taskKey(zone.id, task.id);
-      const taken = new Set(getTaskPeople(k));
-      const available = rState.helpers.filter(h => !taken.has(h));
-      if (!available.length) return "";
+      const primary = rState.taskAssign[k] || "";
+      const curCo = getCoAssignees(k)[0] || "";
+      const available = rState.helpers.filter(h => h !== primary);
+      if (curCo && !available.includes(curCo)) available.push(curCo);
       const sc = sched || computeSchedule(rStartTime);
       const opts = available.map(h => {
         const chk = checkCandidateConflicts(h, [k], sc, rState.taskAssign, 0);
         const busy = chk.external.length ? chk.external[0].other : null;
         const label = busy ? `${h} (${s.conflictBusy(`${fmtHM(busy.start)}–${fmtHM(busy.end)}`)})` : h;
-        return `<option value="${esc(h)}">${esc(label)}</option>`;
+        return `<option value="${esc(h)}" ${curCo === h ? "selected" : ""}>${esc(label)}</option>`;
       }).join("");
-      return `<select class="assign-select rst-co-add" data-rcoadd="${esc(k)}" aria-label="${esc(s.addCoAria(es ? zone.es : zone.en, es ? task.es : task.en))}"><option value="" selected>${esc(s.addCoPh)}</option>${opts}</select>`;
-    }
-
-    function renderCoChips(k) {
-      const s = STR[getLang()], co = getCoAssignees(k);
-      if (!co.length) return "";
-      return co.map(h => `<span class="rst-co-chip">${esc(h)}<button type="button" class="rst-co-del" data-rcodel="${esc(coKey(k, h))}" aria-label="${esc(s.removeCoAria(h))}">&times;</button></span>`).join("");
+      const blankLbl = curCo ? s.clearCoOpt : s.addCoPh;
+      return `<select class="assign-select rst-co-add${curCo ? " has-helper" : ""}" data-rcoadd="${esc(k)}" aria-label="${esc(s.addCoAria(es ? zone.es : zone.en, es ? task.es : task.en))}"><option value="" ${!curCo ? "selected" : ""}>${esc(blankLbl)}</option>${opts}</select>`;
     }
 
     function renderRow(zone, task, labelText, sched, conflicts) {
       const es = getLang() === "es", s = STR[es ? "es" : "en"], k = taskKey(zone.id, task.id);
       const done = !!rState.miseChecked[k], people = getTaskPeople(k), prog = criteriaProgress(zone.id, task);
       const ci = getClothInfo(zone.id, task.id);
-      const hits = conflicts ? conflicts.conflictByKey.get(k) : null;
+      const hardHits = conflicts ? conflicts.conflictByKey.get(k) : null;
+      const softHits = conflicts ? conflicts.softByKey?.get(k) : null;
       const pairedHits = conflicts ? conflicts.pairedByKey?.get(k) : null;
-      const overlapPill = hits && hits.length
-        ? `<button type="button" class="rst-overlap-pill" data-ropen="${esc(k)}">${esc(s.conflictOverlap)}</button>`
-        : (pairedHits && pairedHits.length ? `<span class="rst-paired-pill">${esc(s.pairedBadge)}</span>` : "");
-      const sharedPill = people.length > 1 ? `<span class="rst-shared-pill">${esc(s.sharedBadge(people.length))}</span>` : "";
+      // IMPORTANT: Use <span> (NOT nested <button>!) inside <button class="rst-task-open">
+      const statusPill = hardHits && hardHits.length
+        ? `<span class="rst-overlap-pill">${esc(s.conflictOverlap)}</span>`
+        : (softHits && softHits.length
+          ? `<span class="rst-soft-pill">${esc(s.softShareBadge)}</span>`
+          : (pairedHits && pairedHits.length ? `<span class="rst-paired-pill">${esc(s.pairedBadge)}</span>` : ""));
       const clothBadge = ci && ci.meta ? `<span class="rst-cloth-pill"><span class="rst-cloth-dot ${ci.meta.dot}" aria-hidden="true"></span>${esc(es ? ci.meta.es.split(" (")[0] : ci.meta.en.split(" (")[0])}</span>` : "";
-      const coChips = renderCoChips(k);
-      const coAdd = renderCoAddSelect(zone, task, sched);
+      const coSlot = renderCoAddSelect(zone, task, sched);
       return `
         <div class="rst-task-row ${done ? "done" : ""}">
           <input type="checkbox" data-rdone="${esc(k)}" ${done ? "checked" : ""} aria-label="${esc(labelText)}" />
@@ -16747,15 +16811,13 @@
             <span class="rst-task-title">${esc(labelText)}</span>
             <span class="rst-task-sub">
               <span class="rst-crit-pill ${prog.done === prog.total ? "complete" : ""}">${esc(s.criteriaCount(prog.done, prog.total))}</span>
-              ${overlapPill}
-              ${sharedPill}
+              ${statusPill}
               ${clothBadge}
               <span class="rst-tap-hint">${esc(s.tapCriteria)}</span>
             </span>
           </button>
           <div class="rst-assign-group">
-            <div class="rst-assign-line">${renderAssignSelect(zone, task, false, sched, conflicts)}${coAdd}</div>
-            ${coChips ? `<div class="rst-co-list">${coChips}</div>` : ""}
+            <div class="rst-assign-line">${renderAssignSelect(zone, task, false, sched, conflicts)}${coSlot}</div>
           </div>
           <span class="rst-print-assignee${people.length ? "" : " is-unassigned"}">${esc(people.join(" + ") || s.unassignedOpt)}</span>
         </div>`;
@@ -17049,8 +17111,9 @@
         const titleTxt = mode === "person" ? `${zShort}` : (showTaskInTitle ? `${zShort} · ${tShort}` : zShort);
         const subTxt = mode === "person" ? (people.length > 1 ? `${tShort} · +${people.length - 1}` : tShort) : (whoStr || `${b.dur}m`);
         const isConflict = cf.conflictByKey.has(k);
+        const isSoftConflict = !isConflict && cf.softByKey?.has(k);
         const titleAttr = `${es ? z.es : z.en} · ${es ? t.es : t.en} (${fmtHM(b.start)}–${fmtHM(b.end)}, ${b.dur}m)${whoStr ? " · " + whoStr : ""}`;
-        return `<button type="button" class="rst-tl-bar ${res.cls}${done ? " is-done" : ""}${dim ? " is-dim" : ""}${isNarrow ? " is-narrow" : ""}${isConflict ? " res-conflict" : ""}" style="top:${topPx}px; left:${left.toFixed(2)}%; width:${Math.max(2.1, width).toFixed(2)}%;" data-ropen="${esc(k)}" title="${esc(titleAttr)}" aria-label="${esc(titleAttr)}"><span class="rst-tl-bar-title">${done ? "✓ " : ""}${esc(titleTxt)}</span><span class="rst-tl-bar-sub">${esc(subTxt)}</span></button>`;
+        return `<button type="button" class="rst-tl-bar ${res.cls}${done ? " is-done" : ""}${dim ? " is-dim" : ""}${isNarrow ? " is-narrow" : ""}${isConflict ? " res-conflict" : (isSoftConflict ? " res-soft-conflict" : "")}" style="top:${topPx}px; left:${left.toFixed(2)}%; width:${Math.max(2.1, width).toFixed(2)}%;" data-ropen="${esc(k)}" title="${esc(titleAttr)}" aria-label="${esc(titleAttr)}"><span class="rst-tl-bar-title">${done ? "✓ " : ""}${esc(titleTxt)}</span><span class="rst-tl-bar-sub">${esc(subTxt)}</span></button>`;
       };
 
       // Sub-lane packer so overlapping bars in By Person NEVER occlude each other!
@@ -17114,19 +17177,21 @@
           </div>`).join("");
       }
 
-      const conflictBannerHtml = cf.conflictPairs.length ? `
-        <div class="rst-conflict-banner" role="alert">
+      const allWarnPairs = cf.conflictPairs.length ? cf.conflictPairs : (cf.softPairs || []);
+      const isSoftBanner = cf.conflictPairs.length === 0 && (cf.softPairs || []).length > 0;
+      const conflictBannerHtml = allWarnPairs.length ? `
+        <div class="rst-conflict-banner${isSoftBanner ? " is-soft" : ""}" role="alert">
           <div class="rst-conflict-head">
-            <strong>${esc(s.conflictWarn(cf.conflictPairs.length))}</strong>
+            <strong>${esc(isSoftBanner ? s.softConflictWarn(allWarnPairs.length) : s.conflictWarn(allWarnPairs.length))}</strong>
             <button type="button" class="rst-conflict-fix-btn" id="rstFixConflictsBtn">${esc(s.conflictFixBtn)}</button>
           </div>
           <ul class="rst-conflict-pairs">
-            ${cf.conflictPairs.slice(0, 8).map(cp => {
+            ${allWarnPairs.slice(0, 8).map(cp => {
               const za = findZone(cp.a.zoneId), ta = findTask(cp.a.taskId);
               const zb = findZone(cp.b.zoneId), tb = findTask(cp.b.taskId);
               return `<li><strong>${esc(cp.who)}:</strong> <button type="button" class="rst-conflict-link" data-ropen="${esc(cp.ka)}">${esc(es ? za.shortEs : za.shortEn)} · ${esc(es ? ta.shortEs : ta.shortEn)}</button> (${fmtHM(cp.a.start)}–${fmtHM(cp.a.end)}) ↔ <button type="button" class="rst-conflict-link" data-ropen="${esc(cp.kb)}">${esc(es ? zb.shortEs : zb.shortEn)} · ${esc(es ? tb.shortEs : tb.shortEn)}</button> (${fmtHM(cp.b.start)}–${fmtHM(cp.b.end)})</li>`;
             }).join("")}
-            ${cf.conflictPairs.length > 8 ? `<li>+${cf.conflictPairs.length - 8} ${esc(es ? "más" : "more")}…</li>` : ""}
+            ${allWarnPairs.length > 8 ? `<li>+${allWarnPairs.length - 8} ${esc(es ? "más" : "more")}…</li>` : ""}
           </ul>
         </div>` : "";
 
@@ -17249,7 +17314,7 @@
 
       const toolbar = `
         <div class="rst-toolbar">
-          <div style="font-size:13px; color:var(--ink-secondary); font-variant-numeric:tabular-nums;">${ZONES.length} ${esc(es ? "zonas" : "zones")} · ${allPairs.length} ${esc(es ? "tareas paralelas" : "parallel tasks")}${conflicts.conflictPairs.length ? ` · <strong style="color:var(--oxblood);">⚠ ${conflicts.conflictPairs.length} ${esc(es ? "solape(s)" : "overlap(s)")}</strong>` : ""}</div>
+          <div style="font-size:13px; color:var(--ink-secondary); font-variant-numeric:tabular-nums;">${ZONES.length} ${esc(es ? "zonas" : "zones")} · ${allPairs.length} ${esc(es ? "tareas paralelas" : "parallel tasks")}${conflicts.conflictPairs.length ? ` · <strong style="color:var(--oxblood);">⚠ ${conflicts.conflictPairs.length} ${esc(es ? "solape(s)" : "overlap(s)")}</strong>` : (conflicts.softPairs?.length ? ` · <strong style="color:#8a5607;">${conflicts.softPairs.length} ${esc(es ? "por compartir" : "task share needed")}</strong>` : "")}</div>
           <div style="display:flex; flex-wrap:wrap; gap:8px;">
             ${rTab !== "schedule" ? `<button class="btn-outline" id="rstHideDoneBtn" type="button" aria-pressed="${rHideDone}">${esc(rHideDone ? s.showAll : s.hideDone)}</button>` : ""}
             <button class="btn-outline" id="rstClearDoneBtn" type="button" ${!anyDone ? "disabled" : ""}>${esc(s.clearDone)}</button>
@@ -17340,10 +17405,12 @@
       const prods = pIds.map(pid => PROD_MAP[pid]).filter(Boolean);
       const sc = computeSchedule(rStartTime);
       const cf = analyzeConflicts(sc, rState.taskAssign, 0);
-      const modalHits = cf.conflictByKey.get(openModalKey) || [];
+      const modalHardHits = cf.conflictByKey.get(openModalKey) || [];
+      const modalSoftHits = modalHardHits.length ? [] : (cf.softByKey?.get(openModalKey) || []);
+      const modalHits = modalHardHits.length ? modalHardHits : modalSoftHits;
       const modalConfHtml = modalHits.length ? `
-        <div class="rst-conflict-banner" role="alert" style="margin-bottom:10px;">
-          <strong>${esc(s.conflictModalTitle)}</strong>
+        <div class="rst-conflict-banner${modalSoftHits.length ? " is-soft" : ""}" role="alert" style="margin-bottom:10px;">
+          <strong>${esc(modalSoftHits.length ? s.softShareBadge : s.conflictModalTitle)}</strong>
           <ul class="rst-conflict-pairs">${modalHits.map(h => {
             const oz = findZone(h.bar.zoneId), ot = findTask(h.bar.taskId);
             return `<li>${esc(es ? oz.shortEs : oz.shortEn)} · ${esc(es ? ot.shortEs : ot.shortEn)} (${fmtHM(h.bar.start)}–${fmtHM(h.bar.end)}) <button type="button" class="rst-conflict-link" data-ropen="${esc(h.otherKey)}">${esc(s.conflictViewBtn)}</button></li>`;
@@ -17367,9 +17434,7 @@
                   <label style="display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:600; cursor:pointer; margin-left:auto;"><input type="checkbox" data-rdone="${esc(openModalKey)}" ${done ? "checked" : ""} style="width:16px; height:16px; accent-color:var(--pine);" /><span>${esc(done ? s.doneLabel : s.markDone)}</span></label>
                 </div>
                 <div class="rst-modal-assign-co">
-                  <span style="font-size:12px; color:var(--ink-secondary);">${esc(s.coAssignLabel)}</span>
-                  ${renderCoChips(openModalKey)}
-                  ${renderCoAddSelect(zone, task, sc)}
+                  <label style="display:inline-flex; align-items:center; gap:6px; font-size:12px; color:var(--ink-secondary); width:100%;"><span>${esc(s.coAssignLabel)}</span><span style="flex:1; min-width:0;">${renderCoAddSelect(zone, task, sc)}</span></label>
                 </div>
               </div>
             </div>
@@ -17441,15 +17506,27 @@
       saveState(); renderRoster(); if (openModalKey) renderModal();
       await sendOpsBatch(ops);
     }
-    function handleCoAddChange(el) {
+    async function handleCoAddChange(el) {
       const k = el.dataset.rcoadd, val = el.value.trim();
-      if (!val || getTaskPeople(k).includes(val)) { el.value = ""; return; }
-      const ck = coKey(k, val);
-      rState.taskAssign[ck] = val;
-      el.value = "";
-      saveState(); sendOp({ type: "setMap", map: "taskAssign", key: ck, value: val });
-      showRstToast(STR[getLang()].coAddedToast(val));
-      renderRoster(); if (openModalKey) renderModal();
+      const prefix = k + CO_SEP;
+      const ops = [];
+      // Single helper slot per task: remove any existing ::co:: entries for k
+      for (const existingKey of Object.keys(rState.taskAssign)) {
+        if (existingKey.startsWith(prefix)) {
+          delete rState.taskAssign[existingKey];
+          ops.push({ type: "setMap", map: "taskAssign", key: existingKey, value: null });
+        }
+      }
+      if (val && val !== rState.taskAssign[k]) {
+        const ck = coKey(k, val);
+        rState.taskAssign[ck] = val;
+        ops.push({ type: "setMap", map: "taskAssign", key: ck, value: val });
+        showRstToast(STR[getLang()].coAddedToast(val));
+      } else {
+        showRstToast(STR[getLang()].coRemovedToast(""));
+      }
+      saveState(); renderRoster(); if (openModalKey) renderModal();
+      await sendOpsBatch(ops);
     }
     function handleCoRemove(ck) {
       const name = rState.taskAssign[ck] || ck.split(CO_SEP)[1] || "";
