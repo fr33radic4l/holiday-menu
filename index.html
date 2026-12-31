@@ -3480,6 +3480,9 @@
     body.mode-roster .rst-tl-bar.res-dust {
       background: #56738c;
     }
+    body.mode-roster .rst-tl-bar.res-dust2 {
+      background: #3e6380;
+    }
     body.mode-roster .rst-tl-bar.res-bath-ceramic {
       background: #8a3a3a;
     }
@@ -15456,8 +15459,7 @@
     const RST_START_KEY = "cleaner_roster_start_v1";
     const SYNC_BASE = "https://holiday-menu-sync.d12017k.workers.dev/roster";
     const WS_BASE = SYNC_BASE.replace(/^http/, "ws") + "/ws";
-    const DEFAULT_PEOPLE = ["Simon", "Jahaida", "Yang", "Nandeep", "Karim", "Charo", "Emelie", "Ryan", "AJ"];
-    const DEFAULT_START = "09:30";
+    const DEFAULT_PEOPLE = ["Simon", "Jahaida", "Yang", "Nandeep", "Charo", "Emelie", "Ryan", "AJ"];
     const R_IMG = (name) => `assets/roster/${name}`;
     const WHEEL_COLORS = ["#1f4b6e", "#2b676e", "#3d6a89", "#536b80", "#2c748a", "#5f839c", "#345973", "#49797f", "#668299", "#285870"];
 
@@ -15690,7 +15692,8 @@
 
     const RESOURCES = [
       { id: "tidy", cls: "res-tidy", color: "#536b80", en: "Tidy & Baskets", es: "Orden y Cestos", subEn: "Clear floors first", subEs: "Despejar suelos" },
-      { id: "dust", cls: "res-dust", color: "#56738c", en: "Dusting Kit", es: "Kit de Polvo", subEn: "Swiffer, Pledge, Method", subEs: "Swiffer, Pledge, Method" },
+      { id: "dust", cls: "res-dust", color: "#56738c", en: "Dusting Kit 1", es: "Kit de Polvo 1", subEn: "Swiffer, Pledge, Method #1", subEs: "Swiffer, Pledge, Method #1" },
+      { id: "dust2", cls: "res-dust2", color: "#3e6380", en: "Dusting Kit 2", es: "Kit de Polvo 2", subEn: "Swiffer, Pledge, Method #2", subEs: "Swiffer, Pledge, Method #2" },
       { id: "glass", cls: "res-glass", color: "#2c748a", en: "Glass Kit", es: "Kit Cristales", subEn: "Windex + paper towel", subEs: "Windex + papel" },
       { id: "vac", cls: "res-vac", color: "#1f4b6e", en: "Shark Vacuum / Broom", es: "Shark / Escoba", subEn: "Slow edge passes", subEs: "Pasadas lentas" },
       { id: "mop", cls: "res-mop", color: "#2b676e", en: "Floor Mops", es: "Mopas / Fregona", subEn: "Bona / Shark / Bucket", subEs: "Bona / Shark / Cubo" },
@@ -15724,7 +15727,7 @@
     function computeSchedule(startHM, bufferMin) {
       const t0 = parseHM(startHM);
       const buf = Math.max(0, Math.min(20, Number(bufferMin !== undefined ? bufferMin : rBufferMin) || 0));
-      const lanes = { tidy: [], dust: [], glass: [], vac: [], mop: [], "bath-marble": [], "bath-ceramic": [] };
+      const lanes = { tidy: [], dust: [], dust2: [], glass: [], vac: [], mop: [], "bath-marble": [], "bath-ceramic": [] };
       const allBars = [];
       const nextOn = (lane) => (lane.length ? lane[lane.length - 1].end + buf : t0);
 
@@ -15735,9 +15738,12 @@
           const b = { res: "tidy", zoneId: r.id, taskId: "tidy", start: ts, end: ts + r.tidy, dur: r.tidy };
           lanes.tidy.push(b); allBars.push(b); readyForDust = b.end + buf;
         }
-        const dStart = Math.max(nextOn(lanes.dust), readyForDust);
-        const dBar = { res: "dust", zoneId: r.id, taskId: "dusting", start: dStart, end: dStart + r.dust, dur: r.dust };
-        lanes.dust.push(dBar); allBars.push(dBar);
+        const d1Start = Math.max(nextOn(lanes.dust), readyForDust);
+        const d2Start = Math.max(nextOn(lanes.dust2), readyForDust);
+        const dustLaneKey = d1Start <= d2Start ? "dust" : "dust2";
+        const dStart = Math.min(d1Start, d2Start);
+        const dBar = { res: dustLaneKey, zoneId: r.id, taskId: "dusting", start: dStart, end: dStart + r.dust, dur: r.dust };
+        lanes[dustLaneKey].push(dBar); allBars.push(dBar);
 
         let readyForVac = dBar.end + buf;
         if (r.glass > 0) {
@@ -15861,7 +15867,7 @@
         startLabel: "Start time:", bufLabel: "Buffer:", modeResource: "By Resource", modePerson: "By Person", ariaSchedMode: "Schedule view mode",
         schedTitleRes: "Shared Resource Timeline", schedTitlePer: "Personal Timeline (By Person)",
         schedSub: (s, e, m, b) => `${s} → ${e} (${Math.floor(m / 60)}h ${m % 60}m total) · ${b ? `${b}m handover buffer · ` : ""}zero double-booked tools`,
-        schedHint: "Top-down: Tidy → Dust → Glass → Shark Vac → Mop. Marble & Ceramic baths run in parallel. Tap any bar for photo & guide.",
+        schedHint: "Top-down: Tidy → Dust (2 kits) → Glass → Shark Vac → Mop. Marble & Ceramic baths run in parallel. Tap any bar for photo & guide.",
         routeHeading: "Handover Route by Shared Tool", routeHeadingPer: "Individual Chore Lists",
         conflictWarn: (n) => `⚠️ ${n} overlapping assignment${n === 1 ? "" : "s"} detected — nobody can be in two rooms at once!`,
         conflictFixBtn: "Fix Overlaps", conflictOverlap: "⚠ Overlap",
@@ -15917,7 +15923,7 @@
         startLabel: "Hora inicio:", bufLabel: "Margen:", modeResource: "Por Recurso", modePerson: "Por Persona", ariaSchedMode: "Modo de vista del horario",
         schedTitleRes: "Cronograma de Recursos Compartidos", schedTitlePer: "Horario Individual (Por Persona)",
         schedSub: (s, e, m, b) => `${s} → ${e} (${Math.floor(m / 60)}h ${m % 60}m total) · ${b ? `${b}m margen de relevo · ` : ""}sin solapes de herramientas`,
-        schedHint: "Orden: Recoger → Polvo → Cristales → Shark → Fregar. Mármol y Cerámica van en paralelo. Toca un bloque para ver guía.",
+        schedHint: "Orden: Recoger → Polvo (2 kits) → Cristales → Shark → Fregar. Mármol y Cerámica van en paralelo. Toca un bloque para ver guía.",
         routeHeading: "Ruta de Entrega por Herramienta", routeHeadingPer: "Listas Individuales",
         conflictWarn: (n) => `⚠️ ${n} solape${n === 1 ? "" : "s"} de horario detectado${n === 1 ? "" : "s"} — ¡nadie puede estar en dos salas a la vez!`,
         conflictFixBtn: "Arreglar Solapes", conflictOverlap: "⚠ Solape",
