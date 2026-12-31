@@ -4158,22 +4158,26 @@
       font-variant-numeric: tabular-nums;
     }
     .rst-task-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 9px 4px;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      grid-template-areas: "check info assign";
+      align-items: start;
+      gap: 6px 12px;
+      padding: 11px 4px;
       border-bottom: 1px solid var(--surface-subtle);
     }
     .rst-task-row:last-child { border-bottom: none; }
     .rst-task-row input[type="checkbox"] {
-      width: 17px;
-      height: 17px;
+      grid-area: check;
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
       accent-color: var(--pine);
       flex-shrink: 0;
       cursor: pointer;
     }
     .rst-task-open {
-      flex: 1;
+      grid-area: info;
       min-width: 0;
       background: none;
       border: none;
@@ -4182,7 +4186,7 @@
       cursor: pointer;
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: 4px;
     }
     .rst-task-open:hover .rst-task-title {
       color: var(--pine);
@@ -4190,10 +4194,10 @@
       text-underline-offset: 2px;
     }
     .rst-task-title {
-      font-size: 13.5px;
-      font-weight: 500;
+      font-size: 14px;
+      font-weight: 600;
       color: var(--ink);
-      line-height: 1.3;
+      line-height: 1.28;
     }
     .rst-task-row.done .rst-task-title {
       text-decoration: line-through;
@@ -4205,7 +4209,128 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
+      gap: 4px 6px;
+    }
+    .rst-tap-hint {
+      font-size: 11px;
+      color: var(--ink-muted);
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+    .rst-assign-group {
+      grid-area: assign;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 5px;
+      min-width: 0;
+    }
+    .rst-assign-line {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      width: 100%;
+      justify-content: flex-end;
+    }
+    .rst-assign-line .assign-select {
+      max-width: 175px;
+      min-width: 112px;
+      height: 32px;
+      padding: 0 26px 0 8px;
+      font-size: 12.5px;
+    }
+    .rst-co-add {
+      height: 32px;
+      max-width: 106px;
+      min-width: 82px;
+      padding: 0 22px 0 7px;
+      font-size: 12px;
+      color: var(--ink-secondary);
+      border-style: dashed;
+      background-color: var(--surface);
+    }
+    .rst-co-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      justify-content: flex-end;
+    }
+    .rst-co-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px 3px 2px 7px;
+      border-radius: 999px;
+      background: var(--pine-soft);
+      border: 1px solid #b8cdda;
+      color: var(--pine);
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+    .rst-co-del {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border: none;
+      border-radius: 50%;
+      background: transparent;
+      color: var(--pine);
+      font-size: 14px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 0;
+    }
+    .rst-co-del:hover {
+      background: rgba(31, 75, 110, 0.14);
+    }
+    .rst-shared-pill, .rst-paired-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 2px;
+      white-space: nowrap;
+    }
+    .rst-shared-pill {
+      background: #e3eef6;
+      color: #1f4b6e;
+      border: 1px solid #b9cfdf;
+    }
+    .rst-paired-pill {
+      background: #e2f0ee;
+      color: #1f5c54;
+      border: 1px solid #b2d4cf;
+    }
+    .rst-modal-assign-box {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      width: 100%;
+    }
+    .rst-modal-assign-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+    }
+    .rst-modal-assign-co {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
       gap: 6px;
+      padding-top: 6px;
+      border-top: 1px solid var(--surface-subtle);
+      width: 100%;
+    }
+    .rst-modal-assign-co .rst-co-add {
+      height: 30px;
+      font-size: 12px;
     }
     .rst-crit-pill {
       font-size: 10.5px;
@@ -4647,7 +4772,29 @@
     }
     @media (max-width: 680px) {
       .rst-grid { grid-template-columns: 1fr; }
-      .rst-task-row { flex-wrap: wrap; gap: 6px 8px; }
+      .rst-task-row {
+        grid-template-columns: auto minmax(0, 1fr);
+        grid-template-areas:
+          "check info"
+          "empty assign";
+        gap: 8px 10px;
+        padding: 12px 2px;
+      }
+      .rst-task-row input[type="checkbox"] {
+        width: 20px;
+        height: 20px;
+        margin-top: 1px;
+      }
+      .rst-task-title { font-size: 15px; line-height: 1.25; }
+      .rst-task-sub { gap: 5px 6px; }
+      .rst-task-row .rst-tap-hint { font-size: 11.5px; display: block; width: 100%; }
+      .rst-assign-group { align-items: stretch; width: 100%; }
+      .rst-assign-line { justify-content: flex-start; gap: 6px; }
+      .rst-assign-line .assign-select { flex: 1 1 auto; max-width: none; min-width: 0; height: 36px; font-size: 13.5px; }
+      .rst-co-add { flex: 0 0 auto; height: 36px; max-width: 118px; font-size: 12.5px; }
+      .rst-co-list { justify-content: flex-start; }
+      .rst-co-chip { padding: 3px 4px 3px 9px; font-size: 12px; }
+      .rst-co-del { width: 24px; height: 24px; font-size: 15px; }
       .rst-modal-sheet { padding: 18px 16px 16px; }
       .rst-helper-wrap { height: 34px; }
       .rst-helper-btn { padding: 0 12px; font-size: 12.5px; }
@@ -4674,8 +4821,10 @@
         padding: 10px 12px;
         break-inside: avoid;
       }
+      body.mode-roster .rst-assign-group { display: none !important; }
       body.mode-roster .rst-print-assignee {
         display: inline-block !important;
+        grid-area: assign;
         print-color-adjust: exact;
         -webkit-print-color-adjust: exact;
       }
@@ -5629,7 +5778,7 @@
       .rst-modal-room-img.is-secondary { width: 100%; height: auto; aspect-ratio: 3 / 4; }
       .rst-tl-time-input { height: 36px; font-size: 16px; }
       .rst-sched-mode button { min-height: 34px; padding: 6px 12px; }
-      .rst-task-row .assign-select { min-height: 34px; font-size: 13px; }
+      .rst-task-row .assign-select { min-height: 36px; font-size: 13.5px; }
       .rst-add-helper-form { margin-left: 0; flex: 1 1 100%; }
       .rst-add-helper-form input { flex: 1; min-width: 120px; }
       .wheel-player-pill { padding: 7px 12px; font-size: 12.5px; }
@@ -15789,16 +15938,19 @@
       for (const b of sched.allBars) {
         const k = taskKey(b.zoneId, b.taskId);
         barByKey[k] = b;
-        const who = taskAssign[k] || "";
-        if (!who) continue;
-        (byPerson[who] = byPerson[who] || []).push(b);
+        const people = getTaskPeople(k, taskAssign);
+        for (const who of people) {
+          (byPerson[who] = byPerson[who] || []).push(b);
+        }
       }
       const conflictByKey = new Map();
+      const pairedByKey = new Map();
       const conflictPairs = [];
+      const pairedPairs = [];
       const conflictPeople = new Set();
-      const addHit = (k, otherKey, bar, overlapMin) => {
-        if (!conflictByKey.has(k)) conflictByKey.set(k, []);
-        conflictByKey.get(k).push({ otherKey, bar, overlapMin });
+      const addHit = (map, k, otherKey, bar, overlapMin) => {
+        if (!map.has(k)) map.set(k, []);
+        map.get(k).push({ otherKey, bar, overlapMin });
       };
       for (const [who, list] of Object.entries(byPerson)) {
         list.sort((a, b) => a.start - b.start);
@@ -15809,15 +15961,22 @@
             if (a.start < b.end + gapMin && b.start < a.end + gapMin) {
               const overlapMin = Math.max(0, Math.min(a.end, b.end) - Math.max(a.start, b.start));
               const ka = taskKey(a.zoneId, a.taskId), kb = taskKey(b.zoneId, b.taskId);
-              conflictPeople.add(who);
-              conflictPairs.push({ who, a, b, ka, kb, overlapMin });
-              addHit(ka, kb, b, overlapMin);
-              addHit(kb, ka, a, overlapMin);
+              const bothShared = getTaskPeople(ka, taskAssign).length > 1 && getTaskPeople(kb, taskAssign).length > 1;
+              if (bothShared) {
+                pairedPairs.push({ who, a, b, ka, kb, overlapMin });
+                addHit(pairedByKey, ka, kb, b, overlapMin);
+                addHit(pairedByKey, kb, ka, a, overlapMin);
+              } else {
+                conflictPeople.add(who);
+                conflictPairs.push({ who, a, b, ka, kb, overlapMin });
+                addHit(conflictByKey, ka, kb, b, overlapMin);
+                addHit(conflictByKey, kb, ka, a, overlapMin);
+              }
             }
           }
         }
       }
-      return { barByKey, byPerson, conflictByKey, conflictPairs, conflictPeople };
+      return { barByKey, byPerson, conflictByKey, pairedByKey, conflictPairs, pairedPairs, conflictPeople };
     }
 
     function checkCandidateConflicts(who, candidateKeys, sched, taskAssign, gapMin = 0) {
@@ -15836,7 +15995,7 @@
       if (who) {
         for (const b of sched.allBars) {
           const k = taskKey(b.zoneId, b.taskId);
-          if (candSet.has(k) || taskAssign[k] !== who) continue;
+          if (candSet.has(k) || !getTaskPeople(k, taskAssign).includes(who)) continue;
           for (const cb of candBars) {
             if (cb.start < b.end + gapMin && b.start < cb.end + gapMin) {
               external.push({ cand: cb, other: b, overlapMin: Math.max(1, Math.min(cb.end, b.end) - Math.max(cb.start, b.start)) });
@@ -15870,8 +16029,12 @@
         schedSub: (s, e, m, b) => `${s} → ${e} (${Math.floor(m / 60)}h ${m % 60}m total) · ${b ? `${b}m handover buffer · ` : ""}zero double-booked tools`,
         schedHint: "Top-down: Tidy → Dust (2 kits) → Glass → Shark Vac → Mop. Marble & Ceramic baths run in parallel. Tap any bar for photo & guide.",
         routeHeading: "Handover Route by Shared Tool", routeHeadingPer: "Individual Chore Lists",
-        conflictWarn: (n) => `⚠️ ${n} overlapping assignment${n === 1 ? "" : "s"} detected — nobody can be in two rooms at once!`,
+        conflictWarn: (n) => `⚠️ ${n} overlapping assignment${n === 1 ? "" : "s"} detected — add a helper to share or reassign!`,
         conflictFixBtn: "Fix Overlaps", conflictOverlap: "⚠ Overlap",
+        pairedBadge: "Paired", sharedBadge: (n) => `Shared · ${n}`,
+        addCoPh: "+ Helper", addCoAria: (z, t) => `Add secondary helper for ${z} · ${t}`,
+        coAssignLabel: "Sharing with:", removeCoAria: (n) => `Remove helper ${n}`,
+        coAddedToast: (n) => `Added ${n} as helper`, coRemovedToast: (n) => `Removed ${n} from shared task`,
         conflictBusy: (t) => `busy ${t}`, conflictInternalWarn: "Internal overlap: marble bath floors run at the same time as Level 1 hardwood mopping.",
         conflictWheelWarn: (txt) => `⚠ Overlaps with ${txt} — Re-spin recommended!`,
         conflictFixedToast: (n, rem) => rem ? `Fixed ${n} overlap(s); ${rem} remain (add more active helpers)` : `Fixed ${n} overlap(s) — schedule is conflict-free!`,
@@ -15926,8 +16089,12 @@
         schedSub: (s, e, m, b) => `${s} → ${e} (${Math.floor(m / 60)}h ${m % 60}m total) · ${b ? `${b}m margen de relevo · ` : ""}sin solapes de herramientas`,
         schedHint: "Orden: Recoger → Polvo (2 kits) → Cristales → Shark → Fregar. Mármol y Cerámica van en paralelo. Toca un bloque para ver guía.",
         routeHeading: "Ruta de Entrega por Herramienta", routeHeadingPer: "Listas Individuales",
-        conflictWarn: (n) => `⚠️ ${n} solape${n === 1 ? "" : "s"} de horario detectado${n === 1 ? "" : "s"} — ¡nadie puede estar en dos salas a la vez!`,
+        conflictWarn: (n) => `⚠️ ${n} solape${n === 1 ? "" : "s"} de horario detectado${n === 1 ? "" : "s"} — ¡añade un apoyo para compartir o reasigna!`,
         conflictFixBtn: "Arreglar Solapes", conflictOverlap: "⚠ Solape",
+        pairedBadge: "En pareja", sharedBadge: (n) => `Compartida · ${n}`,
+        addCoPh: "+ Apoyo", addCoAria: (z, t) => `Añadir apoyo secundario para ${z} · ${t}`,
+        coAssignLabel: "Compartida con:", removeCoAria: (n) => `Quitar apoyo ${n}`,
+        coAddedToast: (n) => `${n} añadido como apoyo`, coRemovedToast: (n) => `${n} quitado de la tarea compartida`,
         conflictBusy: (t) => `ocupado ${t}`, conflictInternalWarn: "Solape interno: los suelos de baño de mármol coinciden con fregar madera en Nivel 1.",
         conflictWheelWarn: (txt) => `⚠ Se solapa con ${txt} — ¡recomendamos volver a girar!`,
         conflictFixedToast: (n, rem) => rem ? `Se corrigieron ${n} solape(s); quedan ${rem} (activa más personas)` : `¡${n} solape(s) corregido(s) — horario sin conflictos!`,
@@ -15973,6 +16140,28 @@
     const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     const cssEsc = (s) => (typeof CSS !== "undefined" && CSS.escape ? CSS.escape(s) : String(s).replace(/["\\]/g, "\\$&"));
     const taskKey = (zId, tId) => `${zId}::${tId}`;
+    const CO_SEP = "::co::";
+    const isCoKey = (k) => String(k || "").includes(CO_SEP);
+    const coKey = (tk, name) => `${tk}${CO_SEP}${name}`;
+    function getCoAssignees(tk, map = rState.taskAssign) {
+      const prefix = tk + CO_SEP;
+      const out = [];
+      for (const [k, v] of Object.entries(map || {})) {
+        if (k.startsWith(prefix) && v) out.push(v);
+      }
+      return out.sort();
+    }
+    function getTaskPeople(tk, map = rState.taskAssign) {
+      const primary = map && map[tk] ? map[tk] : "";
+      const out = primary ? [primary] : [];
+      for (const n of getCoAssignees(tk, map)) {
+        if (!out.includes(n)) out.push(n);
+      }
+      return out;
+    }
+    function formatTaskPeople(tk, map = rState.taskAssign) {
+      return getTaskPeople(tk, map).join(" + ");
+    }
     const subKey = (zId, tId, idx) => `sub::${zId}::${tId}::${idx}`;
     const findZone = (id) => ZONES.find(z => z.id === id);
     const findTask = (id) => TASKS.find(t => t.id === id);
@@ -16112,11 +16301,18 @@
       const durMap = getDurMap();
       const stats = {};
       for (const h of rState.helpers) stats[h] = { count: 0, mins: 0 };
-      for (const [k, who] of Object.entries(rState.taskAssign)) {
-        if (!stats[who]) stats[who] = { count: 0, mins: 0 };
-        stats[who].count += 1;
-        stats[who].mins += durMap[k] || 10;
+      for (const p of allChorePairs()) {
+        const k = taskKey(p.zone.id, p.task.id);
+        const people = getTaskPeople(k);
+        if (!people.length) continue;
+        const share = (durMap[k] || 10) / people.length;
+        for (const who of people) {
+          if (!stats[who]) stats[who] = { count: 0, mins: 0 };
+          stats[who].count += 1;
+          stats[who].mins += share;
+        }
       }
+      for (const h of Object.keys(stats)) stats[h].mins = Math.round(stats[h].mins);
       return stats;
     }
 
@@ -16323,7 +16519,7 @@
       if (active && container.contains(active)) {
         if (active.id) focusSel = `#${active.id}`;
         else if (active.dataset) {
-          for (const k of ["rdone", "rassign", "ropen", "rsub", "rfilter", "rsmode", "rfloorAssign", "wplayer"]) if (active.dataset[k]) {
+          for (const k of ["rdone", "rassign", "rcoadd", "ropen", "rsub", "rfilter", "rsmode", "rfloorAssign", "wplayer"]) if (active.dataset[k]) {
             const attr = k === "rfloorAssign" ? "rfloor-assign" : k;
             focusSel = `[data-${attr}="${cssEsc(active.dataset[k])}"]`;
             break;
@@ -16347,13 +16543,13 @@
     }
 
     function matchesFilter(zId, tId) {
-      const k = taskKey(zId, tId), who = rState.taskAssign[k] || "";
+      const k = taskKey(zId, tId), people = getTaskPeople(k);
       if (rHideDone && rState.miseChecked[k]) return false;
-      return rPersonFilter === "All" ? true : (rPersonFilter === "Unassigned" ? !who : who === rPersonFilter);
+      return rPersonFilter === "All" ? true : (rPersonFilter === "Unassigned" ? people.length === 0 : people.includes(rPersonFilter));
     }
     function matchesPersonOnly(zId, tId) {
-      const who = rState.taskAssign[taskKey(zId, tId)] || "";
-      return rPersonFilter === "All" ? true : (rPersonFilter === "Unassigned" ? !who : who === rPersonFilter);
+      const people = getTaskPeople(taskKey(zId, tId));
+      return rPersonFilter === "All" ? true : (rPersonFilter === "Unassigned" ? people.length === 0 : people.includes(rPersonFilter));
     }
     function criteriaProgress(zId, t) { let d = 0; for (let i = 0; i < t.criteriaEn.length; i++) if (rState.checked[subKey(zId, t.id, i)]) d++; return { done: d, total: t.criteriaEn.length }; }
 
@@ -16510,13 +16706,40 @@
       return { ...base, meta: CLOTH_META[base.cloth] };
     }
 
+    function renderCoAddSelect(zone, task, sched) {
+      const es = getLang() === "es", s = STR[es ? "es" : "en"], k = taskKey(zone.id, task.id);
+      const taken = new Set(getTaskPeople(k));
+      const available = rState.helpers.filter(h => !taken.has(h));
+      if (!available.length) return "";
+      const sc = sched || computeSchedule(rStartTime);
+      const opts = available.map(h => {
+        const chk = checkCandidateConflicts(h, [k], sc, rState.taskAssign, 0);
+        const busy = chk.external.length ? chk.external[0].other : null;
+        const label = busy ? `${h} (${s.conflictBusy(`${fmtHM(busy.start)}–${fmtHM(busy.end)}`)})` : h;
+        return `<option value="${esc(h)}">${esc(label)}</option>`;
+      }).join("");
+      return `<select class="assign-select rst-co-add" data-rcoadd="${esc(k)}" aria-label="${esc(s.addCoAria(es ? zone.es : zone.en, es ? task.es : task.en))}"><option value="" selected>${esc(s.addCoPh)}</option>${opts}</select>`;
+    }
+
+    function renderCoChips(k) {
+      const s = STR[getLang()], co = getCoAssignees(k);
+      if (!co.length) return "";
+      return co.map(h => `<span class="rst-co-chip">${esc(h)}<button type="button" class="rst-co-del" data-rcodel="${esc(coKey(k, h))}" aria-label="${esc(s.removeCoAria(h))}">&times;</button></span>`).join("");
+    }
+
     function renderRow(zone, task, labelText, sched, conflicts) {
       const es = getLang() === "es", s = STR[es ? "es" : "en"], k = taskKey(zone.id, task.id);
-      const done = !!rState.miseChecked[k], who = rState.taskAssign[k] || "", prog = criteriaProgress(zone.id, task);
+      const done = !!rState.miseChecked[k], people = getTaskPeople(k), prog = criteriaProgress(zone.id, task);
       const ci = getClothInfo(zone.id, task.id);
       const hits = conflicts ? conflicts.conflictByKey.get(k) : null;
-      const overlapPill = hits && hits.length ? `<button type="button" class="rst-overlap-pill" data-ropen="${esc(k)}">${esc(s.conflictOverlap)}</button>` : "";
+      const pairedHits = conflicts ? conflicts.pairedByKey?.get(k) : null;
+      const overlapPill = hits && hits.length
+        ? `<button type="button" class="rst-overlap-pill" data-ropen="${esc(k)}">${esc(s.conflictOverlap)}</button>`
+        : (pairedHits && pairedHits.length ? `<span class="rst-paired-pill">${esc(s.pairedBadge)}</span>` : "");
+      const sharedPill = people.length > 1 ? `<span class="rst-shared-pill">${esc(s.sharedBadge(people.length))}</span>` : "";
       const clothBadge = ci && ci.meta ? `<span class="rst-cloth-pill"><span class="rst-cloth-dot ${ci.meta.dot}" aria-hidden="true"></span>${esc(es ? ci.meta.es.split(" (")[0] : ci.meta.en.split(" (")[0])}</span>` : "";
+      const coChips = renderCoChips(k);
+      const coAdd = renderCoAddSelect(zone, task, sched);
       return `
         <div class="rst-task-row ${done ? "done" : ""}">
           <input type="checkbox" data-rdone="${esc(k)}" ${done ? "checked" : ""} aria-label="${esc(labelText)}" />
@@ -16525,12 +16748,16 @@
             <span class="rst-task-sub">
               <span class="rst-crit-pill ${prog.done === prog.total ? "complete" : ""}">${esc(s.criteriaCount(prog.done, prog.total))}</span>
               ${overlapPill}
+              ${sharedPill}
               ${clothBadge}
               <span class="rst-tap-hint">${esc(s.tapCriteria)}</span>
             </span>
           </button>
-          ${renderAssignSelect(zone, task, false, sched, conflicts)}
-          <span class="rst-print-assignee${who ? "" : " is-unassigned"}">${esc(who || s.unassignedOpt)}</span>
+          <div class="rst-assign-group">
+            <div class="rst-assign-line">${renderAssignSelect(zone, task, false, sched, conflicts)}${coAdd}</div>
+            ${coChips ? `<div class="rst-co-list">${coChips}</div>` : ""}
+          </div>
+          <span class="rst-print-assignee${people.length ? "" : " is-unassigned"}">${esc(people.join(" + ") || s.unassignedOpt)}</span>
         </div>`;
     }
 
@@ -16635,7 +16862,7 @@
       for (const b of sc.allBars) durMap[taskKey(b.zoneId, b.taskId)] = b.dur;
       const minsBy = {};
       for (const h of players) minsBy[h] = 0;
-      for (const [k, who] of Object.entries(am)) if (minsBy[who] !== undefined) minsBy[who] += durMap[k] || 10;
+      for (const [k, who] of Object.entries(am)) if (!isCoKey(k) && minsBy[who] !== undefined) minsBy[who] += durMap[k] || 10;
       const maxM = Math.max(10, ...eligible.map(i => minsBy[players[i]] || 0));
       const weights = eligible.map(i => Math.max(0.2, (maxM - (minsBy[players[i]] || 0)) + 20));
       const sum = weights.reduce((a, b) => a + b, 0);
@@ -16694,7 +16921,7 @@
       const es = getLang() === "es", s = STR[es ? "es" : "en"];
       const players = rState.helpers.filter(h => wActivePlayers.has(h));
       const pool = getWheelPool();
-      const assignedTotal = Object.keys(rState.taskAssign).length;
+      const assignedTotal = Object.keys(rState.taskAssign).filter(k => !isCoKey(k)).length;
       const current = pool.find(x => x.id === wCurrentItemId) || pool[0] || null;
       if (current) wCurrentItemId = current.id;
       const stats = getPlayerMinutes();
@@ -16811,7 +17038,7 @@
       const resById = Object.fromEntries(RESOURCES.map(r => [r.id, r]));
       const barHtml = (b, mode, topPx = 4) => {
         const z = findZone(b.zoneId), t = findTask(b.taskId), res = resById[b.res], k = taskKey(b.zoneId, b.taskId);
-        const who = rState.taskAssign[k] || "", done = !!rState.miseChecked[k];
+        const people = getTaskPeople(k), whoStr = people.join(" + "), done = !!rState.miseChecked[k];
         const dim = mode === "resource" && rPersonFilter !== "All" && !matchesPersonOnly(b.zoneId, b.taskId);
         const left = ((b.start - sched.startMin) / sched.spanMin) * 100;
         const width = (b.dur / sched.spanMin) * 100;
@@ -16820,9 +17047,9 @@
         const tShort = es ? t.shortEs : t.shortEn;
         const showTaskInTitle = (b.res === "bath-marble" || b.res === "bath-ceramic");
         const titleTxt = mode === "person" ? `${zShort}` : (showTaskInTitle ? `${zShort} · ${tShort}` : zShort);
-        const subTxt = mode === "person" ? tShort : (who || `${b.dur}m`);
-        const isConflict = who && conflicts.has(who) && (byPerson[who] || []).some(o => o !== b && o.start < b.end && b.start < o.end);
-        const titleAttr = `${es ? z.es : z.en} · ${es ? t.es : t.en} (${fmtHM(b.start)}–${fmtHM(b.end)}, ${b.dur}m)${who ? " · " + who : ""}`;
+        const subTxt = mode === "person" ? (people.length > 1 ? `${tShort} · +${people.length - 1}` : tShort) : (whoStr || `${b.dur}m`);
+        const isConflict = cf.conflictByKey.has(k);
+        const titleAttr = `${es ? z.es : z.en} · ${es ? t.es : t.en} (${fmtHM(b.start)}–${fmtHM(b.end)}, ${b.dur}m)${whoStr ? " · " + whoStr : ""}`;
         return `<button type="button" class="rst-tl-bar ${res.cls}${done ? " is-done" : ""}${dim ? " is-dim" : ""}${isNarrow ? " is-narrow" : ""}${isConflict ? " res-conflict" : ""}" style="top:${topPx}px; left:${left.toFixed(2)}%; width:${Math.max(2.1, width).toFixed(2)}%;" data-ropen="${esc(k)}" title="${esc(titleAttr)}" aria-label="${esc(titleAttr)}"><span class="rst-tl-bar-title">${done ? "✓ " : ""}${esc(titleTxt)}</span><span class="rst-tl-bar-sub">${esc(subTxt)}</span></button>`;
       };
 
@@ -16854,7 +17081,7 @@
           <div class="rst-route-card">
             <h3><span class="rst-tl-swatch" style="background:${res.color};"></span>${esc(es ? res.es : res.en)}</h3>
             <ol class="rst-route-list">${sched.lanes[res.id].map(b => {
-              const z = findZone(b.zoneId), t = findTask(b.taskId), k = taskKey(b.zoneId, b.taskId), who = rState.taskAssign[k] || "", done = !!rState.miseChecked[k], dim = rPersonFilter !== "All" && !matchesPersonOnly(b.zoneId, b.taskId);
+              const z = findZone(b.zoneId), t = findTask(b.taskId), k = taskKey(b.zoneId, b.taskId), who = formatTaskPeople(k), done = !!rState.miseChecked[k], dim = rPersonFilter !== "All" && !matchesPersonOnly(b.zoneId, b.taskId);
               const showTask = (res.id === "bath-marble" || res.id === "bath-ceramic");
               return `<li class="rst-route-item${done ? " is-done" : ""}${dim ? " is-dim" : ""}"><button type="button" class="rst-route-btn" data-ropen="${esc(k)}">${done ? "✓ " : ""}${esc(es ? z.es : z.en)}${showTask ? ` · ${esc(es ? t.shortEs : t.shortEn)}` : ""}${who ? `<span class="rst-route-who">(${esc(who)})</span>` : ""}</button><span class="rst-route-time">${fmtHM(b.start)}–${fmtHM(b.end)} · ${b.dur}m</span></li>`;
             }).join("")}</ol>
@@ -16881,8 +17108,8 @@
           <div class="rst-route-card">
             <h3>${esc(g.name)}</h3>
             <ol class="rst-route-list">${g.bars.slice().sort((a, b) => a.start - b.start).map(b => {
-              const z = findZone(b.zoneId), t = findTask(b.taskId), k = taskKey(b.zoneId, b.taskId), done = !!rState.miseChecked[k];
-              return `<li class="rst-route-item${done ? " is-done" : ""}"><button type="button" class="rst-route-btn" data-ropen="${esc(k)}">${done ? "✓ " : ""}${esc(es ? z.shortEs : z.shortEn)} · ${esc(es ? t.es : t.en)}</button><span class="rst-route-time">${fmtHM(b.start)}–${fmtHM(b.end)}</span></li>`;
+              const z = findZone(b.zoneId), t = findTask(b.taskId), k = taskKey(b.zoneId, b.taskId), done = !!rState.miseChecked[k], coCount = getTaskPeople(k).length;
+              return `<li class="rst-route-item${done ? " is-done" : ""}"><button type="button" class="rst-route-btn" data-ropen="${esc(k)}">${done ? "✓ " : ""}${esc(es ? z.shortEs : z.shortEn)} · ${esc(es ? t.es : t.en)}${coCount > 1 ? ` <span class="rst-route-who">(${esc(formatTaskPeople(k))})</span>` : ""}</button><span class="rst-route-time">${fmtHM(b.start)}–${fmtHM(b.end)}</span></li>`;
             }).join("")}</ol>
           </div>`).join("");
       }
@@ -17133,9 +17360,18 @@
           <div>
             <span class="rst-task-tag ${task.id.startsWith("bath-") ? "bathroom" : (task.id === "dusting" ? "dusting" : "")}">${esc(es ? task.es : task.en)}</span>
             <h2 class="rst-modal-title" id="rstModalTitle" style="margin-top:5px;">${esc(es ? zone.es : zone.en)}</h2>
-            <div class="rst-modal-controls" style="margin-bottom:0; padding:7px 10px;">
-              <label style="display:inline-flex; align-items:center; gap:6px; font-size:12.5px;"><span>${esc(s.assignedTo)}</span>${renderAssignSelect(zone, task, true, sc, cf)}</label>
-              <label style="display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:600; cursor:pointer; margin-left:auto;"><input type="checkbox" data-rdone="${esc(openModalKey)}" ${done ? "checked" : ""} style="width:16px; height:16px; accent-color:var(--pine);" /><span>${esc(done ? s.doneLabel : s.markDone)}</span></label>
+            <div class="rst-modal-controls" style="margin-bottom:0; padding:8px 10px;">
+              <div class="rst-modal-assign-box">
+                <div class="rst-modal-assign-top">
+                  <label style="display:inline-flex; align-items:center; gap:6px; font-size:12.5px;"><span>${esc(s.assignedTo)}</span>${renderAssignSelect(zone, task, true, sc, cf)}</label>
+                  <label style="display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:600; cursor:pointer; margin-left:auto;"><input type="checkbox" data-rdone="${esc(openModalKey)}" ${done ? "checked" : ""} style="width:16px; height:16px; accent-color:var(--pine);" /><span>${esc(done ? s.doneLabel : s.markDone)}</span></label>
+                </div>
+                <div class="rst-modal-assign-co">
+                  <span style="font-size:12px; color:var(--ink-secondary);">${esc(s.coAssignLabel)}</span>
+                  ${renderCoChips(openModalKey)}
+                  ${renderCoAddSelect(zone, task, sc)}
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -17186,10 +17422,41 @@
       renderRoster(); rTabsEl.querySelector(`[data-rtab="${rTab}"]`)?.focus();
     });
 
-    function handleAssignChange(el) {
+    async function handleAssignChange(el) {
       const k = el.dataset.rassign, val = el.value.trim();
-      if (val) rState.taskAssign[k] = val; else delete rState.taskAssign[k];
-      saveState(); sendOp({ type: "setMap", map: "taskAssign", key: k, value: val || null }); renderRoster(); if (openModalKey) renderModal();
+      const ops = [];
+      if (val) {
+        rState.taskAssign[k] = val;
+        ops.push({ type: "setMap", map: "taskAssign", key: k, value: val });
+        // Promote out of secondary list if already co-assigned
+        const ck = coKey(k, val);
+        if (rState.taskAssign[ck]) {
+          delete rState.taskAssign[ck];
+          ops.push({ type: "setMap", map: "taskAssign", key: ck, value: null });
+        }
+      } else {
+        delete rState.taskAssign[k];
+        ops.push({ type: "setMap", map: "taskAssign", key: k, value: null });
+      }
+      saveState(); renderRoster(); if (openModalKey) renderModal();
+      await sendOpsBatch(ops);
+    }
+    function handleCoAddChange(el) {
+      const k = el.dataset.rcoadd, val = el.value.trim();
+      if (!val || getTaskPeople(k).includes(val)) { el.value = ""; return; }
+      const ck = coKey(k, val);
+      rState.taskAssign[ck] = val;
+      el.value = "";
+      saveState(); sendOp({ type: "setMap", map: "taskAssign", key: ck, value: val });
+      showRstToast(STR[getLang()].coAddedToast(val));
+      renderRoster(); if (openModalKey) renderModal();
+    }
+    function handleCoRemove(ck) {
+      const name = rState.taskAssign[ck] || ck.split(CO_SEP)[1] || "";
+      delete rState.taskAssign[ck];
+      saveState(); sendOp({ type: "setMap", map: "taskAssign", key: ck, value: null });
+      if (name) showRstToast(STR[getLang()].coRemovedToast(name));
+      renderRoster(); if (openModalKey) renderModal();
     }
     function handleDoneChange(el) {
       const k = el.dataset.rdone, ck = !!el.checked;
@@ -17263,6 +17530,8 @@
         showRstToast(STR[getLang()].conflictFixedToast(fixed, rem));
         return;
       }
+      const codel = e.target.closest("[data-rcodel]");
+      if (codel) { handleCoRemove(codel.dataset.rcodel); return; }
       const wp = e.target.closest("[data-wplayer]");
       if (wp && !wSpinning) {
         const n = wp.dataset.wplayer;
@@ -17347,6 +17616,7 @@
         const val = (e.target.value || "").trim();
         if (/^\d{2}:\d{2}$/.test(val)) { rStartTime = val; saveStartTime(); sendOp({ type: "setDinnerTime", value: val }); renderRoster(); }
       } else if (e.target.dataset.rassign) handleAssignChange(e.target);
+      else if (e.target.dataset.rcoadd) handleCoAddChange(e.target);
       else if (e.target.dataset.rdone) handleDoneChange(e.target);
     });
     appEl?.addEventListener("submit", (e) => {
@@ -17363,6 +17633,8 @@
       if (e.target === modalEl) { closeModal(); return; }
       const openJump = e.target.closest("[data-ropen]");
       if (openJump) { openModalKey = openJump.dataset.ropen; renderModal(); return; }
+      const codel = e.target.closest("[data-rcodel]");
+      if (codel) { handleCoRemove(codel.dataset.rcodel); return; }
       const zoomEl = e.target.closest("[data-rst-zoom]");
       if (zoomEl) { openZoom(zoomEl.dataset.rstZoom, zoomEl.dataset.rstCap || "", zoomEl.dataset.rstCap || ""); return; }
       if (e.target.id === "rstModalMarkDoneBtn" && openModalKey) {
@@ -17371,6 +17643,7 @@
     });
     modalEl?.addEventListener("change", (e) => {
       if (e.target.dataset.rassign) handleAssignChange(e.target);
+      else if (e.target.dataset.rcoadd) handleCoAddChange(e.target);
       else if (e.target.dataset.rdone) handleDoneChange(e.target);
       else if (e.target.dataset.rsub) {
         const sk = e.target.dataset.rsub, ck = !!e.target.checked;
