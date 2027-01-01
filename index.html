@@ -9231,10 +9231,34 @@
       .nahla-ctl-btn.action-btn { min-width: 120px; flex: 1 1 120px; }
     }
 
+    .nahla-heist-deck {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    @media (min-width: 860px) {
+      .nahla-heist-deck {
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+      }
+      .nahla-heist-deck .nahla-stage-wrap.is-heist {
+        margin: 0;
+        flex: 1 1 auto;
+      }
+      .nahla-heist-deck .nahla-dpad {
+        margin-top: 0;
+        flex: 0 0 auto;
+        grid-template-columns: repeat(3, 66px);
+        grid-template-rows: repeat(2, 60px);
+      }
+    }
     .nahla-dpad {
       display: grid;
-      grid-template-columns: repeat(3, 62px);
-      grid-template-rows: repeat(2, 56px);
+      grid-template-columns: repeat(3, 64px);
+      grid-template-rows: repeat(2, 58px);
       gap: 7px;
       justify-content: center;
       margin-top: 10px;
@@ -28252,6 +28276,8 @@
         glowTimer: 0,
         glowCombo: 0,
         zoomieTimer: 0,
+        readyTimer: 0.7,
+        hurtFlash: 0,
         bonusBunny: null,   // { c, r, ttl }
         bonusEarth: null,   // { c, r, ttl }
         mitrePickup: null,  // { c, r, ttl }
@@ -28259,6 +28285,7 @@
         bunnyTimer: 9,
         earthTimer: 13,
         mitreTimer: 6,
+        particles: [],
         popups: []
       };
     }
@@ -28274,6 +28301,9 @@
     function setHeistDir(d) {
       if (!heistState || !DIRS[d]) return;
       heistState.nahla.nextDir = d;
+      document.querySelectorAll(".nahla-dpad-btn").forEach(btn => {
+        btn.classList.toggle("is-active", btn.dataset.nhdir === d);
+      });
     }
 
     function randomOpenTile(avoidC, avoidR) {
@@ -28294,7 +28324,18 @@
         const row = Math.floor(ent.y / HEIST_TILE);
         const cx = (col + 0.5) * HEIST_TILE;
         const cy = (row + 0.5) * HEIST_TILE;
-        const atCenter = Math.abs(ent.x - cx) < 1e-3 && Math.abs(ent.y - cy) < 1e-3;
+        const distFromCenter = Math.hypot(ent.x - cx, ent.y - cy);
+        let atCenter = distFromCenter < 1e-3;
+
+        // Classic Pac-Man ±7px cornering snap for responsive perpendicular turns!
+        if (!isGhost && !atCenter && distFromCenter <= 7 && ent.nextDir && ent.nextDir !== ent.dir && ent.nextDir !== OPP[ent.dir]) {
+          const nd = DIRS[ent.nextDir];
+          if (nd && !heistIsWall(col + nd.dx, row + nd.dy)) {
+            ent.x = cx; ent.y = cy;
+            ent.dir = ent.nextDir;
+            atCenter = true;
+          }
+        }
 
         if (atCenter) {
           ent.x = cx; ent.y = cy;
@@ -28356,13 +28397,24 @@
         if (heistState.glowTimer > 0) {
           pw.textContent = `🟢 ${s.nhGlow} ${heistState.glowTimer.toFixed(1)}s`;
           pw.className = "nahla-hud-badge glow";
+          pw.style.opacity = heistState.glowTimer < 2.0 && Math.floor(heistState.t * 10) % 2 === 0 ? "0.55" : "1";
         } else if (heistState.zoomieTimer > 0) {
           pw.textContent = `⚡ ${s.nhZoomies} ${heistState.zoomieTimer.toFixed(1)}s`;
           pw.className = "nahla-hud-badge gold";
+          pw.style.opacity = "1";
         } else {
           pw.textContent = `🦴 ${heistState.pellets.size + heistState.powerBalls.size}`;
           pw.className = "nahla-hud-badge";
+          pw.style.opacity = "1";
         }
+      }
+    }
+
+    function spawnHeistBurst(hs, x, y, color, count = 8, spd = 120) {
+      for (let i = 0; i < count; i++) {
+        const a = (Math.PI * 2 * i) / count + Math.random() * 0.4;
+        const v = spd * (0.5 + Math.random() * 0.7);
+        hs.particles.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 0.38, max: 0.38, color, r: 2.8 + Math.random() * 2 });
       }
     }
 
@@ -28370,11 +28422,26 @@
       const hs = heistState;
       if (!hs) return;
       hs.t += dt;
+      if (hs.hurtFlash > 0) hs.hurtFlash = Math.max(0, hs.hurtFlash - dt);
+      for (let i = hs.particles.length - 1; i >= 0; i--) {
+        const p = hs.particles[i]; p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt;
+        if (p.life <= 0) hs.particles.splice(i, 1);
+      }
+      for (let i = hs.popups.length - 1; i >= 0; i--) {
+        const p = hs.popups[i]; p.y -= 28 * dt; p.life -= dt;
+        if (p.life <= 0) hs.popups.splice(i, 1);
+      }
+      if (hs.readyTimer > 0) {
+        hs.readyTimer = Math.max(0, hs.readyTimer - dt);
+        updateHeistHud();
+        return;
+      }
+
       if (hs.glowTimer > 0) hs.glowTimer = Math.max(0, hs.glowTimer - dt);
       if (hs.zoomieTimer > 0) hs.zoomieTimer = Math.max(0, hs.zoomieTimer - dt);
       if (hs.nahla.invuln > 0) hs.nahla.invuln = Math.max(0, hs.nahla.invuln - dt);
 
-      const nSpeed = hs.zoomieTimer > 0 ? 176 : 126;
+      const nSpeed = hs.zoomieTimer > 0 ? 176 : 128;
       moveOnGrid(hs.nahla, nSpeed, dt, false);
 
       const nc = Math.floor(hs.nahla.x / HEIST_TILE);
@@ -28383,6 +28450,7 @@
       if (hs.pellets.has(key)) {
         hs.pellets.delete(key);
         hs.score += 10;
+        spawnHeistBurst(hs, (nc + 0.5) * HEIST_TILE, (nr + 0.5) * HEIST_TILE, "#f4c96b", 4, 70);
         playSfx("chomp");
       }
       const pop = STR[getLang()].nhPop;
@@ -28392,20 +28460,22 @@
         hs.toys++;
         hs.glowTimer = Math.max(5.5, 8.0 - (hs.stage - 1) * 0.5);
         hs.glowCombo = 0;
+        spawnHeistBurst(hs, hs.nahla.x, hs.nahla.y, "#76ff9e", 12, 160);
         playSfx("power");
         hs.popups.push({ x: hs.nahla.x, y: hs.nahla.y - 16, txt: pop.glowPower, color: "#8bffa8", life: 1.0, max: 1.0 });
       }
 
-      // Bonus toy spawns (Pink Bunny in center, Yellow Earth Rated speed boost, Mitre soccer ball)
+      // Bonus toy spawns (Pink Bunny safely below pen at (9,9) — never on ghost spawn!)
       hs.bunnyTimer -= dt;
       if (!hs.bonusBunny && hs.bunnyTimer <= 0) {
-        hs.bonusBunny = { c: 9, r: 7, ttl: 12 };
+        hs.bonusBunny = { c: 9, r: 9, ttl: 12 };
         hs.bunnyTimer = 20;
       }
       if (hs.bonusBunny) {
         hs.bonusBunny.ttl -= dt;
         if (Math.hypot(hs.nahla.x - (hs.bonusBunny.c + 0.5) * HEIST_TILE, hs.nahla.y - (hs.bonusBunny.r + 0.5) * HEIST_TILE) < 22) {
           hs.score += 500; hs.toys++;
+          spawnHeistBurst(hs, hs.nahla.x, hs.nahla.y, "#ffa8c5", 12, 150);
           playSfx("tada");
           hs.popups.push({ x: hs.nahla.x, y: hs.nahla.y - 18, txt: pop.bunny, color: "#ffb8cf", life: 1.1, max: 1.1 });
           hs.bonusBunny = null;
@@ -28422,6 +28492,7 @@
         hs.bonusEarth.ttl -= dt;
         if (Math.hypot(hs.nahla.x - (hs.bonusEarth.c + 0.5) * HEIST_TILE, hs.nahla.y - (hs.bonusEarth.r + 0.5) * HEIST_TILE) < 22) {
           hs.score += 100; hs.toys++; hs.zoomieTimer = 6.0;
+          spawnHeistBurst(hs, hs.nahla.x, hs.nahla.y, "#ffd84d", 10, 140);
           playSfx("power");
           hs.popups.push({ x: hs.nahla.x, y: hs.nahla.y - 18, txt: pop.speed, color: "#ffe77a", life: 1.0, max: 1.0 });
           hs.bonusEarth = null;
@@ -28458,11 +28529,13 @@
         else if (ms.x >= HEIST_W) ms.x -= HEIST_W;
         const mc = Math.floor(ms.x / HEIST_TILE), mr = Math.floor(ms.y / HEIST_TILE);
         if (heistIsWall(mc, mr) || ms.dist > HEIST_W * 1.15) {
+          spawnHeistBurst(hs, ms.x, ms.y, "#ffd84d", 6, 90);
           hs.mitreShot = null;
         } else {
           for (const g of hs.ghosts) {
             if (g.respawnTimer <= 0 && Math.hypot(g.x - ms.x, g.y - ms.y) < 24) {
               hs.score += 250;
+              spawnHeistBurst(hs, g.x, g.y, "#ffae42", 14, 175);
               g.x = (g.homeC + 0.5) * HEIST_TILE; g.y = (g.homeR + 0.5) * HEIST_TILE; g.respawnTimer = 3.5;
               playSfx("kick");
               hs.popups.push({ x: ms.x, y: ms.y - 16, txt: pop.strike, color: "#ffd84d", life: 0.9, max: 0.9 });
@@ -28471,10 +28544,14 @@
         }
       }
 
-      // Move BOO!! Ghosts
+      // Move BOO!! Ghosts (hold respawn if Nahla is right on top of their spawn!)
       const gBaseSpeed = Math.min(132, 84 + (hs.stage - 1) * 11);
       for (const g of hs.ghosts) {
-        if (g.respawnTimer > 0) { g.respawnTimer -= dt; continue; }
+        if (g.respawnTimer > 0) {
+          const distHome = Math.hypot(hs.nahla.x - (g.homeC + 0.5) * HEIST_TILE, hs.nahla.y - (g.homeR + 0.5) * HEIST_TILE);
+          g.respawnTimer = Math.max(distHome < 58 ? 0.25 : 0, g.respawnTimer - dt);
+          continue;
+        }
         const scared = hs.glowTimer > 0;
         const gSpeed = scared ? gBaseSpeed * 0.68 : gBaseSpeed;
         moveOnGrid(g, gSpeed, dt, true, (col, row, ent) => {
@@ -28510,20 +28587,31 @@
             hs.glowCombo++;
             const pts = 200 * Math.pow(2, Math.min(3, hs.glowCombo - 1));
             hs.score += pts;
+            spawnHeistBurst(hs, g.x, g.y, "#7ce2ff", 14, 170);
             g.x = (g.homeC + 0.5) * HEIST_TILE; g.y = (g.homeR + 0.5) * HEIST_TILE; g.respawnTimer = 3.2;
             playSfx("ding");
             hs.popups.push({ x: hs.nahla.x, y: hs.nahla.y - 16, txt: `+${pts} BOO!!`, color: "#9ee8ff", life: 0.9, max: 0.9 });
           } else if (hs.nahla.invuln <= 0) {
             hs.lives--;
+            hs.hurtFlash = 0.4;
             playSfx("hurt");
             if (hs.lives <= 0) {
               updateHeistHud();
               finishNahlaGame("nahlaheist", hs.score, hs.stage, hs.toys, (Date.now() - hs.startedAt) / 1000);
               return;
             }
+            // Reset Nahla AND retreat ghosts cleanly to pen with staggered timers + brief READY beat!
             hs.nahla.x = 9.5 * HEIST_TILE; hs.nahla.y = 9.5 * HEIST_TILE;
             hs.nahla.dir = "right"; hs.nahla.nextDir = "right"; hs.nahla.invuln = 2.0;
+            hs.ghosts.forEach((gg, gi) => {
+              gg.x = (gg.homeC + 0.5) * HEIST_TILE;
+              gg.y = (gg.homeR + 0.5) * HEIST_TILE;
+              gg.respawnTimer = 0.75 + gi * 0.55;
+            });
+            hs.readyTimer = 0.85;
             hs.popups.push({ x: hs.nahla.x, y: hs.nahla.y - 18, txt: pop.caught, color: "#ff8577", life: 0.9, max: 0.9 });
+            updateHeistHud();
+            return;
           }
         }
       }
@@ -28538,11 +28626,6 @@
         return;
       }
 
-      for (let i = hs.popups.length - 1; i >= 0; i--) {
-        const p = hs.popups[i];
-        p.y -= 28 * dt; p.life -= dt;
-        if (p.life <= 0) hs.popups.splice(i, 1);
-      }
       updateHeistHud();
     }
 
@@ -28552,30 +28635,57 @@
       ctx.save();
 
       // Warm dark hardwood hallway floor
-      ctx.fillStyle = "#5f412a";
+      ctx.fillStyle = "#5a3d27";
       ctx.fillRect(0, 0, HEIST_W, HEIST_H);
-      ctx.strokeStyle = "rgba(32, 18, 10, 0.25)";
+      ctx.strokeStyle = "rgba(32, 18, 10, 0.24)";
       ctx.lineWidth = 1;
       for (let y = 0; y < HEIST_H; y += 16) {
         ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(HEIST_W, y); ctx.stroke();
       }
 
-      // Cozy midnight-teal glowing maze walls
+      // Cozy center living-room area rug & doggy pen glow
+      ctx.fillStyle = "rgba(38, 114, 114, 0.22)";
+      drawRoundRect(ctx, 5.2 * HEIST_TILE, 5.2 * HEIST_TILE, 8.6 * HEIST_TILE, 4.6 * HEIST_TILE, 10);
+      ctx.fill();
+      ctx.strokeStyle = "rgba(218, 182, 104, 0.28)";
+      ctx.lineWidth = 1.5;
+      drawRoundRect(ctx, 5.4 * HEIST_TILE, 5.4 * HEIST_TILE, 8.2 * HEIST_TILE, 4.2 * HEIST_TILE, 8);
+      ctx.stroke();
+
+      // Connected midnight-teal house floorplan walls (only stroke edges bordering open halls!)
+      const isSolid = (c, r) => r >= 0 && r < HEIST_ROWS && c >= 0 && c < HEIST_COLS && HEIST_MAP[r][c] === "#";
+      ctx.fillStyle = "#103542";
       for (let r = 0; r < HEIST_ROWS; r++) {
         for (let c = 0; c < HEIST_COLS; c++) {
           if (HEIST_MAP[r][c] !== "#") continue;
-          const x = c * HEIST_TILE, y = r * HEIST_TILE;
-          ctx.fillStyle = "#103542";
-          ctx.fillRect(x, y, HEIST_TILE, HEIST_TILE);
-          ctx.strokeStyle = "#48c2c5";
-          ctx.lineWidth = 2;
-          ctx.strokeRect(x + 2, y + 2, HEIST_TILE - 4, HEIST_TILE - 4);
+          ctx.fillRect(c * HEIST_TILE, r * HEIST_TILE, HEIST_TILE, HEIST_TILE);
         }
       }
+      ctx.strokeStyle = "#4cd0d3";
+      ctx.lineWidth = 2.4;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      for (let r = 0; r < HEIST_ROWS; r++) {
+        for (let c = 0; c < HEIST_COLS; c++) {
+          if (HEIST_MAP[r][c] !== "#") continue;
+          const x = c * HEIST_TILE, y = r * HEIST_TILE, s = HEIST_TILE;
+          if (!isSolid(c, r - 1)) { ctx.moveTo(x + 1, y + 1.5); ctx.lineTo(x + s - 1, y + 1.5); }
+          if (!isSolid(c, r + 1)) { ctx.moveTo(x + 1, y + s - 1.5); ctx.lineTo(x + s - 1, y + s - 1.5); }
+          if (!isSolid(c - 1, r)) { ctx.moveTo(x + 1.5, y + 1); ctx.lineTo(x + 1.5, y + s - 1); }
+          if (!isSolid(c + 1, r)) { ctx.moveTo(x + s - 1.5, y + 1); ctx.lineTo(x + s - 1.5, y + s - 1); }
+        }
+      }
+      ctx.stroke();
 
-      // Center Bunny Pen floor glow
-      ctx.fillStyle = "rgba(72, 194, 197, 0.14)";
+      // Center BOO!! Pen floor glow + doorway bar
+      ctx.fillStyle = "rgba(72, 194, 197, 0.18)";
       ctx.fillRect(7 * HEIST_TILE, 7 * HEIST_TILE, 5 * HEIST_TILE, HEIST_TILE);
+      ctx.strokeStyle = "rgba(255, 196, 120, 0.65)";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(9 * HEIST_TILE + 3, 6.95 * HEIST_TILE);
+      ctx.lineTo(10 * HEIST_TILE - 3, 6.95 * HEIST_TILE);
+      ctx.stroke();
 
       // Golden kibble pellets
       ctx.fillStyle = "#f4c96b";
@@ -28626,25 +28736,47 @@
         ctx.restore();
       }
 
-      // BOO!! Patrolling Ghosts
+      // BOO!! Patrolling Ghosts (plus translucent pulsing preview while recharging in pen!)
       const scared = hs.glowTimer > 0;
       const flashWhite = scared && hs.glowTimer < 2.0 && Math.floor(hs.t * 10) % 2 === 0;
       for (const g of hs.ghosts) {
-        if (g.respawnTimer > 0) continue;
+        if (g.respawnTimer > 0) {
+          ctx.save();
+          ctx.globalAlpha = 0.28 + 0.16 * Math.sin(hs.t * 9 + g.id);
+          drawSpriteSafe(ctx, "boo", g.x - 14, g.y - 14, 28, 28);
+          ctx.restore();
+          continue;
+        }
         const wob = Math.sin(hs.t * 8 + g.id) * 2;
+        const jit = scared ? Math.sin(hs.t * 28 + g.id) * 1.8 : 0;
         ctx.save();
         if (scared) {
-          ctx.shadowColor = flashWhite ? "#ffffff" : "#5bc8ff";
-          ctx.shadowBlur = 16;
-          ctx.fillStyle = flashWhite ? "rgba(255,255,255,0.62)" : "rgba(62, 168, 255, 0.55)";
-          ctx.beginPath(); ctx.arc(g.x, g.y + wob, 15, 0, Math.PI * 2); ctx.fill();
-          ctx.globalAlpha = 0.78;
+          ctx.shadowColor = flashWhite ? "#ffffff" : "#4ec6ff";
+          ctx.shadowBlur = 18;
+          ctx.fillStyle = flashWhite ? "rgba(255,255,255,0.78)" : "rgba(42, 152, 255, 0.72)";
+          ctx.beginPath(); ctx.arc(g.x + jit, g.y + wob, 16, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = flashWhite ? "#ff7755" : "#ccf0ff";
+          ctx.lineWidth = 2;
+          ctx.stroke();
+          ctx.globalAlpha = 0.82;
         }
-        drawSpriteSafe(ctx, "boo", g.x - 16, g.y - 16 + wob, 32, 32);
+        drawSpriteSafe(ctx, "boo", g.x - 16 + jit, g.y - 16 + wob, 32, 32);
         ctx.restore();
       }
 
-      // Nahla!
+      // Nahla + subtle queued-turn chevron!
+      if (hs.nahla.nextDir && hs.nahla.nextDir !== hs.nahla.dir && DIRS[hs.nahla.nextDir]) {
+        const nd = DIRS[hs.nahla.nextDir];
+        const ax = hs.nahla.x + nd.dx * 21, ay = hs.nahla.y + nd.dy * 21;
+        ctx.save();
+        ctx.fillStyle = "rgba(255, 232, 132, 0.85)";
+        ctx.translate(ax, ay);
+        ctx.rotate(Math.atan2(nd.dy, nd.dx));
+        ctx.beginPath();
+        ctx.moveTo(6, 0); ctx.lineTo(-4, -5); ctx.lineTo(-4, 5); ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
       const blink = hs.nahla.invuln > 0 && Math.floor(hs.nahla.invuln * 12) % 2 === 0;
       if (!blink) {
         ctx.save();
@@ -28656,7 +28788,13 @@
         ctx.restore();
       }
 
-      // Popups
+      // Particles & Popups
+      for (const p of hs.particles) {
+        ctx.globalAlpha = Math.max(0, p.life / p.max);
+        ctx.fillStyle = p.color;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
       ctx.textAlign = "center";
       ctx.font = "800 14px 'Inter', system-ui, sans-serif";
       for (const p of hs.popups) {
@@ -28666,6 +28804,22 @@
         ctx.strokeText(p.txt, p.x, p.y);
         ctx.fillStyle = p.color;
         ctx.fillText(p.txt, p.x, p.y);
+      }
+      if (hs.readyTimer > 0 && nahlaPlaying) {
+        ctx.globalAlpha = Math.min(1, hs.readyTimer * 2);
+        ctx.font = "800 22px 'Inter', system-ui, sans-serif";
+        ctx.strokeStyle = "rgba(10, 24, 28, 0.92)";
+        ctx.lineWidth = 5;
+        const rTxt = getLang() === "es" ? "¡LISTA!" : "READY!";
+        ctx.strokeText(rTxt, HEIST_W / 2, HEIST_H / 2 + 6);
+        ctx.fillStyle = "#ffe98a";
+        ctx.fillText(rTxt, HEIST_W / 2, HEIST_H / 2 + 6);
+      }
+      if (hs.hurtFlash > 0) {
+        ctx.globalAlpha = Math.min(0.42, hs.hurtFlash * 1.1);
+        ctx.strokeStyle = "#ff4d4d";
+        ctx.lineWidth = 18;
+        ctx.strokeRect(0, 0, HEIST_W, HEIST_H);
       }
       ctx.restore();
     }
@@ -29777,6 +29931,7 @@
                 <button type="button" class="nahla-hud-btn" id="nhFocusBtn" aria-label="${esc(s.nhFocusAria)}" title="Fullscreen stage">${nahlaFocused ? "✕" : "⛶"}</button>
               </div>
             </div>
+            <div class="${isHeist ? "nahla-heist-deck" : ""}">
             <div class="nahla-stage-wrap ${isHeist ? "is-heist" : ""}" style="--nh-ar:${arNum.toFixed(4)};">
               <canvas id="nahlaCanvas" class="nahla-canvas" style="${aspectStyle}" aria-label="${esc(titleTxt)}"></canvas>
               <div class="nahla-overlay" id="nahlaOverlay">
@@ -29815,7 +29970,7 @@
                 <button type="button" class="nahla-ctl-btn primary action-btn" id="nhLaunchBtn">${esc(s.nhLaunchBtn)}</button>
               </div>
             ` : `
-              <div class="nahla-dpad" role="group" aria-label="${esc(s.nhAriaDpad)}">
+              <div class="nahla-dpad" id="nhDpad" role="group" aria-label="${esc(s.nhAriaDpad)}">
                 <span></span>
                 <button type="button" class="nahla-dpad-btn" data-nhdir="up" aria-label="${esc(s.nhDirUp)}">▲</button>
                 <span></span>
@@ -29824,6 +29979,7 @@
                 <button type="button" class="nahla-dpad-btn" data-nhdir="right" aria-label="${esc(s.nhDirRight)}">▶</button>
               </div>
             `}
+            </div>
           </div>
           <div class="nahla-legend-grid">
             ${legends.map(([key, name, desc]) => `
@@ -29925,6 +30081,7 @@
     const appEl = document.getElementById("arcadeApp");
     // Instant multi-touch pointerdown controls for Nahla's Arcade mobile/tablet buttons (zero 300ms delay!)
     let activeJumpPointerId = null;
+    let activeDpadPointerId = null;
     appEl?.addEventListener("pointerdown", (e) => {
       if (!activeArcade || aTab !== "nahla" || !nahlaPlaying) return;
       const jbtn = e.target.closest("#nhJumpBtn");
@@ -29950,9 +30107,20 @@
         return;
       }
       const dbtn = e.target.closest("[data-nhdir]");
-      if (dbtn) { e.preventDefault(); setHeistDir(dbtn.dataset.nhdir); }
+      if (dbtn) {
+        e.preventDefault();
+        activeDpadPointerId = e.pointerId;
+        setHeistDir(dbtn.dataset.nhdir);
+      }
+    });
+    // Continuous thumb-slide across D-pad buttons for silky tablet maze steering!
+    appEl?.addEventListener("pointermove", (e) => {
+      if (activeDpadPointerId !== e.pointerId || !nahlaPlaying || nahlaSub !== "heist") return;
+      const hit = document.elementFromPoint(e.clientX, e.clientY)?.closest?.("[data-nhdir]");
+      if (hit) setHeistDir(hit.dataset.nhdir);
     });
     const releaseHoldBtns = (e) => {
+      if (e.pointerId === activeDpadPointerId) activeDpadPointerId = null;
       if (e.pointerId === activeJumpPointerId) {
         activeJumpPointerId = null;
         document.getElementById("nhJumpBtn")?.classList.remove("is-pressed");
@@ -29969,7 +30137,7 @@
     appEl?.addEventListener("pointerup", releaseHoldBtns);
     appEl?.addEventListener("pointercancel", releaseHoldBtns);
     appEl?.addEventListener("lostpointercapture", releaseHoldBtns);
-    window.addEventListener("blur", () => { activeJumpPointerId = null; clearAllHoldPointers(); });
+    window.addEventListener("blur", () => { activeJumpPointerId = null; activeDpadPointerId = null; clearAllHoldPointers(); });
 
     appEl?.addEventListener("click", async (e) => {
       const es = getLang() === "es", s = STR[es ? "es" : "en"];
