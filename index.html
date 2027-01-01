@@ -8369,24 +8369,29 @@
       border-color: #d9c088;
     }
 
-    /* Monster Lab (Exquisite Corpse Canvas Studio) */
+    /* Monster Lab & Nahla mode switcher */
     .arc-mode-seg {
       display: inline-flex;
+      flex-wrap: wrap;
+      max-width: 100%;
       background: var(--surface-subtle);
       border: 1px solid var(--border);
-      border-radius: 4px;
+      border-radius: 5px;
       padding: 3px;
-      gap: 3px;
+      gap: 4px;
     }
     .arc-mode-btn {
       border: 1px solid transparent;
       background: transparent;
       color: var(--ink-secondary);
       padding: 6px 12px;
+      min-height: 36px;
       font-size: 12px;
       font-weight: 600;
-      border-radius: 3px;
+      border-radius: 4px;
       cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
     }
     .arc-mode-btn.active {
       background: var(--pine);
@@ -8959,6 +8964,9 @@
     .nahla-cabinet.is-focused {
       position: fixed;
       inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      box-sizing: border-box;
       z-index: 950;
       margin: 0;
       border: none;
@@ -8966,7 +8974,7 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-      padding: max(8px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+      padding: max(8px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
       background: linear-gradient(180deg, #0d3335 0%, #082224 100%);
       touch-action: none;
     }
@@ -9044,10 +9052,15 @@
       touch-action: none;
     }
     .nahla-cabinet.is-focused .nahla-stage-wrap {
-      max-width: min(100%, calc((100dvh - 144px) * var(--nh-ar, 1.636)));
+      max-width: min(100%, calc((100dvh - 168px) * var(--nh-ar, 1.636)));
     }
     .nahla-stage-wrap.is-heist {
       max-width: min(640px, 100%, calc((100dvh - 196px) * var(--nh-ar, 1.357)));
+    }
+    @media (min-width: 860px) {
+      .nahla-cabinet.is-focused .nahla-stage-wrap.is-heist {
+        max-width: min(760px, calc(100vw - 260px), calc((100dvh - 96px) * var(--nh-ar, 1.357)));
+      }
     }
     .nahla-canvas {
       display: block;
@@ -9212,6 +9225,11 @@
       background: #177371;
       border-color: #6fdad4;
       box-shadow: 0 3px 10px rgba(0,0,0,0.22);
+    }
+    .nahla-ctl-btn.is-ready {
+      background: linear-gradient(180deg, #c74a22 0%, #9e3414 100%);
+      border-color: #ffd38a;
+      box-shadow: 0 0 0 2px rgba(255, 211, 138, 0.45), 0 4px 14px rgba(0,0,0,0.28);
     }
     .nahla-ctl-btn:active, .nahla-ctl-btn.is-pressed {
       transform: scale(0.95);
@@ -9404,6 +9422,8 @@
       padding: 4px 10px;
       border-radius: 999px;
       cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
     }
     .arc-live-jump:hover { background: rgba(255,255,255,0.22); border-color: #e5be6a; }
 
@@ -9452,8 +9472,14 @@
       grid-template-columns: repeat(auto-fill, minmax(192px, 224px));
       gap: 16px;
     }
-    @media (max-width: 560px) {
-      .arc-shelf-grid {
+    .arc-shelf-grid.is-4col {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      max-width: 944px;
+      gap: 14px;
+    }
+    @media (max-width: 699px) {
+      .arc-shelf-grid,
+      .arc-shelf-grid.is-4col {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 11px;
       }
@@ -9471,6 +9497,8 @@
       background: #0d2d30;
       cursor: pointer;
       text-align: left;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
       box-shadow: 0 5px 14px rgba(12, 36, 38, 0.16);
       transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
     }
@@ -9580,7 +9608,7 @@
       text-transform: uppercase;
       padding: 3px 9px;
       border-radius: 999px;
-      background: #c64b26;
+      background: #b33d1b;
       color: #fff;
       border: 1px solid #f5b195;
       margin-bottom: 6px;
@@ -26336,7 +26364,7 @@
           const b = document.getElementById(id); if (b) { b.classList.remove("active"); b.setAttribute("aria-pressed", "false"); }
         });
         btn?.scrollIntoView?.({ inline: "nearest", block: "nearest" });
-        document.title = es ? "Recreo Familiar — Monstruos, Timbre y Cápsula 2027" : "Family Arcade — Monster Lab, Live Buzzer & 2027 Vault";
+        document.title = es ? "Recreo Familiar — Arcade de Nahla, Monstruos y Timbre" : "Family Arcade — Nahla's Arcade, Monster Lab & Live Buzzer";
       }
       const k = document.getElementById("arcKicker"), t = document.getElementById("arcTitle");
       if (k) k.textContent = s.kicker;
@@ -26779,7 +26807,7 @@
               ${sh.actionHtml}
             </div>
             <p class="arc-shelf-desc">${esc(sh.desc)}</p>
-            <div class="arc-shelf-grid">
+            <div class="arc-shelf-grid ${sh.tiles.length === 4 ? "is-4col" : ""}">
               ${sh.tiles.map(t => `
                 <button type="button" class="arc-tile" data-arc-launch="${esc(t.launch)}" aria-label="${esc(t.title)} — ${esc(t.meta)}">
                   <img class="arc-tile-img" src="${ARC_COVER(t.cover)}" alt="" loading="lazy" />
@@ -29283,8 +29311,8 @@
       const startY = 48;
       for (let r = 0; r < 4; r++) {
         for (let c = 0; c < cols; c++) {
-          // Leave cozy boss alcove in center of top 2 rows!
-          if (r < 2 && c >= 4 && c <= 5) continue;
+          // Generous center boss alcove (cols 3..6 on rows 0..1) so BOO!! patrols cleanly with zero overlap!
+          if (r < 2 && c >= 3 && c <= 6) continue;
           // Alternating fun level shapes
           if (level % 3 === 2 && (r + c) % 4 === 0 && r > 0) continue;
           if (level % 3 === 0 && r === 3 && (c === 0 || c === 9)) continue;
@@ -29312,14 +29340,17 @@
         lives: keepLives,
         toys: keepToys,
         wideTimer: 0,
+        aimAngle: -Math.PI / 2,
+        shake: 0,
+        hurtFlash: 0,
         paddle: { x: BARK_W / 2, w: 118, targetX: null, facing: 1 },
-        balls: [{ x: BARK_W / 2, y: BARK_PAD_Y - 18, vx: 0, vy: 0, r: 14, kind: "mitre", stuck: true, rot: 0 }],
+        balls: [{ x: BARK_W / 2, y: BARK_PAD_Y - 20, vx: 0, vy: 0, r: 14, kind: "mitre", stuck: true, rot: 0, trail: [], streak: 0 }],
         bricks: buildBarkBricks(level),
         bumpers: [
-          { x: 118, y: 244, r: 28, pop: 0 },
-          { x: BARK_W - 118, y: 244, r: 28, pop: 0 }
+          { x: 118, y: 248, r: 28, pop: 0, scoreCd: 0 },
+          { x: BARK_W - 118, y: 248, r: 28, pop: 0, scoreCd: 0 }
         ],
-        boss: { x: BARK_W / 2, y: 74, r: 30, hp: bossMax, maxHp: bossMax, alive: true, hitFlash: 0, vx: 58 + level * 14 },
+        boss: { x: BARK_W / 2, y: 82, r: 30, hp: bossMax, maxHp: bossMax, alive: true, hitFlash: 0, vx: 62 + level * 14 },
         capsules: [],
         particles: [],
         popups: []
@@ -29329,13 +29360,14 @@
     function barkLaunch() {
       if (!barkState || !nahlaPlaying) return;
       let launched = false;
-      const spd = Math.min(520, 395 + (barkState.level - 1) * 26);
+      const spd = Math.min(520, 405 + (barkState.level - 1) * 24);
+      const ang = barkState.aimAngle || (-Math.PI / 2 + 0.18);
       for (const b of barkState.balls) {
         if (b.stuck) {
           b.stuck = false;
-          const ang = -Math.PI / 2 + (Math.random() - 0.5) * 0.55;
           b.vx = Math.cos(ang) * spd;
           b.vy = Math.sin(ang) * spd;
+          b.streak = 0;
           launched = true;
         }
       }
@@ -29349,19 +29381,26 @@
       const st = document.getElementById("nhHudStage");
       const ht = document.getElementById("nhHudHearts");
       const pw = document.getElementById("nhHudPower");
+      const lbtn = document.getElementById("nhLaunchBtn");
+      const anyStuck = bs.balls.some(b => b.stuck);
+      if (lbtn) lbtn.classList.toggle("is-ready", nahlaPlaying && anyStuck);
       if (sc) sc.textContent = String(Math.floor(bs.score)).padStart(5, "0");
       if (st) st.textContent = `L${bs.level}`;
       if (ht) ht.textContent = "❤️".repeat(Math.max(0, bs.lives)) + "🤍".repeat(Math.max(0, 3 - bs.lives));
       if (pw) {
+        const es = getLang() === "es";
         if (bs.balls.length > 1) {
-          pw.textContent = `🟢 MULTI-BALL ×${bs.balls.length}`;
+          pw.textContent = `🟢 ${es ? "MULTIBOLA" : "MULTI-BALL"} ×${bs.balls.length}`;
           pw.className = "nahla-hud-badge glow";
+          pw.style.opacity = "1";
         } else if (bs.wideTimer > 0) {
-          pw.textContent = `🐰 WIDE EARS ${bs.wideTimer.toFixed(1)}s`;
+          pw.textContent = `🐰 ${es ? "OREJAS ANCHAS" : "WIDE EARS"} ${bs.wideTimer.toFixed(1)}s`;
           pw.className = "nahla-hud-badge gold";
+          pw.style.opacity = bs.wideTimer < 2.5 && Math.floor(bs.t * 10) % 2 === 0 ? "0.55" : "1";
         } else {
           pw.textContent = `🧱 ${bs.bricks.length}${bs.boss.alive ? ` · 👻 ${bs.boss.hp}HP` : ""}`;
           pw.className = "nahla-hud-badge";
+          pw.style.opacity = "1";
         }
       }
     }
@@ -29370,128 +29409,175 @@
       const bs = barkState;
       if (!bs) return;
       bs.t += dt;
+      bs.aimAngle = -Math.PI / 2 + Math.sin(bs.t * 2.4) * 0.62;
       if (bs.wideTimer > 0) bs.wideTimer = Math.max(0, bs.wideTimer - dt);
+      if (bs.shake > 0) bs.shake = Math.max(0, bs.shake - dt * 28);
+      if (bs.hurtFlash > 0) bs.hurtFlash = Math.max(0, bs.hurtFlash - dt);
+
       const pad = bs.paddle;
       pad.w = bs.wideTimer > 0 ? 168 : 118;
-      const padSpeed = 540;
+      const padSpeed = 550;
       if (nahlaKeys.left && !nahlaKeys.right) { pad.x -= padSpeed * dt; pad.facing = -1; pad.targetX = null; }
       else if (nahlaKeys.right && !nahlaKeys.left) { pad.x += padSpeed * dt; pad.facing = 1; pad.targetX = null; }
       else if (pad.targetX !== null) {
         const diff = pad.targetX - pad.x;
         if (Math.abs(diff) > 2) {
-          pad.x += Math.sign(diff) * Math.min(Math.abs(diff), padSpeed * 1.65 * dt);
+          pad.x += Math.sign(diff) * Math.min(Math.abs(diff), padSpeed * 2.4 * dt);
           pad.facing = diff > 0 ? 1 : -1;
         }
       }
       pad.x = Math.max(pad.w / 2 + 12, Math.min(BARK_W - pad.w / 2 - 12, pad.x));
 
-      // Boss gentle horizontal patrol
+      // Boss horizontal patrol — widens dynamically once upper alcove-side bricks are cleared!
       if (bs.boss.alive) {
         if (bs.boss.hitFlash > 0) bs.boss.hitFlash = Math.max(0, bs.boss.hitFlash - dt);
+        const topClear = !bs.bricks.some(br => br.y < 98);
+        const span = topClear ? 175 : 74;
         bs.boss.x += bs.boss.vx * dt;
-        if (bs.boss.x < BARK_W / 2 - 64) { bs.boss.x = BARK_W / 2 - 64; bs.boss.vx = Math.abs(bs.boss.vx); }
-        if (bs.boss.x > BARK_W / 2 + 64) { bs.boss.x = BARK_W / 2 + 64; bs.boss.vx = -Math.abs(bs.boss.vx); }
+        if (bs.boss.x < BARK_W / 2 - span) { bs.boss.x = BARK_W / 2 - span; bs.boss.vx = Math.abs(bs.boss.vx); }
+        if (bs.boss.x > BARK_W / 2 + span) { bs.boss.x = BARK_W / 2 + span; bs.boss.vx = -Math.abs(bs.boss.vx); }
       }
-      for (const bm of bs.bumpers) if (bm.pop > 0) bm.pop = Math.max(0, bm.pop - dt * 5);
+      for (const bm of bs.bumpers) {
+        if (bm.pop > 0) bm.pop = Math.max(0, bm.pop - dt * 5);
+        if (bm.scoreCd > 0) bm.scoreCd = Math.max(0, bm.scoreCd - dt);
+      }
 
       const pop = STR[getLang()].nhPop;
 
-      // Balls physics
+      // Sub-stepped ball physics (prevents tunneling & 2-HP double-hits!)
       for (let bi = bs.balls.length - 1; bi >= 0; bi--) {
         const b = bs.balls[bi];
+        if (!b.trail) b.trail = [];
         if (b.stuck) {
           b.x = pad.x; b.y = BARK_PAD_Y - b.r - 6;
+          b.trail.length = 0;
           continue;
         }
-        b.x += b.vx * dt;
-        b.y += b.vy * dt;
-        b.rot += dt * (b.vx / 26);
+        b.trail.push({ x: b.x, y: b.y });
+        if (b.trail.length > 7) b.trail.shift();
 
-        // Walls
-        if (b.x - b.r < 8) { b.x = 8 + b.r; b.vx = Math.abs(b.vx); playSfx("pop"); }
-        if (b.x + b.r > BARK_W - 8) { b.x = BARK_W - 8 - b.r; b.vx = -Math.abs(b.vx); playSfx("pop"); }
-        if (b.y - b.r < 8) { b.y = 8 + b.r; b.vy = Math.abs(b.vy); playSfx("pop"); }
+        const spdNow = Math.hypot(b.vx, b.vy);
+        const subSteps = Math.max(1, Math.min(6, Math.ceil((spdNow * dt) / (b.r * 0.55))));
+        const sdt = dt / subSteps;
 
-        // Paddle bounce
-        if (b.vy > 0 && b.y + b.r >= BARK_PAD_Y - 8 && b.y - b.r <= BARK_PAD_Y + 14 && Math.abs(b.x - pad.x) <= pad.w / 2 + b.r * 0.7) {
-          const rel = Math.max(-1, Math.min(1, (b.x - pad.x) / (pad.w / 2)));
-          const spd = Math.min(590, Math.max(395, Math.hypot(b.vx, b.vy) * 1.015));
-          const ang = -Math.PI / 2 + rel * 1.08;
-          b.vx = Math.cos(ang) * spd;
-          b.vy = -Math.max(170, Math.abs(Math.sin(ang) * spd));
-          b.y = BARK_PAD_Y - b.r - 8;
-          playSfx("kick");
-        }
+        for (let stp = 0; stp < subSteps; stp++) {
+          b.x += b.vx * sdt;
+          b.y += b.vy * sdt;
+          b.rot += sdt * (b.vx / 26);
 
-        // Yellow Earth Rated Pinball Bumpers!
-        for (const bm of bs.bumpers) {
-          const dx = b.x - bm.x, dy = b.y - bm.y;
-          const dist = Math.hypot(dx, dy);
-          if (dist < b.r + bm.r) {
-            const nx = dx / (dist || 1), ny = dy / (dist || 1);
-            const spd = Math.min(580, Math.max(410, Math.hypot(b.vx, b.vy) * 1.06));
-            b.vx = nx * spd;
-            b.vy = ny * spd;
-            if (Math.abs(b.vy) < 130) b.vy = (b.vy >= 0 ? 1 : -1) * 150;
-            b.x = bm.x + nx * (b.r + bm.r + 2);
-            b.y = bm.y + ny * (b.r + bm.r + 2);
-            bm.pop = 1.0;
-            bs.score += 100; bs.toys++;
-            playSfx("ding");
-            bs.popups.push({ x: bm.x, y: bm.y - 26, txt: pop.boing, color: "#ffe169", life: 0.7, max: 0.7 });
-            for (let k = 0; k < 6; k++) bs.particles.push({ x: bm.x, y: bm.y, vx: (Math.random() - 0.5) * 200, vy: (Math.random() - 0.5) * 200, life: 0.35, max: 0.35, color: "#ffd84d", r: 3.5 });
+          // Walls
+          if (b.x - b.r < 8) { b.x = 8 + b.r; b.vx = Math.abs(b.vx); playSfx("pop"); }
+          if (b.x + b.r > BARK_W - 8) { b.x = BARK_W - 8 - b.r; b.vx = -Math.abs(b.vx); playSfx("pop"); }
+          if (b.y - b.r < 8) {
+            b.y = 8 + b.r;
+            b.vy = Math.max(145, Math.abs(b.vy));
+            if (Math.abs(b.vx) < 60) b.vx += (b.x < BARK_W / 2 ? 1 : -1) * 75;
+            playSfx("pop");
           }
-        }
 
-        // BOO!! Mini-Boss collision!
-        if (bs.boss.alive) {
-          const dx = b.x - bs.boss.x, dy = b.y - bs.boss.y;
-          const dist = Math.hypot(dx, dy);
-          if (dist < b.r + bs.boss.r) {
-            const nx = dx / (dist || 1), ny = dy / (dist || 1);
-            const spd = Math.max(400, Math.hypot(b.vx, b.vy));
-            b.vx = nx * spd; b.vy = ny * spd;
-            b.x = bs.boss.x + nx * (b.r + bs.boss.r + 2);
-            b.y = bs.boss.y + ny * (b.r + bs.boss.r + 2);
-            bs.boss.hp--;
-            bs.boss.hitFlash = 0.25;
-            bs.score += 80;
+          // Paddle bounce
+          if (b.vy > 0 && b.y + b.r >= BARK_PAD_Y - 8 && b.y - b.r <= BARK_PAD_Y + 14 && Math.abs(b.x - pad.x) <= pad.w / 2 + b.r * 0.72) {
+            const rel = Math.max(-1, Math.min(1, (b.x - pad.x) / (pad.w / 2)));
+            const spd = Math.min(590, Math.max(400, Math.hypot(b.vx, b.vy) * 1.015));
+            const ang = -Math.PI / 2 + rel * 1.08;
+            b.vx = Math.cos(ang) * spd;
+            b.vy = -Math.max(170, Math.abs(Math.sin(ang) * spd));
+            b.y = BARK_PAD_Y - b.r - 8;
+            b.streak = 0;
             playSfx("kick");
-            if (bs.boss.hp <= 0) {
-              bs.boss.alive = false;
-              bs.score += 350; bs.toys += 2;
-              playSfx("tada");
-              bs.popups.push({ x: bs.boss.x, y: bs.boss.y, txt: pop.bossKo, color: "#ffb86c", life: 1.15, max: 1.15 });
-              for (let k = 0; k < 16; k++) bs.particles.push({ x: bs.boss.x, y: bs.boss.y, vx: (Math.random() - 0.5) * 280, vy: (Math.random() - 0.5) * 240, life: 0.6, max: 0.6, color: k % 2 ? "#ff8c42" : "#ffe169", r: 5 });
-              // Treat shower: drop a Wide Ears or Multi-Ball capsule!
-              bs.capsules.push({ x: bs.boss.x, y: bs.boss.y, vy: 155, kind: Math.random() < 0.5 ? "chuckit" : "bunny" });
-            } else {
-              bs.popups.push({ x: bs.boss.x, y: bs.boss.y - 26, txt: "+80 BONK!", color: "#ffb36b", life: 0.6, max: 0.6 });
+          }
+
+          // Yellow Earth Rated Pinball Bumpers (0.25s score cooldown to prevent farming!)
+          for (const bm of bs.bumpers) {
+            const dx = b.x - bm.x, dy = b.y - bm.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < b.r + bm.r) {
+              const nx = dx / (dist || 1), ny = dy / (dist || 1);
+              const spd = Math.min(580, Math.max(415, Math.hypot(b.vx, b.vy) * 1.05));
+              b.vx = nx * spd;
+              b.vy = ny * spd;
+              if (Math.abs(b.vy) < 140) b.vy = (b.vy >= 0 ? 1 : -1) * 155;
+              b.x = bm.x + nx * (b.r + bm.r + 2);
+              b.y = bm.y + ny * (b.r + bm.r + 2);
+              bm.pop = 1.0;
+              if (bm.scoreCd <= 0) {
+                bm.scoreCd = 0.25;
+                bs.score += 100; bs.toys++;
+                bs.shake = Math.max(bs.shake, 4.5);
+                playSfx("ding");
+                bs.popups.push({ x: bm.x, y: bm.y - 26, txt: pop.boing, color: "#ffe169", life: 0.7, max: 0.7 });
+                for (let k = 0; k < 6; k++) bs.particles.push({ x: bm.x, y: bm.y, vx: (Math.random() - 0.5) * 200, vy: (Math.random() - 0.5) * 200, life: 0.35, max: 0.35, color: "#ffd84d", r: 3.5 });
+              } else {
+                playSfx("pop");
+              }
             }
           }
-        }
 
-        // Bricks collision
-        for (let k = bs.bricks.length - 1; k >= 0; k--) {
-          const br = bs.bricks[k];
-          const cx = Math.max(br.x, Math.min(b.x, br.x + br.w));
-          const cy = Math.max(br.y, Math.min(b.y, br.y + br.h));
-          const dx = b.x - cx, dy = b.y - cy;
-          if (dx * dx + dy * dy <= b.r * b.r) {
-            if (Math.abs(dx) > Math.abs(dy)) b.vx = dx >= 0 ? Math.abs(b.vx) : -Math.abs(b.vx);
-            else b.vy = dy >= 0 ? Math.abs(b.vy) : -Math.abs(b.vy);
-            if (Math.abs(b.vy) < 130) b.vy = (b.vy >= 0 ? 1 : -1) * 145;
-            br.hp--;
-            bs.score += br.hp <= 0 ? 40 : 20;
-            playSfx("chomp");
-            for (let p = 0; p < 5; p++) bs.particles.push({ x: br.x + br.w / 2, y: br.y + br.h / 2, vx: (Math.random() - 0.5) * 170, vy: (Math.random() - 0.5) * 150, life: 0.35, max: 0.35, color: br.color, r: 3.5 });
-            if (br.hp <= 0) {
-              if (Math.random() < 0.22 && bs.capsules.length < 3) {
-                bs.capsules.push({ x: br.x + br.w / 2, y: br.y + br.h / 2, vy: 150, kind: Math.random() < 0.55 ? "chuckit" : "bunny" });
+          // BOO!! Mini-Boss collision (0.24s invuln window + |vy| anti-trap guard!)
+          if (bs.boss.alive) {
+            const dx = b.x - bs.boss.x, dy = b.y - bs.boss.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < b.r + bs.boss.r) {
+              const nx = dx / (dist || 1), ny = dy / (dist || 1);
+              const spd = Math.max(410, Math.hypot(b.vx, b.vy));
+              b.vx = nx * spd; b.vy = ny * spd;
+              if (Math.abs(b.vy) < 145) b.vy = (b.vy >= 0 ? 1 : -1) * 160;
+              if (b.y < bs.boss.y && Math.abs(b.vx) < 110) b.vx = (b.x >= bs.boss.x ? 1 : -1) * 160;
+              b.x = bs.boss.x + nx * (b.r + bs.boss.r + 2.5);
+              b.y = bs.boss.y + ny * (b.r + bs.boss.r + 2.5);
+              if (bs.boss.hitFlash <= 0) {
+                bs.boss.hp--;
+                bs.boss.hitFlash = 0.24;
+                bs.score += 80;
+                bs.shake = Math.max(bs.shake, 6.5);
+                playSfx("kick");
+                if (bs.boss.hp <= 0) {
+                  bs.boss.alive = false;
+                  bs.score += 350; bs.toys += 2;
+                  bs.shake = 10;
+                  playSfx("tada");
+                  bs.popups.push({ x: bs.boss.x, y: bs.boss.y, txt: pop.bossKo, color: "#ffb86c", life: 1.15, max: 1.15 });
+                  for (let k = 0; k < 18; k++) bs.particles.push({ x: bs.boss.x, y: bs.boss.y, vx: (Math.random() - 0.5) * 300, vy: (Math.random() - 0.5) * 260, life: 0.62, max: 0.62, color: k % 2 ? "#ff8c42" : "#ffe169", r: 5 });
+                  bs.capsules.push({ x: bs.boss.x, y: bs.boss.y, vy: 155, kind: Math.random() < 0.5 ? "chuckit" : "bunny" });
+                } else {
+                  bs.popups.push({ x: bs.boss.x, y: bs.boss.y - 26, txt: "+80 BONK!", color: "#ffb36b", life: 0.6, max: 0.6 });
+                }
               }
-              bs.bricks.splice(k, 1);
             }
-            break;
+          }
+
+          // Bricks collision with clean axis push-out + streak bonus!
+          for (let k = bs.bricks.length - 1; k >= 0; k--) {
+            const br = bs.bricks[k];
+            const cx = Math.max(br.x, Math.min(b.x, br.x + br.w));
+            const cy = Math.max(br.y, Math.min(b.y, br.y + br.h));
+            const dx = b.x - cx, dy = b.y - cy;
+            if (dx * dx + dy * dy <= b.r * b.r) {
+              if (Math.abs(dx) > Math.abs(dy)) {
+                b.vx = dx >= 0 ? Math.abs(b.vx) : -Math.abs(b.vx);
+                b.x = dx >= 0 ? (br.x + br.w + b.r + 0.6) : (br.x - b.r - 0.6);
+              } else {
+                b.vy = dy >= 0 ? Math.abs(b.vy) : -Math.abs(b.vy);
+                b.y = dy >= 0 ? (br.y + br.h + b.r + 0.6) : (br.y - b.r - 0.6);
+              }
+              if (Math.abs(b.vy) < 135) b.vy = (b.vy >= 0 ? 1 : -1) * 150;
+              br.hp--;
+              b.streak = (b.streak || 0) + 1;
+              const streakBonus = Math.min(50, (b.streak - 1) * 10);
+              bs.score += (br.hp <= 0 ? 40 : 20) + streakBonus;
+              playSfx(b.streak >= 4 ? "ding" : "chomp");
+              for (let p = 0; p < 6; p++) bs.particles.push({ x: br.x + br.w / 2, y: br.y + br.h / 2, vx: (Math.random() - 0.5) * 180, vy: (Math.random() - 0.5) * 160, life: 0.36, max: 0.36, color: br.color, r: 3.6 });
+              if (br.hp <= 0) {
+                if (b.streak >= 3) {
+                  bs.popups.push({ x: br.x + br.w / 2, y: br.y, txt: `×${b.streak} +${40 + streakBonus}`, color: "#ffe787", life: 0.65, max: 0.65 });
+                }
+                if (Math.random() < 0.24 && bs.capsules.length < 3) {
+                  bs.capsules.push({ x: br.x + br.w / 2, y: br.y + br.h / 2, vy: 150, kind: Math.random() < 0.55 ? "chuckit" : "bunny" });
+                }
+                bs.bricks.splice(k, 1);
+              }
+              break;
+            }
           }
         }
 
@@ -29504,33 +29590,43 @@
       // If all balls lost -> lose a life
       if (bs.balls.length === 0) {
         bs.lives--;
+        bs.hurtFlash = 0.38;
+        bs.shake = 7;
         playSfx("hurt");
         if (bs.lives <= 0) {
           updateBarkHud();
           finishNahlaGame("nahlabark", bs.score, bs.level, bs.toys, (Date.now() - bs.startedAt) / 1000);
           return;
         }
-        bs.balls.push({ x: pad.x, y: BARK_PAD_Y - 18, vx: 0, vy: 0, r: 14, kind: "mitre", stuck: true, rot: 0 });
+        bs.balls.push({ x: pad.x, y: BARK_PAD_Y - 20, vx: 0, vy: 0, r: 14, kind: "mitre", stuck: true, rot: 0, trail: [], streak: 0 });
       }
 
       // Power-up capsules (Chuckit! Multi-Ball & Pink Bunny Wide Ears)
       for (let i = bs.capsules.length - 1; i >= 0; i--) {
         const cap = bs.capsules[i];
         cap.y += cap.vy * dt;
-        if (Math.abs(cap.x - pad.x) < pad.w / 2 + 22 && Math.abs(cap.y - (BARK_PAD_Y - 14)) < 36) {
+        if (Math.abs(cap.x - pad.x) < pad.w / 2 + 24 && Math.abs(cap.y - (BARK_PAD_Y - 14)) < 38) {
           bs.toys++;
           if (cap.kind === "chuckit") {
             const ref = bs.balls[0] || { x: pad.x, y: BARK_PAD_Y - 24, vx: 180, vy: -360 };
+            let added = 0;
             for (const angOff of [-0.36, 0.36]) {
               if (bs.balls.length < 4) {
-                const spd = 420;
+                const spd = 425;
                 const ang = -Math.PI / 2 + angOff;
-                bs.balls.push({ x: ref.x, y: Math.min(BARK_PAD_Y - 24, ref.y), vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd, r: 13, kind: "chuckit", stuck: false, rot: 0 });
+                bs.balls.push({ x: ref.x, y: Math.min(BARK_PAD_Y - 24, ref.y), vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd, r: 13, kind: "chuckit", stuck: false, rot: 0, trail: [], streak: 0 });
+                added++;
               }
             }
-            bs.score += 75;
-            playSfx("power");
-            bs.popups.push({ x: pad.x, y: BARK_PAD_Y - 46, txt: pop.multi, color: "#8bffa8", life: 1.0, max: 1.0 });
+            if (added > 0) {
+              bs.score += 75;
+              playSfx("power");
+              bs.popups.push({ x: pad.x, y: BARK_PAD_Y - 46, txt: pop.multi, color: "#8bffa8", life: 1.0, max: 1.0 });
+            } else {
+              bs.score += 150;
+              playSfx("tada");
+              bs.popups.push({ x: pad.x, y: BARK_PAD_Y - 46, txt: "+150 MAX!", color: "#8bffa8", life: 1.0, max: 1.0 });
+            }
           } else {
             bs.wideTimer = 12;
             if (bs.lives < 3) bs.lives++;
@@ -29569,6 +29665,9 @@
       const ctx = canvas.getContext("2d");
       const bs = barkState || createBarkState();
       ctx.save();
+      if (bs.shake > 0.2) {
+        ctx.translate((Math.random() - 0.5) * bs.shake, (Math.random() - 0.5) * bs.shake * 0.7);
+      }
 
       // Deep cozy verdigris-teal retro arcade arena backdrop
       const bg = ctx.createLinearGradient(0, 0, 0, BARK_H);
@@ -29585,16 +29684,26 @@
       for (let x = 36; x < BARK_W; x += 36) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, BARK_H * 0.84); ctx.stroke(); }
       for (let y = 36; y < BARK_H * 0.84; y += 36) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(BARK_W, y); ctx.stroke(); }
 
-      // Pillow bricks & kibble blocks
+      // Pillow bricks & kibble blocks (with cracked stitches on damaged 2-HP pillows!)
       for (const br of bs.bricks) {
         ctx.fillStyle = br.color;
         drawRoundRect(ctx, br.x, br.y, br.w, br.h, 6); ctx.fill();
-        ctx.strokeStyle = br.hp > 1 ? "#fff4cf" : "rgba(10,28,30,0.55)";
+        ctx.strokeStyle = br.hp > 1 ? "#fff4cf" : "rgba(10,28,30,0.58)";
         ctx.lineWidth = br.hp > 1 ? 2.4 : 1.5;
         ctx.stroke();
-        // Cute pillow stitch line
         ctx.fillStyle = "rgba(255,255,255,0.22)";
         ctx.fillRect(br.x + 6, br.y + 4, br.w - 12, 4);
+        if (br.maxHp > 1 && br.hp === 1) {
+          ctx.strokeStyle = "rgba(20, 12, 10, 0.55)";
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(br.x + br.w * 0.36, br.y + 2);
+          ctx.lineTo(br.x + br.w * 0.48, br.y + br.h * 0.52);
+          ctx.lineTo(br.x + br.w * 0.38, br.y + br.h - 2);
+          ctx.moveTo(br.x + br.w * 0.48, br.y + br.h * 0.52);
+          ctx.lineTo(br.x + br.w * 0.65, br.y + br.h * 0.72);
+          ctx.stroke();
+        }
       }
 
       // Yellow Earth Rated Pinball Bumpers
@@ -29614,10 +29723,10 @@
         const bo = bs.boss;
         const wob = Math.sin(bs.t * 5) * 3;
         ctx.save();
-        if (bo.hitFlash > 0) { ctx.shadowColor = "#ffffff"; ctx.shadowBlur = 24; }
+        if (bo.hitFlash > 0) { ctx.shadowColor = "#ffffff"; ctx.shadowBlur = 26; }
         drawSpriteSafe(ctx, "boo", bo.x - 32, bo.y - 32 + wob, 64, 64);
         ctx.restore();
-        const bw = 56, bx = bo.x - bw / 2, by = bo.y - 42;
+        const bw = 58, bx = bo.x - bw / 2, by = bo.y - 42;
         ctx.fillStyle = "#0e292e"; ctx.fillRect(bx, by, bw, 7);
         ctx.fillStyle = "#ff7846"; ctx.fillRect(bx + 1, by + 1, (bw - 2) * (bo.hp / bo.maxHp), 5);
         ctx.strokeStyle = "#f0cf82"; ctx.lineWidth = 1; ctx.strokeRect(bx, by, bw, 7);
@@ -29635,21 +29744,72 @@
         ctx.restore();
       }
 
-      // Nahla Paddle!
+      // Nahla Paddle (with Wide Ears timer progress bar & shrink-warning flash!)
       const pad = bs.paddle;
+      const wideFlash = bs.wideTimer > 0 && bs.wideTimer < 2.5 && Math.floor(bs.t * 10) % 2 === 0;
       ctx.save();
       ctx.shadowColor = bs.wideTimer > 0 ? "#ffb8cf" : "#6cece4"; ctx.shadowBlur = 14;
       const pGrad = ctx.createLinearGradient(pad.x - pad.w / 2, BARK_PAD_Y, pad.x - pad.w / 2, BARK_PAD_Y + 14);
-      pGrad.addColorStop(0, bs.wideTimer > 0 ? "#ffd1e3" : "#f4dca3");
-      pGrad.addColorStop(1, bs.wideTimer > 0 ? "#d96a95" : "#c4943e");
+      pGrad.addColorStop(0, bs.wideTimer > 0 && !wideFlash ? "#ffd1e3" : "#f4dca3");
+      pGrad.addColorStop(1, bs.wideTimer > 0 && !wideFlash ? "#d96a95" : "#c4943e");
       ctx.fillStyle = pGrad;
       drawRoundRect(ctx, pad.x - pad.w / 2, BARK_PAD_Y, pad.w, 14, 7); ctx.fill();
       ctx.strokeStyle = "#7cf2ea"; ctx.lineWidth = 2; ctx.stroke();
+      if (bs.wideTimer > 0) {
+        const frac = Math.min(1, bs.wideTimer / 12);
+        ctx.fillStyle = "#fff";
+        ctx.fillRect(pad.x - (pad.w - 16) / 2, BARK_PAD_Y + 10, (pad.w - 16) * frac, 2.5);
+      }
       ctx.restore();
       drawSpriteSafe(ctx, "run", pad.x - 38, BARK_PAD_Y - 58, 76, 66, pad.facing < 0);
 
-      // Balls (fiery Mitre + glowing Chuckit!)
+      // Oscillating dotted serve aim trajectory when ball is docked!
+      const stuckBall = bs.balls.find(b => b.stuck);
+      if (stuckBall && nahlaPlaying) {
+        const ang = bs.aimAngle || -Math.PI / 2;
+        ctx.save();
+        ctx.strokeStyle = "rgba(255, 232, 130, 0.85)";
+        ctx.lineWidth = 2.6;
+        ctx.setLineDash([6, 6]);
+        ctx.beginPath();
+        ctx.moveTo(stuckBall.x, stuckBall.y);
+        const ex = stuckBall.x + Math.cos(ang) * 92;
+        const ey = stuckBall.y + Math.sin(ang) * 92;
+        ctx.lineTo(ex, ey);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = "#ffe882";
+        ctx.translate(ex, ey);
+        ctx.rotate(ang);
+        ctx.beginPath();
+        ctx.moveTo(8, 0); ctx.lineTo(-5, -5); ctx.lineTo(-5, 5); ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+
+        ctx.save();
+        ctx.globalAlpha = 0.72 + 0.28 * Math.sin(bs.t * 6);
+        ctx.font = "800 12px 'Inter', system-ui, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#fff4c2";
+        ctx.fillText(getLang() === "es" ? "TOCA / 🚀 LANZAR" : "TAP / 🚀 LAUNCH", stuckBall.x, stuckBall.y - 102);
+        ctx.restore();
+      }
+
+      // Balls + glowing comet trails (fiery Mitre + neon Chuckit!)
       for (const b of bs.balls) {
+        if (b.trail && b.trail.length > 1) {
+          for (let ti = 0; ti < b.trail.length; ti++) {
+            const pt = b.trail[ti];
+            const ratio = (ti + 1) / b.trail.length;
+            ctx.save();
+            ctx.globalAlpha = ratio * 0.34;
+            ctx.fillStyle = b.kind === "chuckit" ? "#66ff99" : "#ff9b42";
+            ctx.beginPath();
+            ctx.arc(pt.x, pt.y, b.r * ratio * 0.82, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+        }
         ctx.save();
         ctx.shadowColor = b.kind === "chuckit" ? "#66ff99" : "#ff8e3c";
         ctx.shadowBlur = 16;
@@ -29673,6 +29833,12 @@
         ctx.strokeStyle = "rgba(10, 24, 28, 0.9)"; ctx.lineWidth = 3.5;
         ctx.strokeText(p.txt, p.x, p.y);
         ctx.fillStyle = p.color; ctx.fillText(p.txt, p.x, p.y);
+      }
+      if (bs.hurtFlash > 0) {
+        ctx.globalAlpha = Math.min(0.42, bs.hurtFlash * 1.1);
+        ctx.strokeStyle = "#ff4d4d";
+        ctx.lineWidth = 18;
+        ctx.strokeRect(0, 0, BARK_W, BARK_H);
       }
       ctx.restore();
     }
@@ -29889,7 +30055,7 @@
               ${rows.length ? rows.map((r, i) => `
                 <div class="nahla-lb-row ${i === 0 ? "top1" : ""}">
                   <span>${i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : `#${i + 1}`} ${esc(r.player)}</span>
-                  <span style="font-variant-numeric:tabular-nums;"><strong>${Number(r.score || 0).toLocaleString()}</strong> · S${r.stage || 1} · 🧸${r.toys || 0}</span>
+                  <span style="font-variant-numeric:tabular-nums;"><strong>${Number(r.score || 0).toLocaleString()}</strong> · Lv${r.stage || 1} · 🧸${r.toys || 0}</span>
                 </div>
               `).join("") : `<p class="arc-sub" style="margin:0;">${esc(s.nhNoScores)}</p>`}
             </div>
