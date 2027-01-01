@@ -9183,6 +9183,311 @@
       font-weight: 700;
     }
 
+    /* ===== STEAM-INSPIRED FAMILY ARCADE LIBRARY SHELVES ===== */
+    .arc-lib-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 14px;
+      margin-bottom: 16px;
+    }
+    .arc-lib-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .arc-lib-chip {
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+    .arc-lib-chip:hover { background: var(--pine-soft); color: var(--pine); border-color: var(--pine); }
+    .arc-lib-chip.active { background: var(--pine); color: #f6fbfa; border-color: #094040; }
+
+    .arc-whats-live {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 10px;
+      background: linear-gradient(90deg, #103c3e 0%, #175254 100%);
+      color: #e8f5f3;
+      border: 1px solid #0b2d2f;
+      border-radius: 6px;
+      padding: 10px 14px;
+      margin-bottom: 20px;
+      font-size: 12.5px;
+    }
+    .arc-live-kicker {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #8bffc2;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .arc-live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #6df296;
+      box-shadow: 0 0 8px #6df296;
+    }
+    .arc-live-jump {
+      border: 1px solid rgba(255,255,255,0.24);
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .arc-live-jump:hover { background: rgba(255,255,255,0.22); border-color: #e5be6a; }
+
+    .arc-shelf {
+      margin-bottom: 26px;
+    }
+    .arc-shelf-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+      border-bottom: 1.5px solid var(--border);
+    }
+    .arc-shelf-title-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .arc-shelf-title {
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+    .arc-shelf-count {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--pine);
+      background: var(--pine-soft);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 2px 8px;
+    }
+    .arc-shelf-desc {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      margin: -8px 0 13px;
+    }
+    .arc-shelf-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(192px, 224px));
+      gap: 16px;
+    }
+    @media (max-width: 560px) {
+      .arc-shelf-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 11px;
+      }
+    }
+
+    .arc-tile {
+      position: relative;
+      display: block;
+      width: 100%;
+      aspect-ratio: 2 / 3;
+      padding: 0;
+      border: 1.5px solid rgba(15, 92, 92, 0.32);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #0d2d30;
+      cursor: pointer;
+      text-align: left;
+      box-shadow: 0 5px 14px rgba(12, 36, 38, 0.16);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .arc-tile::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(125deg, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0.06) 28%, rgba(255,255,255,0) 52%);
+      opacity: 0.35;
+      pointer-events: none;
+      z-index: 2;
+      transition: opacity 0.22s ease;
+    }
+    .arc-tile:hover {
+      transform: translateY(-6px) scale(1.022);
+      border-color: #d8b263;
+      box-shadow: 0 14px 28px rgba(10, 38, 40, 0.3), 0 0 0 1px rgba(216, 178, 99, 0.45);
+    }
+    .arc-tile:hover::before { opacity: 0.85; }
+    .arc-tile:active { transform: translateY(-2px) scale(0.995); }
+    .arc-tile:focus-visible { outline: 3px solid var(--pine); outline-offset: 3px; }
+
+    .arc-tile-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.32s ease;
+    }
+    .arc-tile:hover .arc-tile-img { transform: scale(1.045); }
+
+    .arc-tile-top {
+      position: absolute;
+      top: 9px;
+      left: 9px;
+      right: 9px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 6px;
+      z-index: 3;
+      pointer-events: none;
+    }
+    .arc-tile-tag {
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 3px 6px;
+      border-radius: 3px;
+      background: rgba(9, 28, 32, 0.78);
+      color: #dcf3ef;
+      border: 1px solid rgba(255,255,255,0.2);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .arc-tile-stat {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: rgba(15, 92, 92, 0.88);
+      color: #f6fbfa;
+      border: 1px solid rgba(168, 238, 224, 0.42);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      white-space: nowrap;
+      flex-shrink: 0;
+      max-width: 120px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .arc-tile-stat.hot {
+      background: rgba(184, 68, 34, 0.94);
+      border-color: #f6b99c;
+      color: #fff;
+    }
+    .arc-tile-stat.gold {
+      background: rgba(122, 82, 12, 0.92);
+      border-color: #f0cf82;
+      color: #fff6db;
+    }
+
+    .arc-tile-foot {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 28px 12px 11px;
+      background: linear-gradient(180deg, rgba(6, 20, 24, 0) 0%, rgba(6, 20, 24, 0.78) 44%, rgba(5, 16, 19, 0.96) 100%);
+      z-index: 3;
+      color: #fff;
+    }
+    .arc-tile-play {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #c64b26;
+      color: #fff;
+      border: 1px solid #f5b195;
+      margin-bottom: 6px;
+      opacity: 0;
+      transform: translateY(5px);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+    .arc-tile:hover .arc-tile-play,
+    .arc-tile:focus-visible .arc-tile-play {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @media (hover: none) {
+      .arc-tile-play { opacity: 0.92; transform: none; }
+    }
+    .arc-tile-title {
+      font-family: var(--serif);
+      font-size: 1.08rem;
+      font-weight: 600;
+      line-height: 1.16;
+      color: #fff9ec;
+      margin: 0 0 3px;
+      text-shadow: 0 1px 6px rgba(0,0,0,0.65);
+    }
+    .arc-tile-meta {
+      font-size: 11px;
+      color: #bfe2dd;
+      line-height: 1.3;
+    }
+    @media (max-width: 560px) {
+      .arc-tile-foot { padding: 20px 9px 9px; }
+      .arc-tile-title { font-size: 0.96rem; }
+      .arc-tile-meta { font-size: 10.5px; }
+      .arc-tile-tag { font-size: 8.5px; padding: 2px 5px; }
+      .arc-tile-stat { font-size: 9px; padding: 2px 6px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .arc-tile, .arc-tile::before, .arc-tile-img, .arc-tile-play { transition: none !important; }
+      .arc-tile:hover { transform: none; }
+    }
+    .arc-back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 3px;
+      border: 1px solid var(--pine);
+      background: var(--pine-soft);
+      color: var(--pine);
+      cursor: pointer;
+    }
+    .arc-back-btn:hover { background: var(--pine); color: #fff; }
+    body.mode-arcade :is(.arc-lib-chip, .arc-live-jump, .arc-back-btn):focus-visible {
+      outline: 2.5px solid var(--pine);
+      outline-offset: 2px;
+    }
+
     @media print {
       body.mode-arcade .nav-bar,
       body.mode-arcade .arc-topbar,
@@ -9357,7 +9662,8 @@
     <nav class="nav-bar" aria-label="Primary navigation">
       <div class="tabs-scroll-wrap" id="arcadeTabsWrap">
         <div class="tabs" id="arcadeTabs" role="tablist" aria-label="Family Arcade views">
-          <button class="tab-btn active" id="arcTabNahla" type="button" role="tab" aria-selected="true" aria-controls="arcadeApp" data-atab="nahla">🐾 Nahla's Games <span class="tab-count" id="arcNahlaCount">2</span></button>
+          <button class="tab-btn active" id="arcTabHome" type="button" role="tab" aria-selected="true" aria-controls="arcadeApp" data-atab="home">Library <span class="tab-count" id="arcHomeCount">7</span></button>
+          <button class="tab-btn" id="arcTabNahla" type="button" role="tab" aria-selected="false" aria-controls="arcadeApp" data-atab="nahla">🐾 Nahla's Games <span class="tab-count" id="arcNahlaCount">2</span></button>
           <button class="tab-btn" id="arcTabMonster" type="button" role="tab" aria-selected="false" aria-controls="arcadeApp" data-atab="monster">Monster Lab <span class="tab-count" id="arcMonsterCount">0</span></button>
           <button class="tab-btn" id="arcTabBluff" type="button" role="tab" aria-selected="false" aria-controls="arcadeApp" data-atab="bluff">2 Truths 1 Lie <span class="tab-count" id="arcBluffCount">0</span></button>
           <button class="tab-btn" id="arcTabLikely" type="button" role="tab" aria-selected="false" aria-controls="arcadeApp" data-atab="likely">Most Likely <span class="tab-count" id="arcLikelyCount">0</span></button>
@@ -9555,7 +9861,7 @@
 
     <section id="spApp" role="tabpanel" aria-labelledby="spTabGallery" aria-label="S&amp;P Gallery"></section>
 
-    <section id="arcadeApp" role="tabpanel" aria-labelledby="arcTabNahla" aria-label="Family Arcade"></section>
+    <section id="arcadeApp" role="tabpanel" aria-labelledby="arcTabHome" aria-label="Family Arcade"></section>
   </div>
 
   <!-- RECIPE MODAL -->
@@ -24895,6 +25201,7 @@
     const WS_BASE = SYNC_BASE.replace(/^http/, "ws") + "/ws";
     const DEFAULT_PEOPLE = ["Simon", "Jahaida", "Yang", "Nandeep", "Karim", "Charo", "Emelie", "Ryan", "AJ"];
     const NAHLA_IMG = (name) => `assets/nahla/${name}`;
+    const ARC_COVER = (name) => `assets/arcade-covers/${name}`;
 
     const NAHLA_SPRITE_FILES = {
       run: "nahla-run.png",
@@ -24988,7 +25295,29 @@
         btn: "Family Arcade",
         kicker: "Nahla's Arcade, Doodle Lab & 2027 Vault",
         title: "Family Arcade",
+        tabHome: "Library",
         tabNahla: "🐾 Nahla's Games",
+        libBackBtn: "← Library",
+        libAll: "All Shelves", libNahla: "🐾 Nahla's Arcade", libParty: "🎉 Couch Party", libStudio: "🎨 Studio & Vault",
+        libWhatsLive: "What's Live",
+        libLiveEmpty: "7 family games & creative toys · live-synced across every phone!",
+        libShelfNahla: "🐾 Nahla's Arcade",
+        libShelfNahlaDesc: "Play as Nahla with her 5 real toys · live top-5 Family Leaderboards",
+        libShelfParty: "🎉 Couch Party & Live Multiplayer",
+        libShelfPartyDesc: "Open together on everyone's phones for real-time voting, bluffing & buzzer races",
+        libShelfStudio: "🎨 Creative Studio & 2027 Keepsakes",
+        libShelfStudioDesc: "Folded-paper monsters, overheard family quotes, wax seals & printable PNG posters",
+        libViewScores: "🏆 High Scores →",
+        libPlayCta: "▶ Play", libOpenCta: "Open →",
+        libTiles: {
+          dash:    { title: "Nahla's Zoomie Dash",     tag: "Endless Runner", meta: "1P · Double-Jump & Night Glow 2×" },
+          heist:   { title: "Midnight Toy Heist",      tag: "Retro Maze",     meta: "1P · Pac-Man House Labyrinth" },
+          bluff:   { title: "2 Truths & a Lie",        tag: "Live Bluffing",  meta: "All Phones · Detective Scoreboard" },
+          likely:  { title: "Most Likely To…",         tag: "Superlatives",   meta: "24+ Prompts · Hidden Tally Reveal" },
+          buzzer:  { title: "Live Game-Show Buzzer",   tag: "Race to Buzz",   meta: "Millisecond Order · 6 Sound FX" },
+          monster: { title: "Mystery Monster Lab",     tag: "Exquisite Corpse", meta: "Pass-the-Phone or Live Relay · PNG" },
+          vault:   { title: "Quote Vault & 2027",      tag: "Time Capsule",   meta: "Quotes · Wax Seals · Yearbook PNG" }
+        },
         tabMonster: "Monster Lab", tabBluff: "2 Truths 1 Lie", tabLikely: "Most Likely", tabBuzzer: "Live Buzzer", tabVault: "Quote Vault",
         // Nahla's Arcade
         nhDashBtn: "🏃 Zoomie Dash", nhHeistBtn: "👻 Midnight Toy Heist", nhScoresBtn: "🏆 High Scores",
@@ -25136,7 +25465,29 @@
         btn: "Recreo Familiar",
         kicker: "Juegos de Nahla, Monstruos y Cápsula 2027",
         title: "Recreo Familiar",
+        tabHome: "Biblioteca",
         tabNahla: "🐾 Juegos de Nahla",
+        libBackBtn: "← Biblioteca",
+        libAll: "Todas", libNahla: "🐾 Arcade de Nahla", libParty: "🎉 Fiesta en Vivo", libStudio: "🎨 Estudio y 2027",
+        libWhatsLive: "En Vivo",
+        libLiveEmpty: "7 juegos y actividades familiares · ¡sincronizados en todos los teléfonos!",
+        libShelfNahla: "🐾 Arcade de Nahla",
+        libShelfNahlaDesc: "Juega como Nahla con sus 5 juguetes reales · Tabla de Récords en vivo",
+        libShelfParty: "🎉 Fiesta en Vivo (Multijugador)",
+        libShelfPartyDesc: "Ábranlo juntos en cada teléfono para votar, descubrir mentiras y competir en el timbre",
+        libShelfStudio: "🎨 Estudio Creativo y Cápsula 2027",
+        libShelfStudioDesc: "Monstruos doblados, frases familiares, sellos de lacre y pósters PNG descargables",
+        libViewScores: "🏆 Récords →",
+        libPlayCta: "▶ Jugar", libOpenCta: "Abrir →",
+        libTiles: {
+          dash:    { title: "Zoomies de Nahla",        tag: "Corredor",       meta: "1J · Doble Salto y Brillo 2×" },
+          heist:   { title: "Robo de Medianoche",      tag: "Laberinto",      meta: "1J · Laberinto estilo Pac-Man" },
+          bluff:   { title: "2 Verdades y 1 Mentira",  tag: "Engaño Vivo",    meta: "Todos · Tabla de Detectives" },
+          likely:  { title: "Más Probable…",           tag: "Superlativos",   meta: "24+ Preguntas · Revelación" },
+          buzzer:  { title: "Timbre en Vivo",          tag: "Competencia",    meta: "Orden al Milisegundo · 6 Efectos" },
+          monster: { title: "Lab de Monstruos",        tag: "Cadáver Exquisito", meta: "Pasar Teléfono o Relevo · PNG" },
+          vault:   { title: "Frases y Cápsula 2027",   tag: "Recuerdos",      meta: "Frases · Lacres · Anuario PNG" }
+        },
         tabMonster: "Monstruos", tabBluff: "2 Verdades 1 Mentira", tabLikely: "Más Probable", tabBuzzer: "Timbre Vivo", tabVault: "Frases y 2027",
         nhDashBtn: "🏃 Zoomies de Nahla", nhHeistBtn: "👻 Robo de Juguetes", nhScoresBtn: "🏆 Récords",
         nhDashTitle: "Zoomies de Nahla",
@@ -25457,7 +25808,8 @@
     let aScores = loadScores();
     let aPending = loadPending();
     let activeArcade = false;
-    let aTab = "nahla";
+    let aTab = "home";
+    let arcShelfFilter = "all"; // "all" | "nahla" | "party" | "studio"
     let nahlaSub = "dash"; // "dash" | "heist" | "scores"
     let nahlaRaf = null;
     let nahlaPlaying = false;
@@ -25784,6 +26136,7 @@
       if (k) k.textContent = s.kicker;
       if (t) t.textContent = s.title;
       const tabMap = [
+        ["arcTabHome", s.tabHome, "arcHomeCount"],
         ["arcTabNahla", s.tabNahla, "arcNahlaCount"],
         ["arcTabMonster", s.tabMonster, "arcMonsterCount"],
         ["arcTabBluff", s.tabBluff, "arcBluffCount"],
@@ -25794,7 +26147,8 @@
       tabMap.forEach(([id, label, cid]) => {
         const b = document.getElementById(id);
         if (!b) return;
-        const cnt = document.getElementById(cid)?.textContent || (cid === "arcNahlaCount" ? "2" : "0");
+        const defCnt = cid === "arcHomeCount" ? "7" : cid === "arcNahlaCount" ? "2" : "0";
+        const cnt = document.getElementById(cid)?.textContent || defCnt;
         b.innerHTML = `${esc(label)} <span class="tab-count" id="${cid}">${esc(cnt)}</span>`;
         const on = b.dataset.atab === aTab;
         b.classList.toggle("active", on);
@@ -25806,8 +26160,8 @@
       if (tabsEl) tabsEl.setAttribute("aria-label", s.ariaTabs);
       if (appEl) {
         appEl.setAttribute("aria-label", s.ariaPanel);
-        const tabIdMap = { nahla: "arcTabNahla", monster: "arcTabMonster", bluff: "arcTabBluff", likely: "arcTabLikely", buzzer: "arcTabBuzzer", vault: "arcTabVault" };
-        appEl.setAttribute("aria-labelledby", tabIdMap[aTab] || "arcTabNahla");
+        const tabIdMap = { home: "arcTabHome", nahla: "arcTabNahla", monster: "arcTabMonster", bluff: "arcTabBluff", likely: "arcTabLikely", buzzer: "arcTabBuzzer", vault: "arcTabVault" };
+        appEl.setAttribute("aria-labelledby", tabIdMap[aTab] || "arcTabHome");
       }
       if (pill) { pill.setAttribute("title", s.syncTitle); pill.setAttribute("data-sync", aSyncMode); }
       if (lbl) lbl.textContent = syncLabel(aSyncMode);
@@ -26056,6 +26410,7 @@
       return `
         <div class="arc-topbar">
           <div class="arc-player-wrap">
+            ${aTab !== "home" ? `<button type="button" class="arc-back-btn" id="arcBackHomeBtn">${esc(s.libBackBtn)}</button>` : ""}
             <label for="arcPlayerSel">${esc(s.playerLabel)}:</label>
             <select id="arcPlayerSel" class="arc-select">
               ${DEFAULT_PEOPLE.map(p => `<option value="${esc(p)}" ${p === aPlayer ? "selected" : ""}>${esc(p)}</option>`).join("")}
@@ -26066,6 +26421,156 @@
             <span>${esc(soundOn ? s.soundOn : s.soundOff)}</span>
           </button>
         </div>
+      `;
+    }
+
+    function renderLibraryTab(es, s) {
+      const topDash = (aScores.nahladash || [])[0];
+      const topHeist = (aScores.nahlaheist || [])[0];
+      const openBluffs = (aData.bluffs || []).filter(b => !b.revealed).length;
+      const totalVotes = Object.values(aData.superlatives.votes || {}).reduce((acc, m) => acc + Object.keys(m || {}).length, 0);
+      const relayActive = !!(aData.monsterDraft && aData.monsterDraft.headImg);
+      const sealedCaps = (aData.capsule || []).filter(c => c.sealed).length;
+
+      // Dynamic Steam "What's Live" activity strip
+      const liveChips = [];
+      if (relayActive) {
+        const need = aData.monsterDraft.torsoImg ? (es ? "Piernas" : "Legs") : (es ? "Torso" : "Torso");
+        liveChips.push(`<button type="button" class="arc-live-jump" data-arc-launch="monster:relay">🎨 ${esc(es ? `Relevo esperando ${need}` : `Monster Relay needs ${need}`)} →</button>`);
+      }
+      if (openBluffs > 0) {
+        liveChips.push(`<button type="button" class="arc-live-jump" data-arc-launch="bluff">🕵️ ${esc(es ? `${openBluffs} reto abierto` : `${openBluffs} open ${openBluffs === 1 ? "bluff" : "bluffs"}`)} →</button>`);
+      }
+      if (topDash) {
+        liveChips.push(`<button type="button" class="arc-live-jump" data-arc-launch="nahla:dash">🏆 ${esc(es ? "Zoomies #1" : "Dash #1")}: ${esc(topDash.player)} (${Number(topDash.score).toLocaleString()})</button>`);
+      }
+      if (topHeist) {
+        liveChips.push(`<button type="button" class="arc-live-jump" data-arc-launch="nahla:heist">👑 ${esc(es ? "Robo #1" : "Heist #1")}: ${esc(topHeist.player)} (${Number(topHeist.score).toLocaleString()})</button>`);
+      }
+      const buzzLead = (aData.buzzer?.buzzes || [])[0];
+      if (buzzLead) {
+        liveChips.push(`<button type="button" class="arc-live-jump" data-arc-launch="buzzer">🚨 ${esc(es ? `Timbre #${aData.buzzer.roundId}: ${buzzLead.player}` : `Buzzer #${aData.buzzer.roundId}: ${buzzLead.player}`)}</button>`);
+      }
+
+      const shelves = [
+        {
+          id: "nahla",
+          title: s.libShelfNahla,
+          desc: s.libShelfNahlaDesc,
+          actionHtml: `<button type="button" class="btn-outline" style="font-size:12px; padding:4px 10px;" data-arc-launch="nahla:scores">${esc(s.libViewScores)}</button>`,
+          tiles: [
+            {
+              launch: "nahla:dash", cover: "cover-zoomie-dash.jpg", cta: s.libPlayCta,
+              ...s.libTiles.dash,
+              stat: topDash ? `🏆 ${Number(topDash.score).toLocaleString()} · ${topDash.player}` : (es ? "NUEVO" : "NEW"),
+              statCls: topDash ? "gold" : "hot"
+            },
+            {
+              launch: "nahla:heist", cover: "cover-midnight-heist.jpg", cta: s.libPlayCta,
+              ...s.libTiles.heist,
+              stat: topHeist ? `🏆 ${Number(topHeist.score).toLocaleString()} · ${topHeist.player}` : (es ? "NUEVO" : "NEW"),
+              statCls: topHeist ? "gold" : "hot"
+            }
+          ]
+        },
+        {
+          id: "party",
+          title: s.libShelfParty,
+          desc: s.libShelfPartyDesc,
+          actionHtml: "",
+          tiles: [
+            {
+              launch: "bluff", cover: "cover-bluff.jpg", cta: s.libOpenCta,
+              ...s.libTiles.bluff,
+              stat: openBluffs > 0 ? (es ? `${openBluffs} EN VIVO` : `${openBluffs} OPEN`) : `${aData.bluffs.length} ${es ? "RONDAS" : "ROUNDS"}`,
+              statCls: openBluffs > 0 ? "hot" : ""
+            },
+            {
+              launch: "likely", cover: "cover-most-likely.jpg", cta: s.libOpenCta,
+              ...s.libTiles.likely,
+              stat: `${totalVotes} ${es ? "VOTOS" : "VOTES"}`,
+              statCls: totalVotes > 0 ? "gold" : ""
+            },
+            {
+              launch: "buzzer", cover: "cover-buzzer.jpg", cta: s.libPlayCta,
+              ...s.libTiles.buzzer,
+              stat: `${es ? "RONDA" : "ROUND"} #${aData.buzzer.roundId || 1}`,
+              statCls: ""
+            }
+          ]
+        },
+        {
+          id: "studio",
+          title: s.libShelfStudio,
+          desc: s.libShelfStudioDesc,
+          actionHtml: "",
+          tiles: [
+            {
+              launch: "monster", cover: "cover-monster-lab.jpg", cta: s.libOpenCta,
+              ...s.libTiles.monster,
+              stat: relayActive ? (es ? "¡RELEVO VIVO!" : "RELAY LIVE!") : `${aData.monsters.length} ${es ? "CREACIONES" : "MONSTERS"}`,
+              statCls: relayActive ? "hot" : ""
+            },
+            {
+              launch: "vault", cover: "cover-quote-vault.jpg", cta: s.libOpenCta,
+              ...s.libTiles.vault,
+              stat: `${aData.quotes.length} 💬 · ${sealedCaps} 🔒`,
+              statCls: ""
+            }
+          ]
+        }
+      ];
+
+      const visibleShelves = arcShelfFilter === "all" ? shelves : shelves.filter(sh => sh.id === arcShelfFilter);
+      const filters = [
+        ["all", `${s.libAll} (7)`],
+        ["nahla", `${s.libNahla} (2)`],
+        ["party", `${s.libParty} (3)`],
+        ["studio", `${s.libStudio} (2)`]
+      ];
+
+      return `
+        <div class="arc-lib-bar">
+          <div class="arc-lib-filters" role="group" aria-label="${esc(es ? "Filtrar estantes" : "Filter shelves")}">
+            ${filters.map(([id, lbl]) => `
+              <button type="button" class="arc-lib-chip ${arcShelfFilter === id ? "active" : ""}" data-ashelf="${id}" aria-pressed="${arcShelfFilter === id}">${esc(lbl)}</button>
+            `).join("")}
+          </div>
+        </div>
+
+        <div class="arc-whats-live" role="region" aria-label="${esc(s.libWhatsLive)}">
+          <span class="arc-live-kicker"><span class="arc-live-dot" aria-hidden="true"></span>${esc(s.libWhatsLive)}</span>
+          ${liveChips.length ? liveChips.join("") : `<span style="color:#d2ece8;">${esc(s.libLiveEmpty)}</span>`}
+        </div>
+
+        ${visibleShelves.map(sh => `
+          <section class="arc-shelf" aria-labelledby="arcShelfHead_${sh.id}">
+            <div class="arc-shelf-head">
+              <div class="arc-shelf-title-wrap">
+                <h2 class="arc-shelf-title" id="arcShelfHead_${sh.id}">${esc(sh.title)}</h2>
+                <span class="arc-shelf-count">${sh.tiles.length}</span>
+              </div>
+              ${sh.actionHtml}
+            </div>
+            <p class="arc-shelf-desc">${esc(sh.desc)}</p>
+            <div class="arc-shelf-grid">
+              ${sh.tiles.map(t => `
+                <button type="button" class="arc-tile" data-arc-launch="${esc(t.launch)}" aria-label="${esc(t.title)} — ${esc(t.meta)}">
+                  <img class="arc-tile-img" src="${ARC_COVER(t.cover)}" alt="" loading="lazy" />
+                  <div class="arc-tile-top">
+                    <span class="arc-tile-tag">${esc(t.tag)}</span>
+                    <span class="arc-tile-stat ${t.statCls}">${esc(t.stat)}</span>
+                  </div>
+                  <div class="arc-tile-foot">
+                    <span class="arc-tile-play" aria-hidden="true">${esc(t.cta)}</span>
+                    <h3 class="arc-tile-title">${esc(t.title)}</h3>
+                    <div class="arc-tile-meta">${esc(t.meta)}</div>
+                  </div>
+                </button>
+              `).join("")}
+            </div>
+          </section>
+        `).join("")}
       `;
     }
 
@@ -26792,6 +27297,7 @@
       };
       saveScores();
       if (activeArcade && aTab === "nahla" && nahlaSub === "scores" && !nahlaPlaying) renderArcade();
+      else if (activeArcade && aTab === "home") renderArcade();
     }
 
     function recordNahlaScore(gameKey, score, stage, toys, secs) {
@@ -28031,7 +28537,8 @@
       const es = getLang() === "es", s = STR[es ? "es" : "en"];
       updateChrome();
       let body = "";
-      if (aTab === "nahla") body = renderNahlaTab(es, s);
+      if (aTab === "home") body = renderLibraryTab(es, s);
+      else if (aTab === "nahla") body = renderNahlaTab(es, s);
       else if (aTab === "monster") body = renderMonsterLab(es, s);
       else if (aTab === "bluff") body = renderBluffTab(es, s);
       else if (aTab === "likely") body = renderLikelyTab(es, s);
@@ -28117,6 +28624,25 @@
 
     appEl?.addEventListener("click", async (e) => {
       const es = getLang() === "es", s = STR[es ? "es" : "en"];
+
+      // Steam Library navigation & shelf filters
+      if (e.target.closest("#arcBackHomeBtn")) {
+        stopNahlaLoop(); aTab = "home"; renderArcade(); return;
+      }
+      const shf = e.target.closest("[data-ashelf]");
+      if (shf) { arcShelfFilter = shf.dataset.ashelf; renderArcade(); return; }
+      const lnch = e.target.closest("[data-arc-launch]");
+      if (lnch) {
+        stopNahlaLoop();
+        const [targetTab, sub] = lnch.dataset.arcLaunch.split(":");
+        aTab = targetTab;
+        if (targetTab === "nahla" && sub) nahlaSub = sub;
+        else if (targetTab === "monster" && sub === "relay") monMode = "relay";
+        playSfx("pop");
+        renderArcade();
+        document.getElementById("arcadeTabsWrap")?.scrollIntoView?.({ behavior: "smooth", block: "nearest" });
+        return;
+      }
 
       // Nahla's Arcade controls
       const nhs = e.target.closest("[data-nhsub]");
