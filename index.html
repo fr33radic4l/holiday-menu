@@ -8938,9 +8938,249 @@
       cursor: pointer;
     }
     .arc-del-btn:hover { color: var(--oxblood); border-color: var(--oxblood); background: var(--oxblood-soft); }
-    body.mode-arcade :is(.arc-sound-btn, .arc-mode-btn, .arc-swatch, .arc-tool-btn, .arc-react-btn, .arc-lie-radio, .arc-bluff-opt, .arc-nom-btn, .arc-big-buzzer, .arc-sfx-pad, .arc-del-btn, .arc-monster-thumb):focus-visible {
+    body.mode-arcade :is(.arc-sound-btn, .arc-mode-btn, .arc-swatch, .arc-tool-btn, .arc-react-btn, .arc-lie-radio, .arc-bluff-opt, .arc-nom-btn, .arc-big-buzzer, .arc-sfx-pad, .arc-del-btn, .arc-monster-thumb, .nahla-ctl-btn, .nahla-dpad-btn):focus-visible {
       outline: 2.5px solid var(--pine);
       outline-offset: 2px;
+    }
+
+    /* ===== NAHLA'S ARCADE (ZOOMIE DASH & MIDNIGHT TOY HEIST) ===== */
+    .nahla-cabinet {
+      background: linear-gradient(180deg, #103c3e 0%, #0b2d2f 100%);
+      border: 2.5px solid #0b2c2e;
+      border-radius: 10px;
+      padding: 12px;
+      box-shadow: 0 8px 24px rgba(10, 38, 40, 0.22), inset 0 1px 0 rgba(255,255,255,0.14);
+      margin-bottom: 14px;
+    }
+    .nahla-hud {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 14px;
+      padding: 6px 10px 10px;
+      color: #edf7f5;
+      font-size: 13px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .nahla-hud-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .nahla-hud-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.18);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      letter-spacing: 0.03em;
+    }
+    .nahla-hud-badge.glow {
+      background: rgba(94, 232, 134, 0.2);
+      border-color: #6df296;
+      color: #b7ffcb;
+    }
+    .nahla-hud-badge.gold {
+      background: rgba(235, 190, 92, 0.2);
+      border-color: #e5be6a;
+      color: #ffe9b3;
+    }
+    .nahla-stage-wrap {
+      position: relative;
+      width: 100%;
+      margin: 0 auto;
+      border-radius: 7px;
+      overflow: hidden;
+      border: 2px solid #d5b265;
+      background: #0d2b2d;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .nahla-stage-wrap.is-heist { max-width: 640px; }
+    .nahla-canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      touch-action: none;
+    }
+    .nahla-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 14px 16px;
+      text-align: center;
+      background: rgba(9, 32, 34, 0.78);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+      color: #f6fbfa;
+      overflow-y: auto;
+    }
+    .nahla-overlay.hidden { display: none; }
+    .nahla-overlay h3 {
+      font-family: var(--serif);
+      font-size: clamp(1.25rem, 3.4vw, 1.95rem);
+      margin: 0;
+      color: #fff6dc;
+      letter-spacing: 0.01em;
+    }
+    .nahla-overlay p {
+      margin: 0;
+      max-width: 440px;
+      font-size: 13px;
+      line-height: 1.4;
+      color: #d6ebe8;
+    }
+    .nahla-overlay-sprites {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+    .nahla-overlay-sprites img {
+      height: 52px;
+      width: auto;
+      filter: drop-shadow(0 3px 6px rgba(0,0,0,0.45));
+    }
+    .nahla-overlay-sprites img.is-toy { height: 32px; }
+    .nahla-play-btn {
+      background: linear-gradient(180deg, #df643b 0%, #b84422 100%);
+      color: #fff;
+      border: 1.5px solid #f4a482;
+      border-radius: 999px;
+      padding: 9px 22px;
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.35);
+      touch-action: manipulation;
+    }
+    .nahla-play-btn:hover { filter: brightness(1.08); }
+    .nahla-play-btn:active { transform: translateY(1px); }
+    @media (max-width: 560px) {
+      .nahla-stage-wrap { min-height: 196px; }
+      .nahla-overlay { gap: 6px; padding: 10px 12px; }
+      .nahla-overlay-sprites img { height: 36px; }
+      .nahla-overlay-sprites img.is-toy { height: 24px; }
+      .nahla-overlay h3 { font-size: 1.18rem; }
+      .nahla-overlay p { font-size: 12px; }
+      .nahla-play-btn { padding: 8px 18px; font-size: 12.5px; }
+    }
+
+    .nahla-controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .nahla-ctl-btn {
+      flex: 1 1 150px;
+      max-width: 240px;
+      min-height: 48px;
+      border-radius: 6px;
+      border: 1.5px solid rgba(255,255,255,0.25);
+      background: rgba(255,255,255,0.12);
+      color: #f6fbfa;
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .nahla-ctl-btn.primary {
+      background: #1a7a78;
+      border-color: #62cfc9;
+    }
+    .nahla-ctl-btn:active { transform: scale(0.97); filter: brightness(1.12); }
+
+    .nahla-dpad {
+      display: grid;
+      grid-template-columns: repeat(3, 56px);
+      grid-template-rows: repeat(2, 50px);
+      gap: 6px;
+      justify-content: center;
+      margin-top: 12px;
+    }
+    .nahla-dpad-btn {
+      border-radius: 8px;
+      border: 1.5px solid rgba(255,255,255,0.26);
+      background: rgba(255,255,255,0.14);
+      color: #f6fbfa;
+      font-size: 19px;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .nahla-dpad-btn:active { background: #1c8582; transform: scale(0.94); }
+
+    .nahla-legend-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 8px;
+    }
+    .nahla-legend-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 7px 9px;
+      font-size: 12px;
+      line-height: 1.32;
+      color: var(--ink-secondary);
+    }
+    .nahla-legend-item img {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+    .nahla-legend-item strong { color: var(--ink); display: block; font-size: 12.5px; }
+
+    .nahla-lb-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 14px;
+    }
+    .nahla-lb-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 4px;
+      background: #fff;
+      border: 1px solid var(--border);
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+    .nahla-lb-row.top1 {
+      background: var(--arc-gold-soft);
+      border-color: #d0aa5a;
+      font-weight: 700;
     }
 
     @media print {
@@ -8950,7 +9190,9 @@
       body.mode-arcade .arc-del-btn,
       body.mode-arcade form,
       body.mode-arcade .arc-big-buzzer,
-      body.mode-arcade .arc-sfx-grid { display: none !important; }
+      body.mode-arcade .arc-sfx-grid,
+      body.mode-arcade .nahla-controls-row,
+      body.mode-arcade .nahla-dpad { display: none !important; }
       body.mode-arcade .arc-card,
       body.mode-arcade .arc-monster-card,
       body.mode-arcade .arc-quote-card,
@@ -9115,7 +9357,8 @@
     <nav class="nav-bar" aria-label="Primary navigation">
       <div class="tabs-scroll-wrap" id="arcadeTabsWrap">
         <div class="tabs" id="arcadeTabs" role="tablist" aria-label="Family Arcade views">
-          <button class="tab-btn active" id="arcTabMonster" type="button" role="tab" aria-selected="true" aria-controls="arcadeApp" data-atab="monster">Monster Lab <span class="tab-count" id="arcMonsterCount">0</span></button>
+          <button class="tab-btn active" id="arcTabNahla" type="button" role="tab" aria-selected="true" aria-controls="arcadeApp" data-atab="nahla">🐾 Nahla's Games <span class="tab-count" id="arcNahlaCount">2</span></button>
+          <button class="tab-btn" id="arcTabMonster" type="button" role="tab" aria-selected="false" aria-controls="arcadeApp" data-atab="monster">Monster Lab <span class="tab-count" id="arcMonsterCount">0</span></button>
           <button class="tab-btn" id="arcTabBluff" type="button" role="tab" aria-selected="false" aria-controls="arcadeApp" data-atab="bluff">2 Truths 1 Lie <span class="tab-count" id="arcBluffCount">0</span></button>
           <button class="tab-btn" id="arcTabLikely" type="button" role="tab" aria-selected="false" aria-controls="arcadeApp" data-atab="likely">Most Likely <span class="tab-count" id="arcLikelyCount">0</span></button>
           <button class="tab-btn" id="arcTabBuzzer" type="button" role="tab" aria-selected="false" aria-controls="arcadeApp" data-atab="buzzer">Live Buzzer <span class="tab-count" id="arcBuzzerCount">#1</span></button>
@@ -9312,7 +9555,7 @@
 
     <section id="spApp" role="tabpanel" aria-labelledby="spTabGallery" aria-label="S&amp;P Gallery"></section>
 
-    <section id="arcadeApp" role="tabpanel" aria-labelledby="arcTabMonster" aria-label="Family Arcade"></section>
+    <section id="arcadeApp" role="tabpanel" aria-labelledby="arcTabNahla" aria-label="Family Arcade"></section>
   </div>
 
   <!-- RECIPE MODAL -->
@@ -24647,9 +24890,32 @@
     const ARC_PENDING_KEY = "family_arcade_pending_v1";
     const ARC_PLAYER_KEY = "family_arcade_player_v1";
     const ARC_SOUND_KEY = "family_arcade_sound_v1";
+    const ARC_SCORES_KEY = "family_arcade_scores_v1";
     const SYNC_BASE = "https://holiday-menu-sync.d12017k.workers.dev/arcade";
     const WS_BASE = SYNC_BASE.replace(/^http/, "ws") + "/ws";
     const DEFAULT_PEOPLE = ["Simon", "Jahaida", "Yang", "Nandeep", "Karim", "Charo", "Emelie", "Ryan", "AJ"];
+    const NAHLA_IMG = (name) => `assets/nahla/${name}`;
+
+    const NAHLA_SPRITE_FILES = {
+      run: "nahla-run.png",
+      jump: "nahla-jump.png",
+      chuckit: "toy-chuckit.png",
+      earth: "toy-earth.png",
+      mitre: "toy-mitre.png",
+      bunny: "toy-bunny.png",
+      boo: "toy-boo.png"
+    };
+    const NAHLA_SPRITES = {};
+    let nahlaSpritesLoaded = false;
+    function preloadNahlaSprites() {
+      if (nahlaSpritesLoaded) return;
+      nahlaSpritesLoaded = true;
+      for (const [k, fn] of Object.entries(NAHLA_SPRITE_FILES)) {
+        const im = new Image();
+        im.src = NAHLA_IMG(fn);
+        NAHLA_SPRITES[k] = im;
+      }
+    }
 
     const PALETTE = [
       { hex: "#122626", nameEn: "Ink",        nameEs: "Tinta" },
@@ -24720,9 +24986,39 @@
     const STR = {
       en: {
         btn: "Family Arcade",
-        kicker: "Couch Party, Doodle Lab & 2027 Vault",
+        kicker: "Nahla's Arcade, Doodle Lab & 2027 Vault",
         title: "Family Arcade",
+        tabNahla: "🐾 Nahla's Games",
         tabMonster: "Monster Lab", tabBluff: "2 Truths 1 Lie", tabLikely: "Most Likely", tabBuzzer: "Live Buzzer", tabVault: "Quote Vault",
+        // Nahla's Arcade
+        nhDashBtn: "🏃 Zoomie Dash", nhHeistBtn: "👻 Midnight Toy Heist", nhScoresBtn: "🏆 High Scores",
+        nhDashTitle: "Nahla's Zoomie Dash",
+        nhDashSub: "Sprint across the living room as Nahla! Tap / Space to Jump (double-tap for Radar-Ear Flutter!) and Swipe Down / ↓ to Pounce-Bonk the Mitre soccer ball!",
+        nhHeistTitle: "Nahla's Midnight Toy Heist",
+        nhHeistSub: "Classic Pac-Man house maze! Swipe, D-pad, or WASD to collect kibble, grab glowing Chuckit! Power Pellets to chase scared BOO!! plushes, and kick the Mitre ball down hallways!",
+        nhPlayBtn: "▶ Play as Nahla", nhPlayAgainBtn: "▶ Play Again", nhPaused: "Paused", nhResumeBtn: "▶ Resume",
+        nhJumpBtn: "⬆ Jump / Double-Jump", nhPounceBtn: "⬇ Pounce-Bonk",
+        nhAriaMode: "Nahla game mode", nhAriaLives: "Lives", nhAriaDpad: "Maze controls",
+        nhDirUp: "Up", nhDirDown: "Down", nhDirLeft: "Left", nhDirRight: "Right",
+        nhPop: { flutter: "RADAR FLUTTER!", maxGlow: "MAX GLOW 2×!", glow: "GLOW!", zoomies: "ZOOMIES!", heart: "+1 HEART!", cuddle: "CUDDLE!", boop: "BOOP!", smash: "SMASH!", bonk: "BONK!", glowPower: "GLOW POWER!", bunny: "+500 BUNNY!", speed: "ZOOMIE SPEED!", kick: "SOCCER KICK!", strike: "+250 STRIKE!", caught: "CAUGHT!", stage: "STAGE" },
+        nhScore: "SCORE", nhStage: "STAGE", nhToys: "TOYS", nhGlow: "MAX GLOW", nhZoomies: "ZOOMIES!",
+        nhGameOver: "Good Girl, Nahla!", nhPlaced: (r) => `🏆 Ranked #${r} on the Family Leaderboard!`,
+        nhNoScores: "No high scores yet—play a round as Nahla to claim #1!",
+        nhClearScores: "Clear", nhConfirmClearScore: (name) => `Clear all ${name} high scores for everyone?`,
+        nhDashLegends: [
+          ["chuckit", "Chuckit! Glow Ball", "+50 pts · Collect 3 for 2× Night Glow!"],
+          ["earth", "Earth Rated Toy", "Erratic bounce · 5s Invincible Zoomies!"],
+          ["mitre", "Mitre Soccer Ball", "Jump over OR Pounce-Bonk for +60!"],
+          ["bunny", "Pink Floral Bunny", "Restores +1 Heart (or +100 Cuddle!)"],
+          ["boo", "\"BOO!!\" Plush", "Hurdle it—or smash in Zoomies (+75)!"]
+        ],
+        nhHeistLegends: [
+          ["chuckit", "4 Corner Glow Balls", "Power Pellet! Chomp scared BOO!!s"],
+          ["boo", "\"BOO!!\" Plushes", "Cheeky maze ghosts patrolling halls"],
+          ["bunny", "Pink Floral Bunny", "Center room bonus treasure (+500!)"],
+          ["mitre", "Mitre Soccer Ball", "Auto-kicks down hall to bowl BOO!!s!"],
+          ["earth", "Earth Rated Toy", "6s Zoomie Speed boost around corners"]
+        ],
         ariaTabs: "Family Arcade views", ariaPanel: "Family Arcade",
         syncTitle: "Family Arcade shared sync status",
         syncLive: "Shared live", syncing: "Syncing…", syncOffline: "Offline (queued)", savedLocal: "Saved locally",
@@ -24838,9 +25134,38 @@
       },
       es: {
         btn: "Recreo Familiar",
-        kicker: "Juegos en Vivo, Monstruos y Cápsula 2027",
+        kicker: "Juegos de Nahla, Monstruos y Cápsula 2027",
         title: "Recreo Familiar",
+        tabNahla: "🐾 Juegos de Nahla",
         tabMonster: "Monstruos", tabBluff: "2 Verdades 1 Mentira", tabLikely: "Más Probable", tabBuzzer: "Timbre Vivo", tabVault: "Frases y 2027",
+        nhDashBtn: "🏃 Zoomies de Nahla", nhHeistBtn: "👻 Robo de Juguetes", nhScoresBtn: "🏆 Récords",
+        nhDashTitle: "Zoomies de Nahla",
+        nhDashSub: "¡Corre por la sala como Nahla! Toca / Espacio para Saltar (doble toque para Doble Salto con Orejas) y desliza abajo / ↓ para patear el balón Mitre.",
+        nhHeistTitle: "Robo de Juguetes de Medianoche",
+        nhHeistSub: "¡Laberinto estilo Pac-Man! Desliza, usa la cruceta o WASD para recoger croquetas, atrapar pelotas Chuckit! brillantes y patear el balón Mitre por los pasillos.",
+        nhPlayBtn: "▶ Jugar como Nahla", nhPlayAgainBtn: "▶ Jugar Otra Vez", nhPaused: "En Pausa", nhResumeBtn: "▶ Continuar",
+        nhJumpBtn: "⬆ Saltar / Doble Salto", nhPounceBtn: "⬇ Patada / Caída",
+        nhAriaMode: "Modo de juego de Nahla", nhAriaLives: "Vidas", nhAriaDpad: "Controles del laberinto",
+        nhDirUp: "Arriba", nhDirDown: "Abajo", nhDirLeft: "Izquierda", nhDirRight: "Derecha",
+        nhPop: { flutter: "¡DOBLE SALTO!", maxGlow: "¡BRILLO 2×!", glow: "¡BRILLO!", zoomies: "¡ZOOMIES!", heart: "+1 CORAZÓN", cuddle: "¡ABRAZO!", boop: "¡GOLAZO!", smash: "¡CHOQUE!", bonk: "¡BONK!", glowPower: "¡PODER BRILLO!", bunny: "+500 CONEJITA!", speed: "¡VELOCIDAD!", kick: "¡PATADA!", strike: "+250 CHUZA!", caught: "¡ATRAPADA!", stage: "NIVEL" },
+        nhScore: "PUNTOS", nhStage: "NIVEL", nhToys: "JUGUETES", nhGlow: "BRILLO", nhZoomies: "¡ZOOMIES!",
+        nhGameOver: "¡Buena Chica, Nahla!", nhPlaced: (r) => `🏆 ¡Puesto #${r} en la Tabla Familiar!`,
+        nhNoScores: "Aún no hay récords—¡juega una partida como Nahla!",
+        nhClearScores: "Borrar", nhConfirmClearScore: (name) => `¿Borrar todos los récords de ${name} para todos?`,
+        nhDashLegends: [
+          ["chuckit", "Pelota Chuckit! Brilla", "+50 pts · ¡3 activan Modo Noche 2×!"],
+          ["earth", "Juguete Amarillo", "Rebote loco · ¡5s Zoomies invencible!"],
+          ["mitre", "Balón Mitre", "Sáltalo o patéalo en caída (+60)"],
+          ["bunny", "Conejita Rosa", "Recupera +1 Corazón (o +100)"],
+          ["boo", "Peluche \"BOO!!\"", "Sáltalo—o derríbalo en Zoomies (+75)"]
+        ],
+        nhHeistLegends: [
+          ["chuckit", "4 Pelotas Chuckit!", "¡Poder! Persigue a los BOO!! azules"],
+          ["boo", "Peluches \"BOO!!\"", "Fantasmitas traviesos en los pasillos"],
+          ["bunny", "Conejita Rosa", "Tesoro extra del centro (+500)"],
+          ["mitre", "Balón Mitre", "¡Lo patea por el pasillo como bolo!"],
+          ["earth", "Juguete Amarillo", "6s de velocidad Zoomie en curvas"]
+        ],
         ariaTabs: "Vistas de Recreo Familiar", ariaPanel: "Recreo Familiar",
         syncTitle: "Estado de sincronización de Recreo Familiar",
         syncLive: "En vivo", syncing: "Sincronizando…", syncOffline: "Sin conexión (cola)", savedLocal: "Guardado local",
@@ -25041,6 +25366,22 @@
           tone(523.25, now + 14 * 0.065, 0.3, "triangle", 0.16);
         } else if (kind === "pop") {
           tone(520, now, 0.08, "sine", 0.14, 780);
+        } else if (kind === "jump") {
+          tone(340, now, 0.13, "triangle", 0.16, 660);
+        } else if (kind === "doublejump") {
+          tone(520, now, 0.12, "sine", 0.16, 980);
+        } else if (kind === "chomp") {
+          tone(320, now, 0.045, "square", 0.07, 460);
+        } else if (kind === "kick") {
+          tone(180, now, 0.11, "sawtooth", 0.18, 90);
+          tone(420, now + 0.03, 0.1, "triangle", 0.14, 740);
+        } else if (kind === "hurt") {
+          tone(260, now, 0.16, "sawtooth", 0.18, 120);
+          tone(170, now + 0.12, 0.2, "sawtooth", 0.16, 90);
+        } else if (kind === "power") {
+          tone(440, now, 0.09, "triangle", 0.17);
+          tone(660, now + 0.08, 0.09, "triangle", 0.17);
+          tone(880, now + 0.16, 0.22, "triangle", 0.2);
         }
       } catch (e) {}
     }
@@ -25102,10 +25443,25 @@
       try { const p = JSON.parse(localStorage.getItem(ARC_PENDING_KEY) || "[]"); return Array.isArray(p) ? p : []; } catch (e) { return []; }
     }
 
+    function loadScores() {
+      try {
+        const s = JSON.parse(localStorage.getItem(ARC_SCORES_KEY) || "{}");
+        return {
+          nahladash: Array.isArray(s.nahladash) ? s.nahladash.slice(0, 5) : [],
+          nahlaheist: Array.isArray(s.nahlaheist) ? s.nahlaheist.slice(0, 5) : []
+        };
+      } catch (e) { return { nahladash: [], nahlaheist: [] }; }
+    }
+
     let aData = loadState();
+    let aScores = loadScores();
     let aPending = loadPending();
     let activeArcade = false;
-    let aTab = "monster";
+    let aTab = "nahla";
+    let nahlaSub = "dash"; // "dash" | "heist" | "scores"
+    let nahlaRaf = null;
+    let nahlaPlaying = false;
+    let nahlaLastResult = null;
     let aPlayer = DEFAULT_PEOPLE[0];
     try {
       const sp = localStorage.getItem(ARC_PLAYER_KEY);
@@ -25118,6 +25474,7 @@
     } catch (e) {}
 
     function saveState() { try { localStorage.setItem(ARC_KEY, JSON.stringify(aData)); } catch (e) {} }
+    function saveScores() { try { localStorage.setItem(ARC_SCORES_KEY, JSON.stringify(aScores)); } catch (e) {} }
     function savePending() { try { localStorage.setItem(ARC_PENDING_KEY, JSON.stringify(aPending)); } catch (e) {} }
     function savePlayer() { try { localStorage.setItem(ARC_PLAYER_KEY, aPlayer); } catch (e) {} }
 
@@ -25169,7 +25526,8 @@
       aWs = null;
     }
     function isUserBusyDrawing() {
-      return activeArcade && aTab === "monster" && (activeStroke !== null || drawStrokes.length > 0);
+      return (activeArcade && aTab === "monster" && (activeStroke !== null || drawStrokes.length > 0))
+        || (activeArcade && aTab === "nahla" && nahlaPlaying);
     }
     function captureFormDrafts() {
       const app = document.getElementById("arcadeApp");
@@ -25286,6 +25644,7 @@
         else if (d.slices) applyRemotePatch({ kind: "slices", slices: d.slices });
         else if (d.slice) applyRemotePatch({ kind: "slice", slice: d.slice, data: d.data });
         else if (d.id && d.reactions) applyRemotePatch({ kind: "monsterReactions", id: d.id, reactions: d.reactions });
+        else if (d.gameScores) applyRemoteScores(d.gameScores);
       } catch (e) {
         enqueue(base);
         if (aSyncAvail === true) setSyncPill("offline");
@@ -25344,9 +25703,12 @@
               tryConnectSync();
               return;
             }
-            if (msg.type === "snapshot" && msg.state && msg.state.arcadeData) { applyRemotePatch({ kind: "full", data: msg.state.arcadeData }); }
-            else if (msg.type === "op" && msg.op) {
-              if (msg.op.type === "setArcadeData") applyRemotePatch({ kind: "full", data: msg.op.arcadeData });
+            if (msg.type === "snapshot" && msg.state) {
+              if (msg.state.gameScores) applyRemoteScores(msg.state.gameScores);
+              if (msg.state.arcadeData) applyRemotePatch({ kind: "full", data: msg.state.arcadeData });
+            } else if (msg.type === "op" && msg.op) {
+              if (msg.op.type === "setGameScores" && msg.op.gameScores) applyRemoteScores(msg.op.gameScores);
+              else if (msg.op.type === "setArcadeData") applyRemotePatch({ kind: "full", data: msg.op.arcadeData });
               else if (msg.op.type === "setArcadeSlice") applyRemotePatch({ kind: "slice", slice: msg.op.slice, data: msg.op.data });
               else if (msg.op.type === "setArcadeSlices") applyRemotePatch({ kind: "slices", slices: msg.op.slices });
               else if (msg.op.type === "setMonsterReactions") applyRemotePatch({ kind: "monsterReactions", id: msg.op.id, reactions: msg.op.reactions });
@@ -25366,13 +25728,14 @@
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const snap = await res.json();
         aSyncAvail = true;
-        if (snap.initialized && snap.state && snap.state.arcadeData) {
-          applyRemotePatch({ kind: "full", data: snap.state.arcadeData });
+        if (snap.initialized && snap.state) {
+          if (snap.state.gameScores) applyRemoteScores(snap.state.gameScores);
+          if (snap.state.arcadeData) applyRemotePatch({ kind: "full", data: snap.state.arcadeData });
         } else {
           await fetch(`${SYNC_BASE}/op`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ type: "init", senderId: aClientId, state: { arcadeData: aData } })
+            body: JSON.stringify({ type: "init", senderId: aClientId, state: { arcadeData: aData, gameScores: aScores } })
           });
         }
         connectWS();
@@ -25421,6 +25784,7 @@
       if (k) k.textContent = s.kicker;
       if (t) t.textContent = s.title;
       const tabMap = [
+        ["arcTabNahla", s.tabNahla, "arcNahlaCount"],
         ["arcTabMonster", s.tabMonster, "arcMonsterCount"],
         ["arcTabBluff", s.tabBluff, "arcBluffCount"],
         ["arcTabLikely", s.tabLikely, "arcLikelyCount"],
@@ -25430,7 +25794,7 @@
       tabMap.forEach(([id, label, cid]) => {
         const b = document.getElementById(id);
         if (!b) return;
-        const cnt = document.getElementById(cid)?.textContent || "0";
+        const cnt = document.getElementById(cid)?.textContent || (cid === "arcNahlaCount" ? "2" : "0");
         b.innerHTML = `${esc(label)} <span class="tab-count" id="${cid}">${esc(cnt)}</span>`;
         const on = b.dataset.atab === aTab;
         b.classList.toggle("active", on);
@@ -25442,8 +25806,8 @@
       if (tabsEl) tabsEl.setAttribute("aria-label", s.ariaTabs);
       if (appEl) {
         appEl.setAttribute("aria-label", s.ariaPanel);
-        const tabIdMap = { monster: "arcTabMonster", bluff: "arcTabBluff", likely: "arcTabLikely", buzzer: "arcTabBuzzer", vault: "arcTabVault" };
-        appEl.setAttribute("aria-labelledby", tabIdMap[aTab] || "arcTabMonster");
+        const tabIdMap = { nahla: "arcTabNahla", monster: "arcTabMonster", bluff: "arcTabBluff", likely: "arcTabLikely", buzzer: "arcTabBuzzer", vault: "arcTabVault" };
+        appEl.setAttribute("aria-labelledby", tabIdMap[aTab] || "arcTabNahla");
       }
       if (pill) { pill.setAttribute("title", s.syncTitle); pill.setAttribute("data-sync", aSyncMode); }
       if (lbl) lbl.textContent = syncLabel(aSyncMode);
@@ -26419,14 +26783,1256 @@
       playSfx("tada");
     }
 
+    // ===== NAHLA'S ARCADE: SCORES & GAME ENGINES (OPTION A + OPTION C) =====
+    function applyRemoteScores(gs) {
+      if (!gs || typeof gs !== "object") return;
+      aScores = {
+        nahladash: Array.isArray(gs.nahladash) ? gs.nahladash.slice(0, 5) : aScores.nahladash,
+        nahlaheist: Array.isArray(gs.nahlaheist) ? gs.nahlaheist.slice(0, 5) : aScores.nahlaheist
+      };
+      saveScores();
+      if (activeArcade && aTab === "nahla" && nahlaSub === "scores" && !nahlaPlaying) renderArcade();
+    }
+
+    function recordNahlaScore(gameKey, score, stage, toys, secs) {
+      const cleanScore = Math.max(0, Math.round(score));
+      if (cleanScore <= 0) return 0;
+      const entry = {
+        player: aPlayer,
+        score: cleanScore,
+        stage: Math.max(1, Math.round(stage)),
+        toys: Math.max(0, Math.round(toys)),
+        secs: Math.max(1, Math.round(secs)),
+        at: new Date().toISOString().slice(0, 10)
+      };
+      const board = [...(aScores[gameKey] || [])];
+      const dup = board.some(r =>
+        r.player === entry.player && r.score === entry.score &&
+        r.stage === entry.stage && r.toys === entry.toys && r.secs === entry.secs && r.at === entry.at
+      );
+      if (!dup) board.push(entry);
+      board.sort((a, b) => (b.score - a.score) || ((b.stage || 1) - (a.stage || 1)) || ((b.toys || 0) - (a.toys || 0)));
+      const trimmed = board.slice(0, 5);
+      aScores[gameKey] = trimmed;
+      saveScores();
+      const rank = trimmed.findIndex(r => r.player === entry.player && r.score === entry.score && r.stage === entry.stage && r.toys === entry.toys && r.at === entry.at) + 1;
+      sendOp({ type: "recordScore", game: gameKey, entry });
+      return rank > 0 ? rank : 0;
+    }
+
+    let dashState = null;
+    let heistState = null;
+    let nahlaPaused = false;
+
+    function stopNahlaLoop() {
+      if (nahlaRaf) { cancelAnimationFrame(nahlaRaf); nahlaRaf = null; }
+      nahlaPlaying = false;
+      nahlaPaused = false;
+    }
+
+    function pauseNahlaGame() {
+      if (!nahlaPlaying) return;
+      if (nahlaRaf) { cancelAnimationFrame(nahlaRaf); nahlaRaf = null; }
+      nahlaPlaying = false;
+      nahlaPaused = true;
+      const ov = document.getElementById("nahlaOverlay");
+      if (ov) {
+        const s = STR[getLang()];
+        ov.classList.remove("hidden");
+        ov.innerHTML = `
+          <h3>⏸ ${esc(s.nhPaused)}</h3>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:center;">
+            <button type="button" class="nahla-play-btn" id="nhResumeBtn">${esc(s.nhResumeBtn)}</button>
+            <button type="button" class="btn-outline" style="color:#fff; border-color:rgba(255,255,255,0.4);" id="nhStartBtn">${esc(s.nhPlayAgainBtn)}</button>
+          </div>
+        `;
+      }
+    }
+
+    function resumeNahlaGame() {
+      if (!nahlaPaused) return;
+      const ov = document.getElementById("nahlaOverlay");
+      if (ov) ov.classList.add("hidden");
+      nahlaPaused = false;
+      nahlaPlaying = true;
+      runNahlaRafLoop();
+    }
+
+    function drawRoundRect(ctx, x, y, w, h, r) {
+      if (typeof ctx.roundRect === "function") { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); return; }
+      const rr = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + rr, y);
+      ctx.arcTo(x + w, y, x + w, y + h, rr);
+      ctx.arcTo(x + w, y + h, x, y + h, rr);
+      ctx.arcTo(x, y + h, x, y, rr);
+      ctx.arcTo(x, y, x + w, y, rr);
+      ctx.closePath();
+    }
+
+    function drawSpriteSafe(ctx, key, x, y, w, h, flipX = false) {
+      const im = NAHLA_SPRITES[key];
+      if (!im || !im.complete || !im.naturalWidth) return false;
+      ctx.save();
+      if (flipX) {
+        ctx.translate(x + w, y);
+        ctx.scale(-1, 1);
+        ctx.drawImage(im, 0, 0, w, h);
+      } else {
+        ctx.drawImage(im, x, y, w, h);
+      }
+      ctx.restore();
+      return true;
+    }
+
+    // ---------- GAME A: NAHLA'S ZOOMIE DASH ----------
+    const DASH_W = 760, DASH_H = 380, DASH_FLOOR = 312;
+
+    function createDashState() {
+      return {
+        startedAt: Date.now(),
+        t: 0,
+        score: 0,
+        toys: 0,
+        stage: 1,
+        hearts: 3,
+        speed: 315,
+        bgScroll: 0,
+        glowCharge: 0, // 0..3 -> triggers Night Glow 2x
+        nightGlowTimer: 0,
+        zoomiesTimer: 0,
+        hurtInvuln: 0,
+        spawnObsTimer: 1.15,
+        spawnToyTimer: 0.7,
+        nahla: { x: 108, y: DASH_FLOOR, vy: 0, jumps: 0, slideTimer: 0, squash: 0 },
+        items: [],
+        particles: [],
+        popups: []
+      };
+    }
+
+    function dashJump() {
+      if (!dashState || !nahlaPlaying) return;
+      const n = dashState.nahla;
+      if (n.jumps === 0) {
+        n.vy = -610;
+        n.jumps = 1;
+        n.slideTimer = 0;
+        playSfx("jump");
+        for (let i = 0; i < 6; i++) {
+          dashState.particles.push({ x: n.x + 20, y: DASH_FLOOR - 4, vx: -60 - Math.random() * 90, vy: -20 - Math.random() * 50, life: 0.38, max: 0.38, color: "#efe4cf", r: 4 + Math.random() * 4 });
+        }
+      } else if (n.jumps === 1) {
+        n.vy = -540;
+        n.jumps = 2;
+        n.slideTimer = 0;
+        playSfx("doublejump");
+        dashState.popups.push({ x: n.x + 42, y: n.y - 72, txt: STR[getLang()].nhPop.flutter, color: "#a8ffcf", life: 0.65, max: 0.65 });
+        for (let i = 0; i < 8; i++) {
+          const ang = (Math.PI * 2 * i) / 8;
+          dashState.particles.push({ x: n.x + 42, y: n.y - 38, vx: Math.cos(ang) * 90, vy: Math.sin(ang) * 55, life: 0.32, max: 0.32, color: "#b7f0ea", r: 3.5 });
+        }
+      }
+    }
+
+    function dashPounce() {
+      if (!dashState || !nahlaPlaying) return;
+      const n = dashState.nahla;
+      if (n.y < DASH_FLOOR - 2) {
+        n.vy = Math.max(n.vy, 760);
+      }
+      n.slideTimer = 0.48;
+      playSfx("pop");
+    }
+
+    function updateDashHud() {
+      if (!dashState) return;
+      const sc = document.getElementById("nhHudScore");
+      const st = document.getElementById("nhHudStage");
+      const ht = document.getElementById("nhHudHearts");
+      const pw = document.getElementById("nhHudPower");
+      if (sc) sc.textContent = String(Math.floor(dashState.score)).padStart(5, "0");
+      if (st) st.textContent = `S${dashState.stage}`;
+      if (ht) ht.textContent = "❤️".repeat(Math.max(0, dashState.hearts)) + "🤍".repeat(Math.max(0, 3 - dashState.hearts));
+      if (pw) {
+        const s = STR[getLang()];
+        if (dashState.zoomiesTimer > 0) {
+          pw.textContent = `⚡ ${s.nhZoomies} ${dashState.zoomiesTimer.toFixed(1)}s`;
+          pw.className = "nahla-hud-badge gold";
+        } else if (dashState.nightGlowTimer > 0) {
+          pw.textContent = `🟢 2× ${s.nhGlow} ${dashState.nightGlowTimer.toFixed(1)}s`;
+          pw.className = "nahla-hud-badge glow";
+        } else {
+          pw.textContent = `🟢 ${s.nhGlow} ${dashState.glowCharge}/3`;
+          pw.className = "nahla-hud-badge";
+        }
+      }
+    }
+
+    function stepDash(dt) {
+      const ds = dashState;
+      if (!ds) return;
+      ds.t += dt;
+      ds.stage = Math.min(9, 1 + Math.floor(ds.score / 1200));
+      const baseSpeed = Math.min(540, 315 + (ds.stage - 1) * 32 + ds.t * 2.2);
+      ds.speed = ds.zoomiesTimer > 0 ? baseSpeed * 1.42 : baseSpeed;
+      ds.bgScroll = (ds.bgScroll + ds.speed * dt) % 100000;
+      const mult = (ds.nightGlowTimer > 0 ? 2 : 1) * (ds.zoomiesTimer > 0 ? 1.5 : 1);
+      ds.score += dt * 42 * mult;
+
+      if (ds.nightGlowTimer > 0) ds.nightGlowTimer = Math.max(0, ds.nightGlowTimer - dt);
+      if (ds.zoomiesTimer > 0) ds.zoomiesTimer = Math.max(0, ds.zoomiesTimer - dt);
+      if (ds.hurtInvuln > 0) ds.hurtInvuln = Math.max(0, ds.hurtInvuln - dt);
+
+      const n = ds.nahla;
+      if (n.slideTimer > 0) n.slideTimer = Math.max(0, n.slideTimer - dt);
+      if (n.squash > 0) n.squash = Math.max(0, n.squash - dt * 4);
+      n.vy += 1560 * dt;
+      n.y += n.vy * dt;
+      if (n.y >= DASH_FLOOR) {
+        if (n.jumps > 0) n.squash = 0.28;
+        n.y = DASH_FLOOR;
+        n.vy = 0;
+        n.jumps = 0;
+      }
+
+      // Spawn obstacles (BOO!! plush or rolling Mitre soccer ball) with dynamic speedMult & min clearance!
+      ds.spawnObsTimer -= dt;
+      if (ds.spawnObsTimer <= 0) {
+        const rightmostObs = ds.items.reduce((mx, it) => (!it.kicked && (it.kind === "boo" || it.kind === "mitre")) ? Math.max(mx, it.x) : mx, 0);
+        if (rightmostObs < DASH_W - 220) {
+          const isMitre = Math.random() < 0.48;
+          if (isMitre) {
+            ds.items.push({ kind: "mitre", x: DASH_W + 40, y: DASH_FLOOR - 28, w: 54, h: 54, speedMult: 1.14, rot: 0, passed: false, kicked: false });
+          } else {
+            const hop = ds.stage >= 2 && Math.random() < 0.35;
+            ds.items.push({ kind: "boo", x: DASH_W + 40, y: DASH_FLOOR - 32, w: 58, h: 60, speedMult: 1.0, phase: Math.random() * 6, hop, passed: false });
+          }
+          ds.spawnObsTimer = Math.max(0.88, 1.65 - ds.stage * 0.09) + Math.random() * 0.6;
+        }
+      }
+
+      // Spawn collectibles (Chuckit! Glow Ball, Yellow Earth Rated Toy, Pink Bunny)
+      ds.spawnToyTimer -= dt;
+      if (ds.spawnToyTimer <= 0) {
+        const roll = Math.random();
+        if (roll < 0.56) {
+          const arcY = DASH_FLOOR - (115 + Math.random() * 95);
+          ds.items.push({ kind: "chuckit", x: DASH_W + 40, y: arcY, baseY: arcY, w: 46, h: 46, speedMult: 0.96, phase: Math.random() * 6 });
+        } else if (roll < 0.84) {
+          ds.items.push({ kind: "earth", x: DASH_W + 40, y: DASH_FLOOR - 90, w: 50, h: 50, speedMult: 1.04, vy: -240, erratic: true });
+        } else {
+          ds.items.push({ kind: "bunny", x: DASH_W + 40, y: DASH_FLOOR - (135 + Math.random() * 75), baseY: DASH_FLOOR - 140, w: 54, h: 62, speedMult: 0.84, phase: Math.random() * 6 });
+        }
+        ds.spawnToyTimer = 1.15 + Math.random() * 0.95;
+      }
+
+      const pop = STR[getLang()].nhPop;
+      // Nahla hitbox (forgiving!)
+      const nW = 86, nH = n.slideTimer > 0 ? 52 : 76;
+      const nx = n.x + 14, ny = n.y - nH + 8, nw = nW - 24, nh = nH - 12;
+
+      for (let i = ds.items.length - 1; i >= 0; i--) {
+        const it = ds.items[i];
+        if (it.kicked) {
+          it.x += it.vx * dt;
+          it.y += it.vy * dt;
+          it.vy += 900 * dt;
+          it.rot = (it.rot || 0) + dt * 16;
+          if (it.x > DASH_W + 120 || it.y < -120) ds.items.splice(i, 1);
+          continue;
+        }
+        it.x -= ds.speed * (it.speedMult || 1.0) * dt;
+        if (it.kind === "mitre") {
+          it.rot -= dt * 8.5;
+        } else if (it.kind === "boo") {
+          it.phase += dt * 5;
+          it.y = DASH_FLOOR - 32 - (it.hop ? Math.abs(Math.sin(it.phase)) * 34 : Math.abs(Math.sin(it.phase)) * 6);
+        } else if (it.kind === "chuckit") {
+          it.phase += dt * 4.5;
+          it.y = it.baseY + Math.sin(it.phase) * 16;
+        } else if (it.kind === "earth") {
+          it.vy += 980 * dt;
+          it.y += it.vy * dt;
+          if (it.y > DASH_FLOOR - 26) {
+            it.y = DASH_FLOOR - 26;
+            it.vy = -(340 + Math.random() * 250);
+            it.speedMult = 0.85 + Math.random() * 0.38;
+          }
+        } else if (it.kind === "bunny") {
+          it.phase += dt * 3;
+          it.y = it.baseY + Math.sin(it.phase) * 24;
+        }
+
+        const ix = it.x - it.w / 2 + 8, iy = it.y - it.h / 2 + 8, iw = it.w - 16, ih = it.h - 16;
+        const hit = nx < ix + iw && nx + nw > ix && ny < iy + ih && ny + nh > iy;
+        if (hit) {
+          if (it.kind === "chuckit") {
+            ds.toys++;
+            const pts = Math.round(50 * mult);
+            ds.score += pts;
+            ds.glowCharge++;
+            if (ds.glowCharge >= 3) {
+              ds.glowCharge = 0;
+              ds.nightGlowTimer = 10;
+              playSfx("power");
+              ds.popups.push({ x: it.x, y: it.y - 20, txt: pop.maxGlow, color: "#8bffa8", life: 1.0, max: 1.0 });
+            } else {
+              playSfx("ding");
+              ds.popups.push({ x: it.x, y: it.y - 16, txt: `+${pts} ${pop.glow}`, color: "#a8ffcf", life: 0.75, max: 0.75 });
+            }
+            for (let k = 0; k < 8; k++) ds.particles.push({ x: it.x, y: it.y, vx: (Math.random() - 0.5) * 180, vy: (Math.random() - 0.5) * 180, life: 0.45, max: 0.45, color: "#76ff9e", r: 4 });
+            ds.items.splice(i, 1);
+            continue;
+          }
+          if (it.kind === "earth") {
+            ds.toys++;
+            ds.zoomiesTimer = 5.2;
+            const pts = Math.round(75 * mult);
+            ds.score += pts;
+            playSfx("power");
+            ds.popups.push({ x: it.x, y: it.y - 22, txt: `${pop.zoomies} +${pts}`, color: "#ffe77a", life: 1.0, max: 1.0 });
+            for (let k = 0; k < 10; k++) ds.particles.push({ x: it.x, y: it.y, vx: (Math.random() - 0.5) * 220, vy: (Math.random() - 0.5) * 200, life: 0.48, max: 0.48, color: "#ffd84d", r: 4.5 });
+            ds.items.splice(i, 1);
+            continue;
+          }
+          if (it.kind === "bunny") {
+            ds.toys++;
+            if (ds.hearts < 3) {
+              ds.hearts++;
+              playSfx("tada");
+              ds.popups.push({ x: it.x, y: it.y - 20, txt: pop.heart, color: "#ffb8cf", life: 0.9, max: 0.9 });
+            } else {
+              const pts = Math.round(100 * mult);
+              ds.score += pts;
+              playSfx("ding");
+              ds.popups.push({ x: it.x, y: it.y - 20, txt: `+${pts} ${pop.cuddle}`, color: "#ffb8cf", life: 0.9, max: 0.9 });
+            }
+            for (let k = 0; k < 8; k++) ds.particles.push({ x: it.x, y: it.y, vx: (Math.random() - 0.5) * 160, vy: -40 - Math.random() * 110, life: 0.5, max: 0.5, color: "#ffa8c5", r: 4 });
+            ds.items.splice(i, 1);
+            continue;
+          }
+          if (it.kind === "mitre" && (n.slideTimer > 0 || ds.zoomiesTimer > 0)) {
+            ds.toys++;
+            const pts = Math.round(60 * mult);
+            ds.score += pts;
+            it.kicked = true;
+            it.vx = 680;
+            it.vy = -340;
+            playSfx("kick");
+            ds.popups.push({ x: it.x, y: it.y - 22, txt: `+${pts} ${pop.boop}`, color: "#ffd84d", life: 0.85, max: 0.85 });
+            continue;
+          }
+          if (it.kind === "boo" && ds.zoomiesTimer > 0) {
+            const pts = Math.round(75 * mult);
+            ds.score += pts;
+            playSfx("kick");
+            ds.popups.push({ x: it.x, y: it.y - 24, txt: `+${pts} ${pop.smash}`, color: "#ffb36b", life: 0.85, max: 0.85 });
+            for (let k = 0; k < 10; k++) ds.particles.push({ x: it.x, y: it.y, vx: (Math.random() - 0.5) * 240, vy: -60 - Math.random() * 160, life: 0.5, max: 0.5, color: "#ff8c42", r: 4.5 });
+            ds.items.splice(i, 1);
+            continue;
+          }
+          if (ds.hurtInvuln <= 0) {
+            ds.hearts--;
+            ds.hurtInvuln = 1.45;
+            playSfx("hurt");
+            ds.popups.push({ x: n.x + 40, y: n.y - 72, txt: pop.bonk, color: "#ff8577", life: 0.8, max: 0.8 });
+            ds.items.splice(i, 1);
+            if (ds.hearts <= 0) {
+              updateDashHud();
+              finishNahlaGame("nahladash", ds.score, ds.stage, ds.toys, (Date.now() - ds.startedAt) / 1000);
+              return;
+            }
+            continue;
+          }
+        }
+        // Clean hurdle bonus
+        if (!it.passed && (it.kind === "boo" || it.kind === "mitre") && it.x < n.x - 10) {
+          it.passed = true;
+          ds.score += Math.round(15 * mult);
+        }
+        if (it.x < -90) ds.items.splice(i, 1);
+      }
+
+      if (ds.zoomiesTimer > 0 && Math.random() < 0.6) {
+        ds.particles.push({ x: n.x + 12, y: n.y - 20 - Math.random() * 44, vx: -240, vy: (Math.random() - 0.5) * 20, life: 0.25, max: 0.25, color: "#7ff5e6", r: 3 });
+      }
+      for (let i = ds.particles.length - 1; i >= 0; i--) {
+        const p = ds.particles[i];
+        p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt;
+        if (p.life <= 0) ds.particles.splice(i, 1);
+      }
+      for (let i = ds.popups.length - 1; i >= 0; i--) {
+        const p = ds.popups[i];
+        p.y -= 42 * dt; p.life -= dt;
+        if (p.life <= 0) ds.popups.splice(i, 1);
+      }
+      updateDashHud();
+    }
+
+    function drawDash(canvas) {
+      const ctx = canvas.getContext("2d");
+      const ds = dashState || createDashState();
+      const night = ds.nightGlowTimer > 0;
+      ctx.save();
+
+      // Wall backdrop (sunlit cream living room vs midnight glow!)
+      const wallGrad = ctx.createLinearGradient(0, 0, 0, DASH_FLOOR);
+      if (night) {
+        wallGrad.addColorStop(0, "#0b2433");
+        wallGrad.addColorStop(1, "#123c48");
+      } else if (ds.stage % 2 === 0) {
+        wallGrad.addColorStop(0, "#f8e2c7");
+        wallGrad.addColorStop(1, "#f2d3b1");
+      } else {
+        wallGrad.addColorStop(0, "#f8f0df");
+        wallGrad.addColorStop(1, "#ede1c9");
+      }
+      ctx.fillStyle = wallGrad;
+      ctx.fillRect(0, 0, DASH_W, DASH_FLOOR);
+
+      // Parallax living room elements (window, framed art, cozy sofa with teal pillows!)
+      const pScroll = (ds.bgScroll * 0.28) % 620;
+      for (let rx = -pScroll; rx < DASH_W + 620; rx += 620) {
+        // Window
+        ctx.fillStyle = night ? "#173c56" : "#fff9e8";
+        ctx.fillRect(rx + 68, 42, 118, 124);
+        ctx.strokeStyle = night ? "#2b5e73" : "#d3bfa0";
+        ctx.lineWidth = 6;
+        ctx.strokeRect(rx + 68, 42, 118, 124);
+        ctx.beginPath();
+        ctx.moveTo(rx + 127, 42); ctx.lineTo(rx + 127, 166);
+        ctx.moveTo(rx + 68, 104); ctx.lineTo(rx + 186, 104);
+        ctx.stroke();
+        if (night) {
+          ctx.fillStyle = "#e8ffb7";
+          ctx.beginPath(); ctx.arc(rx + 154, 72, 14, 0, Math.PI * 2); ctx.fill();
+        }
+        // Cozy sofa + teal printed cushions (homage to Nahla's bed!)
+        const sx = rx + 290, sy = DASH_FLOOR - 118;
+        ctx.fillStyle = night ? "#264652" : "#a3a7a8";
+        drawRoundRect(ctx, sx, sy + 20, 244, 88, 12); ctx.fill();
+        ctx.fillStyle = night ? "#1d3842" : "#8d9294";
+        drawRoundRect(ctx, sx + 18, sy, 208, 52, 10); ctx.fill();
+        // Teal pillows
+        ctx.fillStyle = night ? "#2e7b79" : "#6ab2a8";
+        drawRoundRect(ctx, sx + 28, sy + 18, 42, 38, 7); ctx.fill();
+        drawRoundRect(ctx, sx + 174, sy + 18, 42, 38, 7); ctx.fill();
+        // Potted plant
+        ctx.fillStyle = night ? "#6d3e2d" : "#c07352";
+        ctx.fillRect(rx + 562, DASH_FLOOR - 42, 30, 32);
+        ctx.fillStyle = night ? "#1f6b55" : "#4e8d64";
+        ctx.beginPath(); ctx.arc(rx + 577, DASH_FLOOR - 56, 22, 0, Math.PI * 2); ctx.fill();
+      }
+
+      // Baseboard & scrolling oak hardwood floor
+      ctx.fillStyle = night ? "#183e49" : "#d8c7ab";
+      ctx.fillRect(0, DASH_FLOOR - 10, DASH_W, 10);
+      const flGrad = ctx.createLinearGradient(0, DASH_FLOOR, 0, DASH_H);
+      flGrad.addColorStop(0, night ? "#23494f" : "#c99e6b");
+      flGrad.addColorStop(1, night ? "#173238" : "#ab7d4c");
+      ctx.fillStyle = flGrad;
+      ctx.fillRect(0, DASH_FLOOR, DASH_W, DASH_H - DASH_FLOOR);
+      ctx.strokeStyle = night ? "rgba(120, 230, 210, 0.12)" : "rgba(92, 58, 28, 0.22)";
+      ctx.lineWidth = 1.5;
+      const plankOff = ds.bgScroll % 96;
+      for (let py = DASH_FLOOR + 18; py < DASH_H; py += 22) {
+        ctx.beginPath(); ctx.moveTo(0, py); ctx.lineTo(DASH_W, py); ctx.stroke();
+      }
+      for (let px = -plankOff; px < DASH_W + 96; px += 96) {
+        ctx.beginPath(); ctx.moveTo(px, DASH_FLOOR); ctx.lineTo(px, DASH_H); ctx.stroke();
+      }
+
+      // Props & Obstacles
+      for (const it of ds.items) {
+        ctx.save();
+        if (it.kind === "chuckit") {
+          ctx.shadowColor = "#66ff99"; ctx.shadowBlur = night ? 26 : 16;
+          ctx.fillStyle = "rgba(102, 255, 153, 0.24)";
+          ctx.beginPath(); ctx.arc(it.x, it.y, 29, 0, Math.PI * 2); ctx.fill();
+        } else if (it.kind === "earth") {
+          ctx.shadowColor = "#ffd84d"; ctx.shadowBlur = 14;
+        } else if (it.kind === "bunny") {
+          ctx.shadowColor = "#ff9ec4"; ctx.shadowBlur = 14;
+        }
+        ctx.translate(it.x, it.y);
+        if (it.rot) ctx.rotate(it.rot);
+        if (!drawSpriteSafe(ctx, it.kind, -it.w / 2, -it.h / 2, it.w, it.h)) {
+          ctx.fillStyle = "#ffe066"; ctx.beginPath(); ctx.arc(0, 0, 18, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      // Nahla!
+      const n = ds.nahla;
+      const blink = ds.hurtInvuln > 0 && Math.floor(ds.hurtInvuln * 14) % 2 === 0;
+      if (!blink) {
+        const airborne = n.y < DASH_FLOOR - 3;
+        const bob = airborne ? 0 : Math.sin(ds.t * 17) * 3.5;
+        const scaleX = 1 + n.squash * 0.45 + (n.slideTimer > 0 ? 0.14 : 0);
+        const scaleY = 1 - n.squash * 0.35 - (n.slideTimer > 0 ? 0.24 : 0);
+        const drawW = 94 * scaleX, drawH = 84 * scaleY;
+        // Ground shadow
+        const shScale = Math.max(0.35, 1 - (DASH_FLOOR - n.y) / 260);
+        ctx.fillStyle = "rgba(12, 26, 26, 0.22)";
+        ctx.beginPath(); ctx.ellipse(n.x + 44, DASH_FLOOR + 5, 34 * shScale, 7 * shScale, 0, 0, Math.PI * 2); ctx.fill();
+
+        ctx.save();
+        if (ds.zoomiesTimer > 0) { ctx.shadowColor = "#6ef7e8"; ctx.shadowBlur = 20; }
+        else if (night) { ctx.shadowColor = "#75ff9e"; ctx.shadowBlur = 16; }
+        const spKey = airborne ? "jump" : "run";
+        if (!drawSpriteSafe(ctx, spKey, n.x, n.y - drawH + 8 + bob, drawW, drawH)) {
+          ctx.fillStyle = "#667073"; ctx.fillRect(n.x, n.y - 54, 60, 48);
+        }
+        ctx.restore();
+      }
+
+      // Particles & Popups
+      for (const p of ds.particles) {
+        ctx.globalAlpha = Math.max(0, p.life / p.max);
+        ctx.fillStyle = p.color;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      ctx.textAlign = "center";
+      ctx.font = "800 16px 'Inter', system-ui, sans-serif";
+      for (const p of ds.popups) {
+        ctx.globalAlpha = Math.max(0, p.life / p.max);
+        ctx.strokeStyle = "rgba(12, 28, 30, 0.85)";
+        ctx.lineWidth = 4;
+        ctx.strokeText(p.txt, p.x, p.y);
+        ctx.fillStyle = p.color;
+        ctx.fillText(p.txt, p.x, p.y);
+      }
+      ctx.restore();
+    }
+
+    // ---------- GAME C: NAHLA'S MIDNIGHT TOY HEIST ----------
+    // 19 cols x 14 rows house floorplan maze (32px tiles => 608 x 448)
+    // '#' = wall, '.' = kibble, 'O' = Chuckit! Glow Ball, ' ' = open/tunnel, 'P' = Nahla start, 'B' = BOO!! pen
+    const HEIST_TILE = 32;
+    const HEIST_COLS = 19, HEIST_ROWS = 14;
+    const HEIST_W = HEIST_COLS * HEIST_TILE, HEIST_H = HEIST_ROWS * HEIST_TILE;
+    const HEIST_MAP = [
+      "###################",
+      "#O.......#.......O#",
+      "#.##.###.#.###.##.#",
+      "#.................#",
+      "#.##.#.#####.#.##.#",
+      "#....#...#...#....#",
+      "####.### # ###.####",
+      "    .#  BBB  #.    ",
+      "####.# ##### #.####",
+      "#........P........#",
+      "#.##.###.#.###.##.#",
+      "#..#...........#..#",
+      "#O...###.#.###...O#",
+      "###################"
+    ];
+
+    function heistIsWall(c, r) {
+      if (r < 0 || r >= HEIST_ROWS) return true;
+      if (c < 0 || c >= HEIST_COLS) return r !== 7; // row 7 is wrap-around doggy tunnel!
+      return HEIST_MAP[r][c] === "#";
+    }
+
+    function createHeistState(stage = 1, keepScore = 0, keepLives = 3, keepToys = 0, startedAt = Date.now()) {
+      const pellets = new Set();
+      const powerBalls = new Set();
+      let startC = 9, startR = 9;
+      for (let r = 0; r < HEIST_ROWS; r++) {
+        for (let c = 0; c < HEIST_COLS; c++) {
+          const ch = HEIST_MAP[r][c];
+          if (ch === ".") pellets.add(`${c},${r}`);
+          else if (ch === "O") powerBalls.add(`${c},${r}`);
+          else if (ch === "P") { startC = c; startR = r; }
+        }
+      }
+      const ghostDefs = [
+        { c: 8, r: 7, dir: "up", personality: "chase" },
+        { c: 9, r: 7, dir: "left", personality: "ambush" },
+        { c: 10, r: 7, dir: "up", personality: "wander" }
+      ];
+      if (stage >= 2) ghostDefs.push({ c: 9, r: 7, dir: "right", personality: "chase" });
+      const ghosts = ghostDefs.map((g, idx) => ({
+        id: idx,
+        x: (g.c + 0.5) * HEIST_TILE,
+        y: (g.r + 0.5) * HEIST_TILE,
+        dir: g.dir,
+        personality: g.personality,
+        homeC: g.c, homeR: g.r,
+        respawnTimer: idx * 0.9
+      }));
+      return {
+        startedAt,
+        t: 0,
+        stage,
+        score: keepScore,
+        lives: keepLives,
+        toys: keepToys,
+        pellets,
+        powerBalls,
+        nahla: { x: (startC + 0.5) * HEIST_TILE, y: (startR + 0.5) * HEIST_TILE, dir: "right", nextDir: "right", facing: 1, invuln: 1.2 },
+        ghosts,
+        glowTimer: 0,
+        glowCombo: 0,
+        zoomieTimer: 0,
+        bonusBunny: null,   // { c, r, ttl }
+        bonusEarth: null,   // { c, r, ttl }
+        mitrePickup: null,  // { c, r, ttl }
+        mitreShot: null,    // { x, y, dx, dy, rot }
+        bunnyTimer: 9,
+        earthTimer: 13,
+        mitreTimer: 6,
+        popups: []
+      };
+    }
+
+    const DIRS = {
+      up:    { dx: 0, dy: -1 },
+      down:  { dx: 0, dy: 1 },
+      left:  { dx: -1, dy: 0 },
+      right: { dx: 1, dy: 0 }
+    };
+    const OPP = { up: "down", down: "up", left: "right", right: "left" };
+
+    function setHeistDir(d) {
+      if (!heistState || !DIRS[d]) return;
+      heistState.nahla.nextDir = d;
+    }
+
+    function randomOpenTile(avoidC, avoidR) {
+      const opts = [];
+      for (let r = 1; r < HEIST_ROWS - 1; r++) {
+        for (let c = 1; c < HEIST_COLS - 1; c++) {
+          if (HEIST_MAP[r][c] === "." && Math.hypot(c - avoidC, r - avoidR) > 4) opts.push({ c, r });
+        }
+      }
+      return opts.length ? opts[Math.floor(Math.random() * opts.length)] : { c: 9, r: 3 };
+    }
+
+    function moveOnGrid(ent, speed, dt, isGhost = false, chooseDirFn = null) {
+      let rem = speed * dt;
+      let guard = 0;
+      while (rem > 1e-4 && guard++ < 8) {
+        const col = Math.floor(ent.x / HEIST_TILE);
+        const row = Math.floor(ent.y / HEIST_TILE);
+        const cx = (col + 0.5) * HEIST_TILE;
+        const cy = (row + 0.5) * HEIST_TILE;
+        const atCenter = Math.abs(ent.x - cx) < 1e-3 && Math.abs(ent.y - cy) < 1e-3;
+
+        if (atCenter) {
+          ent.x = cx; ent.y = cy;
+          if (!isGhost && ent.nextDir) {
+            const nd = DIRS[ent.nextDir];
+            if (nd && !heistIsWall(col + nd.dx, row + nd.dy)) ent.dir = ent.nextDir;
+          }
+          if (isGhost && chooseDirFn) {
+            ent.dir = chooseDirFn(col, row, ent);
+          }
+          const d = DIRS[ent.dir] || DIRS.right;
+          if (heistIsWall(col + d.dx, row + d.dy)) break;
+          // Advance cleanly toward next tile center
+          const move = Math.min(rem, HEIST_TILE);
+          ent.x += d.dx * move;
+          ent.y += d.dy * move;
+          rem -= move;
+        } else {
+          // Mid-tile: allow instant 180-degree reversal cleanly!
+          if (!isGhost && ent.nextDir && ent.nextDir === OPP[ent.dir]) {
+            ent.dir = ent.nextDir;
+          }
+          const d = DIRS[ent.dir] || DIRS.right;
+          // Distance strictly ahead to the next tile center along movement axis
+          let distToCenter = 0;
+          if (d.dx > 0) distToCenter = ent.x < cx ? (cx - ent.x) : (cx + HEIST_TILE - ent.x);
+          else if (d.dx < 0) distToCenter = ent.x > cx ? (ent.x - cx) : (ent.x - (cx - HEIST_TILE));
+          else if (d.dy > 0) distToCenter = ent.y < cy ? (cy - ent.y) : (cy + HEIST_TILE - ent.y);
+          else if (d.dy < 0) distToCenter = ent.y > cy ? (ent.y - cy) : (ent.y - (cy - HEIST_TILE));
+          const move = Math.min(rem, distToCenter);
+          ent.x += d.dx * move;
+          ent.y += d.dy * move;
+          rem -= move;
+          if (Math.abs(move - distToCenter) < 1e-3) {
+            const nc = Math.floor(ent.x / HEIST_TILE), nr = Math.floor(ent.y / HEIST_TILE);
+            ent.x = (nc + 0.5) * HEIST_TILE;
+            ent.y = (nr + 0.5) * HEIST_TILE;
+          }
+        }
+        // Seamless wrap-around tunnel on row 7
+        if (ent.x < 0) ent.x += HEIST_W;
+        else if (ent.x >= HEIST_W) ent.x -= HEIST_W;
+      }
+      if (!isGhost && ent.dir === "left") ent.facing = -1;
+      else if (!isGhost && ent.dir === "right") ent.facing = 1;
+    }
+
+    function updateHeistHud() {
+      if (!heistState) return;
+      const sc = document.getElementById("nhHudScore");
+      const st = document.getElementById("nhHudStage");
+      const ht = document.getElementById("nhHudHearts");
+      const pw = document.getElementById("nhHudPower");
+      if (sc) sc.textContent = String(Math.floor(heistState.score)).padStart(5, "0");
+      if (st) st.textContent = `S${heistState.stage}`;
+      if (ht) ht.textContent = "❤️".repeat(Math.max(0, heistState.lives)) + "🤍".repeat(Math.max(0, 3 - heistState.lives));
+      if (pw) {
+        const s = STR[getLang()];
+        if (heistState.glowTimer > 0) {
+          pw.textContent = `🟢 ${s.nhGlow} ${heistState.glowTimer.toFixed(1)}s`;
+          pw.className = "nahla-hud-badge glow";
+        } else if (heistState.zoomieTimer > 0) {
+          pw.textContent = `⚡ ${s.nhZoomies} ${heistState.zoomieTimer.toFixed(1)}s`;
+          pw.className = "nahla-hud-badge gold";
+        } else {
+          pw.textContent = `🦴 ${heistState.pellets.size + heistState.powerBalls.size}`;
+          pw.className = "nahla-hud-badge";
+        }
+      }
+    }
+
+    function stepHeist(dt) {
+      const hs = heistState;
+      if (!hs) return;
+      hs.t += dt;
+      if (hs.glowTimer > 0) hs.glowTimer = Math.max(0, hs.glowTimer - dt);
+      if (hs.zoomieTimer > 0) hs.zoomieTimer = Math.max(0, hs.zoomieTimer - dt);
+      if (hs.nahla.invuln > 0) hs.nahla.invuln = Math.max(0, hs.nahla.invuln - dt);
+
+      const nSpeed = hs.zoomieTimer > 0 ? 176 : 126;
+      moveOnGrid(hs.nahla, nSpeed, dt, false);
+
+      const nc = Math.floor(hs.nahla.x / HEIST_TILE);
+      const nr = Math.floor(hs.nahla.y / HEIST_TILE);
+      const key = `${nc},${nr}`;
+      if (hs.pellets.has(key)) {
+        hs.pellets.delete(key);
+        hs.score += 10;
+        playSfx("chomp");
+      }
+      const pop = STR[getLang()].nhPop;
+      if (hs.powerBalls.has(key)) {
+        hs.powerBalls.delete(key);
+        hs.score += 50;
+        hs.toys++;
+        hs.glowTimer = Math.max(5.5, 8.0 - (hs.stage - 1) * 0.5);
+        hs.glowCombo = 0;
+        playSfx("power");
+        hs.popups.push({ x: hs.nahla.x, y: hs.nahla.y - 16, txt: pop.glowPower, color: "#8bffa8", life: 1.0, max: 1.0 });
+      }
+
+      // Bonus toy spawns (Pink Bunny in center, Yellow Earth Rated speed boost, Mitre soccer ball)
+      hs.bunnyTimer -= dt;
+      if (!hs.bonusBunny && hs.bunnyTimer <= 0) {
+        hs.bonusBunny = { c: 9, r: 7, ttl: 12 };
+        hs.bunnyTimer = 20;
+      }
+      if (hs.bonusBunny) {
+        hs.bonusBunny.ttl -= dt;
+        if (Math.hypot(hs.nahla.x - (hs.bonusBunny.c + 0.5) * HEIST_TILE, hs.nahla.y - (hs.bonusBunny.r + 0.5) * HEIST_TILE) < 22) {
+          hs.score += 500; hs.toys++;
+          playSfx("tada");
+          hs.popups.push({ x: hs.nahla.x, y: hs.nahla.y - 18, txt: pop.bunny, color: "#ffb8cf", life: 1.1, max: 1.1 });
+          hs.bonusBunny = null;
+        } else if (hs.bonusBunny.ttl <= 0) hs.bonusBunny = null;
+      }
+
+      hs.earthTimer -= dt;
+      if (!hs.bonusEarth && hs.earthTimer <= 0) {
+        const tile = randomOpenTile(nc, nr);
+        hs.bonusEarth = { c: tile.c, r: tile.r, ttl: 11 };
+        hs.earthTimer = 17;
+      }
+      if (hs.bonusEarth) {
+        hs.bonusEarth.ttl -= dt;
+        if (Math.hypot(hs.nahla.x - (hs.bonusEarth.c + 0.5) * HEIST_TILE, hs.nahla.y - (hs.bonusEarth.r + 0.5) * HEIST_TILE) < 22) {
+          hs.score += 100; hs.toys++; hs.zoomieTimer = 6.0;
+          playSfx("power");
+          hs.popups.push({ x: hs.nahla.x, y: hs.nahla.y - 18, txt: pop.speed, color: "#ffe77a", life: 1.0, max: 1.0 });
+          hs.bonusEarth = null;
+        } else if (hs.bonusEarth.ttl <= 0) hs.bonusEarth = null;
+      }
+
+      hs.mitreTimer -= dt;
+      if (!hs.mitrePickup && !hs.mitreShot && hs.mitreTimer <= 0) {
+        const tile = randomOpenTile(nc, nr);
+        hs.mitrePickup = { c: tile.c, r: tile.r, ttl: 14 };
+        hs.mitreTimer = 14;
+      }
+      if (hs.mitrePickup) {
+        hs.mitrePickup.ttl -= dt;
+        if (Math.hypot(hs.nahla.x - (hs.mitrePickup.c + 0.5) * HEIST_TILE, hs.nahla.y - (hs.mitrePickup.r + 0.5) * HEIST_TILE) < 22) {
+          const d = DIRS[hs.nahla.dir] || DIRS.right;
+          hs.mitreShot = { x: hs.nahla.x, y: hs.nahla.y, dx: d.dx, dy: d.dy, rot: 0, dist: 0 };
+          hs.toys++; hs.score += 50;
+          playSfx("kick");
+          hs.popups.push({ x: hs.nahla.x, y: hs.nahla.y - 18, txt: pop.kick, color: "#ffd84d", life: 0.9, max: 0.9 });
+          hs.mitrePickup = null;
+        } else if (hs.mitrePickup.ttl <= 0) hs.mitrePickup = null;
+      }
+
+      // Active Mitre Bowling Kick! (wraps tunnel or expires safely after crossing full board)
+      if (hs.mitreShot) {
+        const ms = hs.mitreShot;
+        const stepDist = 340 * dt;
+        ms.x += ms.dx * stepDist;
+        ms.y += ms.dy * stepDist;
+        ms.dist += stepDist;
+        ms.rot += dt * 18;
+        if (ms.x < 0) ms.x += HEIST_W;
+        else if (ms.x >= HEIST_W) ms.x -= HEIST_W;
+        const mc = Math.floor(ms.x / HEIST_TILE), mr = Math.floor(ms.y / HEIST_TILE);
+        if (heistIsWall(mc, mr) || ms.dist > HEIST_W * 1.15) {
+          hs.mitreShot = null;
+        } else {
+          for (const g of hs.ghosts) {
+            if (g.respawnTimer <= 0 && Math.hypot(g.x - ms.x, g.y - ms.y) < 24) {
+              hs.score += 250;
+              g.x = (g.homeC + 0.5) * HEIST_TILE; g.y = (g.homeR + 0.5) * HEIST_TILE; g.respawnTimer = 3.5;
+              playSfx("kick");
+              hs.popups.push({ x: ms.x, y: ms.y - 16, txt: pop.strike, color: "#ffd84d", life: 0.9, max: 0.9 });
+            }
+          }
+        }
+      }
+
+      // Move BOO!! Ghosts
+      const gBaseSpeed = Math.min(132, 84 + (hs.stage - 1) * 11);
+      for (const g of hs.ghosts) {
+        if (g.respawnTimer > 0) { g.respawnTimer -= dt; continue; }
+        const scared = hs.glowTimer > 0;
+        const gSpeed = scared ? gBaseSpeed * 0.68 : gBaseSpeed;
+        moveOnGrid(g, gSpeed, dt, true, (col, row, ent) => {
+          const choices = Object.keys(DIRS).filter(dn => !heistIsWall(col + DIRS[dn].dx, row + DIRS[dn].dy));
+          const nonRev = choices.filter(dn => dn !== OPP[ent.dir]);
+          const pool = nonRev.length ? nonRev : choices;
+          if (!pool.length) return ent.dir;
+          if (scared) {
+            // Flee away from Nahla!
+            pool.sort((a, b) => {
+              const da = Math.hypot((col + DIRS[a].dx) - nc, (row + DIRS[a].dy) - nr);
+              const db = Math.hypot((col + DIRS[b].dx) - nc, (row + DIRS[b].dy) - nr);
+              return db - da;
+            });
+            return Math.random() < 0.78 ? pool[0] : pool[Math.floor(Math.random() * pool.length)];
+          }
+          if (ent.personality === "wander" && Math.random() < 0.45) {
+            return pool[Math.floor(Math.random() * pool.length)];
+          }
+          const tC = ent.personality === "ambush" ? nc + (DIRS[hs.nahla.dir]?.dx || 0) * 3 : nc;
+          const tR = ent.personality === "ambush" ? nr + (DIRS[hs.nahla.dir]?.dy || 0) * 3 : nr;
+          pool.sort((a, b) => {
+            const da = Math.hypot((col + DIRS[a].dx) - tC, (row + DIRS[a].dy) - tR);
+            const db = Math.hypot((col + DIRS[b].dx) - tC, (row + DIRS[b].dy) - tR);
+            return da - db;
+          });
+          return Math.random() < 0.75 ? pool[0] : pool[Math.floor(Math.random() * pool.length)];
+        });
+
+        // Ghost vs Nahla collision
+        if (Math.hypot(g.x - hs.nahla.x, g.y - hs.nahla.y) < 22) {
+          if (scared) {
+            hs.glowCombo++;
+            const pts = 200 * Math.pow(2, Math.min(3, hs.glowCombo - 1));
+            hs.score += pts;
+            g.x = (g.homeC + 0.5) * HEIST_TILE; g.y = (g.homeR + 0.5) * HEIST_TILE; g.respawnTimer = 3.2;
+            playSfx("ding");
+            hs.popups.push({ x: hs.nahla.x, y: hs.nahla.y - 16, txt: `+${pts} BOO!!`, color: "#9ee8ff", life: 0.9, max: 0.9 });
+          } else if (hs.nahla.invuln <= 0) {
+            hs.lives--;
+            playSfx("hurt");
+            if (hs.lives <= 0) {
+              updateHeistHud();
+              finishNahlaGame("nahlaheist", hs.score, hs.stage, hs.toys, (Date.now() - hs.startedAt) / 1000);
+              return;
+            }
+            hs.nahla.x = 9.5 * HEIST_TILE; hs.nahla.y = 9.5 * HEIST_TILE;
+            hs.nahla.dir = "right"; hs.nahla.nextDir = "right"; hs.nahla.invuln = 2.0;
+            hs.popups.push({ x: hs.nahla.x, y: hs.nahla.y - 18, txt: pop.caught, color: "#ff8577", life: 0.9, max: 0.9 });
+          }
+        }
+      }
+
+      // Stage clear!
+      if (hs.pellets.size === 0 && hs.powerBalls.size === 0) {
+        hs.score += 300;
+        playSfx("tada");
+        heistState = createHeistState(hs.stage + 1, hs.score, Math.min(3, hs.lives), hs.toys, hs.startedAt);
+        heistState.popups.push({ x: HEIST_W / 2, y: HEIST_H / 2 - 20, txt: `${pop.stage} ${heistState.stage}! +300`, color: "#ffe77a", life: 1.3, max: 1.3 });
+        updateHeistHud();
+        return;
+      }
+
+      for (let i = hs.popups.length - 1; i >= 0; i--) {
+        const p = hs.popups[i];
+        p.y -= 28 * dt; p.life -= dt;
+        if (p.life <= 0) hs.popups.splice(i, 1);
+      }
+      updateHeistHud();
+    }
+
+    function drawHeist(canvas) {
+      const ctx = canvas.getContext("2d");
+      const hs = heistState || createHeistState();
+      ctx.save();
+
+      // Warm dark hardwood hallway floor
+      ctx.fillStyle = "#5f412a";
+      ctx.fillRect(0, 0, HEIST_W, HEIST_H);
+      ctx.strokeStyle = "rgba(32, 18, 10, 0.25)";
+      ctx.lineWidth = 1;
+      for (let y = 0; y < HEIST_H; y += 16) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(HEIST_W, y); ctx.stroke();
+      }
+
+      // Cozy midnight-teal glowing maze walls
+      for (let r = 0; r < HEIST_ROWS; r++) {
+        for (let c = 0; c < HEIST_COLS; c++) {
+          if (HEIST_MAP[r][c] !== "#") continue;
+          const x = c * HEIST_TILE, y = r * HEIST_TILE;
+          ctx.fillStyle = "#103542";
+          ctx.fillRect(x, y, HEIST_TILE, HEIST_TILE);
+          ctx.strokeStyle = "#48c2c5";
+          ctx.lineWidth = 2;
+          ctx.strokeRect(x + 2, y + 2, HEIST_TILE - 4, HEIST_TILE - 4);
+        }
+      }
+
+      // Center Bunny Pen floor glow
+      ctx.fillStyle = "rgba(72, 194, 197, 0.14)";
+      ctx.fillRect(7 * HEIST_TILE, 7 * HEIST_TILE, 5 * HEIST_TILE, HEIST_TILE);
+
+      // Golden kibble pellets
+      ctx.fillStyle = "#f4c96b";
+      for (const k of hs.pellets) {
+        const [c, r] = k.split(",").map(Number);
+        ctx.beginPath();
+        ctx.arc((c + 0.5) * HEIST_TILE, (r + 0.5) * HEIST_TILE, 3.6, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // 4 Corner Chuckit! Max Glow Power Pellets
+      const pulse = 1 + Math.sin(hs.t * 6) * 0.12;
+      for (const k of hs.powerBalls) {
+        const [c, r] = k.split(",").map(Number);
+        const cx = (c + 0.5) * HEIST_TILE, cy = (r + 0.5) * HEIST_TILE;
+        ctx.save();
+        ctx.shadowColor = "#66ff99"; ctx.shadowBlur = 18;
+        ctx.fillStyle = "rgba(102, 255, 153, 0.28)";
+        ctx.beginPath(); ctx.arc(cx, cy, 13 * pulse, 0, Math.PI * 2); ctx.fill();
+        const sz = 24 * pulse;
+        drawSpriteSafe(ctx, "chuckit", cx - sz / 2, cy - sz / 2, sz, sz);
+        ctx.restore();
+      }
+
+      // Bonus toys (Pink Bunny, Yellow Earth Rated, Mitre pickup & shot)
+      if (hs.bonusBunny) {
+        const bx = (hs.bonusBunny.c + 0.5) * HEIST_TILE, by = (hs.bonusBunny.r + 0.5) * HEIST_TILE;
+        ctx.save(); ctx.shadowColor = "#ff9ec4"; ctx.shadowBlur = 16;
+        drawSpriteSafe(ctx, "bunny", bx - 15, by - 16, 30, 32);
+        ctx.restore();
+      }
+      if (hs.bonusEarth) {
+        const ex = (hs.bonusEarth.c + 0.5) * HEIST_TILE, ey = (hs.bonusEarth.r + 0.5) * HEIST_TILE;
+        ctx.save(); ctx.shadowColor = "#ffd84d"; ctx.shadowBlur = 14;
+        drawSpriteSafe(ctx, "earth", ex - 14, ey - 14, 28, 28);
+        ctx.restore();
+      }
+      if (hs.mitrePickup) {
+        const mx = (hs.mitrePickup.c + 0.5) * HEIST_TILE, my = (hs.mitrePickup.r + 0.5) * HEIST_TILE;
+        drawSpriteSafe(ctx, "mitre", mx - 13, my - 13, 26, 26);
+      }
+      if (hs.mitreShot) {
+        ctx.save();
+        ctx.translate(hs.mitreShot.x, hs.mitreShot.y);
+        ctx.rotate(hs.mitreShot.rot);
+        ctx.shadowColor = "#ffae42"; ctx.shadowBlur = 14;
+        drawSpriteSafe(ctx, "mitre", -14, -14, 28, 28);
+        ctx.restore();
+      }
+
+      // BOO!! Patrolling Ghosts
+      const scared = hs.glowTimer > 0;
+      const flashWhite = scared && hs.glowTimer < 2.0 && Math.floor(hs.t * 10) % 2 === 0;
+      for (const g of hs.ghosts) {
+        if (g.respawnTimer > 0) continue;
+        const wob = Math.sin(hs.t * 8 + g.id) * 2;
+        ctx.save();
+        if (scared) {
+          ctx.shadowColor = flashWhite ? "#ffffff" : "#5bc8ff";
+          ctx.shadowBlur = 16;
+          ctx.fillStyle = flashWhite ? "rgba(255,255,255,0.62)" : "rgba(62, 168, 255, 0.55)";
+          ctx.beginPath(); ctx.arc(g.x, g.y + wob, 15, 0, Math.PI * 2); ctx.fill();
+          ctx.globalAlpha = 0.78;
+        }
+        drawSpriteSafe(ctx, "boo", g.x - 16, g.y - 16 + wob, 32, 32);
+        ctx.restore();
+      }
+
+      // Nahla!
+      const blink = hs.nahla.invuln > 0 && Math.floor(hs.nahla.invuln * 12) % 2 === 0;
+      if (!blink) {
+        ctx.save();
+        if (scared) { ctx.shadowColor = "#75ff9e"; ctx.shadowBlur = 18; }
+        else if (hs.zoomieTimer > 0) { ctx.shadowColor = "#ffe77a"; ctx.shadowBlur = 16; }
+        const bob = Math.sin(hs.t * 14) * 1.8;
+        const key = Math.floor(hs.t * 8) % 2 === 0 ? "run" : "jump";
+        drawSpriteSafe(ctx, key, hs.nahla.x - 19, hs.nahla.y - 18 + bob, 38, 34, hs.nahla.facing < 0);
+        ctx.restore();
+      }
+
+      // Popups
+      ctx.textAlign = "center";
+      ctx.font = "800 14px 'Inter', system-ui, sans-serif";
+      for (const p of hs.popups) {
+        ctx.globalAlpha = Math.max(0, p.life / p.max);
+        ctx.strokeStyle = "rgba(10, 24, 28, 0.9)";
+        ctx.lineWidth = 3.5;
+        ctx.strokeText(p.txt, p.x, p.y);
+        ctx.fillStyle = p.color;
+        ctx.fillText(p.txt, p.x, p.y);
+      }
+      ctx.restore();
+    }
+
+    function finishNahlaGame(gameKey, score, stage, toys, secs) {
+      stopNahlaLoop();
+      const rank = recordNahlaScore(gameKey, score, stage, toys, secs);
+      nahlaLastResult = { gameKey, score: Math.round(score), stage, toys, rank };
+      playSfx(rank > 0 ? "tada" : "trombone");
+      const ov = document.getElementById("nahlaOverlay");
+      if (ov) {
+        const es = getLang() === "es", s = STR[es ? "es" : "en"];
+        ov.classList.remove("hidden");
+        ov.innerHTML = `
+          <div class="nahla-overlay-sprites">
+            <img src="${NAHLA_IMG("nahla-jump.png")}" alt="Nahla" />
+          </div>
+          <h3>${esc(s.nhGameOver)}</h3>
+          <p style="font-size:15px; font-weight:700; color:#ffe9b3;">
+            ${esc(s.nhScore)}: ${nahlaLastResult.score.toLocaleString()} · ${esc(s.nhStage)} ${stage} · ${toys} ${esc(s.nhToys)}
+          </p>
+          ${rank > 0 ? `<p style="color:#a8ffcf; font-weight:700;">${esc(s.nhPlaced(rank))}</p>` : ""}
+          <button type="button" class="nahla-play-btn" id="nhStartBtn">${esc(s.nhPlayAgainBtn)}</button>
+        `;
+      }
+    }
+
+    function runNahlaRafLoop() {
+      let lastTs = performance.now();
+      const loop = (ts) => {
+        if (!nahlaPlaying || !activeArcade || aTab !== "nahla") { stopNahlaLoop(); return; }
+        const dt = Math.min(0.05, Math.max(0.001, (ts - lastTs) / 1000));
+        lastTs = ts;
+        const c = document.getElementById("nahlaCanvas");
+        if (!c) { stopNahlaLoop(); return; }
+        if (nahlaSub === "dash") { stepDash(dt); drawDash(c); }
+        else { stepHeist(dt); drawHeist(c); }
+        if (nahlaPlaying) nahlaRaf = requestAnimationFrame(loop);
+      };
+      nahlaRaf = requestAnimationFrame(loop);
+    }
+
+    function startNahlaGame() {
+      preloadNahlaSprites();
+      stopNahlaLoop();
+      const canvas = document.getElementById("nahlaCanvas");
+      if (!canvas) return;
+      const ov = document.getElementById("nahlaOverlay");
+      if (ov) ov.classList.add("hidden");
+      nahlaLastResult = null;
+      nahlaPlaying = true;
+      if (nahlaSub === "dash") {
+        dashState = createDashState();
+        updateDashHud();
+      } else {
+        heistState = createHeistState();
+        updateHeistHud();
+      }
+      playSfx("ding");
+      runNahlaRafLoop();
+    }
+
+    function initNahlaCanvas() {
+      preloadNahlaSprites();
+      const canvas = document.getElementById("nahlaCanvas");
+      if (!canvas) return;
+      const isDash = nahlaSub === "dash";
+      const W = isDash ? DASH_W : HEIST_W;
+      const H = isDash ? DASH_H : HEIST_H;
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      canvas.width = W * dpr;
+      canvas.height = H * dpr;
+      canvas.getContext("2d").scale(dpr, dpr);
+      if (isDash) { dashState = createDashState(); drawDash(canvas); updateDashHud(); }
+      else { heistState = createHeistState(); drawHeist(canvas); updateHeistHud(); }
+
+      // Re-draw preview once sprites finish loading on first visit
+      Object.values(NAHLA_SPRITES).forEach(im => {
+        if (!im.complete) {
+          im.addEventListener("load", () => {
+            if (!nahlaPlaying && activeArcade && aTab === "nahla") {
+              const c = document.getElementById("nahlaCanvas");
+              if (c) { if (nahlaSub === "dash") drawDash(c); else drawHeist(c); }
+            }
+          }, { once: true });
+        }
+      });
+
+      // Touch swipe & tap controls directly on the canvas (with pointer capture & clean swipe-down pounce!)
+      let tStart = null;
+      let swipedDown = false;
+      canvas.onpointerdown = (e) => {
+        if (!nahlaPlaying) return;
+        e.preventDefault();
+        canvas.setPointerCapture?.(e.pointerId);
+        tStart = { x: e.clientX, y: e.clientY, at: Date.now() };
+        swipedDown = false;
+        // On ground, jump instantly on touch for zero latency; while airborne, defer so swipe-down can pounce cleanly!
+        if (nahlaSub === "dash" && dashState && dashState.nahla.jumps === 0) {
+          dashJump();
+          swipedDown = true; // already handled as tap-jump unless they pull down hard
+        }
+      };
+      canvas.onpointermove = (e) => {
+        if (!tStart || !nahlaPlaying) return;
+        const dx = e.clientX - tStart.x, dy = e.clientY - tStart.y;
+        if (nahlaSub === "dash" && dy > 32) {
+          dashPounce();
+          swipedDown = true;
+          tStart = null;
+        } else if (nahlaSub === "heist" && Math.hypot(dx, dy) > 20) {
+          if (Math.abs(dx) > Math.abs(dy)) setHeistDir(dx > 0 ? "right" : "left");
+          else setHeistDir(dy > 0 ? "down" : "up");
+          tStart = { x: e.clientX, y: e.clientY, at: Date.now() };
+        }
+      };
+      canvas.onpointerup = () => {
+        if (nahlaSub === "dash" && nahlaPlaying && tStart && !swipedDown) {
+          dashJump(); // crisp airborne Radar-Ear double-jump!
+        }
+        tStart = null;
+      };
+      canvas.onpointercancel = () => { tStart = null; };
+    }
+
+    function renderNahlaTab(es, s) {
+      preloadNahlaSprites();
+      const isDash = nahlaSub === "dash";
+      const isHeist = nahlaSub === "heist";
+      const isScores = nahlaSub === "scores";
+
+      const switcher = `
+        <div class="arc-card-head">
+          <h2 class="arc-section-title">${esc(isDash ? s.nhDashTitle : isHeist ? s.nhHeistTitle : s.nhScoresBtn)}</h2>
+          <div class="arc-mode-seg" role="group" aria-label="${esc(s.nhAriaMode)}">
+            <button type="button" class="arc-mode-btn ${isDash ? "active" : ""}" data-nhsub="dash" aria-pressed="${isDash}">${esc(s.nhDashBtn)}</button>
+            <button type="button" class="arc-mode-btn ${isHeist ? "active" : ""}" data-nhsub="heist" aria-pressed="${isHeist}">${esc(s.nhHeistBtn)}</button>
+            <button type="button" class="arc-mode-btn ${isScores ? "active" : ""}" data-nhsub="scores" aria-pressed="${isScores}">${esc(s.nhScoresBtn)}</button>
+          </div>
+        </div>
+      `;
+
+      if (isScores) {
+        const renderBoard = (gameKey, title) => {
+          const rows = aScores[gameKey] || [];
+          return `
+            <div class="arc-card" style="margin-bottom:0;">
+              <div class="arc-card-head">
+                <h3 class="arc-section-title" style="font-size:1.12rem;">${esc(title)}</h3>
+                ${rows.length ? `<button type="button" class="btn-outline" data-nhclear="${gameKey}" data-vip-gate="1">${esc(s.nhClearScores)}</button>` : ""}
+              </div>
+              ${rows.length ? rows.map((r, i) => `
+                <div class="nahla-lb-row ${i === 0 ? "top1" : ""}">
+                  <span>${i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : `#${i + 1}`} ${esc(r.player)}</span>
+                  <span style="font-variant-numeric:tabular-nums;"><strong>${Number(r.score || 0).toLocaleString()}</strong> · S${r.stage || 1} · 🧸${r.toys || 0}</span>
+                </div>
+              `).join("") : `<p class="arc-sub" style="margin:0;">${esc(s.nhNoScores)}</p>`}
+            </div>
+          `;
+        };
+        return `
+          <div class="arc-card">
+            ${switcher}
+            <div class="nahla-lb-grid">
+              ${renderBoard("nahladash", s.nhDashTitle)}
+              ${renderBoard("nahlaheist", s.nhHeistTitle)}
+            </div>
+          </div>
+        `;
+      }
+
+      const legends = isDash ? s.nhDashLegends : s.nhHeistLegends;
+      const aspectStyle = isDash ? "aspect-ratio: 760 / 380;" : "aspect-ratio: 608 / 448;";
+
+      return `
+        <div class="arc-card">
+          ${switcher}
+          <p class="arc-sub">${esc(isDash ? s.nhDashSub : s.nhHeistSub)}</p>
+          <div class="nahla-cabinet">
+            <div class="nahla-hud">
+              <div class="nahla-hud-group">
+                <span class="nahla-hud-badge gold">${esc(s.nhScore)} <span id="nhHudScore">00000</span></span>
+                <span class="nahla-hud-badge" id="nhHudStage">S1</span>
+              </div>
+              <div class="nahla-hud-group">
+                <span class="nahla-hud-badge" id="nhHudPower">🟢 ${esc(s.nhGlow)}</span>
+                <span class="nahla-hud-badge" id="nhHudHearts" aria-label="${esc(s.nhAriaLives)}">❤️❤️❤️</span>
+              </div>
+            </div>
+            <div class="nahla-stage-wrap ${isHeist ? "is-heist" : ""}">
+              <canvas id="nahlaCanvas" class="nahla-canvas" style="${aspectStyle}" aria-label="${esc(isDash ? s.nhDashTitle : s.nhHeistTitle)}"></canvas>
+              <div class="nahla-overlay" id="nahlaOverlay">
+                <div class="nahla-overlay-sprites">
+                  <img src="${NAHLA_IMG("nahla-jump.png")}" alt="Nahla" />
+                  <img class="is-toy" src="${NAHLA_IMG("toy-chuckit.png")}" alt="" />
+                  <img class="is-toy" src="${NAHLA_IMG("toy-earth.png")}" alt="" />
+                  <img class="is-toy" src="${NAHLA_IMG("toy-mitre.png")}" alt="" />
+                  <img class="is-toy" src="${NAHLA_IMG("toy-bunny.png")}" alt="" />
+                  <img class="is-toy" src="${NAHLA_IMG("toy-boo.png")}" alt="" />
+                </div>
+                <h3>${esc(isDash ? s.nhDashTitle : s.nhHeistTitle)}</h3>
+                <button type="button" class="nahla-play-btn" id="nhStartBtn">${esc(s.nhPlayBtn)}</button>
+              </div>
+            </div>
+            ${isDash ? `
+              <div class="nahla-controls-row">
+                <button type="button" class="nahla-ctl-btn primary" id="nhJumpBtn">${esc(s.nhJumpBtn)}</button>
+                <button type="button" class="nahla-ctl-btn" id="nhPounceBtn">${esc(s.nhPounceBtn)}</button>
+              </div>
+            ` : `
+              <div class="nahla-dpad" role="group" aria-label="${esc(s.nhAriaDpad)}">
+                <span></span>
+                <button type="button" class="nahla-dpad-btn" data-nhdir="up" aria-label="${esc(s.nhDirUp)}">▲</button>
+                <span></span>
+                <button type="button" class="nahla-dpad-btn" data-nhdir="left" aria-label="${esc(s.nhDirLeft)}">◀</button>
+                <button type="button" class="nahla-dpad-btn" data-nhdir="down" aria-label="${esc(s.nhDirDown)}">▼</button>
+                <button type="button" class="nahla-dpad-btn" data-nhdir="right" aria-label="${esc(s.nhDirRight)}">▶</button>
+              </div>
+            `}
+          </div>
+          <div class="nahla-legend-grid">
+            ${legends.map(([key, name, desc]) => `
+              <div class="nahla-legend-item">
+                <img src="${NAHLA_IMG(NAHLA_SPRITE_FILES[key])}" alt="${esc(name)}" />
+                <div><strong>${esc(name)}</strong>${esc(desc)}</div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
     function renderArcade(preserveDrafts = false) {
       const app = document.getElementById("arcadeApp");
       if (!app) return;
+      stopNahlaLoop();
       const draftSnap = preserveDrafts ? captureFormDrafts() : null;
       const es = getLang() === "es", s = STR[es ? "es" : "en"];
       updateChrome();
       let body = "";
-      if (aTab === "monster") body = renderMonsterLab(es, s);
+      if (aTab === "nahla") body = renderNahlaTab(es, s);
+      else if (aTab === "monster") body = renderMonsterLab(es, s);
       else if (aTab === "bluff") body = renderBluffTab(es, s);
       else if (aTab === "likely") body = renderLikelyTab(es, s);
       else if (aTab === "buzzer") body = renderBuzzerTab(es, s);
@@ -26435,6 +28041,7 @@
       app.innerHTML = renderTopBar(es, s) + body;
       if (draftSnap) restoreFormDrafts(draftSnap);
       if (aTab === "monster") initDrawCanvas();
+      else if (aTab === "nahla" && nahlaSub !== "scores") initNahlaCanvas();
       updateTabsOverflow();
       if (window.vipAuth && typeof window.vipAuth.updateUi === "function") window.vipAuth.updateUi();
       pendingRemoteRender = false;
@@ -26450,6 +28057,7 @@
           tryConnectSync();
         }
       } else {
+        stopNahlaLoop();
         clearTimers();
         closeWs();
         updateChrome();
@@ -26498,14 +28106,51 @@
     window.addEventListener("resize", updateTabsOverflow);
 
     const appEl = document.getElementById("arcadeApp");
+    // Instant pointerdown controls for Nahla's Arcade mobile buttons (zero 300ms delay!)
+    appEl?.addEventListener("pointerdown", (e) => {
+      if (!activeArcade || aTab !== "nahla" || !nahlaPlaying) return;
+      if (e.target.closest("#nhJumpBtn")) { e.preventDefault(); dashJump(); return; }
+      if (e.target.closest("#nhPounceBtn")) { e.preventDefault(); dashPounce(); return; }
+      const dbtn = e.target.closest("[data-nhdir]");
+      if (dbtn) { e.preventDefault(); setHeistDir(dbtn.dataset.nhdir); }
+    });
+
     appEl?.addEventListener("click", async (e) => {
       const es = getLang() === "es", s = STR[es ? "es" : "en"];
 
-      if (e.target.closest("#arcSoundBtn")) {
+      // Nahla's Arcade controls
+      const nhs = e.target.closest("[data-nhsub]");
+      if (nhs) { stopNahlaLoop(); nahlaSub = nhs.dataset.nhsub; renderArcade(); return; }
+      if (e.target.closest("#nhStartBtn")) { startNahlaGame(); return; }
+      if (e.target.closest("#nhResumeBtn")) { resumeNahlaGame(); return; }
+      // Keyboard/screen-reader click activation (e.detail === 0) on mobile control buttons
+      if (e.detail === 0 && nahlaPlaying) {
+        if (e.target.closest("#nhJumpBtn")) { dashJump(); return; }
+        if (e.target.closest("#nhPounceBtn")) { dashPounce(); return; }
+        const dbtn = e.target.closest("[data-nhdir]");
+        if (dbtn) { setHeistDir(dbtn.dataset.nhdir); return; }
+      }
+      const nhc = e.target.closest("[data-nhclear]");
+      if (nhc) {
+        const gKey = nhc.dataset.nhclear;
+        const gName = gKey === "nahladash" ? s.nhDashTitle : s.nhHeistTitle;
+        window.vipAuth.require(async () => {
+          if (!confirm(s.nhConfirmClearScore(gName))) return;
+          aScores[gKey] = [];
+          saveScores(); renderArcade();
+          await sendOp({ type: "clearGameScores", game: gKey });
+        }, { reason: es ? `borrar récords de ${gName}` : `clear ${gName} high scores` });
+        return;
+      }
+
+      const sndBtn = e.target.closest("#arcSoundBtn");
+      if (sndBtn) {
         soundOn = !soundOn;
         try { localStorage.setItem(ARC_SOUND_KEY, soundOn ? "1" : "0"); } catch (err) {}
         if (soundOn) playSfx("pop", true);
-        renderArcade();
+        // Update in-place so toggling mute mid-game never interrupts Nahla or Monster drawing!
+        sndBtn.setAttribute("aria-pressed", String(soundOn));
+        sndBtn.innerHTML = `<span aria-hidden="true">${soundOn ? "🔊" : "🔇"}</span><span>${esc(soundOn ? s.soundOn : s.soundOff)}</span>`;
         return;
       }
 
@@ -26905,13 +28550,34 @@
       }
     });
 
-    // Spacebar buzzer shortcut on Buzzer tab (guarded against modals, repeat, and form fields)
+    // Keyboard controls for Nahla's Arcade + Buzzer Spacebar shortcut
     document.addEventListener("keydown", (e) => {
-      if (!activeArcade || aTab !== "buzzer" || e.code !== "Space" || e.repeat) return;
+      if (!activeArcade) return;
       if (document.getElementById("vipModal")?.classList.contains("open") || document.getElementById("imageLightbox")?.classList.contains("open")) return;
       const ae = document.activeElement;
       const tag = ae?.tagName;
       if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+
+      if (aTab === "nahla" && nahlaSub !== "scores") {
+        if (!nahlaPlaying && (e.code === "Space" || e.code === "Enter") && !e.repeat) {
+          if (tag === "BUTTON" && ae.id !== "nhStartBtn" && ae.id !== "nhResumeBtn" && ae.id !== "arcTabNahla") return;
+          if (nahlaPaused) { e.preventDefault(); resumeNahlaGame(); return; }
+          const sb = document.getElementById("nhStartBtn");
+          if (sb && !document.getElementById("nahlaOverlay")?.classList.contains("hidden")) {
+            e.preventDefault(); startNahlaGame(); return;
+          }
+        }
+        if (nahlaPlaying && nahlaSub === "dash") {
+          if ((e.code === "Space" || e.code === "ArrowUp" || e.code === "KeyW") && !e.repeat) { e.preventDefault(); dashJump(); return; }
+          if ((e.code === "ArrowDown" || e.code === "KeyS") && !e.repeat) { e.preventDefault(); dashPounce(); return; }
+        } else if (nahlaPlaying && nahlaSub === "heist") {
+          const map = { ArrowUp: "up", KeyW: "up", ArrowDown: "down", KeyS: "down", ArrowLeft: "left", KeyA: "left", ArrowRight: "right", KeyD: "right" };
+          if (map[e.code]) { e.preventDefault(); setHeistDir(map[e.code]); return; }
+        }
+        return;
+      }
+
+      if (aTab !== "buzzer" || e.code !== "Space" || e.repeat) return;
       if (tag === "BUTTON" && ae.id !== "arcBigBuzzer" && ae.id !== "arcTabBuzzer" && ae.id !== "arcResetBuzzerBtn") return;
       const btn = document.getElementById("arcBigBuzzer");
       if (btn && !btn.disabled) { e.preventDefault(); btn.click(); }
@@ -26920,7 +28586,10 @@
     document.getElementById("arcSyncPill")?.addEventListener("click", () => { aSyncAvail = null; aRecDelay = 1000; clearTimers(); closeWs(); tryConnectSync(); });
     window.addEventListener("online", () => { if (activeArcade) { aRecDelay = 1000; tryConnectSync(); } });
     window.addEventListener("offline", () => { if (activeArcade && aSyncAvail === true) setSyncPill("offline"); });
-    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && activeArcade && (!aWs || aWs.readyState !== WebSocket.OPEN)) { aRecDelay = 1000; tryConnectSync(); } });
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "hidden") pauseNahlaGame();
+      else if (document.visibilityState === "visible" && activeArcade && (!aWs || aWs.readyState !== WebSocket.OPEN)) { aRecDelay = 1000; tryConnectSync(); }
+    });
     ["langEnBtn", "langEsBtn"].forEach(id => { document.getElementById(id)?.addEventListener("click", () => { setTimeout(() => { updateChrome(); if (activeArcade) renderArcade(); }, 0); }); });
 
     updateChrome();
