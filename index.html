@@ -3596,6 +3596,17 @@
       color: #fbf9fd;
       border-color: #3a1f50;
     }
+    .event-btn[data-event="arcade"] {
+      background: #dfeeec;
+      color: #0e5858;
+      border-color: #b4d4d0;
+    }
+    .event-btn[data-event="arcade"]:hover { background: #cfe5e2; }
+    .event-btn[data-event="arcade"].active {
+      background: #0f5c5c;
+      color: #f6fbfa;
+      border-color: #094040;
+    }
     .event-tag {
       font-size: 11px;
       color: var(--ink-muted);
@@ -3778,7 +3789,8 @@
       body.mode-dumplings,
       body.mode-roster,
       body.mode-nye,
-      body.mode-sp {
+      body.mode-sp,
+      body.mode-arcade {
         --bg: #ffffff;
         --surface: #ffffff;
         background-color: #ffffff !important;
@@ -8096,6 +8108,854 @@
       body.mode-sp .sp-frame-btn { border: 2px solid #555 !important; box-shadow: none !important; padding: 6px !important; }
       body.mode-sp .sp-card, body.mode-sp .sp-award-card, body.mode-sp .sp-lb-card { break-inside: avoid; }
     }
+
+    /* ===== FAMILY ARCADE (COUCH PARTY, MONSTER LAB & 2027 VAULT) ===== */
+    body.mode-arcade {
+      --bg: #eaf3f1;
+      --surface: #f8fcfb;
+      --surface-subtle: #dcebe8;
+      --border: #bfd6d2;
+      --border-strong: #94bab4;
+      --ink: #122626;
+      --ink-secondary: #355050;
+      --ink-muted: #466161;
+      --pine: #0f5c5c;
+      --pine-soft: #d9ece9;
+      --oxblood: #b84422;
+      --oxblood-soft: #f7e2da;
+      --arc-gold: #7a520c;
+      --arc-gold-soft: #f5ebd1;
+      background-color: var(--bg);
+      color: var(--ink);
+    }
+    body:not(.mode-arcade) #arcadeMasthead,
+    body:not(.mode-arcade) #arcadeTabsWrap,
+    body:not(.mode-arcade) #arcadeApp {
+      display: none !important;
+    }
+    body.mode-arcade #christmasMasthead,
+    body.mode-arcade #tabsScrollWrap,
+    body.mode-arcade #viewGallery,
+    body.mode-arcade #viewMenu,
+    body.mode-arcade #viewShopping,
+    body.mode-arcade #viewMise,
+    body.mode-arcade #dumplingsMasthead,
+    body.mode-arcade #dumplingsTabsWrap,
+    body.mode-arcade #dumplingsApp,
+    body.mode-arcade #rosterMasthead,
+    body.mode-arcade #rosterTabsWrap,
+    body.mode-arcade #rosterApp,
+    body.mode-arcade #nyeMasthead,
+    body.mode-arcade #nyeTabsWrap,
+    body.mode-arcade #nyeApp,
+    body.mode-arcade #spMasthead,
+    body.mode-arcade #spTabsWrap,
+    body.mode-arcade #spApp,
+    body.mode-arcade #menuCardBtn,
+    body.mode-arcade #unitToggleGroup {
+      display: none !important;
+    }
+    body.mode-arcade .tab-btn.active { border-bottom-color: var(--pine); }
+    body.mode-arcade .tab-count { color: var(--pine); background: var(--pine-soft); }
+
+    .arc-masthead {
+      position: relative;
+      border-bottom: 1.5px solid var(--pine);
+      padding: 20px 0 18px;
+      margin-bottom: 22px;
+      min-height: 295px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      overflow: hidden;
+    }
+    .arc-masthead h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.1rem, 4.4vw, 3.35rem);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1.04;
+      color: var(--ink);
+      margin: 0;
+      text-shadow: 0 1px 12px rgba(234,243,241,0.95);
+    }
+    .arc-masthead::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 55% 74% at 15% 84%, rgba(234,243,241,0.92) 0%, rgba(234,243,241,0.6) 50%, rgba(234,243,241,0) 78%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .arc-masthead .masthead-kicker {
+      color: var(--pine);
+      text-shadow: 0 1px 8px rgba(234,243,241,0.95);
+    }
+    .arc-masthead .dmp-meta {
+      background: rgba(234,243,241,0.88);
+      padding: 3px 9px;
+      border-radius: 2px;
+      color: var(--ink);
+      backdrop-filter: blur(3px);
+    }
+    .arc-masthead .masthead-sketch-btn {
+      position: absolute;
+      inset: 0;
+      border: 0;
+      padding: 0;
+      background: transparent;
+      cursor: zoom-in;
+      z-index: 0;
+    }
+    .arc-masthead .masthead-sketch {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: right center;
+      display: block;
+    }
+    .arc-masthead .masthead-title-block,
+    .arc-masthead .dmp-summary-row {
+      position: relative;
+      z-index: 1;
+      pointer-events: none;
+    }
+    .arc-masthead .sync-vip-group,
+    .arc-masthead .sync-pill,
+    .arc-masthead .vip-pill { pointer-events: auto; }
+    .arc-masthead .masthead-title-block {
+      max-width: 46%;
+      padding: 10px 14px 10px 0;
+    }
+    .arc-masthead .dmp-summary-row {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+    }
+    @media (max-width: 720px) {
+      .arc-masthead {
+        min-height: 0;
+        padding: 0 0 16px;
+        justify-content: flex-start;
+      }
+      .arc-masthead::after { display: none; }
+      .arc-masthead .masthead-sketch-btn {
+        position: relative;
+        inset: auto;
+        width: 100%;
+        height: 148px;
+        margin-bottom: 10px;
+        border-radius: 4px;
+        overflow: hidden;
+      }
+      .arc-masthead .masthead-sketch { object-position: 82% center; }
+      .arc-masthead .masthead-title-block {
+        max-width: 100%;
+        padding: 0;
+      }
+      .arc-masthead .dmp-meta {
+        background: transparent;
+        padding: 0;
+      }
+    }
+
+    /* Global Arcade Player + Sound Bar */
+    .arc-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--pine);
+      border-radius: 4px;
+      padding: 10px 14px;
+      margin-bottom: 18px;
+    }
+    .arc-player-wrap {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+    .arc-player-wrap label { font-weight: 600; color: var(--ink); }
+    .arc-select {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      background: #fff;
+      border: 1px solid var(--border-strong);
+      border-radius: 3px;
+      padding: 5px 10px;
+      min-height: 34px;
+    }
+    .arc-sound-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 3px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-subtle);
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .arc-sound-btn[aria-pressed="true"] {
+      background: var(--pine-soft);
+      border-color: var(--pine);
+      color: var(--pine);
+    }
+
+    .arc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 2px rgba(18, 38, 38, 0.04);
+    }
+    .arc-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+      margin-bottom: 10px;
+    }
+    .arc-section-title {
+      font-family: var(--serif);
+      font-size: 1.3rem;
+      font-weight: 500;
+      color: var(--ink);
+      margin: 0;
+    }
+    .arc-sub {
+      font-size: 13px;
+      color: var(--ink-secondary);
+      line-height: 1.48;
+      margin: 0 0 12px;
+    }
+    .arc-kicker-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--pine-soft);
+      color: var(--pine);
+      border: 1px solid var(--border-strong);
+    }
+    .arc-kicker-pill.coral {
+      background: var(--oxblood-soft);
+      color: var(--oxblood);
+      border-color: #dfbaa9;
+    }
+    .arc-kicker-pill.gold {
+      background: var(--arc-gold-soft);
+      color: var(--arc-gold);
+      border-color: #d9c088;
+    }
+
+    /* Monster Lab (Exquisite Corpse Canvas Studio) */
+    .arc-mode-seg {
+      display: inline-flex;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 3px;
+      gap: 3px;
+    }
+    .arc-mode-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-secondary);
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 3px;
+      cursor: pointer;
+    }
+    .arc-mode-btn.active {
+      background: var(--pine);
+      color: #f6fbfa;
+      border-color: #094040;
+    }
+    .arc-canvas-stage {
+      background: #fff;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 12px;
+      text-align: center;
+    }
+    .arc-step-bar {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .arc-step-chip {
+      flex: 1;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 5px 6px;
+      border-radius: 3px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--ink-muted);
+    }
+    .arc-step-chip.active {
+      background: var(--pine);
+      color: #fff;
+      border-color: var(--pine);
+    }
+    .arc-step-chip.done {
+      background: var(--pine-soft);
+      color: var(--pine);
+      border-color: var(--pine);
+    }
+    .arc-canvas-frame {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      margin: 0 auto 10px;
+      border: 2px dashed var(--border-strong);
+      border-radius: 4px;
+      background: #fffdf9;
+      overflow: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .arc-seam-strip {
+      display: block;
+      width: 100%;
+      height: 16px;
+      object-fit: cover;
+      object-position: bottom center;
+      border-bottom: 1.5px dashed var(--oxblood);
+      opacity: 0.85;
+      pointer-events: none;
+    }
+    #arcDrawCanvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 360 / 165;
+      touch-action: none;
+      cursor: crosshair;
+      background: transparent;
+    }
+    .arc-draw-tools {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px 10px;
+      margin: 10px 0 12px;
+    }
+    .arc-swatch-row {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      align-items: center;
+    }
+    .arc-swatch {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 1px rgba(18,38,38,0.28);
+      cursor: pointer;
+      padding: 0;
+    }
+    .arc-swatch.active {
+      box-shadow: 0 0 0 2.5px var(--pine);
+      transform: scale(1.12);
+    }
+    .arc-tool-btn {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 9px;
+      border-radius: 3px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .arc-tool-btn.active {
+      background: var(--pine);
+      color: #fff;
+      border-color: var(--pine);
+    }
+    .arc-curtain-box {
+      padding: 26px 18px;
+      background: repeating-linear-gradient(135deg, #f3f9f8, #f3f9f8 10px, #e6f1ef 10px, #e6f1ef 20px);
+      border: 1.5px dashed var(--pine);
+      border-radius: 6px;
+      text-align: center;
+    }
+    .arc-curtain-box h3 {
+      font-family: var(--serif);
+      font-size: 1.4rem;
+      margin: 6px 0 8px;
+      color: var(--ink);
+    }
+    .arc-monster-preview {
+      max-width: 340px;
+      margin: 0 auto 12px;
+      background: #fffdf9;
+      border: 3px solid var(--ink);
+      border-radius: 4px;
+      box-shadow: 0 6px 18px rgba(18,38,38,0.12);
+      overflow: hidden;
+    }
+    .arc-monster-preview img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .arc-monster-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .arc-monster-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .arc-monster-thumb {
+      background: #fffdf9;
+      border: 0;
+      padding: 8px 8px 4px;
+      cursor: zoom-in;
+      width: 100%;
+      display: block;
+    }
+    .arc-monster-thumb img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 2px;
+    }
+    .arc-monster-meta {
+      padding: 10px 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+    .arc-monster-title {
+      font-family: var(--serif);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin: 0;
+    }
+    .arc-monster-credits {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      line-height: 1.35;
+    }
+    .arc-react-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      margin-top: auto;
+      padding-top: 4px;
+    }
+    .arc-react-btn {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .arc-react-btn:hover { background: var(--pine-soft); border-color: var(--pine); }
+
+    /* 2 Truths & a Lie */
+    .arc-bluff-form {
+      display: grid;
+      gap: 9px;
+    }
+    .arc-stmt-row {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 8px;
+      align-items: center;
+    }
+    @media (max-width: 480px) {
+      .arc-stmt-row { grid-template-columns: 1fr; gap: 5px; }
+      .arc-lie-radio { justify-self: start; }
+    }
+    .arc-lie-radio {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 6px 9px;
+      border-radius: 3px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-subtle);
+      color: var(--ink-secondary);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .arc-lie-radio.is-lie {
+      background: var(--oxblood-soft);
+      color: var(--oxblood);
+      border-color: var(--oxblood);
+    }
+    .arc-input {
+      width: 100%;
+      font-family: inherit;
+      font-size: 13.5px;
+      padding: 8px 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: 3px;
+      background: #fff;
+      color: var(--ink);
+    }
+    .arc-bluff-opts {
+      display: grid;
+      gap: 8px;
+      margin: 10px 0 12px;
+    }
+    .arc-bluff-opt {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 4px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      font-size: 14px;
+      line-height: 1.4;
+      cursor: pointer;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+    .arc-bluff-opt:hover:not(:disabled) { border-color: var(--pine); background: #f2faf8; }
+    .arc-bluff-opt.picked {
+      border-color: var(--pine);
+      background: var(--pine-soft);
+      font-weight: 600;
+    }
+    .arc-bluff-opt.is-true-rev {
+      border-color: #2b7a52;
+      background: #e9f6ef;
+    }
+    .arc-bluff-opt.is-lie-rev {
+      border-color: var(--oxblood);
+      background: var(--oxblood-soft);
+      font-weight: 600;
+    }
+    .arc-score-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 8px;
+    }
+    .arc-score-pill {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 11px;
+      border-radius: 4px;
+      background: #fff;
+      border: 1px solid var(--border);
+      font-size: 13px;
+    }
+    .arc-score-pill.leader {
+      background: var(--arc-gold-soft);
+      border-color: #cfa95a;
+      font-weight: 700;
+    }
+
+    /* Most Likely To */
+    .arc-prompt-stage {
+      background: linear-gradient(135deg, #0f5c5c 0%, #15454b 100%);
+      color: #f6fbfa;
+      border-radius: 6px;
+      padding: 20px 22px;
+      margin-bottom: 14px;
+    }
+    .arc-prompt-num {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #a8dbd5;
+      margin-bottom: 6px;
+    }
+    .arc-prompt-text {
+      font-family: var(--serif);
+      font-size: clamp(1.3rem, 3vw, 1.85rem);
+      line-height: 1.24;
+      margin: 0 0 14px;
+      color: #ffffff;
+    }
+    .arc-nominee-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+      gap: 8px;
+      margin: 12px 0 14px;
+    }
+    .arc-nom-btn {
+      padding: 10px 8px;
+      border-radius: 4px;
+      border: 1.5px solid var(--border-strong);
+      background: #fff;
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.13s ease;
+    }
+    .arc-nom-btn:hover { border-color: var(--pine); background: var(--pine-soft); }
+    .arc-nom-btn.voted {
+      background: var(--pine);
+      color: #fff;
+      border-color: #094040;
+      box-shadow: 0 2px 6px rgba(15, 92, 92, 0.25);
+    }
+    .arc-tally-row {
+      display: grid;
+      grid-template-columns: 95px 1fr minmax(68px, auto);
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+    .arc-tally-track {
+      height: 14px;
+      background: var(--surface-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .arc-tally-bar {
+      height: 100%;
+      background: var(--pine);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+    .arc-tally-row.winner .arc-tally-bar { background: var(--oxblood); }
+    .arc-tally-row.winner { font-weight: 700; color: var(--ink); }
+
+    /* Live Buzzer & Pocket Soundboard */
+    .arc-buzzer-arena {
+      display: grid;
+      grid-template-columns: minmax(240px, 1fr) minmax(260px, 1fr);
+      gap: 18px;
+      align-items: center;
+    }
+    @media (max-width: 720px) {
+      .arc-buzzer-arena { grid-template-columns: 1fr; }
+    }
+    .arc-buzzer-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 12px;
+      text-align: center;
+    }
+    .arc-big-buzzer {
+      position: relative;
+      width: 210px;
+      height: 210px;
+      border-radius: 50%;
+      border: 8px solid #d6dfd8;
+      background: radial-gradient(circle at 35% 28%, #eb7a53 0%, #c64822 52%, #8e2c11 100%);
+      color: #fff;
+      font-family: var(--serif);
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      box-shadow: 0 12px 0 #6b1f0b, 0 18px 28px rgba(18, 38, 38, 0.24), inset 0 6px 14px rgba(255,255,255,0.32);
+      cursor: pointer;
+      transition: transform 0.06s ease, box-shadow 0.06s ease;
+      user-select: none;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .arc-big-buzzer:active:not(:disabled),
+    .arc-big-buzzer.pressed {
+      transform: translateY(9px);
+      box-shadow: 0 3px 0 #6b1f0b, 0 6px 12px rgba(18, 38, 38, 0.2), inset 0 4px 10px rgba(0,0,0,0.2);
+    }
+    .arc-big-buzzer.buzzed {
+      background: radial-gradient(circle at 35% 28%, #2d968c 0%, #0f5c5c 62%, #083b3b 100%);
+      box-shadow: 0 8px 0 #062b2b, 0 12px 20px rgba(15, 92, 92, 0.22), inset 0 4px 12px rgba(255,255,255,0.25);
+    }
+    .arc-buzz-list {
+      display: grid;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .arc-buzz-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 13px;
+      border-radius: 5px;
+      background: #fff;
+      border: 1px solid var(--border);
+      font-size: 14px;
+    }
+    .arc-buzz-row.first {
+      background: var(--arc-gold-soft);
+      border: 1.5px solid #c5983e;
+      font-weight: 700;
+      font-size: 15px;
+    }
+    .arc-sfx-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 9px;
+    }
+    .arc-sfx-pad {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 13px 10px;
+      border-radius: 5px;
+      border: 1.5px solid var(--border-strong);
+      background: #fff;
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.08s ease, background 0.12s ease;
+    }
+    .arc-sfx-pad:hover { background: var(--pine-soft); border-color: var(--pine); }
+    .arc-sfx-pad:active { transform: scale(0.96); }
+    .arc-sfx-ico { font-size: 1.35rem; line-height: 1; }
+
+    /* Quote Vault & 2027 Time Capsule */
+    .arc-vault-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 13px;
+    }
+    .arc-quote-card {
+      position: relative;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--pine);
+      border-radius: 4px;
+      padding: 14px 15px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .arc-quote-mark {
+      font-family: var(--serif);
+      font-size: 2.2rem;
+      line-height: 0.7;
+      color: var(--pine);
+      opacity: 0.35;
+      margin-bottom: -4px;
+    }
+    .arc-quote-text {
+      font-family: var(--serif);
+      font-size: 1.08rem;
+      line-height: 1.42;
+      color: var(--ink);
+      margin: 0;
+    }
+    .arc-capsule-card {
+      position: relative;
+      background: #fdfbf6;
+      border: 1px solid #d5c7a7;
+      border-radius: 5px;
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .arc-wax-overlay {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 14px 10px;
+      background: repeating-linear-gradient(45deg, #f8f2e4, #f8f2e4 8px, #f2e8d2 8px, #f2e8d2 16px);
+      border: 1px dashed #c7b082;
+      border-radius: 4px;
+      text-align: center;
+    }
+    .arc-wax-seal {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #d95d39 0%, #a83719 72%, #7d240d 100%);
+      color: #fdf6ec;
+      font-family: var(--serif);
+      font-weight: 700;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 8px rgba(125, 36, 13, 0.3), inset 0 0 0 3px rgba(255,255,255,0.18);
+    }
+    .arc-del-btn {
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--ink-muted);
+      border-radius: 3px;
+      padding: 3px 7px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .arc-del-btn:hover { color: var(--oxblood); border-color: var(--oxblood); background: var(--oxblood-soft); }
+    body.mode-arcade :is(.arc-sound-btn, .arc-mode-btn, .arc-swatch, .arc-tool-btn, .arc-react-btn, .arc-lie-radio, .arc-bluff-opt, .arc-nom-btn, .arc-big-buzzer, .arc-sfx-pad, .arc-del-btn, .arc-monster-thumb):focus-visible {
+      outline: 2.5px solid var(--pine);
+      outline-offset: 2px;
+    }
+
+    @media print {
+      body.mode-arcade .nav-bar,
+      body.mode-arcade .arc-topbar,
+      body.mode-arcade .arc-draw-tools,
+      body.mode-arcade .arc-del-btn,
+      body.mode-arcade form,
+      body.mode-arcade .arc-big-buzzer,
+      body.mode-arcade .arc-sfx-grid { display: none !important; }
+      body.mode-arcade .arc-card,
+      body.mode-arcade .arc-monster-card,
+      body.mode-arcade .arc-quote-card,
+      body.mode-arcade .arc-capsule-card { break-inside: avoid; }
+    }
   </style>
 </head>
 <body>
@@ -8107,6 +8967,7 @@
         <button class="event-btn" id="evtRosterBtn" type="button" data-event="roster" aria-pressed="false">Cleaner Roster</button>
         <button class="event-btn" id="evtNyeBtn" type="button" data-event="nye" aria-pressed="false">Peru New Year</button>
         <button class="event-btn" id="evtSpBtn" type="button" data-event="sp" aria-pressed="false">S&amp;P Gallery</button>
+        <button class="event-btn" id="evtArcadeBtn" type="button" data-event="arcade" aria-pressed="false">Family Arcade</button>
       </div>
       <span class="event-tag" id="eventSwitcherTag">Separate saved lists</span>
     </div>
@@ -8228,7 +9089,39 @@
       </div>
     </header>
 
+    <header class="arc-masthead" id="arcadeMasthead">
+      <button class="masthead-sketch-btn" id="arcSketchBtn" type="button" aria-label="View full Family Arcade illustration" title="View full Family Arcade illustration">
+        <img class="masthead-sketch" src="assets/arcade-sketch.jpg?v=1" alt="" />
+      </button>
+      <div class="masthead-title-block">
+        <div class="masthead-kicker" id="arcKicker">Couch Party, Doodle Lab &amp; 2027 Vault</div>
+        <h1 id="arcTitle">Family Arcade</h1>
+      </div>
+      <div class="dmp-summary-row">
+        <div class="dmp-meta" id="arcHeaderSummary">Loading arcade…</div>
+        <div class="sync-vip-group">
+          <button class="sync-pill" id="arcSyncPill" type="button" data-sync="local" title="Family Arcade shared sync status">
+            <span class="sync-dot" aria-hidden="true"></span>
+            <span id="arcSyncLabel" role="status" aria-live="polite">Saved locally</span>
+          </button>
+          <button class="vip-pill" type="button" data-vip-btn="1" data-vip-state="locked" title="VIP login for clearing and resetting data" aria-label="VIP Login">
+            <svg class="vip-ico" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4 7V5a4 4 0 1 1 8 0v2h1a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h1zm2 0h4V5a2 2 0 1 0-4 0v2z"/></svg>
+            <span data-vip-label="1">VIP</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
     <nav class="nav-bar" aria-label="Primary navigation">
+      <div class="tabs-scroll-wrap" id="arcadeTabsWrap">
+        <div class="tabs" id="arcadeTabs" role="tablist" aria-label="Family Arcade views">
+          <button class="tab-btn active" id="arcTabMonster" type="button" role="tab" aria-selected="true" aria-controls="arcadeApp" data-atab="monster">Monster Lab <span class="tab-count" id="arcMonsterCount">0</span></button>
+          <button class="tab-btn" id="arcTabBluff" type="button" role="tab" aria-selected="false" aria-controls="arcadeApp" data-atab="bluff">2 Truths 1 Lie <span class="tab-count" id="arcBluffCount">0</span></button>
+          <button class="tab-btn" id="arcTabLikely" type="button" role="tab" aria-selected="false" aria-controls="arcadeApp" data-atab="likely">Most Likely <span class="tab-count" id="arcLikelyCount">0</span></button>
+          <button class="tab-btn" id="arcTabBuzzer" type="button" role="tab" aria-selected="false" aria-controls="arcadeApp" data-atab="buzzer">Live Buzzer <span class="tab-count" id="arcBuzzerCount">#1</span></button>
+          <button class="tab-btn" id="arcTabVault" type="button" role="tab" aria-selected="false" aria-controls="arcadeApp" data-atab="vault">Quote Vault <span class="tab-count" id="arcVaultCount">0</span></button>
+        </div>
+      </div>
       <div class="tabs-scroll-wrap" id="spTabsWrap">
         <div class="tabs" id="spTabs" role="tablist" aria-label="S&amp;P Gallery views">
           <button class="tab-btn active" id="spTabGallery" type="button" role="tab" aria-selected="true" aria-controls="spApp" data-stab="gallery">Exhibition <span class="tab-count" id="spGalCount">8</span></button>
@@ -8418,6 +9311,8 @@
     <section id="nyeApp" role="tabpanel" aria-labelledby="nyeTabTraditions" aria-label="Peruvian New Year"></section>
 
     <section id="spApp" role="tabpanel" aria-labelledby="spTabGallery" aria-label="S&amp;P Gallery"></section>
+
+    <section id="arcadeApp" role="tabpanel" aria-labelledby="arcTabMonster" aria-label="Family Arcade"></section>
   </div>
 
   <!-- RECIPE MODAL -->
@@ -8514,7 +9409,9 @@
         "clearVotes",
         "clearGameScores",
         "removeVote",
-        "resetCook"
+        "resetCook",
+        "arcadeDeleteItem",
+        "arcadeClearSection"
       ]);
       const LOCK_SVG = '<svg class="vip-ico" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4 7V5a4 4 0 1 1 8 0v2h1a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h1zm2 0h4V5a2 2 0 1 0-4 0v2z"/></svg>';
       const UNLOCK_SVG = '<svg class="vip-ico" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M11 1a4 4 0 0 1 3.9 3.1l-1.95.44A2 2 0 0 0 9 5v2h4a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4V5a4 4 0 0 1 4-4z"/></svg>';
@@ -15825,10 +16722,10 @@
     let activeEvent = "christmas";
     try {
       const qp = new URLSearchParams(location.search).get("event");
-      if (qp === "dumplings" || qp === "christmas" || qp === "roster" || qp === "nye" || qp === "sp") activeEvent = qp;
+      if (qp === "dumplings" || qp === "christmas" || qp === "roster" || qp === "nye" || qp === "sp" || qp === "arcade") activeEvent = qp;
       else {
         const savedEvt = localStorage.getItem(EVENT_KEY);
-        if (savedEvt === "dumplings" || savedEvt === "roster" || savedEvt === "nye" || savedEvt === "sp") activeEvent = savedEvt;
+        if (savedEvt === "dumplings" || savedEvt === "roster" || savedEvt === "nye" || savedEvt === "sp" || savedEvt === "arcade") activeEvent = savedEvt;
       }
     } catch (e) {}
 
@@ -16169,10 +17066,11 @@
       const isRst = activeEvent === "roster";
       const isNye = activeEvent === "nye";
       const isSp = activeEvent === "sp";
+      const isArc = activeEvent === "arcade";
       document.body.classList.toggle("mode-dumplings", isDmp);
       const cBtn = document.getElementById("evtChristmasBtn");
       const dBtn = document.getElementById("evtDumplingsBtn");
-      if (cBtn) { cBtn.textContent = s.christmasBtn; cBtn.classList.toggle("active", !isDmp && !isRst && !isNye && !isSp); cBtn.setAttribute("aria-pressed", String(!isDmp && !isRst && !isNye && !isSp)); }
+      if (cBtn) { cBtn.textContent = s.christmasBtn; cBtn.classList.toggle("active", !isDmp && !isRst && !isNye && !isSp && !isArc); cBtn.setAttribute("aria-pressed", String(!isDmp && !isRst && !isNye && !isSp && !isArc)); }
       if (dBtn) { dBtn.textContent = s.dumplingsBtn; dBtn.classList.toggle("active", isDmp); dBtn.setAttribute("aria-pressed", String(isDmp)); }
       const tag = document.getElementById("eventSwitcherTag");
       if (tag) tag.textContent = s.eventTag;
@@ -16188,7 +17086,7 @@
       if (syncPill) syncPill.setAttribute("title", s.syncTitle);
       const syncLbl = document.getElementById("dmpSyncLabel");
       if (syncLbl) syncLbl.textContent = syncLabelForMode(dmpSyncMode);
-      if (!isRst && !isNye && !isSp) {
+      if (!isRst && !isNye && !isSp && !isArc) {
         document.title = isDmp
           ? (es ? "Día de Dumplings — Sesión y Lista" : "Dumplings Day — Folding Session & Market List")
           : (es ? "Menú Navideño — Mise en Place y Lista de Compras" : "Holiday Menu — Mise en Place & Market List");
@@ -16508,7 +17406,7 @@
     }
 
     function setActiveEvent(evt) {
-      if (evt !== "christmas" && evt !== "dumplings" && evt !== "roster" && evt !== "nye" && evt !== "sp") return;
+      if (evt !== "christmas" && evt !== "dumplings" && evt !== "roster" && evt !== "nye" && evt !== "sp" && evt !== "arcade") return;
       activeEvent = evt;
       try { localStorage.setItem(EVENT_KEY, evt); } catch (e) {}
       if (evt === "dumplings") {
@@ -16537,6 +17435,7 @@
     document.getElementById("evtRosterBtn")?.addEventListener("click", () => setActiveEvent("roster"));
     document.getElementById("evtNyeBtn")?.addEventListener("click", () => setActiveEvent("nye"));
     document.getElementById("evtSpBtn")?.addEventListener("click", () => setActiveEvent("sp"));
+    document.getElementById("evtArcadeBtn")?.addEventListener("click", () => setActiveEvent("arcade"));
 
     const dmpTabsEl = document.getElementById("dumplingsTabs");
     dmpTabsEl?.addEventListener("click", (e) => {
@@ -17400,7 +18299,7 @@
     try {
       const qp = new URLSearchParams(location.search).get("event");
       if (qp === "roster") activeRoster = true;
-      else if (qp !== "christmas" && qp !== "dumplings" && qp !== "nye" && qp !== "sp" && localStorage.getItem(EVENT_KEY) === "roster") activeRoster = true;
+      else if (qp !== "christmas" && qp !== "dumplings" && qp !== "nye" && qp !== "sp" && qp !== "arcade" && localStorage.getItem(EVENT_KEY) === "roster") activeRoster = true;
     } catch (e) {}
 
     function saveState() { try { localStorage.setItem(RST_KEY, JSON.stringify(rState)); } catch (e) {} }
@@ -17660,7 +18559,8 @@
         document.body.classList.remove("mode-dumplings");
         document.body.classList.remove("mode-nye");
         document.body.classList.remove("mode-sp");
-        ["evtChristmasBtn", "evtDumplingsBtn", "evtNyeBtn", "evtSpBtn"].forEach(id => { const b = document.getElementById(id); if (b) { b.classList.remove("active"); b.setAttribute("aria-pressed", "false"); } });
+        document.body.classList.remove("mode-arcade");
+        ["evtChristmasBtn", "evtDumplingsBtn", "evtNyeBtn", "evtSpBtn", "evtArcadeBtn"].forEach(id => { const b = document.getElementById(id); if (b) { b.classList.remove("active"); b.setAttribute("aria-pressed", "false"); } });
         document.title = es ? "Turnos de Limpieza — Ruleta, Guía y Horario" : "Cleaner Roster — Chore Wheel, Guide & Schedule";
       }
       const tabsEl = document.getElementById("rosterTabs"), appEl = document.getElementById("rosterApp"), pill = document.getElementById("rstSyncPill"), lbl = document.getElementById("rstSyncLabel"), mc = document.getElementById("rstModalCloseBtn");
@@ -18611,6 +19511,7 @@
     document.getElementById("evtDumplingsBtn")?.addEventListener("click", () => activateRoster(false));
     document.getElementById("evtNyeBtn")?.addEventListener("click", () => activateRoster(false));
     document.getElementById("evtSpBtn")?.addEventListener("click", () => activateRoster(false));
+    document.getElementById("evtArcadeBtn")?.addEventListener("click", () => activateRoster(false));
 
     const rTabsEl = document.getElementById("rosterTabs");
     rTabsEl?.addEventListener("click", (e) => { const b = e.target.closest("[data-rtab]"); if (!b || wSpinning) return; rTab = b.dataset.rtab; renderRoster(); });
@@ -20709,7 +21610,7 @@
     try {
       const qp = new URLSearchParams(location.search).get("event");
       if (qp === "nye") activeNye = true;
-      else if (qp !== "christmas" && qp !== "dumplings" && qp !== "roster" && qp !== "sp" && localStorage.getItem(EVENT_KEY) === "nye") activeNye = true;
+      else if (qp !== "christmas" && qp !== "dumplings" && qp !== "roster" && qp !== "sp" && qp !== "arcade" && localStorage.getItem(EVENT_KEY) === "nye") activeNye = true;
     } catch (e) {}
 
     let openModalId = null;
@@ -20995,7 +21896,8 @@
         document.body.classList.remove("mode-dumplings");
         document.body.classList.remove("mode-roster");
         document.body.classList.remove("mode-sp");
-        ["evtChristmasBtn", "evtDumplingsBtn", "evtRosterBtn", "evtSpBtn"].forEach(id => {
+        document.body.classList.remove("mode-arcade");
+        ["evtChristmasBtn", "evtDumplingsBtn", "evtRosterBtn", "evtSpBtn", "evtArcadeBtn"].forEach(id => {
           const b = document.getElementById(id);
           if (b) { b.classList.remove("active"); b.setAttribute("aria-pressed", "false"); }
         });
@@ -21838,6 +22740,7 @@
     document.getElementById("evtDumplingsBtn")?.addEventListener("click", () => activateNye(false));
     document.getElementById("evtRosterBtn")?.addEventListener("click", () => activateNye(false));
     document.getElementById("evtSpBtn")?.addEventListener("click", () => activateNye(false));
+    document.getElementById("evtArcadeBtn")?.addEventListener("click", () => activateNye(false));
 
     document.getElementById("nyeSketchBtn")?.addEventListener("click", () => {
       const es = getLang() === "es";
@@ -22548,7 +23451,7 @@
     try {
       const qp = new URLSearchParams(location.search).get("event");
       if (qp === "sp") activeSp = true;
-      else if (qp !== "christmas" && qp !== "dumplings" && qp !== "roster" && qp !== "nye" && localStorage.getItem(EVENT_KEY) === "sp") activeSp = true;
+      else if (qp !== "christmas" && qp !== "dumplings" && qp !== "roster" && qp !== "nye" && qp !== "arcade" && localStorage.getItem(EVENT_KEY) === "sp") activeSp = true;
     } catch (e) {}
 
     let openModalId = null, lastFocus = null, lastTriggerId = null, modalHistoryPushed = false;
@@ -22762,8 +23665,8 @@
       const btn = document.getElementById("evtSpBtn");
       if (btn) { btn.textContent = s.btn; btn.classList.toggle("active", activeSp); btn.setAttribute("aria-pressed", String(activeSp)); }
       if (activeSp) {
-        ["mode-dumplings", "mode-roster", "mode-nye"].forEach(c => document.body.classList.remove(c));
-        ["evtChristmasBtn", "evtDumplingsBtn", "evtRosterBtn", "evtNyeBtn"].forEach(id => {
+        ["mode-dumplings", "mode-roster", "mode-nye", "mode-arcade"].forEach(c => document.body.classList.remove(c));
+        ["evtChristmasBtn", "evtDumplingsBtn", "evtRosterBtn", "evtNyeBtn", "evtArcadeBtn"].forEach(id => {
           const b = document.getElementById(id); if (b) { b.classList.remove("active"); b.setAttribute("aria-pressed", "false"); }
         });
         document.title = es ? "Galería S&P — Exposición, Subasta y Juegos" : "S&P Gallery — Exhibition, Auction & Art Games";
@@ -23454,7 +24357,7 @@
     }
 
     document.getElementById("evtSpBtn")?.addEventListener("click", () => activateSp(true));
-    ["evtChristmasBtn", "evtDumplingsBtn", "evtRosterBtn", "evtNyeBtn"].forEach(id => document.getElementById(id)?.addEventListener("click", () => activateSp(false)));
+    ["evtChristmasBtn", "evtDumplingsBtn", "evtRosterBtn", "evtNyeBtn", "evtArcadeBtn"].forEach(id => document.getElementById(id)?.addEventListener("click", () => activateSp(false)));
     document.getElementById("spSketchBtn")?.addEventListener("click", () => {
       const es = getLang() === "es";
       openZoom("assets/sp-sketch-full.jpg?v=1", es ? "Muro de la Galería S&P" : "S&P Gallery salon wall", es ? "Galería S&P — Retrospectiva Sip & Paint" : "S&P Gallery — Sip & Paint Salon Wall");
@@ -23732,6 +24635,2296 @@
 
     updateChrome();
     if (activeSp) { renderSp(); tryConnectSync(); }
+  })();
+  </script>
+
+  <script>
+  (function() {
+    "use strict";
+
+    const EVENT_KEY = "holiday_active_event_v1";
+    const ARC_KEY = "family_arcade_ledger_v1";
+    const ARC_PENDING_KEY = "family_arcade_pending_v1";
+    const ARC_PLAYER_KEY = "family_arcade_player_v1";
+    const ARC_SOUND_KEY = "family_arcade_sound_v1";
+    const SYNC_BASE = "https://holiday-menu-sync.d12017k.workers.dev/arcade";
+    const WS_BASE = SYNC_BASE.replace(/^http/, "ws") + "/ws";
+    const DEFAULT_PEOPLE = ["Simon", "Jahaida", "Yang", "Nandeep", "Karim", "Charo", "Emelie", "Ryan", "AJ"];
+
+    const PALETTE = [
+      { hex: "#122626", nameEn: "Ink",        nameEs: "Tinta" },
+      { hex: "#0f5c5c", nameEn: "Teal",       nameEs: "Verde Azulado" },
+      { hex: "#b84422", nameEn: "Terracotta", nameEs: "Terracota" },
+      { hex: "#c48b20", nameEn: "Ochre",      nameEs: "Ocre" },
+      { hex: "#5e3582", nameEn: "Plum",       nameEs: "Ciruela" },
+      { hex: "#2a6f4e", nameEn: "Pine",       nameEs: "Pino" },
+      { hex: "#c44569", nameEn: "Rose",       nameEs: "Rosa" },
+      { hex: "#3c6e91", nameEn: "Slate",      nameEs: "Azul Pizarra" }
+    ];
+
+    const MONSTER_ADJS = {
+      en: ["Sir", "Captain", "Countess", "Professor", "Baron", "Doctor", "Major", "Duchess", "Grand", "Little"],
+      es: ["Don", "Capitán", "Condesa", "Profesor", "Barón", "Doctor", "Mayor", "Duquesa", "Gran", "Pequeño"]
+    };
+    const MONSTER_NOUNS = {
+      en: ["Wiggles", "Dumpling-Boots", "Noodle-Paws", "Buzzer-Beard", "Snowbank", "Pickles", "Croissant", "Mop-Head", "Giggles", "Socks"],
+      es: ["Bigotes", "Botas-Dumpling", "Patas-Locas", "Timbre", "Copito", "Pepinillo", "Croissant", "Chispitas", "Risitas", "Calcetín"]
+    };
+    const MONSTER_TITLES = {
+      en: ["of the Living Room", "the Unfolded", "of 2027", "the Slightly Damp", "of the Kitchen Island", "the Magnificent"],
+      es: ["de la Sala", "el Desdoblado", "del 2027", "el Misterioso", "de la Cocina", "el Magnífico"]
+    };
+
+    const BLUFF_IDEAS = {
+      en: [
+        "Try: a weird food you secretly love + a childhood mishap + a totally fake trophy!",
+        "Try: a place you fell asleep + a hidden talent + a made-up celebrity sighting!",
+        "Try: something you broke and hid + a sport you played + a fake vacation disaster!",
+        "Try: your weirdest dream + an odd phobia + a sneaky holiday confession!"
+      ],
+      es: [
+        "Idea: una comida rara que te encanta + una travesura de infancia + ¡un premio falso!",
+        "Idea: el lugar más raro donde te dormiste + un talento oculto + ¡un encuentro inventado!",
+        "Idea: algo que rompiste en secreto + un deporte + ¡una anécdota de viaje falsa!",
+        "Idea: tu sueño más loco + una fobia curiosa + ¡una confesión inventada!"
+      ]
+    };
+
+    const BUILTIN_PROMPTS = [
+      { id: "ml_zombie",    en: "Most likely to survive a zombie apocalypse armed only with a frying pan", es: "Más probable en sobrevivir un apocalipsis zombi solo con una sartén" },
+      { id: "ml_dumpling",  en: "Most likely to still be folding dumplings at 2:00 AM", es: "Más probable en seguir doblando dumplings a las 2:00 AM" },
+      { id: "ml_redcloth",  en: "Most likely to accidentally use the red bathroom cloth in the kitchen", es: "Más probable en usar por error el paño rojo del baño en la cocina" },
+      { id: "ml_topleft",   en: "Most likely to sign a painting in the top-left corner just to rebel", es: "Más probable en firmar un cuadro arriba a la izquierda solo por rebeldía" },
+      { id: "ml_grapes",    en: "Most likely to eat all 12 New Year's grapes in 4 seconds flat", es: "Más probable en comerse las 12 uvas de Año Nuevo en 4 segundos" },
+      { id: "ml_nap",       en: "Most likely to win an Olympic gold medal in competitive napping", es: "Más probable en ganar medalla de oro olímpica en siestas" },
+      { id: "ml_thermo",    en: "Most likely to start a passionate family debate about the thermostat", es: "Más probable en iniciar un debate épico por el termostato" },
+      { id: "ml_tiktok",    en: "Most likely to accidentally go viral as a celebrity chef", es: "Más probable en volverse viral por accidente como chef famoso" },
+      { id: "ml_suitcase",  en: "Most likely to pack 4 suitcases for a 2-night weekend trip", es: "Más probable en empacar 4 maletas para un viaje de 2 noches" },
+      { id: "ml_xmas27",    en: "Most likely to already be secretly planning Christmas 2027", es: "Más probable en ya estar planeando en secreto la Navidad 2027" },
+      { id: "ml_laugh",     en: "Most likely to laugh at the exact wrong moment during a serious speech", es: "Más probable en reírse en el peor momento durante un discurso serio" },
+      { id: "ml_boardgame", en: "Most likely to read the board game rules 3 times and still bend them", es: "Más probable en leer las reglas del juego 3 veces y aun así doblarlas" },
+      { id: "ml_lost",      en: "Most likely to say 'I know a shortcut' and add 40 minutes to the drive", es: "Más probable en decir 'conozco un atajo' y sumar 40 minutos al viaje" },
+      { id: "ml_karaoke",   en: "Most likely to steal the microphone at family karaoke", es: "Más probable en adueñarse del micrófono en el karaoke familiar" },
+      { id: "ml_pet",       en: "Most likely to adopt three stray dogs on a single vacation", es: "Más probable en adoptar tres perritos en unas solas vacaciones" },
+      { id: "ml_secret",    en: "Most likely to spoil a surprise party within 5 minutes of knowing", es: "Más probable en arruinar una fiesta sorpresa a los 5 minutos de saberlo" },
+      { id: "ml_dessert",   en: "Most likely to eat dessert first and claim it's for 'quality control'", es: "Más probable en comer postre primero diciendo que es 'control de calidad'" },
+      { id: "ml_spy",       en: "Most likely to secretly be an international spy", es: "Más probable en ser secretamente espía internacional" },
+      { id: "ml_phone",     en: "Most likely to leave their phone in the fridge", es: "Más probable en dejar el teléfono adentro de la nevera" },
+      { id: "ml_dance",     en: "Most likely to start a spontaneous dance floor in the kitchen", es: "Más probable en armar pista de baile espontánea en la cocina" },
+      { id: "ml_auction",   en: "Most likely to bid $999,999,999 at a family art auction", es: "Más probable en ofertar $999,999,999 en una subasta familiar" },
+      { id: "ml_early",     en: "Most likely to arrive at the airport 4 hours early just in case", es: "Más probable en llegar al aeropuerto 4 horas antes por si acaso" },
+      { id: "ml_trivia",    en: "Most likely to slam the buzzer before the question is even finished", es: "Más probable en aplastar el timbre antes de que termine la pregunta" },
+      { id: "ml_hero",      en: "Most likely to keep the whole family laughing all through 2027", es: "Más probable en hacer reír a toda la familia todo el 2027" }
+    ];
+
+    const STR = {
+      en: {
+        btn: "Family Arcade",
+        kicker: "Couch Party, Doodle Lab & 2027 Vault",
+        title: "Family Arcade",
+        tabMonster: "Monster Lab", tabBluff: "2 Truths 1 Lie", tabLikely: "Most Likely", tabBuzzer: "Live Buzzer", tabVault: "Quote Vault",
+        ariaTabs: "Family Arcade views", ariaPanel: "Family Arcade",
+        syncTitle: "Family Arcade shared sync status",
+        syncLive: "Shared live", syncing: "Syncing…", syncOffline: "Offline (queued)", savedLocal: "Saved locally",
+        sketchAria: "View full Family Arcade illustration",
+        playerLabel: "Playing as",
+        soundOn: "Sound On", soundOff: "Muted",
+        summaryLine: (mon, blf, q, cap) => `${mon} ${mon === 1 ? "monster" : "monsters"} · ${blf} ${blf === 1 ? "bluff" : "bluffs"} · ${q} ${q === 1 ? "quote" : "quotes"} · ${cap} 2027 ${cap === 1 ? "capsule" : "capsules"}`,
+        // Monster Lab
+        monTitle: "Mystery Monster Lab (Exquisite Corpse)",
+        monSub: "Three artists draw Head, Torso, and Legs blindly—seeing only the tiny 12px folded edge from the previous artist—then unfold the hilarious stitched creature!",
+        modeCouch: "Pass the Phone", modeRelay: "Live Cross-Device Relay",
+        stepHead: "1. Head", stepTorso: "2. Torso", stepLegs: "3. Legs & Feet",
+        artistLbl: "Current Artist",
+        seamHintHead: "Draw the HEAD & neck touching the dashed markers at the bottom edge!",
+        seamHintTorso: "Align with the tiny neck edge above & bring the waist down to the bottom edge!",
+        seamHintLegs: "Align with the tiny waist edge above & finish the legs, tail, or funky boots!",
+        brushFine: "Fine", brushMed: "Med", brushBold: "Bold", eraser: "Eraser", undo: "Undo", clear: "Clear",
+        foldHeadBtn: "Fold Paper & Hide Head →", foldTorsoBtn: "Fold Paper & Hide Torso →", unfoldBtn: "Unfold Masterpiece!",
+        relaySubmitHead: "Send Head to Live Relay →", relaySubmitTorso: "Send Torso to Live Relay →", relayFinishLegs: "Finish & Unfold Live for Everyone!",
+        curtainTitle: "Paper Folded! No Peeking!",
+        curtainSub: (nextPart) => `Hand the phone to the next artist to draw the ${nextPart} blindly.`,
+        readyDraw: (nextPart) => `I'm Ready — Draw ${nextPart}`,
+        unfoldedKicker: "Freshly Unfolded Specimen",
+        namePh: "Give this creature a glorious name…",
+        randName: "Random Name",
+        saveMonster: "Save to Hall of Monsters",
+        exportPng: "Export PNG",
+        drawAnother: "Start New Monster",
+        relayWaitingTorso: (by) => `Live Relay active! ${by} already drew the secret Head. Grab your phone and draw the Torso blindly!`,
+        relayWaitingLegs: (hBy, tBy) => `Almost done! ${hBy} drew the Head and ${tBy} drew the Torso. Finish the Legs to unfold it on every phone!`,
+        relayIdle: "No live relay running yet—draw a secret Head below to kick off a 3-phone chain!",
+        discardDraft: "Discard Relay",
+        hallTitle: "Hall of Monsters",
+        hallEmpty: "No creatures yet—fold paper above and unleash your first masterpiece!",
+        clearMonsters: "Clear Hall",
+        drawSomethingFirst: "Draw a few strokes first before folding!",
+        savedMonsterToast: "Monster saved to the Hall of Monsters!",
+        exportedPngToast: "PNG poster exported!",
+        // 2 Truths & a Lie
+        bluffTitle: "2 Truths & a Lie — Live Bluffing",
+        bluffSub: "Post two true statements and one sneaky lie. Everyone taps which one they think is the bluff on their own phone—then hit Reveal for points!",
+        postBluff: "Post a New Challenge",
+        stmtPh: (n) => `Statement #${n}…`,
+        markLie: "THE LIE", markTruth: "Truth",
+        inspireBtn: "Inspire Me",
+        publishBluff: "Publish Challenge",
+        fillAll3: "Please fill in all 3 statements first!",
+        bluffPosted: "Challenge live on all phones!",
+        openBadge: "Guessing Open", revealedBadge: "Revealed",
+        yourOwnRound: "Your challenge! Wait for family guesses, then hit Reveal.",
+        peekLie: "Peek my lie", hideLie: "Hide my lie",
+        revealLieBtn: "Reveal the Lie!",
+        hostRevealBtn: "Reveal Now",
+        guessesCount: (n) => n === 0 ? "No guesses yet" : `${n} ${n === 1 ? "guess" : "guesses"} locked in`,
+        pickLiePrompt: "Tap the statement you think is the LIE:",
+        lockedPick: (n) => `Your pick: #${n} (tap another to change)`,
+        trueTag: "TRUE", lieTag: "THE LIE!",
+        detectivesWon: "Caught the bluff (+10 pts)", fooledList: "Fooled (+5 pts to author each)",
+        bluffBoardTitle: "Bluff & Detective Scoreboard",
+        bluffEmpty: "No challenges yet—post the first 2 Truths & a Lie above!",
+        clearBluffs: "Clear Rounds",
+        // Most Likely To
+        likelyTitle: "Most Likely To… Superlatives",
+        likelySub: "Pick your nominee on your own phone. Keep the tally hidden for couch suspense, then reveal the family verdict!",
+        prevBtn: "← Prev", nextBtn: "Next →", randPromptBtn: "Random",
+        voteAsPrompt: (p) => `Who gets ${p}'s vote?`,
+        votesIn: (n) => `${n} ${n === 1 ? "vote" : "votes"} cast`,
+        revealTally: "Reveal Verdict", hideTally: "Hide Tally",
+        hiddenNotice: (who) => who.length ? `Locked in: ${who.join(", ")}. Tap Reveal Verdict when ready!` : "No votes cast on this prompt yet—be the first!",
+        addPromptPh: "Write your own 'Most likely to…' prompt…",
+        addPromptBtn: "Add Prompt",
+        hallOfFame: "Crowned Superlatives",
+        noCrownedYet: "Reveal verdicts above to crown family superlative winners!",
+        clearVotes: "Reset All Votes",
+        // Live Buzzer
+        buzzerTitle: "Live Family Game-Show Buzzer",
+        buzzerSub: "Everyone opens this tab on their phone for trivia, charades, or Name That Tune. The server clocks exact arrival order to the millisecond!",
+        buzzBtn: "BUZZ!", buzzedBtn: "BUZZED!",
+        readyState: "ARMED & READY — TAP OR PRESS SPACE!",
+        firstState: (p) => `${p} buzzed FIRST!`,
+        armNext: "Arm Next Round",
+        arrivalOrder: "Live Buzz Order",
+        noBuzzes: "Waiting for the fastest finger in the room…",
+        sfxTitle: "Pocket Soundboard",
+        sfxSub: "Instant zero-lag party sound effects (Web Audio synth—works anywhere!).",
+        // Quote Vault & 2027 Capsule
+        vaultTitle: "Overheard Quotes & 2027 Time Capsule",
+        vaultSub: "Save legendary holiday quotes and drop wax-sealed predictions for 2027—then export a framed Holiday Yearbook Poster PNG!",
+        exportYearbook: "Export 2026–27 Yearbook PNG",
+        quotesHeading: "Overheard Family Quotes",
+        whoSaidLbl: "Who said it?",
+        quotePh: "Type the hilarious quote verbatim…",
+        ctxPh: "Optional context (e.g. during dumplings)",
+        pinQuoteBtn: "Pin Quote",
+        quotesEmpty: "No quotes pinned yet—log the first legendary family one-liner!",
+        capsuleHeading: "2027 Time Capsule Predictions",
+        capPh: "Write a prediction, wish, or hot take for 2027…",
+        sealChk: "Seal with 2027 wax seal (hide text until broken)",
+        dropCapBtn: "Drop in Capsule",
+        sealedMsg: (a) => `Wax-sealed 2027 prediction from ${a}`,
+        breakSeal: "Break Wax Seal", reSeal: "Re-Seal",
+        capsuleEmpty: "Drop the first 2027 prediction into the family time capsule!",
+        clearQuotes: "Clear Quotes", clearCapsule: "Clear Capsule",
+        secNames: { monsters: "Hall of Monsters", bluffs: "2 Truths & a Lie rounds", superlatives: "Superlative votes", quotes: "Overheard Quotes", capsule: "2027 Time Capsule" },
+        confirmClear: (what) => `Clear all ${what} for everyone?`,
+        confirmDel: "Delete this item for everyone?",
+        confirmBreakSeal: (a) => `Break ${a}'s 2027 wax seal and reveal their prediction?`,
+        confirmHostReveal: (a) => `Reveal ${a}'s secret lie now for everyone?`,
+        confirmDiscardStrokes: "Switch mode and clear your current canvas strokes?",
+        relayStepAdvanced: "Another family member just completed that relay panel—your canvas was updated to the next step!",
+        canvasAria: "Monster drawing pad",
+        exportErr: "Could not export PNG—please try again."
+      },
+      es: {
+        btn: "Recreo Familiar",
+        kicker: "Juegos en Vivo, Monstruos y Cápsula 2027",
+        title: "Recreo Familiar",
+        tabMonster: "Monstruos", tabBluff: "2 Verdades 1 Mentira", tabLikely: "Más Probable", tabBuzzer: "Timbre Vivo", tabVault: "Frases y 2027",
+        ariaTabs: "Vistas de Recreo Familiar", ariaPanel: "Recreo Familiar",
+        syncTitle: "Estado de sincronización de Recreo Familiar",
+        syncLive: "En vivo", syncing: "Sincronizando…", syncOffline: "Sin conexión (cola)", savedLocal: "Guardado local",
+        sketchAria: "Ver ilustración completa de Recreo Familiar",
+        playerLabel: "Jugando como",
+        soundOn: "Sonido Sí", soundOff: "Silencio",
+        summaryLine: (mon, blf, q, cap) => `${mon} ${mon === 1 ? "monstruo" : "monstruos"} · ${blf} ${blf === 1 ? "ronda" : "rondas"} · ${q} ${q === 1 ? "frase" : "frases"} · ${cap} ${cap === 1 ? "cápsula" : "cápsulas"} 2027`,
+        monTitle: "Laboratorio de Monstruos (Cadáver Exquisito)",
+        monSub: "Tres artistas dibujan Cabeza, Torso y Piernas a ciegas—viendo solo el borde de 12px del anterior—¡y luego desdoblan la criatura!",
+        modeCouch: "Pasar el Teléfono", modeRelay: "Relevo en Vivo",
+        stepHead: "1. Cabeza", stepTorso: "2. Torso", stepLegs: "3. Piernas",
+        artistLbl: "Artista Actual",
+        seamHintHead: "¡Dibuja la CABEZA y lleva el cuello hasta las marcas de abajo!",
+        seamHintTorso: "¡Continúa desde el borde del cuello arriba y lleva la cintura hasta abajo!",
+        seamHintLegs: "¡Continúa desde la cintura arriba y termina las piernas o botas!",
+        brushFine: "Fino", brushMed: "Medio", brushBold: "Grueso", eraser: "Borrador", undo: "Deshacer", clear: "Limpiar",
+        foldHeadBtn: "Doblar Papel y Ocultar Cabeza →", foldTorsoBtn: "Doblar Papel y Ocultar Torso →", unfoldBtn: "¡Desdoblar Obra Maestra!",
+        relaySubmitHead: "Enviar Cabeza al Relevo →", relaySubmitTorso: "Enviar Torso al Relevo →", relayFinishLegs: "¡Terminar y Desdoblar en Vivo!",
+        curtainTitle: "¡Papel Doblado! ¡Sin Espiar!",
+        curtainSub: (nextPart) => `Pasa el teléfono al siguiente artista para dibujar ${nextPart} a ciegas.`,
+        readyDraw: (nextPart) => `Listo — Dibujar ${nextPart}`,
+        unfoldedKicker: "Especie Recién Desdoblada",
+        namePh: "Ponle un nombre glorioso a esta criatura…",
+        randName: "Nombre al Azar",
+        saveMonster: "Guardar en Galería",
+        exportPng: "Exportar PNG",
+        drawAnother: "Nuevo Monstruo",
+        relayWaitingTorso: (by) => `¡Relevo activo! ${by} ya dibujó la Cabeza secreta. ¡Dibuja el Torso a ciegas!`,
+        relayWaitingLegs: (hBy, tBy) => `¡Casi listo! ${hBy} dibujó la Cabeza y ${tBy} el Torso. ¡Termina las Piernas para revelarlo a todos!`,
+        relayIdle: "Aún no hay relevo activo—¡dibuja una Cabeza secreta para empezar!",
+        discardDraft: "Descartar Relevo",
+        hallTitle: "Salón de Monstruos",
+        hallEmpty: "Aún no hay criaturas—¡dobla el papel arriba y crea la primera!",
+        clearMonsters: "Vaciar Salón",
+        drawSomethingFirst: "¡Dibuja algunos trazos antes de doblar!",
+        savedMonsterToast: "¡Monstruo guardado en el Salón!",
+        exportedPngToast: "¡Póster PNG descargado!",
+        bluffTitle: "2 Verdades y 1 Mentira — En Vivo",
+        bluffSub: "Escribe dos verdades y una mentira. Cada uno elige desde su teléfono cuál cree que es falsa—¡y luego revelan los puntos!",
+        postBluff: "Publicar Nuevo Reto",
+        stmtPh: (n) => `Afirmación #${n}…`,
+        markLie: "LA MENTIRA", markTruth: "Verdad",
+        inspireBtn: "Dame Ideas",
+        publishBluff: "Publicar Reto",
+        fillAll3: "¡Completa las 3 afirmaciones primero!",
+        bluffPosted: "¡Reto publicado en todos los teléfonos!",
+        openBadge: "Adivinando", revealedBadge: "Revelado",
+        yourOwnRound: "¡Es tu reto! Espera los votos y pulsa Revelar.",
+        peekLie: "Ver mi mentira", hideLie: "Ocultar mentira",
+        revealLieBtn: "¡Revelar la Mentira!",
+        hostRevealBtn: "Revelar Ahora",
+        guessesCount: (n) => n === 0 ? "Sin votos aún" : `${n} ${n === 1 ? "voto" : "votos"} registrados`,
+        pickLiePrompt: "Toca la afirmación que crees que es la MENTIRA:",
+        lockedPick: (n) => `Tu elección: #${n} (toca otra para cambiar)`,
+        trueTag: "VERDAD", lieTag: "¡LA MENTIRA!",
+        detectivesWon: "Atraparon la mentira (+10 pts)", fooledList: "Cayeron en la trampa (+5 pts al autor c/u)",
+        bluffBoardTitle: "Tabla de Detectives y Mentirosos",
+        bluffEmpty: "Aún no hay retos—¡publica la primera ronda arriba!",
+        clearBluffs: "Borrar Rondas",
+        likelyTitle: "¿Quién es Más Probable…? Superlativos",
+        likelySub: "Vota desde tu teléfono. Mantén el conteo oculto para crear suspenso ¡y luego revela al ganador!",
+        prevBtn: "← Anterior", nextBtn: "Siguiente →", randPromptBtn: "Al Azar",
+        voteAsPrompt: (p) => `¿Por quién vota ${p}?`,
+        votesIn: (n) => `${n} ${n === 1 ? "voto" : "votos"}`,
+        revealTally: "Revelar Veredicto", hideTally: "Ocultar Conteo",
+        hiddenNotice: (who) => who.length ? `Ya votaron: ${who.join(", ")}. ¡Pulsa Revelar cuando estén listos!` : "Aún no hay votos en esta pregunta—¡sé el primero!",
+        addPromptPh: "Escribe tu propia pregunta 'Más probable en…'",
+        addPromptBtn: "Añadir",
+        hallOfFame: "Ganadores Coronados",
+        noCrownedYet: "¡Revela veredictos arriba para coronar ganadores!",
+        clearVotes: "Reiniciar Votos",
+        buzzerTitle: "Timbre Familiar en Vivo",
+        buzzerSub: "Todos abren esta pestaña en su teléfono para trivias o charadas. ¡El servidor registra el orden exacto al milisegundo!",
+        buzzBtn: "¡TIMBRE!", buzzedBtn: "¡PULSADO!",
+        readyState: "LISTO — ¡TOCA O PULSA ESPACIO!",
+        firstState: (p) => `¡${p} pulsó PRIMERO!`,
+        armNext: "Preparar Siguiente Ronda",
+        arrivalOrder: "Orden de Llegada",
+        noBuzzes: "Esperando al dedo más rápido de la sala…",
+        sfxTitle: "Consola de Efectos",
+        sfxSub: "Efectos de sonido instantáneos (sintetizador Web Audio).",
+        vaultTitle: "Muro de Frases y Cápsula 2027",
+        vaultSub: "Guarda frases memorables y sella predicciones para 2027—¡luego exporta el Póster Anuario PNG!",
+        exportYearbook: "Exportar Anuario 2026–27 PNG",
+        quotesHeading: "Frases Escuchadas en Familia",
+        whoSaidLbl: "¿Quién lo dijo?",
+        quotePh: "Escribe la frase épica tal cual…",
+        ctxPh: "Contexto opcional (ej. haciendo dumplings)",
+        pinQuoteBtn: "Fijar Frase",
+        quotesEmpty: "Aún no hay frases—¡anota la primera joya familiar!",
+        capsuleHeading: "Cápsula del Tiempo 2027",
+        capPh: "Escribe una predicción o deseo para 2027…",
+        sealChk: "Sellar con lacre 2027 (ocultar hasta romper)",
+        dropCapBtn: "Guardar en Cápsula",
+        sealedMsg: (a) => `Predicción 2027 sellada por ${a}`,
+        breakSeal: "Romper Sello", reSeal: "Resellar",
+        capsuleEmpty: "¡Guarda la primera predicción para 2027 en la cápsula!",
+        clearQuotes: "Borrar Frases", clearCapsule: "Borrar Cápsula",
+        secNames: { monsters: "Salón de Monstruos", bluffs: "rondas de 2 Verdades y 1 Mentira", superlatives: "votos de Superlativos", quotes: "Muro de Frases", capsule: "Cápsula 2027" },
+        confirmClear: (what) => `¿Borrar todo (${what}) para todos?`,
+        confirmDel: "¿Eliminar este elemento para todos?",
+        confirmBreakSeal: (a) => `¿Romper el sello de lacre 2027 de ${a} y revelar su predicción?`,
+        confirmHostReveal: (a) => `¿Revelar ahora la mentira secreta de ${a} para todos?`,
+        confirmDiscardStrokes: "¿Cambiar de modo y borrar los trazos actuales?",
+        relayStepAdvanced: "¡Otro familiar acaba de completar ese panel del relevo! Tu lienzo avanzó al siguiente paso.",
+        canvasAria: "Lienzo de dibujo de monstruo",
+        exportErr: "No se pudo exportar el PNG—inténtalo de nuevo."
+      }
+    };
+
+    const SFX_PADS = [
+      { id: "drumroll", ico: "🥁", en: "Drumroll",     es: "Redoble" },
+      { id: "rimshot",  ico: "🤣", en: "Ba-Dum-Tss",   es: "Ba-Dum-Tss" },
+      { id: "tada",     ico: "🎺", en: "Ta-Da!",       es: "¡Ta-Chán!" },
+      { id: "trombone", ico: "📉", en: "Sad Trombone", es: "Trombón Triste" },
+      { id: "wrong",    ico: "🚨", en: "Wrong!",       es: "¡Error!" },
+      { id: "ding",     ico: "🔔", en: "Ding!",        es: "¡Ding!" }
+    ];
+
+    function getLang() { return document.documentElement.lang === "es" ? "es" : "en"; }
+    function esc(s) { return String(s || "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c])); }
+    function toast(txt) {
+      const el = document.getElementById("toast"); if (!el) return;
+      el.textContent = txt; el.classList.add("show");
+      clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove("show"), 2300);
+    }
+
+    // ===== ZERO-DEPENDENCY WEB AUDIO SYNTHESIZER =====
+    let audioCtx = null;
+    let soundOn = true;
+    try { const s = localStorage.getItem(ARC_SOUND_KEY); if (s === "0") soundOn = false; } catch (e) {}
+    function getCtx() {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+      return audioCtx;
+    }
+    function playSfx(kind, force = false) {
+      if (!soundOn && !force) return;
+      const ctx = getCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const tone = (freq, start, dur, type = "sine", vol = 0.18, endFreq = null) => {
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = type; o.frequency.setValueAtTime(freq, start);
+        if (endFreq) o.frequency.exponentialRampToValueAtTime(endFreq, start + dur);
+        g.gain.setValueAtTime(0.001, start);
+        g.gain.linearRampToValueAtTime(vol, start + 0.015);
+        g.gain.exponentialRampToValueAtTime(0.0008, start + dur);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(start); o.stop(start + dur + 0.02);
+      };
+      const noiseBurst = (start, dur, vol = 0.14, hp = 1200) => {
+        const len = Math.max(1, Math.floor(ctx.sampleRate * dur));
+        const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+        const src = ctx.createBufferSource(); src.buffer = buf;
+        const flt = ctx.createBiquadFilter(); flt.type = "highpass"; flt.frequency.value = hp;
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(vol, start);
+        g.gain.exponentialRampToValueAtTime(0.001, start + dur);
+        src.connect(flt); flt.connect(g); g.connect(ctx.destination);
+        src.start(start); src.stop(start + dur + 0.02);
+      };
+      try {
+        if (kind === "ding") {
+          tone(1046.5, now, 0.45, "sine", 0.22);
+          tone(2093, now, 0.35, "triangle", 0.09);
+        } else if (kind === "buzz") {
+          tone(440, now, 0.14, "sawtooth", 0.18, 660);
+          tone(880, now + 0.12, 0.26, "triangle", 0.2);
+        } else if (kind === "wrong") {
+          tone(185, now, 0.18, "sawtooth", 0.2);
+          tone(145, now + 0.2, 0.34, "sawtooth", 0.22, 128);
+        } else if (kind === "tada") {
+          tone(523.25, now, 0.15, "triangle", 0.2);
+          tone(659.25, now + 0.11, 0.15, "triangle", 0.2);
+          tone(783.99, now + 0.22, 0.15, "triangle", 0.2);
+          tone(1046.5, now + 0.33, 0.55, "triangle", 0.24);
+          tone(523.25, now + 0.33, 0.55, "sine", 0.12);
+        } else if (kind === "trombone") {
+          tone(293.66, now, 0.26, "sawtooth", 0.16);
+          tone(277.18, now + 0.28, 0.26, "sawtooth", 0.16);
+          tone(261.63, now + 0.56, 0.26, "sawtooth", 0.16);
+          tone(246.94, now + 0.84, 0.65, "sawtooth", 0.17, 218);
+        } else if (kind === "rimshot") {
+          tone(130, now, 0.12, "sine", 0.28, 55);
+          tone(190, now + 0.16, 0.12, "triangle", 0.22, 95);
+          noiseBurst(now + 0.16, 0.09, 0.16, 900);
+          noiseBurst(now + 0.34, 0.34, 0.18, 3600);
+        } else if (kind === "drumroll") {
+          for (let i = 0; i < 14; i++) {
+            noiseBurst(now + i * 0.065, 0.045, 0.07 + i * 0.009, 1400);
+          }
+          noiseBurst(now + 14 * 0.065, 0.32, 0.2, 3200);
+          tone(523.25, now + 14 * 0.065, 0.3, "triangle", 0.16);
+        } else if (kind === "pop") {
+          tone(520, now, 0.08, "sine", 0.14, 780);
+        }
+      } catch (e) {}
+    }
+
+    // ===== STATE & SYNC =====
+    function defaultArcade() {
+      return {
+        monsters: [],
+        monsterDraft: null,
+        bluffs: [],
+        superlatives: { customPrompts: [], votes: {}, revealed: {} },
+        buzzer: { roundId: 1, armedAt: Date.now(), buzzes: [] },
+        quotes: [],
+        capsule: []
+      };
+    }
+    function cleanClientImg(v) {
+      return typeof v === "string" && /^data:image\/(jpeg|webp|png);base64,[A-Za-z0-9+/=]+$/.test(v) ? v : "";
+    }
+    function normArcade(raw) {
+      const b = defaultArcade();
+      if (!raw || typeof raw !== "object") return b;
+      const monsters = Array.isArray(raw.monsters) ? raw.monsters.filter(m =>
+        m && typeof m === "object" && cleanClientImg(m.headImg) && cleanClientImg(m.torsoImg) && cleanClientImg(m.legsImg)
+      ) : [];
+      let monsterDraft = null;
+      if (raw.monsterDraft && typeof raw.monsterDraft === "object" && cleanClientImg(raw.monsterDraft.headImg)) {
+        monsterDraft = {
+          ...raw.monsterDraft,
+          headImg: cleanClientImg(raw.monsterDraft.headImg),
+          torsoImg: cleanClientImg(raw.monsterDraft.torsoImg)
+        };
+      }
+      return {
+        monsters,
+        monsterDraft,
+        bluffs: Array.isArray(raw.bluffs) ? raw.bluffs : [],
+        superlatives: {
+          customPrompts: Array.isArray(raw.superlatives?.customPrompts) ? raw.superlatives.customPrompts : [],
+          votes: raw.superlatives?.votes && typeof raw.superlatives.votes === "object" ? raw.superlatives.votes : {},
+          revealed: raw.superlatives?.revealed && typeof raw.superlatives.revealed === "object" ? raw.superlatives.revealed : {}
+        },
+        buzzer: raw.buzzer && typeof raw.buzzer === "object"
+          ? { roundId: Number(raw.buzzer.roundId) || 1, armedAt: Number(raw.buzzer.armedAt) || Date.now(), buzzes: Array.isArray(raw.buzzer.buzzes) ? raw.buzzer.buzzes : [] }
+          : b.buzzer,
+        quotes: Array.isArray(raw.quotes) ? raw.quotes : [],
+        capsule: Array.isArray(raw.capsule) ? raw.capsule : []
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(ARC_KEY);
+        if (raw) return normArcade(JSON.parse(raw));
+      } catch (e) {}
+      return defaultArcade();
+    }
+    function loadPending() {
+      try { const p = JSON.parse(localStorage.getItem(ARC_PENDING_KEY) || "[]"); return Array.isArray(p) ? p : []; } catch (e) { return []; }
+    }
+
+    let aData = loadState();
+    let aPending = loadPending();
+    let activeArcade = false;
+    let aTab = "monster";
+    let aPlayer = DEFAULT_PEOPLE[0];
+    try {
+      const sp = localStorage.getItem(ARC_PLAYER_KEY);
+      if (sp && DEFAULT_PEOPLE.includes(sp)) aPlayer = sp;
+    } catch (e) {}
+    try {
+      const qp = new URLSearchParams(location.search).get("event");
+      if (qp === "arcade") activeArcade = true;
+      else if (qp !== "christmas" && qp !== "dumplings" && qp !== "roster" && qp !== "nye" && qp !== "sp" && localStorage.getItem(EVENT_KEY) === "arcade") activeArcade = true;
+    } catch (e) {}
+
+    function saveState() { try { localStorage.setItem(ARC_KEY, JSON.stringify(aData)); } catch (e) {} }
+    function savePending() { try { localStorage.setItem(ARC_PENDING_KEY, JSON.stringify(aPending)); } catch (e) {} }
+    function savePlayer() { try { localStorage.setItem(ARC_PLAYER_KEY, aPlayer); } catch (e) {} }
+
+    // Local interactive UI state (never clobbered by remote renders!)
+    let monMode = "couch"; // "couch" | "relay"
+    let couchStep = "head"; // "head" | "curtain_torso" | "torso" | "curtain_legs" | "legs" | "unfolded"
+    let couchPanels = { headImg: "", headBy: aPlayer, torsoImg: "", torsoBy: DEFAULT_PEOPLE[1], legsImg: "", legsBy: DEFAULT_PEOPLE[2], title: "" };
+    let drawColor = PALETTE[0].hex;
+    let drawSize = 7;
+    let drawEraser = false;
+    let drawStrokes = []; // [{ color, size, eraser, pts: [{x,y}] }]
+    let activeStroke = null;
+    let relayTitleDraft = "";
+    let relayDrawMeta = { draftId: null, step: "head" };
+    let pendingRemoteRender = false;
+
+    // Bluff local form state
+    let bluffLiePick = 0;
+    let bluffPeekIds = {};
+    let bluffIdeaIdx = 0;
+
+    // Superlatives local cursor (tracked by ID so custom prompt add/delete never shifts another user!)
+    let activePromptId = BUILTIN_PROMPTS[0].id;
+
+    // Sync machinery
+    const aClientId = "arc_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 7);
+    let aWs = null, aSyncAvail = null, aRecTimer = null, aHbTimer = null, aRecDelay = 1000, aSyncMode = "local", aFlushing = false;
+
+    function syncLabel(m) {
+      const s = STR[getLang()];
+      if (m === "live") return s.syncLive;
+      if (m === "connecting") return s.syncing;
+      if (m === "offline") return aPending.length ? s.syncOffline : s.savedLocal;
+      return s.savedLocal;
+    }
+    function setSyncPill(m) {
+      aSyncMode = m;
+      const p = document.getElementById("arcSyncPill"), l = document.getElementById("arcSyncLabel");
+      if (p) p.setAttribute("data-sync", m);
+      if (l) l.textContent = syncLabel(m);
+    }
+    function clearTimers() {
+      if (aRecTimer) { clearTimeout(aRecTimer); aRecTimer = null; }
+      if (aHbTimer) { clearInterval(aHbTimer); aHbTimer = null; }
+    }
+    function closeWs() {
+      if (!aWs) return;
+      try { aWs.onopen = aWs.onmessage = aWs.onerror = aWs.onclose = null; aWs.close(); } catch (e) {}
+      aWs = null;
+    }
+    function isUserBusyDrawing() {
+      return activeArcade && aTab === "monster" && (activeStroke !== null || drawStrokes.length > 0);
+    }
+    function captureFormDrafts() {
+      const app = document.getElementById("arcadeApp");
+      if (!app) return null;
+      const values = {};
+      const checks = {};
+      app.querySelectorAll("input[id], textarea[id], select[id]").forEach(el => {
+        if (el.id === "arcPlayerSel") return;
+        if (el.type === "checkbox") checks[el.id] = el.checked;
+        else values[el.id] = el.value;
+      });
+      const ae = document.activeElement;
+      const focusId = ae && app.contains(ae) && ae.id ? ae.id : null;
+      const selStart = focusId && typeof ae.selectionStart === "number" ? ae.selectionStart : null;
+      const selEnd = focusId && typeof ae.selectionEnd === "number" ? ae.selectionEnd : null;
+      return { values, checks, focusId, selStart, selEnd };
+    }
+    function restoreFormDrafts(snap) {
+      if (!snap) return;
+      for (const [id, val] of Object.entries(snap.values)) {
+        const el = document.getElementById(id);
+        if (el && el.value !== val) el.value = val;
+      }
+      for (const [id, chk] of Object.entries(snap.checks)) {
+        const el = document.getElementById(id);
+        if (el) el.checked = chk;
+      }
+      if (snap.focusId) {
+        const el = document.getElementById(snap.focusId);
+        if (el) {
+          try {
+            el.focus({ preventScroll: true });
+            if (snap.selStart !== null && typeof el.setSelectionRange === "function") {
+              el.setSelectionRange(snap.selStart, snap.selEnd ?? snap.selStart);
+            }
+          } catch (e) {}
+        }
+      }
+    }
+    function applyRemotePatch(patch) {
+      if (!patch) return;
+      const prevBuzzCount = aData.buzzer?.buzzes?.length || 0;
+      const prevRound = aData.buzzer?.roundId || 0;
+      const prevRelayStep = monMode === "relay" ? currentDrawStep() : null;
+      const prevDraftId = aData.monsterDraft?.id || null;
+
+      if (patch.kind === "full") {
+        aData = normArcade(patch.data);
+      } else if (patch.kind === "slice") {
+        const merged = { ...aData, [patch.slice]: patch.data };
+        aData = normArcade(merged);
+      } else if (patch.kind === "slices") {
+        const merged = { ...aData, ...patch.slices };
+        aData = normArcade(merged);
+      } else if (patch.kind === "monsterReactions") {
+        aData.monsters = aData.monsters.map(m => m.id === patch.id ? { ...m, reactions: patch.reactions } : m);
+      }
+      saveState();
+
+      if (activeArcade) {
+        if (aTab === "buzzer") {
+          if ((aData.buzzer.buzzes?.length || 0) > prevBuzzCount && prevBuzzCount === 0) playSfx("buzz");
+          else if ((aData.buzzer.roundId || 0) > prevRound) playSfx("ding");
+        }
+        // Check if Live Relay step changed underneath in-progress strokes
+        const nextRelayStep = monMode === "relay" ? currentDrawStep() : null;
+        const nextDraftId = aData.monsterDraft?.id || null;
+        if (monMode === "relay" && drawStrokes.length > 0 && (nextRelayStep !== prevRelayStep || nextDraftId !== prevDraftId)) {
+          drawStrokes = [];
+          activeStroke = null;
+          toast(STR[getLang()].relayStepAdvanced);
+          renderArcade();
+          return;
+        }
+        if (isUserBusyDrawing()) {
+          pendingRemoteRender = true;
+          updateHeaderSummary();
+        } else {
+          renderArcade(true);
+        }
+      }
+    }
+    function enqueue(op) { aPending.push(op); if (aPending.length > 60) aPending = aPending.slice(-60); savePending(); }
+    async function sendOp(op) {
+      const base = { ...op, senderId: aClientId };
+      const payload = window.vipAuth ? window.vipAuth.attach(base) : base;
+      if (aWs && aWs.readyState === WebSocket.OPEN) {
+        try { aWs.send(JSON.stringify(payload)); return; } catch (e) {}
+      }
+      if (aSyncAvail === false) return;
+      try {
+        const res = await fetch(`${SYNC_BASE}/op`, {
+          method: "POST",
+          headers: window.vipAuth ? window.vipAuth.headers({ "Content-Type": "application/json" }) : { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        if (res.status === 403) {
+          const err = await res.json().catch(() => ({}));
+          if (err && err.code === "VIP_REQUIRED") {
+            if (window.vipAuth) window.vipAuth.handleDenied("VIP_REQUIRED", err.error);
+            tryConnectSync();
+            return;
+          }
+        }
+        if (res.status === 409) {
+          toast(STR[getLang()].relayStepAdvanced);
+          tryConnectSync();
+          return;
+        }
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const d = await res.json();
+        aSyncAvail = true;
+        if (d.arcadeData) applyRemotePatch({ kind: "full", data: d.arcadeData });
+        else if (d.slices) applyRemotePatch({ kind: "slices", slices: d.slices });
+        else if (d.slice) applyRemotePatch({ kind: "slice", slice: d.slice, data: d.data });
+        else if (d.id && d.reactions) applyRemotePatch({ kind: "monsterReactions", id: d.id, reactions: d.reactions });
+      } catch (e) {
+        enqueue(base);
+        if (aSyncAvail === true) setSyncPill("offline");
+      }
+    }
+    async function flushPending() {
+      if (aFlushing || !aPending.length || aSyncAvail === false) return;
+      aFlushing = true;
+      try {
+        while (aPending.length) {
+          const rawOp = aPending[0];
+          const op = window.vipAuth ? window.vipAuth.attach(rawOp) : rawOp;
+          const res = await fetch(`${SYNC_BASE}/op`, {
+            method: "POST",
+            headers: window.vipAuth ? window.vipAuth.headers({ "Content-Type": "application/json" }) : { "Content-Type": "application/json" },
+            body: JSON.stringify(op)
+          });
+          if (res.status === 403) {
+            const err = await res.json().catch(() => ({}));
+            if (err && err.code === "VIP_REQUIRED") {
+              aPending.shift(); savePending();
+              if (window.vipAuth) window.vipAuth.handleDenied("VIP_REQUIRED", err.error);
+              continue;
+            }
+          }
+          if (res.status >= 400 && res.status < 500) {
+            aPending.shift(); savePending();
+            continue;
+          }
+          if (!res.ok) break;
+          aPending.shift(); savePending();
+        }
+      } catch (e) {} finally { aFlushing = false; }
+    }
+    function scheduleReconnect() {
+      if (!activeArcade || aRecTimer) return;
+      const d = aRecDelay; aRecDelay = Math.min(30000, aRecDelay * 2);
+      aRecTimer = setTimeout(() => { aRecTimer = null; if (activeArcade) tryConnectSync(); }, d);
+    }
+    function connectWS() {
+      if (!activeArcade) return;
+      closeWs(); clearTimers();
+      try {
+        const ws = new WebSocket(WS_BASE); aWs = ws;
+        ws.onopen = () => {
+          aSyncAvail = true; aRecDelay = 1000; setSyncPill("live");
+          flushPending();
+          aHbTimer = setInterval(() => { if (ws.readyState === WebSocket.OPEN) { try { ws.send("ping"); } catch (e) {} } }, 25000);
+        };
+        ws.onmessage = (ev) => {
+          if (ev.data === "pong") return;
+          try {
+            const msg = JSON.parse(ev.data);
+            if (msg.type === "error" && msg.code === "VIP_REQUIRED") {
+              if (window.vipAuth) window.vipAuth.handleDenied("VIP_REQUIRED", msg.error);
+              tryConnectSync();
+              return;
+            }
+            if (msg.type === "snapshot" && msg.state && msg.state.arcadeData) { applyRemotePatch({ kind: "full", data: msg.state.arcadeData }); }
+            else if (msg.type === "op" && msg.op) {
+              if (msg.op.type === "setArcadeData") applyRemotePatch({ kind: "full", data: msg.op.arcadeData });
+              else if (msg.op.type === "setArcadeSlice") applyRemotePatch({ kind: "slice", slice: msg.op.slice, data: msg.op.data });
+              else if (msg.op.type === "setArcadeSlices") applyRemotePatch({ kind: "slices", slices: msg.op.slices });
+              else if (msg.op.type === "setMonsterReactions") applyRemotePatch({ kind: "monsterReactions", id: msg.op.id, reactions: msg.op.reactions });
+            }
+          } catch (e) {}
+        };
+        ws.onerror = () => { try { ws.close(); } catch (e) {} };
+        ws.onclose = () => { clearTimers(); if (aWs === ws) aWs = null; if (activeArcade) { setSyncPill("offline"); scheduleReconnect(); } };
+      } catch (e) { setSyncPill("offline"); scheduleReconnect(); }
+    }
+    async function tryConnectSync() {
+      if (!activeArcade) return;
+      setSyncPill("connecting");
+      try {
+        if (aPending.length) await flushPending();
+        const res = await fetch(`${SYNC_BASE}/state`, { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const snap = await res.json();
+        aSyncAvail = true;
+        if (snap.initialized && snap.state && snap.state.arcadeData) {
+          applyRemotePatch({ kind: "full", data: snap.state.arcadeData });
+        } else {
+          await fetch(`${SYNC_BASE}/op`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ type: "init", senderId: aClientId, state: { arcadeData: aData } })
+          });
+        }
+        connectWS();
+      } catch (e) {
+        setSyncPill(aSyncAvail === true || aPending.length ? "offline" : "local");
+        scheduleReconnect();
+      }
+    }
+
+    // ===== CHROME =====
+    function updateTabsOverflow() {
+      const wrap = document.getElementById("arcadeTabsWrap"), tabs = document.getElementById("arcadeTabs");
+      if (!wrap || !tabs) return;
+      wrap.classList.toggle("has-overflow-right", tabs.scrollWidth > tabs.clientWidth + 4 && tabs.scrollLeft + tabs.clientWidth < tabs.scrollWidth - 4);
+    }
+    function updateHeaderSummary() {
+      const es = getLang() === "es", s = STR[es ? "es" : "en"];
+      const el = document.getElementById("arcHeaderSummary");
+      if (el) el.textContent = s.summaryLine(aData.monsters.length, aData.bluffs.length, aData.quotes.length, aData.capsule.length);
+      const cMon = document.getElementById("arcMonsterCount");
+      const cBlf = document.getElementById("arcBluffCount");
+      const cLik = document.getElementById("arcLikelyCount");
+      const cBuz = document.getElementById("arcBuzzerCount");
+      const cVlt = document.getElementById("arcVaultCount");
+      if (cMon) cMon.textContent = String(aData.monsters.length);
+      if (cBlf) cBlf.textContent = String(aData.bluffs.length);
+      const totalVotes = Object.values(aData.superlatives.votes || {}).reduce((acc, m) => acc + Object.keys(m || {}).length, 0);
+      if (cLik) cLik.textContent = String(totalVotes);
+      if (cBuz) cBuz.textContent = `#${aData.buzzer.roundId || 1}`;
+      if (cVlt) cVlt.textContent = String(aData.quotes.length + aData.capsule.length);
+    }
+    function updateChrome() {
+      const es = getLang() === "es", s = STR[es ? "es" : "en"];
+      document.body.classList.toggle("mode-arcade", activeArcade);
+      const btn = document.getElementById("evtArcadeBtn");
+      if (btn) { btn.textContent = s.btn; btn.classList.toggle("active", activeArcade); btn.setAttribute("aria-pressed", String(activeArcade)); }
+      if (activeArcade) {
+        ["mode-dumplings", "mode-roster", "mode-nye", "mode-sp"].forEach(c => document.body.classList.remove(c));
+        ["evtChristmasBtn", "evtDumplingsBtn", "evtRosterBtn", "evtNyeBtn", "evtSpBtn"].forEach(id => {
+          const b = document.getElementById(id); if (b) { b.classList.remove("active"); b.setAttribute("aria-pressed", "false"); }
+        });
+        btn?.scrollIntoView?.({ inline: "nearest", block: "nearest" });
+        document.title = es ? "Recreo Familiar — Monstruos, Timbre y Cápsula 2027" : "Family Arcade — Monster Lab, Live Buzzer & 2027 Vault";
+      }
+      const k = document.getElementById("arcKicker"), t = document.getElementById("arcTitle");
+      if (k) k.textContent = s.kicker;
+      if (t) t.textContent = s.title;
+      const tabMap = [
+        ["arcTabMonster", s.tabMonster, "arcMonsterCount"],
+        ["arcTabBluff", s.tabBluff, "arcBluffCount"],
+        ["arcTabLikely", s.tabLikely, "arcLikelyCount"],
+        ["arcTabBuzzer", s.tabBuzzer, "arcBuzzerCount"],
+        ["arcTabVault", s.tabVault, "arcVaultCount"]
+      ];
+      tabMap.forEach(([id, label, cid]) => {
+        const b = document.getElementById(id);
+        if (!b) return;
+        const cnt = document.getElementById(cid)?.textContent || "0";
+        b.innerHTML = `${esc(label)} <span class="tab-count" id="${cid}">${esc(cnt)}</span>`;
+        const on = b.dataset.atab === aTab;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-selected", String(on));
+      });
+      const tabsEl = document.getElementById("arcadeTabs"), appEl = document.getElementById("arcadeApp");
+      const pill = document.getElementById("arcSyncPill"), lbl = document.getElementById("arcSyncLabel");
+      const sk = document.getElementById("arcSketchBtn");
+      if (tabsEl) tabsEl.setAttribute("aria-label", s.ariaTabs);
+      if (appEl) {
+        appEl.setAttribute("aria-label", s.ariaPanel);
+        const tabIdMap = { monster: "arcTabMonster", bluff: "arcTabBluff", likely: "arcTabLikely", buzzer: "arcTabBuzzer", vault: "arcTabVault" };
+        appEl.setAttribute("aria-labelledby", tabIdMap[aTab] || "arcTabMonster");
+      }
+      if (pill) { pill.setAttribute("title", s.syncTitle); pill.setAttribute("data-sync", aSyncMode); }
+      if (lbl) lbl.textContent = syncLabel(aSyncMode);
+      if (sk) { sk.setAttribute("aria-label", s.sketchAria); sk.setAttribute("title", s.sketchAria); }
+      updateHeaderSummary();
+    }
+
+    // ===== MONSTER CANVAS HELPERS =====
+    function randomMonsterName(es) {
+      const a = MONSTER_ADJS[es ? "es" : "en"];
+      const n = MONSTER_NOUNS[es ? "es" : "en"];
+      const t = MONSTER_TITLES[es ? "es" : "en"];
+      return `${a[Math.floor(Math.random() * a.length)]} ${n[Math.floor(Math.random() * n.length)]} ${t[Math.floor(Math.random() * t.length)]}`;
+    }
+
+    function initDrawCanvas() {
+      const canvas = document.getElementById("arcDrawCanvas");
+      if (!canvas) return;
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const W = 360, H = 165;
+      canvas.width = W * dpr;
+      canvas.height = H * dpr;
+      const ctx = canvas.getContext("2d");
+      ctx.scale(dpr, dpr);
+      redrawCanvas();
+
+      const getPt = (e) => {
+        const rect = canvas.getBoundingClientRect();
+        return {
+          x: ((e.clientX - rect.left) / rect.width) * W,
+          y: ((e.clientY - rect.top) / rect.height) * H
+        };
+      };
+      canvas.onpointerdown = (e) => {
+        e.preventDefault();
+        canvas.setPointerCapture?.(e.pointerId);
+        const pt = getPt(e);
+        activeStroke = { color: drawEraser ? "#fffdf9" : drawColor, size: drawEraser ? drawSize * 2.2 : drawSize, pts: [pt] };
+        drawStrokes.push(activeStroke);
+        redrawCanvas();
+      };
+      canvas.onpointermove = (e) => {
+        if (!activeStroke) return;
+        e.preventDefault();
+        activeStroke.pts.push(getPt(e));
+        redrawCanvas();
+      };
+      const endStroke = () => { activeStroke = null; };
+      canvas.onpointerup = endStroke;
+      canvas.onpointercancel = endStroke;
+    }
+
+    function redrawCanvas() {
+      const canvas = document.getElementById("arcDrawCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const W = 360, H = 165;
+      ctx.save();
+      ctx.fillStyle = "#fffdf9";
+      ctx.fillRect(0, 0, W, H);
+      // Subtle connector tick guides (neck / waist alignment)
+      ctx.strokeStyle = "rgba(184, 68, 34, 0.35)";
+      ctx.lineWidth = 1.5;
+      ctx.setLineDash([4, 4]);
+      const step = currentDrawStep();
+      if (step === "head" || step === "torso") {
+        ctx.beginPath(); ctx.moveTo(148, H - 10); ctx.lineTo(148, H); ctx.moveTo(212, H - 10); ctx.lineTo(212, H); ctx.stroke();
+      }
+      if (step === "torso" || step === "legs") {
+        ctx.beginPath(); ctx.moveTo(148, 0); ctx.lineTo(148, 10); ctx.moveTo(212, 0); ctx.lineTo(212, 10); ctx.stroke();
+      }
+      ctx.setLineDash([]);
+      // Draw strokes
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      for (const st of drawStrokes) {
+        if (!st.pts || !st.pts.length) continue;
+        ctx.strokeStyle = st.color;
+        ctx.fillStyle = st.color;
+        ctx.lineWidth = st.size;
+        if (st.pts.length === 1) {
+          ctx.beginPath(); ctx.arc(st.pts[0].x, st.pts[0].y, st.size / 2, 0, Math.PI * 2); ctx.fill();
+        } else {
+          ctx.beginPath();
+          ctx.moveTo(st.pts[0].x, st.pts[0].y);
+          for (let i = 1; i < st.pts.length; i++) ctx.lineTo(st.pts[i].x, st.pts[i].y);
+          ctx.stroke();
+        }
+      }
+      ctx.restore();
+    }
+
+    function exportCleanPanelJpeg() {
+      // Export clean 360x165 JPEG without connector tick marks, guaranteed <= 27KB
+      const c = document.createElement("canvas");
+      c.width = 360; c.height = 165;
+      const ctx = c.getContext("2d");
+      ctx.fillStyle = "#fffdf9";
+      ctx.fillRect(0, 0, 360, 165);
+      ctx.lineCap = "round"; ctx.lineJoin = "round";
+      for (const st of drawStrokes) {
+        if (!st.pts || !st.pts.length) continue;
+        ctx.strokeStyle = st.color; ctx.fillStyle = st.color; ctx.lineWidth = st.size;
+        if (st.pts.length === 1) {
+          ctx.beginPath(); ctx.arc(st.pts[0].x, st.pts[0].y, st.size / 2, 0, Math.PI * 2); ctx.fill();
+        } else {
+          ctx.beginPath(); ctx.moveTo(st.pts[0].x, st.pts[0].y);
+          for (let i = 1; i < st.pts.length; i++) ctx.lineTo(st.pts[i].x, st.pts[i].y);
+          ctx.stroke();
+        }
+      }
+      for (const q of [0.76, 0.58, 0.42, 0.3]) {
+        const url = c.toDataURL("image/jpeg", q);
+        if (url.length <= 27000) return url;
+      }
+      return c.toDataURL("image/jpeg", 0.25);
+    }
+
+    function currentDrawStep() {
+      if (monMode === "relay") {
+        const d = aData.monsterDraft;
+        if (!d || !d.headImg) return "head";
+        if (!d.torsoImg) return "torso";
+        return "legs";
+      }
+      return couchStep;
+    }
+
+    function loadImg(src) {
+      return new Promise((resolve, reject) => {
+        const im = new Image();
+        im.onload = () => resolve(im);
+        im.onerror = reject;
+        im.src = src;
+      });
+    }
+
+    async function stitchMonsterDataUrl(m, framed = false) {
+      const [imH, imT, imL] = await Promise.all([loadImg(m.headImg), loadImg(m.torsoImg), loadImg(m.legsImg)]);
+      const pw = 360, ph = 165;
+      if (!framed) {
+        const c = document.createElement("canvas");
+        c.width = pw * 2; c.height = ph * 3 * 2;
+        const ctx = c.getContext("2d");
+        ctx.fillStyle = "#fffdf9"; ctx.fillRect(0, 0, c.width, c.height);
+        ctx.drawImage(imH, 0, 0, pw * 2, ph * 2);
+        ctx.drawImage(imT, 0, ph * 2, pw * 2, ph * 2);
+        ctx.drawImage(imL, 0, ph * 4, pw * 2, ph * 2);
+        return c.toDataURL("image/png");
+      }
+      const W = 820, H = 1220;
+      const c = document.createElement("canvas");
+      c.width = W; c.height = H;
+      const ctx = c.getContext("2d");
+      ctx.fillStyle = "#eaf3f1"; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = "#f8fcfb";
+      ctx.fillRect(36, 36, W - 72, H - 72);
+      ctx.strokeStyle = "#0f5c5c"; ctx.lineWidth = 4;
+      ctx.strokeRect(36, 36, W - 72, H - 72);
+      ctx.strokeStyle = "#bfd6d2"; ctx.lineWidth = 1.5;
+      ctx.strokeRect(48, 48, W - 96, H - 96);
+
+      ctx.fillStyle = "#0f5c5c";
+      ctx.font = "700 16px 'Inter', system-ui, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("FAMILY ARCADE · EXQUISITE CORPSE SPECIMEN", W / 2, 92);
+
+      const artW = 600, artH = 275;
+      const ax = (W - artW) / 2, ay = 116;
+      ctx.fillStyle = "#fffdf9";
+      ctx.fillRect(ax, ay, artW, artH * 3);
+      ctx.drawImage(imH, ax, ay, artW, artH);
+      ctx.drawImage(imT, ax, ay + artH, artW, artH);
+      ctx.drawImage(imL, ax, ay + artH * 2, artW, artH);
+      ctx.strokeStyle = "#122626"; ctx.lineWidth = 3;
+      ctx.strokeRect(ax, ay, artW, artH * 3);
+      // Subtle paper fold lines
+      ctx.strokeStyle = "rgba(18, 38, 38, 0.14)"; ctx.lineWidth = 1.5; ctx.setLineDash([6, 6]);
+      ctx.beginPath();
+      ctx.moveTo(ax, ay + artH); ctx.lineTo(ax + artW, ay + artH);
+      ctx.moveTo(ax, ay + artH * 2); ctx.lineTo(ax + artW, ay + artH * 2);
+      ctx.stroke(); ctx.setLineDash([]);
+
+      ctx.fillStyle = "#122626";
+      ctx.font = "600 32px Georgia, serif";
+      ctx.fillText(String(m.title || "Mystery Creature").slice(0, 42), W / 2, ay + artH * 3 + 56);
+
+      ctx.fillStyle = "#3b5858";
+      ctx.font = "600 18px 'Inter', system-ui, sans-serif";
+      ctx.fillText(`Head: ${m.headBy}   ·   Torso: ${m.torsoBy}   ·   Legs: ${m.legsBy}`, W / 2, ay + artH * 3 + 96);
+
+      ctx.fillStyle = "#567373";
+      ctx.font = "500 14px 'Inter', system-ui, sans-serif";
+      ctx.fillText("Holiday Family Hub · 2026–2027", W / 2, H - 64);
+      return c.toDataURL("image/png");
+    }
+
+    function exportCanvasPng(canvas, filename) {
+      return new Promise((resolve) => {
+        if (canvas.toBlob) {
+          canvas.toBlob((blob) => {
+            if (!blob) {
+              const url = canvas.toDataURL("image/png");
+              downloadDataUrl(url, filename);
+              resolve(url);
+              return;
+            }
+            const objUrl = URL.createObjectURL(blob);
+            downloadDataUrl(objUrl, filename);
+            setTimeout(() => URL.revokeObjectURL(objUrl), 15000);
+            resolve(objUrl);
+          }, "image/png");
+        } else {
+          const url = canvas.toDataURL("image/png");
+          downloadDataUrl(url, filename);
+          resolve(url);
+        }
+      });
+    }
+
+    function downloadDataUrl(url, filename) {
+      const a = document.createElement("a");
+      a.href = url; a.download = filename; a.rel = "noopener";
+      document.body.appendChild(a); a.click(); a.remove();
+    }
+
+    function syncDrawToolsUi() {
+      const app = document.getElementById("arcadeApp");
+      if (!app) return;
+      app.querySelectorAll("[data-acolor]").forEach(b => {
+        const on = !drawEraser && drawColor === b.dataset.acolor;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-pressed", String(on));
+      });
+      app.querySelectorAll("[data-asize]").forEach(b => {
+        const on = !drawEraser && drawSize === Number(b.dataset.asize);
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-pressed", String(on));
+      });
+      const er = document.getElementById("arcEraserBtn");
+      if (er) { er.classList.toggle("active", drawEraser); er.setAttribute("aria-pressed", String(drawEraser)); }
+    }
+
+    // ===== RENDERERS =====
+    function renderTopBar(es, s) {
+      return `
+        <div class="arc-topbar">
+          <div class="arc-player-wrap">
+            <label for="arcPlayerSel">${esc(s.playerLabel)}:</label>
+            <select id="arcPlayerSel" class="arc-select">
+              ${DEFAULT_PEOPLE.map(p => `<option value="${esc(p)}" ${p === aPlayer ? "selected" : ""}>${esc(p)}</option>`).join("")}
+            </select>
+          </div>
+          <button type="button" class="arc-sound-btn" id="arcSoundBtn" aria-pressed="${soundOn}">
+            <span aria-hidden="true">${soundOn ? "🔊" : "🔇"}</span>
+            <span>${esc(soundOn ? s.soundOn : s.soundOff)}</span>
+          </button>
+        </div>
+      `;
+    }
+
+    function renderMonsterLab(es, s) {
+      const isRelay = monMode === "relay";
+      const d = aData.monsterDraft;
+      const step = currentDrawStep();
+      let stageHtml = "";
+
+      if (!isRelay && (couchStep === "curtain_torso" || couchStep === "curtain_legs")) {
+        const isTorso = couchStep === "curtain_torso";
+        const nextPart = isTorso ? (es ? "el TORSO" : "the TORSO") : (es ? "las PIERNAS" : "the LEGS");
+        const curArtist = isTorso ? couchPanels.torsoBy : couchPanels.legsBy;
+        stageHtml = `
+          <div class="arc-curtain-box">
+            <span class="arc-kicker-pill coral">🙈 ${esc(s.curtainTitle)}</span>
+            <h3>${esc(s.curtainSub(nextPart))}</h3>
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:10px; margin:14px 0;">
+              <label for="arcCouchNextArtist" style="font-size:13px; font-weight:600;">${esc(s.artistLbl)}:</label>
+              <select id="arcCouchNextArtist" class="arc-select">
+                ${DEFAULT_PEOPLE.map(p => `<option value="${esc(p)}" ${p === curArtist ? "selected" : ""}>${esc(p)}</option>`).join("")}
+              </select>
+            </div>
+            <button type="button" class="btn-primary" id="arcOpenCurtainBtn">${esc(s.readyDraw(nextPart))}</button>
+          </div>
+        `;
+      } else if (!isRelay && couchStep === "unfolded") {
+        stageHtml = `
+          <div class="arc-canvas-stage">
+            <div style="margin-bottom:8px;"><span class="arc-kicker-pill gold">✨ ${esc(s.unfoldedKicker)}</span></div>
+            <div class="arc-monster-preview">
+              <img src="${couchPanels.headImg}" alt="Head" />
+              <img src="${couchPanels.torsoImg}" alt="Torso" />
+              <img src="${couchPanels.legsImg}" alt="Legs" />
+            </div>
+            <p class="arc-monster-credits" style="margin-bottom:10px;">
+              ${esc(es ? "Cabeza" : "Head")}: <strong>${esc(couchPanels.headBy)}</strong> ·
+              ${esc(es ? "Torso" : "Torso")}: <strong>${esc(couchPanels.torsoBy)}</strong> ·
+              ${esc(es ? "Piernas" : "Legs")}: <strong>${esc(couchPanels.legsBy)}</strong>
+            </p>
+            <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:center; max-width:440px; margin:0 auto 12px;">
+              <input type="text" id="arcMonTitleInp" class="arc-input" style="flex:1; min-width:200px;" maxlength="80" value="${esc(couchPanels.title)}" placeholder="${esc(s.namePh)}" />
+              <button type="button" class="btn-outline" id="arcRandMonNameBtn">🎲 ${esc(s.randName)}</button>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:center;">
+              <button type="button" class="btn-primary" id="arcSaveCouchMonBtn">${esc(s.saveMonster)}</button>
+              <button type="button" class="btn-outline" id="arcExportCouchMonBtn">${esc(s.exportPng)}</button>
+              <button type="button" class="btn-outline" id="arcResetCouchMonBtn">${esc(s.drawAnother)}</button>
+            </div>
+          </div>
+        `;
+      } else {
+        const seamImg = isRelay
+          ? (step === "torso" ? d?.headImg : step === "legs" ? d?.torsoImg : "")
+          : (step === "torso" ? couchPanels.headImg : step === "legs" ? couchPanels.torsoImg : "");
+        const hint = step === "head" ? s.seamHintHead : step === "torso" ? s.seamHintTorso : s.seamHintLegs;
+        const submitLbl = isRelay
+          ? (step === "head" ? s.relaySubmitHead : step === "torso" ? s.relaySubmitTorso : s.relayFinishLegs)
+          : (step === "head" ? s.foldHeadBtn : step === "torso" ? s.foldTorsoBtn : s.unfoldBtn);
+        const relayBanner = isRelay ? (
+          step === "head" ? `<div class="arc-sub" style="margin-bottom:8px;">${esc(s.relayIdle)}</div>`
+          : step === "torso" ? `<div class="arc-sub" style="margin-bottom:8px; color:var(--pine); font-weight:600;">${esc(s.relayWaitingTorso(d.headBy))}</div>`
+          : `<div class="arc-sub" style="margin-bottom:8px; color:var(--oxblood); font-weight:600;">${esc(s.relayWaitingLegs(d.headBy, d.torsoBy))}</div>`
+        ) : "";
+        const curArtistVal = !isRelay ? (step === "head" ? couchPanels.headBy : step === "torso" ? couchPanels.torsoBy : couchPanels.legsBy) : aPlayer;
+
+        stageHtml = `
+          <div class="arc-canvas-stage">
+            ${relayBanner}
+            <div class="arc-step-bar">
+              <div class="arc-step-chip ${step === "head" ? "active" : "done"}">${esc(s.stepHead)}</div>
+              <div class="arc-step-chip ${step === "torso" ? "active" : step === "legs" ? "done" : ""}">${esc(s.stepTorso)}</div>
+              <div class="arc-step-chip ${step === "legs" ? "active" : ""}">${esc(s.stepLegs)}</div>
+            </div>
+            ${!isRelay ? `
+              <div style="display:flex; align-items:center; justify-content:center; gap:8px; margin-bottom:8px; font-size:12.5px;">
+                <label for="arcCouchCurArtist" style="font-weight:600;">${esc(s.artistLbl)}:</label>
+                <select id="arcCouchCurArtist" class="arc-select" style="min-height:30px; padding:3px 8px;">
+                  ${DEFAULT_PEOPLE.map(p => `<option value="${esc(p)}" ${p === curArtistVal ? "selected" : ""}>${esc(p)}</option>`).join("")}
+                </select>
+              </div>
+            ` : ""}
+            <p style="font-size:12px; color:var(--ink-secondary); margin:0 0 8px;">${esc(hint)}</p>
+            <div class="arc-canvas-frame">
+              ${seamImg ? `<img class="arc-seam-strip" src="${seamImg}" alt="" aria-hidden="true" />` : ""}
+              <canvas id="arcDrawCanvas" aria-label="${esc(s.canvasAria)}"></canvas>
+            </div>
+            <div class="arc-draw-tools">
+              <div class="arc-swatch-row">
+                ${PALETTE.map(c => `<button type="button" class="arc-swatch ${!drawEraser && drawColor === c.hex ? "active" : ""}" style="background:${c.hex};" data-acolor="${c.hex}" aria-pressed="${!drawEraser && drawColor === c.hex}" title="${esc(es ? c.nameEs : c.nameEn)}" aria-label="${esc(es ? c.nameEs : c.nameEn)}"></button>`).join("")}
+              </div>
+              <div style="display:inline-flex; gap:4px; flex-wrap:wrap; justify-content:center;">
+                <button type="button" class="arc-tool-btn ${!drawEraser && drawSize === 3 ? "active" : ""}" data-asize="3" aria-pressed="${!drawEraser && drawSize === 3}">${esc(s.brushFine)}</button>
+                <button type="button" class="arc-tool-btn ${!drawEraser && drawSize === 7 ? "active" : ""}" data-asize="7" aria-pressed="${!drawEraser && drawSize === 7}">${esc(s.brushMed)}</button>
+                <button type="button" class="arc-tool-btn ${!drawEraser && drawSize === 14 ? "active" : ""}" data-asize="14" aria-pressed="${!drawEraser && drawSize === 14}">${esc(s.brushBold)}</button>
+                <button type="button" class="arc-tool-btn ${drawEraser ? "active" : ""}" id="arcEraserBtn" aria-pressed="${drawEraser}">${esc(s.eraser)}</button>
+                <button type="button" class="arc-tool-btn" id="arcUndoBtn">${esc(s.undo)}</button>
+                <button type="button" class="arc-tool-btn" id="arcClearCanvasBtn">${esc(s.clear)}</button>
+              </div>
+            </div>
+            ${isRelay && step === "legs" ? `
+              <div style="display:flex; gap:8px; max-width:420px; margin:0 auto 10px;">
+                <input type="text" id="arcRelayTitleInp" class="arc-input" maxlength="80" value="${esc(relayTitleDraft)}" placeholder="${esc(s.namePh)}" />
+                <button type="button" class="btn-outline" id="arcRandRelayNameBtn">🎲</button>
+              </div>
+            ` : ""}
+            <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:8px;">
+              <button type="button" class="btn-primary" id="arcSubmitPanelBtn">${esc(submitLbl)}</button>
+              ${isRelay && d ? `<button type="button" class="btn-outline" id="arcDiscardRelayBtn" data-vip-gate="1">${esc(s.discardDraft)}</button>` : ""}
+            </div>
+          </div>
+        `;
+      }
+
+      const galleryHtml = aData.monsters.length ? `
+        <div class="arc-monster-grid">
+          ${aData.monsters.map(m => `
+            <article class="arc-monster-card">
+              <button type="button" class="arc-monster-thumb" data-amon-zoom="${esc(m.id)}" title="${esc(m.title)}">
+                <img src="${m.headImg}" alt="${esc(m.title)} head" />
+                <img src="${m.torsoImg}" alt="${esc(m.title)} torso" />
+                <img src="${m.legsImg}" alt="${esc(m.title)} legs" />
+              </button>
+              <div class="arc-monster-meta">
+                <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:6px;">
+                  <h4 class="arc-monster-title">${esc(m.title)}</h4>
+                  <button type="button" class="arc-del-btn" data-adel-kind="monster" data-adel-id="${esc(m.id)}" data-vip-gate="1" aria-label="Delete">×</button>
+                </div>
+                <div class="arc-monster-credits">${esc(m.headBy)} · ${esc(m.torsoBy)} · ${esc(m.legsBy)}</div>
+                <div class="arc-react-row">
+                  <button type="button" class="arc-react-btn" data-amon-react="${esc(m.id)}" data-areact="laugh">😂 ${m.reactions?.laugh || 0}</button>
+                  <button type="button" class="arc-react-btn" data-amon-react="${esc(m.id)}" data-areact="gasp">😱 ${m.reactions?.gasp || 0}</button>
+                  <button type="button" class="arc-react-btn" data-amon-react="${esc(m.id)}" data-areact="crown">👑 ${m.reactions?.crown || 0}</button>
+                  <button type="button" class="arc-react-btn" style="margin-left:auto;" data-amon-png="${esc(m.id)}">PNG</button>
+                </div>
+              </div>
+            </article>
+          `).join("")}
+        </div>
+      ` : `<p class="arc-sub" style="margin:0;">${esc(s.hallEmpty)}</p>`;
+
+      return `
+        <div class="arc-card">
+          <div class="arc-card-head">
+            <h2 class="arc-section-title">${esc(s.monTitle)}</h2>
+            <div class="arc-mode-seg" role="group" aria-label="Monster mode">
+              <button type="button" class="arc-mode-btn ${!isRelay ? "active" : ""}" data-amonmode="couch" aria-pressed="${!isRelay}">${esc(s.modeCouch)}</button>
+              <button type="button" class="arc-mode-btn ${isRelay ? "active" : ""}" data-amonmode="relay" aria-pressed="${isRelay}">${esc(s.modeRelay)}</button>
+            </div>
+          </div>
+          <p class="arc-sub">${esc(s.monSub)}</p>
+          ${stageHtml}
+        </div>
+        <div class="arc-card">
+          <div class="arc-card-head">
+            <h3 class="arc-section-title">${esc(s.hallTitle)} (${aData.monsters.length})</h3>
+            ${aData.monsters.length ? `<button type="button" class="btn-outline" data-aclear-sec="monsters" data-vip-gate="1">${esc(s.clearMonsters)}</button>` : ""}
+          </div>
+          ${galleryHtml}
+        </div>
+      `;
+    }
+
+    function computeBluffScores() {
+      const scores = {};
+      DEFAULT_PEOPLE.forEach(p => { scores[p] = { pts: 0, caught: 0, fooled: 0 }; });
+      for (const b of aData.bluffs) {
+        if (!b.revealed) continue;
+        if (!scores[b.author]) scores[b.author] = { pts: 0, caught: 0, fooled: 0 };
+        for (const [guesser, pick] of Object.entries(b.guesses || {})) {
+          if (guesser === b.author) continue;
+          if (!scores[guesser]) scores[guesser] = { pts: 0, caught: 0, fooled: 0 };
+          if (Number(pick) === Number(b.lieIndex)) {
+            scores[guesser].pts += 10;
+            scores[guesser].caught += 1;
+          } else {
+            scores[b.author].pts += 5;
+            scores[b.author].fooled += 1;
+          }
+        }
+      }
+      return Object.entries(scores)
+        .filter(([, v]) => v.pts > 0 || v.caught > 0 || v.fooled > 0)
+        .sort((a, b) => b[1].pts - a[1].pts || b[1].caught - a[1].caught);
+    }
+
+    function renderBluffTab(es, s) {
+      const board = computeBluffScores();
+      const boardHtml = board.length ? `
+        <div class="arc-score-grid">
+          ${board.map(([name, sc], idx) => `
+            <div class="arc-score-pill ${idx === 0 ? "leader" : ""}">
+              <span>${idx === 0 ? "👑 " : ""}${esc(name)}</span>
+              <span>${sc.pts} pts</span>
+            </div>
+          `).join("")}
+        </div>
+      ` : `<p class="arc-sub" style="margin:0;">${esc(es ? "Revela la primera ronda para ver los puntos." : "Reveal a round below to ignite the scoreboard!")}</p>`;
+
+      const cardsHtml = aData.bluffs.length ? aData.bluffs.map(b => {
+        const isAuthor = b.author === aPlayer;
+        const guesses = b.guesses || {};
+        const gEntries = Object.entries(guesses);
+        const myPick = guesses[aPlayer];
+        const peeking = !!bluffPeekIds[b.id];
+        const winners = b.revealed ? gEntries.filter(([, idx]) => Number(idx) === Number(b.lieIndex)).map(([p]) => p) : [];
+        const fooled = b.revealed ? gEntries.filter(([, idx]) => Number(idx) !== Number(b.lieIndex)).map(([p]) => p) : [];
+
+        return `
+          <article class="arc-card">
+            <div class="arc-card-head">
+              <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+                <strong style="font-size:15px;">${esc(b.author)}</strong>
+                <span class="arc-kicker-pill ${b.revealed ? "gold" : ""}">${esc(b.revealed ? s.revealedBadge : s.openBadge)}</span>
+                <span style="font-size:12px; color:var(--ink-muted);">${esc(s.guessesCount(gEntries.length))}</span>
+              </div>
+              <button type="button" class="arc-del-btn" data-adel-kind="bluff" data-adel-id="${esc(b.id)}" data-vip-gate="1" aria-label="Delete">×</button>
+            </div>
+            ${!b.revealed ? `
+              <p class="arc-sub" style="margin-bottom:8px;">
+                ${isAuthor ? esc(s.yourOwnRound) : (myPick !== undefined ? esc(s.lockedPick(Number(myPick) + 1)) : esc(s.pickLiePrompt))}
+              </p>
+            ` : ""}
+            <div class="arc-bluff-opts">
+              ${b.statements.map((st, idx) => {
+                const isLie = idx === Number(b.lieIndex);
+                const cls = b.revealed
+                  ? (isLie ? "is-lie-rev" : "is-true-rev")
+                  : (!isAuthor && Number(myPick) === idx ? "picked" : "");
+                const badge = b.revealed
+                  ? `<span class="arc-kicker-pill ${isLie ? "coral" : ""}">${esc(isLie ? s.lieTag : s.trueTag)}</span>`
+                  : (!isAuthor && Number(myPick) === idx ? `<span class="arc-kicker-pill">✓</span>` : "");
+                return `
+                  <button type="button" class="arc-bluff-opt ${cls}" data-abluff-pick="${esc(b.id)}" data-apick="${idx}" ${b.revealed || isAuthor ? "disabled" : ""}>
+                    <span><strong>#${idx + 1}.</strong> ${esc(st)}</span>
+                    ${badge}
+                  </button>
+                `;
+              }).join("")}
+            </div>
+            ${!b.revealed ? `
+              <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+                <span style="font-size:12px; color:var(--ink-muted);">
+                  ${gEntries.length ? `${esc(es ? "Votaron" : "Voted")}: ${esc(gEntries.map(([p]) => p).join(", "))}` : ""}
+                </span>
+                <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+                  ${isAuthor ? `<button type="button" class="btn-outline" data-apeek="${esc(b.id)}" aria-pressed="${peeking}">${esc(peeking ? `${s.hideLie} (#${b.lieIndex + 1})` : s.peekLie)}</button>` : ""}
+                  ${isAuthor
+                    ? `<button type="button" class="btn-primary" data-abluff-reveal="${esc(b.id)}" data-aauthor-rev="1">🥁 ${esc(s.revealLieBtn)}</button>`
+                    : (gEntries.length > 0 ? `<button type="button" class="btn-outline" data-abluff-reveal="${esc(b.id)}" data-aauthor-rev="0">🥁 ${esc(s.hostRevealBtn)}</button>` : "")}
+                </div>
+              </div>
+            ` : `
+              <div style="font-size:12.5px; color:var(--ink-secondary); display:grid; gap:4px; padding-top:4px; border-top:1px solid var(--border);">
+                <div>✅ <strong>${esc(s.detectivesWon)}:</strong> ${winners.length ? esc(winners.join(", ")) : "—"}</div>
+                <div>🎭 <strong>${esc(s.fooledList)}:</strong> ${fooled.length ? esc(fooled.join(", ")) : "—"}</div>
+              </div>
+            `}
+          </article>
+        `;
+      }).join("") : `<div class="arc-card"><p class="arc-sub" style="margin:0;">${esc(s.bluffEmpty)}</p></div>`;
+
+      return `
+        <div class="arc-card">
+          <div class="arc-card-head">
+            <h2 class="arc-section-title">${esc(s.bluffTitle)}</h2>
+            <button type="button" class="btn-outline" id="arcInspireBtn">💡 ${esc(s.inspireBtn)}</button>
+          </div>
+          <p class="arc-sub">${esc(s.bluffSub)}</p>
+          <form id="arcBluffForm" class="arc-bluff-form">
+            ${[0, 1, 2].map(idx => `
+              <div class="arc-stmt-row">
+                <button type="button" class="arc-lie-radio ${bluffLiePick === idx ? "is-lie" : ""}" data-alie-sel="${idx}" aria-pressed="${bluffLiePick === idx}">
+                  ${bluffLiePick === idx ? `🎯 ${esc(s.markLie)}` : `✓ ${esc(s.markTruth)}`}
+                </button>
+                <input type="text" class="arc-input" id="arcBluffStmt${idx}" maxlength="200" placeholder="${esc(s.stmtPh(idx + 1))}" required />
+              </div>
+            `).join("")}
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-top:4px;">
+              <span style="font-size:12px; color:var(--ink-muted);">${esc(es ? `Publicando como ${aPlayer}` : `Posting as ${aPlayer}`)}</span>
+              <button type="submit" class="btn-primary">${esc(s.publishBluff)}</button>
+            </div>
+          </form>
+        </div>
+        <div class="arc-card">
+          <div class="arc-card-head">
+            <h3 class="arc-section-title">${esc(s.bluffBoardTitle)}</h3>
+            ${aData.bluffs.length ? `<button type="button" class="btn-outline" data-aclear-sec="bluffs" data-vip-gate="1">${esc(s.clearBluffs)}</button>` : ""}
+          </div>
+          ${boardHtml}
+        </div>
+        ${cardsHtml}
+      `;
+    }
+
+    function allPrompts(es) {
+      const custom = (aData.superlatives.customPrompts || []).map(p => ({ id: p.id, text: p.text, by: p.by, custom: true }));
+      const built = BUILTIN_PROMPTS.map(p => ({ id: p.id, text: es ? p.es : p.en, custom: false }));
+      return [...custom, ...built];
+    }
+
+    function renderLikelyTab(es, s) {
+      const prompts = allPrompts(es);
+      let curIdx = prompts.findIndex(p => p.id === activePromptId);
+      if (curIdx < 0) { curIdx = 0; activePromptId = prompts[0].id; }
+      const cur = prompts[curIdx];
+      const votesMap = aData.superlatives.votes[cur.id] || {};
+      const myVote = votesMap[aPlayer] || "";
+      const isRevealed = !!aData.superlatives.revealed[cur.id];
+      const voterNames = Object.keys(votesMap);
+      const totalV = voterNames.length;
+
+      // Tally for current prompt
+      const counts = {};
+      Object.values(votesMap).forEach(nom => { counts[nom] = (counts[nom] || 0) + 1; });
+      const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+      const topN = sorted.length ? sorted[0][1] : 0;
+
+      // Hall of fame (all revealed prompts with ≥1 vote)
+      const crowned = prompts.map(p => {
+        if (!aData.superlatives.revealed[p.id]) return null;
+        const vm = aData.superlatives.votes[p.id] || {};
+        const c = {};
+        Object.values(vm).forEach(n => { c[n] = (c[n] || 0) + 1; });
+        const srt = Object.entries(c).sort((a, b) => b[1] - a[1]);
+        if (!srt.length) return null;
+        const maxC = srt[0][1];
+        const winners = srt.filter(([, n]) => n === maxC).map(([k]) => k);
+        return { prompt: p, winners, maxC, total: Object.keys(vm).length };
+      }).filter(Boolean);
+
+      return `
+        <div class="arc-card">
+          <div class="arc-card-head">
+            <h2 class="arc-section-title">${esc(s.likelyTitle)}</h2>
+            <div style="display:flex; flex-wrap:wrap; gap:6px;">
+              <button type="button" class="btn-outline" id="arcPrevPromptBtn">${esc(s.prevBtn)}</button>
+              <button type="button" class="btn-outline" id="arcRandPromptBtn">🎲 ${esc(s.randPromptBtn)}</button>
+              <button type="button" class="btn-outline" id="arcNextPromptBtn">${esc(s.nextBtn)}</button>
+            </div>
+          </div>
+          <p class="arc-sub">${esc(s.likelySub)}</p>
+
+          <div class="arc-prompt-stage">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <div class="arc-prompt-num">${esc(es ? `Pregunta ${curIdx + 1} de ${prompts.length}` : `Prompt ${curIdx + 1} of ${prompts.length}`)}${cur.custom ? ` · ${esc(cur.by)}` : ""}</div>
+              ${cur.custom ? `<button type="button" class="arc-del-btn" style="color:#d6eeeb; border-color:rgba(255,255,255,0.35);" data-adel-kind="prompt" data-adel-id="${esc(cur.id)}" data-vip-gate="1" aria-label="Delete">×</button>` : ""}
+            </div>
+            <h3 class="arc-prompt-text">${esc(cur.text)}</h3>
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+              <span style="font-size:12.5px; color:#d2efeb;">${esc(s.votesIn(totalV))}</span>
+              <button type="button" class="btn-primary" style="background:var(--oxblood); border-color:var(--oxblood);" id="arcToggleRevealPromptBtn" data-apid="${esc(cur.id)}" aria-pressed="${isRevealed}">
+                ${isRevealed ? `🙈 ${esc(s.hideTally)}` : `👑 ${esc(s.revealTally)}`}
+              </button>
+            </div>
+          </div>
+
+          <div style="font-size:13px; font-weight:600; color:var(--ink);">${esc(s.voteAsPrompt(aPlayer))}</div>
+          <div class="arc-nominee-grid">
+            ${DEFAULT_PEOPLE.map(nom => `
+              <button type="button" class="arc-nom-btn ${myVote === nom ? "voted" : ""}" data-asup-nom="${esc(nom)}" data-apid="${esc(cur.id)}" aria-pressed="${myVote === nom}">
+                ${myVote === nom ? "✓ " : ""}${esc(nom)}
+              </button>
+            `).join("")}
+          </div>
+
+          <div style="padding-top:12px; border-top:1px solid var(--border);">
+            ${isRevealed ? (
+              sorted.length ? sorted.map(([nom, cnt]) => {
+                const pct = Math.round((cnt / totalV) * 100);
+                const isWin = cnt === topN;
+                return `
+                  <div class="arc-tally-row ${isWin ? "winner" : ""}">
+                    <span>${isWin ? "👑 " : ""}${esc(nom)}</span>
+                    <div class="arc-tally-track"><div class="arc-tally-bar" style="width:${pct}%;"></div></div>
+                    <span style="text-align:right;">${cnt} (${pct}%)</span>
+                  </div>
+                `;
+              }).join("") : `<p class="arc-sub" style="margin:0;">${esc(s.hiddenNotice([]))}</p>`
+            ) : `<p class="arc-sub" style="margin:0;">🤫 ${esc(s.hiddenNotice(voterNames))}</p>`}
+          </div>
+        </div>
+
+        <div class="arc-card">
+          <form id="arcCustomPromptForm" style="display:flex; flex-wrap:wrap; gap:8px;">
+            <input type="text" id="arcCustomPromptInp" class="arc-input" style="flex:1; min-width:220px;" maxlength="160" placeholder="${esc(s.addPromptPh)}" required />
+            <button type="submit" class="btn-outline">+ ${esc(s.addPromptBtn)}</button>
+          </form>
+        </div>
+
+        <div class="arc-card">
+          <div class="arc-card-head">
+            <h3 class="arc-section-title">👑 ${esc(s.hallOfFame)} (${crowned.length})</h3>
+            ${Object.keys(aData.superlatives.votes || {}).length ? `<button type="button" class="btn-outline" data-aclear-sec="superlatives" data-vip-gate="1">${esc(s.clearVotes)}</button>` : ""}
+          </div>
+          ${crowned.length ? `
+            <div style="display:grid; gap:8px;">
+              ${crowned.map(c => `
+                <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:6px 12px; padding:8px 11px; background:#fff; border:1px solid var(--border); border-radius:4px; font-size:13px;">
+                  <span>${esc(c.prompt.text)}</span>
+                  <span class="arc-kicker-pill gold">👑 ${esc(c.winners.join(" & "))} (${c.maxC}/${c.total})</span>
+                </div>
+              `).join("")}
+            </div>
+          ` : `<p class="arc-sub" style="margin:0;">${esc(s.noCrownedYet)}</p>`}
+        </div>
+      `;
+    }
+
+    function renderBuzzerTab(es, s) {
+      const bz = aData.buzzer;
+      const list = bz.buzzes || [];
+      const iBuzzed = list.some(x => x.player === aPlayer);
+      const firstMs = list.length ? list[0].ms : 0;
+      const statusText = list.length ? s.firstState(list[0].player) : s.readyState;
+
+      return `
+        <div class="arc-card">
+          <div class="arc-card-head">
+            <h2 class="arc-section-title">${esc(s.buzzerTitle)}</h2>
+            <span class="arc-kicker-pill">${esc(es ? `Ronda #${bz.roundId}` : `Round #${bz.roundId}`)}</span>
+          </div>
+          <p class="arc-sub">${esc(s.buzzerSub)}</p>
+          <div class="arc-buzzer-arena">
+            <div class="arc-buzzer-wrap">
+              <button type="button" id="arcBigBuzzer" class="arc-big-buzzer ${iBuzzed ? "buzzed" : ""}" ${iBuzzed ? "disabled" : ""}>
+                ${esc(iBuzzed ? s.buzzedBtn : s.buzzBtn)}
+              </button>
+              <div role="status" aria-live="polite" style="margin-top:16px; font-weight:700; font-size:15px; color:${list.length ? "var(--oxblood)" : "var(--pine)"};">
+                ${list.length ? "🏆 " : "⚡ "}${esc(statusText)}
+              </div>
+              <button type="button" class="btn-outline" id="arcResetBuzzerBtn" style="margin-top:12px;">🔄 ${esc(s.armNext)}</button>
+            </div>
+            <div aria-live="polite">
+              <h3 class="arc-section-title" style="font-size:1.1rem; margin-bottom:8px;">${esc(s.arrivalOrder)}</h3>
+              ${list.length ? `
+                <div class="arc-buzz-list">
+                  ${list.map((b, i) => {
+                    const delta = (Math.max(0, b.ms - firstMs) / 1000).toFixed(2);
+                    return `
+                      <div class="arc-buzz-row ${i === 0 ? "first" : ""}">
+                        <span>${i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : `#${i + 1}`} ${esc(b.player)}</span>
+                        <span style="font-variant-numeric:tabular-nums; color:var(--ink-secondary);">${i === 0 ? (es ? "¡PRIMERO!" : "FIRST!") : `+${delta}s`}</span>
+                      </div>
+                    `;
+                  }).join("")}
+                </div>
+              ` : `<p class="arc-sub" style="margin:0;">${esc(s.noBuzzes)}</p>`}
+            </div>
+          </div>
+        </div>
+
+        <div class="arc-card">
+          <h3 class="arc-section-title" style="margin-bottom:4px;">${esc(s.sfxTitle)}</h3>
+          <p class="arc-sub">${esc(s.sfxSub)}</p>
+          <div class="arc-sfx-grid">
+            ${SFX_PADS.map(p => `
+              <button type="button" class="arc-sfx-pad" data-asfx="${p.id}">
+                <span class="arc-sfx-ico" aria-hidden="true">${p.ico}</span>
+                <span>${esc(es ? p.es : p.en)}</span>
+              </button>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderVaultTab(es, s) {
+      return `
+        <div class="arc-card">
+          <div class="arc-card-head">
+            <div>
+              <h2 class="arc-section-title">${esc(s.vaultTitle)}</h2>
+              <p class="arc-sub" style="margin:4px 0 0;">${esc(s.vaultSub)}</p>
+            </div>
+            <button type="button" class="btn-primary" id="arcExportPosterBtn">🖼️ ${esc(s.exportYearbook)}</button>
+          </div>
+        </div>
+
+        <div class="arc-card">
+          <div class="arc-card-head">
+            <h3 class="arc-section-title">💬 ${esc(s.quotesHeading)} (${aData.quotes.length})</h3>
+            ${aData.quotes.length ? `<button type="button" class="btn-outline" data-aclear-sec="quotes" data-vip-gate="1">${esc(s.clearQuotes)}</button>` : ""}
+          </div>
+          <form id="arcQuoteForm" style="display:grid; gap:8px; margin-bottom:14px;">
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <select id="arcQuoteSpeaker" class="arc-select" aria-label="${esc(s.whoSaidLbl)}">
+                ${DEFAULT_PEOPLE.map(p => `<option value="${esc(p)}" ${p === aPlayer ? "selected" : ""}>${esc(p)}</option>`).join("")}
+              </select>
+              <input type="text" id="arcQuoteTxt" class="arc-input" style="flex:1; min-width:200px;" maxlength="280" placeholder="${esc(s.quotePh)}" required />
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <input type="text" id="arcQuoteCtx" class="arc-input" style="flex:1; min-width:180px;" maxlength="120" placeholder="${esc(s.ctxPh)}" />
+              <button type="submit" class="btn-primary">${esc(s.pinQuoteBtn)}</button>
+            </div>
+          </form>
+          ${aData.quotes.length ? `
+            <div class="arc-vault-grid">
+              ${aData.quotes.map(q => `
+                <article class="arc-quote-card">
+                  <div class="arc-quote-mark" aria-hidden="true">“</div>
+                  <p class="arc-quote-text">${esc(q.quote)}</p>
+                  <div style="font-size:12px; color:var(--ink-secondary); margin-top:auto;">
+                    — <strong>${esc(q.speaker)}</strong>${q.context ? ` · <em>${esc(q.context)}</em>` : ""}
+                  </div>
+                  <div style="display:flex; justify-content:space-between; align-items:center; padding-top:6px; border-top:1px solid var(--border);">
+                    <button type="button" class="arc-react-btn" data-aheart-q="${esc(q.id)}">❤️ ${q.hearts || 0}</button>
+                    <button type="button" class="arc-del-btn" data-adel-kind="quote" data-adel-id="${esc(q.id)}" data-vip-gate="1" aria-label="Delete">×</button>
+                  </div>
+                </article>
+              `).join("")}
+            </div>
+          ` : `<p class="arc-sub" style="margin:0;">${esc(s.quotesEmpty)}</p>`}
+        </div>
+
+        <div class="arc-card">
+          <div class="arc-card-head">
+            <h3 class="arc-section-title">✉️ ${esc(s.capsuleHeading)} (${aData.capsule.length})</h3>
+            ${aData.capsule.length ? `<button type="button" class="btn-outline" data-aclear-sec="capsule" data-vip-gate="1">${esc(s.clearCapsule)}</button>` : ""}
+          </div>
+          <form id="arcCapsuleForm" style="display:grid; gap:8px; margin-bottom:14px;">
+            <input type="text" id="arcCapTxt" class="arc-input" maxlength="280" placeholder="${esc(s.capPh)}" required />
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+              <label style="display:inline-flex; align-items:center; gap:6px; font-size:12.5px; color:var(--ink-secondary); cursor:pointer;">
+                <input type="checkbox" id="arcCapSeal" checked />
+                <span>${esc(s.sealChk)}</span>
+              </label>
+              <button type="submit" class="btn-primary">${esc(s.dropCapBtn)}</button>
+            </div>
+          </form>
+          ${aData.capsule.length ? `
+            <div class="arc-vault-grid">
+              ${aData.capsule.map(c => `
+                <article class="arc-capsule-card">
+                  <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <strong style="font-size:13.5px;">${esc(c.author)} · 2027</strong>
+                    <button type="button" class="arc-del-btn" data-adel-kind="capsule" data-adel-id="${esc(c.id)}" data-vip-gate="1" aria-label="Delete">×</button>
+                  </div>
+                  ${c.sealed ? `
+                    <div class="arc-wax-overlay">
+                      <span class="arc-wax-seal">2027</span>
+                      <div style="font-size:12.5px; color:var(--ink-secondary);">${esc(s.sealedMsg(c.author))}</div>
+                      <button type="button" class="btn-outline" data-aseal-toggle="${esc(c.id)}">🔓 ${esc(s.breakSeal)}</button>
+                    </div>
+                  ` : `
+                    <p class="arc-quote-text" style="font-size:1rem;">${esc(c.text)}</p>
+                    <div style="margin-top:auto;">
+                      <button type="button" class="arc-react-btn" data-aseal-toggle="${esc(c.id)}">🔒 ${esc(s.reSeal)}</button>
+                    </div>
+                  `}
+                </article>
+              `).join("")}
+            </div>
+          ` : `<p class="arc-sub" style="margin:0;">${esc(s.capsuleEmpty)}</p>`}
+        </div>
+      `;
+    }
+
+    // ===== YEARBOOK POSTER PNG EXPORTER =====
+    async function exportYearbookPoster() {
+      const es = getLang() === "es";
+      const W = 1200, H = 1600;
+      const c = document.createElement("canvas");
+      c.width = W; c.height = H;
+      const ctx = c.getContext("2d");
+
+      ctx.fillStyle = "#eaf3f1"; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = "#f8fcfb"; ctx.fillRect(42, 42, W - 84, H - 84);
+      ctx.strokeStyle = "#0f5c5c"; ctx.lineWidth = 4; ctx.strokeRect(42, 42, W - 84, H - 84);
+      ctx.strokeStyle = "#bfd6d2"; ctx.lineWidth = 1.5; ctx.strokeRect(56, 56, W - 112, H - 112);
+
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#0f5c5c";
+      ctx.font = "700 18px 'Inter', system-ui, sans-serif";
+      ctx.fillText(es ? "EDICIÓN ESPECIAL · RECREO FAMILIAR" : "SPECIAL EDITION · FAMILY ARCADE", W / 2, 112);
+      ctx.fillStyle = "#122626";
+      ctx.font = "600 54px Georgia, serif";
+      ctx.fillText(es ? "Anuario Festivo 2026–2027" : "Holiday Yearbook 2026–2027", W / 2, 174);
+      ctx.fillStyle = "#567373";
+      ctx.font = "500 18px 'Inter', system-ui, sans-serif";
+      ctx.fillText("Simon · Jahaida · Yang · Nandeep · Karim · Charo · Emelie · Ryan · AJ", W / 2, 212);
+
+      ctx.strokeStyle = "#0f5c5c"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(96, 238); ctx.lineTo(W - 96, 238); ctx.stroke();
+
+      const wrapText = (txt, x, y, maxW, lh, maxLines = 3, closingSuffix = "") => {
+        const words = String(txt || "").split(/\s+/);
+        let line = "", yy = y, used = 0;
+        for (let wi = 0; wi < words.length; wi++) {
+          const w = words[wi];
+          const test = line ? `${line} ${w}` : w;
+          if (ctx.measureText(test).width > maxW && line) {
+            if (used + 1 >= maxLines) {
+              let clipped = line;
+              while (clipped.length > 4 && ctx.measureText(clipped + "…" + closingSuffix).width > maxW) clipped = clipped.slice(0, -1).trim();
+              ctx.fillText(clipped + "…" + closingSuffix, x, yy, maxW);
+              return yy + lh;
+            }
+            ctx.fillText(line, x, yy, maxW); yy += lh; used++;
+            line = w;
+          } else line = test;
+        }
+        if (line && used < maxLines) { ctx.fillText(line + closingSuffix, x, yy, maxW); yy += lh; }
+        return yy;
+      };
+
+      let curY = 285;
+      ctx.textAlign = "left";
+      // Section 1: Overheard Quotes
+      ctx.fillStyle = "#0f5c5c";
+      ctx.font = "700 16px 'Inter', system-ui, sans-serif";
+      ctx.fillText(es ? "FRASES MEMORABLES" : "OVERHEARD FAMILY QUOTES", 96, curY);
+      curY += 32;
+      const topQuotes = [...aData.quotes].sort((a, b) => (b.hearts || 0) - (a.hearts || 0)).slice(0, 4);
+      if (topQuotes.length) {
+        for (const q of topQuotes) {
+          ctx.fillStyle = "#122626"; ctx.font = "italic 23px Georgia, serif";
+          curY = wrapText(`“${q.quote}`, 96, curY, W - 192, 30, 2, "”");
+          ctx.fillStyle = "#355050"; ctx.font = "600 15px 'Inter', system-ui, sans-serif";
+          ctx.fillText(`— ${q.speaker}${q.context ? ` (${q.context})` : ""}`, 110, curY, W - 206);
+          curY += 30;
+        }
+      } else {
+        ctx.fillStyle = "#466161"; ctx.font = "italic 20px Georgia, serif";
+        ctx.fillText(es ? "Espacio reservado para las mejores frases del viaje…" : "Space reserved for legendary family one-liners…", 96, curY, W - 192);
+        curY += 44;
+      }
+
+      // Section 2: Crowned Superlatives
+      curY += 12;
+      ctx.fillStyle = "#0f5c5c"; ctx.font = "700 16px 'Inter', system-ui, sans-serif";
+      ctx.fillText(es ? "SUPERLATIVOS CORONADOS" : "CROWNED SUPERLATIVES", 96, curY);
+      curY += 30;
+      const prompts = allPrompts(es);
+      const crowned = prompts.map(p => {
+        if (!aData.superlatives.revealed[p.id]) return null;
+        const vm = aData.superlatives.votes[p.id] || {};
+        const counts = {};
+        Object.values(vm).forEach(n => { counts[n] = (counts[n] || 0) + 1; });
+        const srt = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+        if (!srt.length) return null;
+        return { text: p.text, winner: srt.filter(([, n]) => n === srt[0][1]).map(([k]) => k).join(" & ") };
+      }).filter(Boolean).slice(0, 5);
+      if (crowned.length) {
+        for (const item of crowned) {
+          ctx.fillStyle = "#b84422"; ctx.font = "700 17px 'Inter', system-ui, sans-serif";
+          ctx.fillText(`👑 ${item.winner}`, 96, curY, 184);
+          ctx.fillStyle = "#122626"; ctx.font = "500 17px 'Inter', system-ui, sans-serif";
+          curY = wrapText(item.text, 290, curY, W - 386, 24, 2);
+          curY += 8;
+        }
+      } else {
+        ctx.fillStyle = "#466161"; ctx.font = "italic 18px Georgia, serif";
+        ctx.fillText(es ? "Vota en Más Probable para coronar campeones." : "Vote & reveal in Most Likely To crown winners!", 96, curY, W - 192);
+        curY += 36;
+      }
+
+      // Section 3: Unsealed 2027 Predictions
+      curY += 12;
+      ctx.fillStyle = "#0f5c5c"; ctx.font = "700 16px 'Inter', system-ui, sans-serif";
+      const openCaps = aData.capsule.filter(x => !x.sealed).slice(0, 3);
+      const sealedCnt = aData.capsule.filter(x => x.sealed).length;
+      ctx.fillText(es ? `CÁPSULA 2027 (${sealedCnt} SELLADAS)` : `2027 TIME CAPSULE (${sealedCnt} WAX-SEALED)`, 96, curY);
+      curY += 30;
+      if (openCaps.length) {
+        for (const cap of openCaps) {
+          ctx.fillStyle = "#122626"; ctx.font = "500 19px Georgia, serif";
+          curY = wrapText(`${cap.author}: “${cap.text}`, 96, curY, W - 192, 26, 2, "”");
+          curY += 8;
+        }
+      } else {
+        ctx.fillStyle = "#466161"; ctx.font = "italic 18px Georgia, serif";
+        ctx.fillText(sealedCnt ? (es ? `${sealedCnt} predicciones permanecen selladas con lacre para 2027.` : `${sealedCnt} predictions remain wax-sealed for 2027!`) : (es ? "Aún sin predicciones registradas." : "No 2027 predictions dropped yet."), 96, curY, W - 192);
+        curY += 34;
+      }
+
+      // Section 4: Featured Mystery Monsters (preserving true 360:165 aspect ratio & strict frame bounds)
+      const mons = aData.monsters.slice(0, 3);
+      if (mons.length) {
+        const boxY = Math.max(curY + 20, 1085);
+        const maxBottom = H - 104;
+        const availArtH = maxBottom - (boxY + 24 + 54);
+        if (availArtH >= 180) {
+          const ph = Math.min(101, Math.floor(availArtH / 3));
+          const cardW = Math.round(ph * (360 / 165));
+          ctx.fillStyle = "#0f5c5c"; ctx.font = "700 16px 'Inter', system-ui, sans-serif";
+          ctx.fillText(es ? "SALÓN DE MONSTRUOS" : "FEATURED MYSTERY MONSTERS", 96, boxY);
+          const gap = (W - 192 - cardW * mons.length) / Math.max(1, mons.length + 1);
+          for (let i = 0; i < mons.length; i++) {
+            const m = mons[i];
+            const x = 96 + gap * (i + 1) + cardW * i;
+            const y = boxY + 22;
+            try {
+              const [hI, tI, lI] = await Promise.all([loadImg(m.headImg), loadImg(m.torsoImg), loadImg(m.legsImg)]);
+              ctx.fillStyle = "#fffdf9"; ctx.fillRect(x, y, cardW, ph * 3);
+              ctx.drawImage(hI, x, y, cardW, ph);
+              ctx.drawImage(tI, x, y + ph, cardW, ph);
+              ctx.drawImage(lI, x, y + ph * 2, cardW, ph);
+              ctx.strokeStyle = "#122626"; ctx.lineWidth = 2; ctx.strokeRect(x, y, cardW, ph * 3);
+              ctx.textAlign = "center"; ctx.fillStyle = "#122626"; ctx.font = "600 16px Georgia, serif";
+              ctx.fillText(m.title, x + cardW / 2, y + ph * 3 + 24, cardW + 24);
+              ctx.fillStyle = "#466161"; ctx.font = "500 13px 'Inter', system-ui, sans-serif";
+              ctx.fillText(`${m.headBy} · ${m.torsoBy} · ${m.legsBy}`, x + cardW / 2, y + ph * 3 + 44, cardW + 24);
+            } catch (e) {}
+          }
+        }
+      }
+
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#466161"; ctx.font = "500 14px 'Inter', system-ui, sans-serif";
+      ctx.fillText("fr33radic4l.github.io/holiday-menu · Family Arcade", W / 2, H - 70);
+
+      await exportCanvasPng(c, "family-yearbook-2026-2027.png");
+      toast(STR[getLang()].exportedPngToast);
+      playSfx("tada");
+    }
+
+    function renderArcade(preserveDrafts = false) {
+      const app = document.getElementById("arcadeApp");
+      if (!app) return;
+      const draftSnap = preserveDrafts ? captureFormDrafts() : null;
+      const es = getLang() === "es", s = STR[es ? "es" : "en"];
+      updateChrome();
+      let body = "";
+      if (aTab === "monster") body = renderMonsterLab(es, s);
+      else if (aTab === "bluff") body = renderBluffTab(es, s);
+      else if (aTab === "likely") body = renderLikelyTab(es, s);
+      else if (aTab === "buzzer") body = renderBuzzerTab(es, s);
+      else body = renderVaultTab(es, s);
+
+      app.innerHTML = renderTopBar(es, s) + body;
+      if (draftSnap) restoreFormDrafts(draftSnap);
+      if (aTab === "monster") initDrawCanvas();
+      updateTabsOverflow();
+      if (window.vipAuth && typeof window.vipAuth.updateUi === "function") window.vipAuth.updateUi();
+      pendingRemoteRender = false;
+    }
+
+    // ===== EVENT HANDLERS =====
+    function activateArcade(on) {
+      activeArcade = on;
+      if (on) {
+        renderArcade();
+        if (aSyncAvail === null || !aWs || aWs.readyState !== WebSocket.OPEN) {
+          aRecDelay = 1000;
+          tryConnectSync();
+        }
+      } else {
+        clearTimers();
+        closeWs();
+        updateChrome();
+      }
+    }
+
+    document.getElementById("evtArcadeBtn")?.addEventListener("click", () => activateArcade(true));
+    ["evtChristmasBtn", "evtDumplingsBtn", "evtRosterBtn", "evtNyeBtn", "evtSpBtn"].forEach(id => {
+      document.getElementById(id)?.addEventListener("click", () => activateArcade(false));
+    });
+
+    document.getElementById("arcSketchBtn")?.addEventListener("click", () => {
+      if (typeof window.openCustomLightbox === "function") {
+        const es = getLang() === "es";
+        window.openCustomLightbox(
+          "assets/arcade-sketch-full.jpg?v=1",
+          es ? "Ilustración de Recreo Familiar" : "Family Arcade illustration",
+          es ? "Recreo Familiar — Monstruos, Timbre y Cápsula 2027" : "Family Arcade — Monster Lab, Live Buzzer & 2027 Vault"
+        );
+      }
+    });
+
+    const arcTabs = document.getElementById("arcadeTabs");
+    arcTabs?.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-atab]");
+      if (!b) return;
+      aTab = b.dataset.atab;
+      renderArcade();
+    });
+    arcTabs?.addEventListener("keydown", (e) => {
+      const tabs = [...arcTabs.querySelectorAll("[data-atab]")];
+      const idx = tabs.indexOf(document.activeElement);
+      if (idx < 0) return;
+      let next = idx;
+      if (e.key === "ArrowRight") next = (idx + 1) % tabs.length;
+      else if (e.key === "ArrowLeft") next = (idx - 1 + tabs.length) % tabs.length;
+      else if (e.key === "Home") next = 0;
+      else if (e.key === "End") next = tabs.length - 1;
+      else return;
+      e.preventDefault();
+      tabs[next].focus();
+      aTab = tabs[next].dataset.atab;
+      renderArcade();
+    });
+    arcTabs?.addEventListener("scroll", updateTabsOverflow);
+    window.addEventListener("resize", updateTabsOverflow);
+
+    const appEl = document.getElementById("arcadeApp");
+    appEl?.addEventListener("click", async (e) => {
+      const es = getLang() === "es", s = STR[es ? "es" : "en"];
+
+      if (e.target.closest("#arcSoundBtn")) {
+        soundOn = !soundOn;
+        try { localStorage.setItem(ARC_SOUND_KEY, soundOn ? "1" : "0"); } catch (err) {}
+        if (soundOn) playSfx("pop", true);
+        renderArcade();
+        return;
+      }
+
+      // Monster mode switcher
+      const mm = e.target.closest("[data-amonmode]");
+      if (mm) {
+        if (mm.dataset.amonmode === monMode) return;
+        if (drawStrokes.length > 0 && !confirm(s.confirmDiscardStrokes)) return;
+        monMode = mm.dataset.amonmode; drawStrokes = []; renderArcade(); return;
+      }
+
+      // Color swatch & brush tools (in-place toggle to prevent full DOM rebuild / flicker!)
+      const sw = e.target.closest("[data-acolor]");
+      if (sw) { drawColor = sw.dataset.acolor; drawEraser = false; syncDrawToolsUi(); return; }
+      const sz = e.target.closest("[data-asize]");
+      if (sz) { drawSize = Number(sz.dataset.asize) || 7; drawEraser = false; syncDrawToolsUi(); return; }
+      if (e.target.id === "arcEraserBtn") { drawEraser = !drawEraser; syncDrawToolsUi(); return; }
+      if (e.target.id === "arcUndoBtn") { drawStrokes.pop(); redrawCanvas(); if (!drawStrokes.length && pendingRemoteRender) renderArcade(); return; }
+      if (e.target.id === "arcClearCanvasBtn") { drawStrokes = []; redrawCanvas(); if (pendingRemoteRender) renderArcade(); return; }
+
+      // Submit drawn panel (Couch or Relay)
+      if (e.target.id === "arcSubmitPanelBtn") {
+        if (!drawStrokes.length) { toast(s.drawSomethingFirst); return; }
+        const img = exportCleanPanelJpeg();
+        drawStrokes = [];
+        playSfx("pop");
+        if (monMode === "couch") {
+          if (couchStep === "head") {
+            couchPanels.headImg = img;
+            couchStep = "curtain_torso";
+          } else if (couchStep === "torso") {
+            couchPanels.torsoImg = img;
+            couchStep = "curtain_legs";
+          } else if (couchStep === "legs") {
+            couchPanels.legsImg = img;
+            couchPanels.title = randomMonsterName(es);
+            couchStep = "unfolded";
+            playSfx("tada");
+          }
+          renderArcade();
+        } else {
+          const step = currentDrawStep();
+          if (step === "head") {
+            aData.monsterDraft = { id: `dr_${Date.now()}`, headImg: img, headBy: aPlayer, torsoImg: "", torsoBy: "", startedAt: new Date().toISOString().slice(0, 16) };
+            saveState(); renderArcade();
+            await sendOp({ type: "arcadeMonsterDraft", step: "head", img, by: aPlayer });
+          } else if (step === "torso") {
+            if (aData.monsterDraft) { aData.monsterDraft.torsoImg = img; aData.monsterDraft.torsoBy = aPlayer; }
+            saveState(); renderArcade();
+            await sendOp({ type: "arcadeMonsterDraft", step: "torso", img, by: aPlayer });
+          } else if (step === "legs") {
+            const title = (document.getElementById("arcRelayTitleInp")?.value || relayTitleDraft || "").trim() || randomMonsterName(es);
+            const monId = `mon_${Date.now()}_${Math.floor(Math.random() * 999)}`;
+            relayTitleDraft = "";
+            playSfx("tada");
+            const d = aData.monsterDraft;
+            if (d) {
+              aData.monsters.unshift({
+                id: monId, title, headImg: d.headImg, torsoImg: d.torsoImg, legsImg: img,
+                headBy: d.headBy, torsoBy: d.torsoBy, legsBy: aPlayer, createdAt: new Date().toISOString().slice(0, 16),
+                reactions: { laugh: 0, gasp: 0, crown: 0 }
+              });
+              aData.monsterDraft = null;
+            }
+            saveState(); renderArcade(); toast(s.savedMonsterToast);
+            await sendOp({ type: "arcadeMonsterDraft", step: "legs", id: monId, img, by: aPlayer, title });
+          }
+        }
+        return;
+      }
+
+      if (e.target.id === "arcOpenCurtainBtn") {
+        if (couchStep === "curtain_torso") couchStep = "torso";
+        else if (couchStep === "curtain_legs") couchStep = "legs";
+        drawStrokes = [];
+        renderArcade();
+        return;
+      }
+      if (e.target.id === "arcRandMonNameBtn") {
+        couchPanels.title = randomMonsterName(es);
+        const inp = document.getElementById("arcMonTitleInp");
+        if (inp) inp.value = couchPanels.title;
+        playSfx("pop");
+        return;
+      }
+      if (e.target.id === "arcRandRelayNameBtn") {
+        relayTitleDraft = randomMonsterName(es);
+        const inp = document.getElementById("arcRelayTitleInp");
+        if (inp) inp.value = relayTitleDraft;
+        playSfx("pop");
+        return;
+      }
+      if (e.target.id === "arcSaveCouchMonBtn") {
+        const title = (document.getElementById("arcMonTitleInp")?.value || couchPanels.title || "").trim() || randomMonsterName(es);
+        const mon = {
+          id: `mon_${Date.now()}_${Math.floor(Math.random() * 999)}`,
+          title,
+          headImg: couchPanels.headImg, torsoImg: couchPanels.torsoImg, legsImg: couchPanels.legsImg,
+          headBy: couchPanels.headBy, torsoBy: couchPanels.torsoBy, legsBy: couchPanels.legsBy,
+          createdAt: new Date().toISOString().slice(0, 16),
+          reactions: { laugh: 0, gasp: 0, crown: 0 }
+        };
+        aData.monsters.unshift(mon);
+        couchStep = "head";
+        couchPanels = { headImg: "", headBy: aPlayer, torsoImg: "", torsoBy: DEFAULT_PEOPLE[(DEFAULT_PEOPLE.indexOf(aPlayer) + 1) % DEFAULT_PEOPLE.length], legsImg: "", legsBy: DEFAULT_PEOPLE[(DEFAULT_PEOPLE.indexOf(aPlayer) + 2) % DEFAULT_PEOPLE.length], title: "" };
+        saveState(); renderArcade(); toast(s.savedMonsterToast); playSfx("tada");
+        await sendOp({ type: "arcadeSaveMonster", monster: mon });
+        return;
+      }
+      if (e.target.id === "arcExportCouchMonBtn") {
+        try {
+          const title = (document.getElementById("arcMonTitleInp")?.value || couchPanels.title || "").trim() || "Mystery Creature";
+          const url = await stitchMonsterDataUrl({ ...couchPanels, title }, true);
+          downloadDataUrl(url, `${title.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 32) || "monster"}.png`);
+          toast(s.exportedPngToast);
+        } catch (err) { toast(s.exportErr); }
+        return;
+      }
+      if (e.target.id === "arcResetCouchMonBtn") {
+        couchStep = "head";
+        drawStrokes = [];
+        couchPanels = { headImg: "", headBy: aPlayer, torsoImg: "", torsoBy: DEFAULT_PEOPLE[(DEFAULT_PEOPLE.indexOf(aPlayer) + 1) % DEFAULT_PEOPLE.length], legsImg: "", legsBy: DEFAULT_PEOPLE[(DEFAULT_PEOPLE.indexOf(aPlayer) + 2) % DEFAULT_PEOPLE.length], title: "" };
+        renderArcade(); return;
+      }
+      if (e.target.id === "arcDiscardRelayBtn") {
+        window.vipAuth.require(async () => {
+          aData.monsterDraft = null; saveState(); renderArcade();
+          await sendOp({ type: "arcadeDeleteItem", kind: "draft", id: "draft" });
+        }, { reason: es ? "descartar un relevo de monstruo en curso" : "discard an active monster relay" });
+        return;
+      }
+
+      // Monster gallery zoom / PNG / react
+      const zm = e.target.closest("[data-amon-zoom]");
+      if (zm) {
+        const m = aData.monsters.find(x => x.id === zm.dataset.amonZoom);
+        if (m && typeof window.openCustomLightbox === "function") {
+          try {
+            const url = await stitchMonsterDataUrl(m, true);
+            window.openCustomLightbox(url, m.title, `${m.title} — ${m.headBy} · ${m.torsoBy} · ${m.legsBy}`);
+          } catch (err) { toast(s.exportErr); }
+        }
+        return;
+      }
+      const mp = e.target.closest("[data-amon-png]");
+      if (mp) {
+        const m = aData.monsters.find(x => x.id === mp.dataset.amonPng);
+        if (m) {
+          try {
+            const url = await stitchMonsterDataUrl(m, true);
+            downloadDataUrl(url, `${m.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 32) || "monster"}.png`);
+            toast(s.exportedPngToast);
+          } catch (err) { toast(s.exportErr); }
+        }
+        return;
+      }
+      const mr = e.target.closest("[data-amon-react]");
+      if (mr) {
+        const id = mr.dataset.amonReact, reaction = mr.dataset.areact;
+        const m = aData.monsters.find(x => x.id === id);
+        if (m) {
+          m.reactions = m.reactions || { laugh: 0, gasp: 0, crown: 0 };
+          m.reactions[reaction] = (m.reactions[reaction] || 0) + 1;
+          saveState(); renderArcade(); playSfx("pop");
+          await sendOp({ type: "arcadeReactMonster", id, reaction });
+        }
+        return;
+      }
+
+      // 2 Truths & a Lie interactions
+      const ls = e.target.closest("[data-alie-sel]");
+      if (ls) {
+        bluffLiePick = Number(ls.dataset.alieSel) || 0;
+        const vals = [0, 1, 2].map(i => document.getElementById(`arcBluffStmt${i}`)?.value || "");
+        renderArcade();
+        vals.forEach((v, i) => { const el = document.getElementById(`arcBluffStmt${i}`); if (el) el.value = v; });
+        return;
+      }
+      if (e.target.id === "arcInspireBtn") {
+        const ideas = BLUFF_IDEAS[es ? "es" : "en"];
+        toast(ideas[bluffIdeaIdx % ideas.length]);
+        bluffIdeaIdx++;
+        playSfx("pop");
+        return;
+      }
+      const bp = e.target.closest("[data-abluff-pick]");
+      if (bp) {
+        const id = bp.dataset.abluffPick, pick = Number(bp.dataset.apick);
+        const b = aData.bluffs.find(x => x.id === id);
+        if (b && !b.revealed && b.author !== aPlayer) {
+          b.guesses = b.guesses || {};
+          b.guesses[aPlayer] = pick;
+          saveState(); renderArcade(); playSfx("pop");
+          await sendOp({ type: "arcadeGuessBluff", id, player: aPlayer, pick });
+        }
+        return;
+      }
+      const pk = e.target.closest("[data-apeek]");
+      if (pk) { bluffPeekIds[pk.dataset.apeek] = !bluffPeekIds[pk.dataset.apeek]; renderArcade(); return; }
+      const br = e.target.closest("[data-abluff-reveal]");
+      if (br) {
+        const id = br.dataset.abluffReveal;
+        const b = aData.bluffs.find(x => x.id === id);
+        if (b && !b.revealed) {
+          if (br.dataset.aauthorRev !== "1" && !confirm(s.confirmHostReveal(b.author))) return;
+          b.revealed = true;
+          saveState(); renderArcade(); playSfx("tada");
+          await sendOp({ type: "arcadeRevealBluff", id });
+        }
+        return;
+      }
+
+      // Most Likely To interactions
+      if (e.target.id === "arcPrevPromptBtn" || e.target.id === "arcNextPromptBtn" || e.target.id === "arcRandPromptBtn") {
+        const prompts = allPrompts(es);
+        const curIdx = Math.max(0, prompts.findIndex(p => p.id === activePromptId));
+        let nextIdx = curIdx;
+        if (e.target.id === "arcPrevPromptBtn") nextIdx = (curIdx - 1 + prompts.length) % prompts.length;
+        else if (e.target.id === "arcNextPromptBtn") nextIdx = (curIdx + 1) % prompts.length;
+        else { nextIdx = Math.floor(Math.random() * prompts.length); playSfx("pop"); }
+        activePromptId = prompts[nextIdx].id;
+        renderArcade(); return;
+      }
+      const nom = e.target.closest("[data-asup-nom]");
+      if (nom) {
+        const pid = nom.dataset.apid, nominee = nom.dataset.asupNom;
+        aData.superlatives.votes[pid] = { ...(aData.superlatives.votes[pid] || {}), [aPlayer]: nominee };
+        saveState(); renderArcade(); playSfx("pop");
+        await sendOp({ type: "arcadeVoteSuperlative", promptId: pid, voter: aPlayer, nominee });
+        return;
+      }
+      if (e.target.id === "arcToggleRevealPromptBtn") {
+        const pid = e.target.dataset.apid;
+        const nextRev = !aData.superlatives.revealed[pid];
+        if (nextRev) { aData.superlatives.revealed[pid] = true; playSfx("tada"); }
+        else { delete aData.superlatives.revealed[pid]; }
+        saveState(); renderArcade();
+        await sendOp({ type: "arcadeRevealSuperlative", promptId: pid, revealed: nextRev });
+        return;
+      }
+
+      // Live Buzzer & Soundboard
+      if (e.target.id === "arcBigBuzzer") {
+        const bz = aData.buzzer;
+        if (!bz.buzzes.some(x => x.player === aPlayer)) {
+          const estMs = bz.buzzes.length ? (bz.buzzes[bz.buzzes.length - 1].ms + 1) : 0;
+          bz.buzzes.push({ player: aPlayer, ms: estMs });
+          playSfx("buzz");
+          saveState(); renderArcade();
+          await sendOp({ type: "arcadeBuzz", player: aPlayer, roundId: bz.roundId });
+        }
+        return;
+      }
+      if (e.target.id === "arcResetBuzzerBtn") {
+        aData.buzzer = { roundId: (aData.buzzer.roundId || 0) + 1, armedAt: Date.now(), buzzes: [] };
+        playSfx("ding");
+        saveState(); renderArcade();
+        document.getElementById("arcBigBuzzer")?.focus({ preventScroll: true });
+        await sendOp({ type: "arcadeBuzzerReset" });
+        return;
+      }
+      const sfx = e.target.closest("[data-asfx]");
+      if (sfx) { playSfx(sfx.dataset.asfx, true); return; }
+
+      // Quote Vault & 2027 Capsule
+      const hq = e.target.closest("[data-aheart-q]");
+      if (hq) {
+        const id = hq.dataset.aheartQ;
+        const q = aData.quotes.find(x => x.id === id);
+        if (q) { q.hearts = (q.hearts || 0) + 1; saveState(); renderArcade(); playSfx("pop"); await sendOp({ type: "arcadeHeartQuote", id }); }
+        return;
+      }
+      const st = e.target.closest("[data-aseal-toggle]");
+      if (st) {
+        const id = st.dataset.asealToggle;
+        const c = aData.capsule.find(x => x.id === id);
+        if (c) {
+          if (c.sealed && !confirm(s.confirmBreakSeal(c.author))) return;
+          c.sealed = !c.sealed; saveState(); renderArcade(); playSfx(c.sealed ? "pop" : "ding");
+          await sendOp({ type: "arcadeToggleSeal", id });
+        }
+        return;
+      }
+      if (e.target.id === "arcExportPosterBtn") {
+        try { await exportYearbookPoster(); } catch (err) { toast(s.exportErr); }
+        return;
+      }
+
+      // VIP-gated deletes & clears
+      const del = e.target.closest("[data-adel-kind]");
+      if (del) {
+        const kind = del.dataset.adelKind, id = del.dataset.adelId;
+        window.vipAuth.require(async () => {
+          if (!confirm(s.confirmDel)) return;
+          if (kind === "monster") aData.monsters = aData.monsters.filter(x => x.id !== id);
+          else if (kind === "bluff") aData.bluffs = aData.bluffs.filter(x => x.id !== id);
+          else if (kind === "quote") aData.quotes = aData.quotes.filter(x => x.id !== id);
+          else if (kind === "capsule") aData.capsule = aData.capsule.filter(x => x.id !== id);
+          else if (kind === "prompt") {
+            aData.superlatives.customPrompts = aData.superlatives.customPrompts.filter(x => x.id !== id);
+            delete aData.superlatives.votes[id]; delete aData.superlatives.revealed[id];
+          }
+          saveState(); renderArcade();
+          await sendOp({ type: "arcadeDeleteItem", kind, id });
+        }, { reason: es ? "eliminar un elemento de Recreo Familiar" : "delete a Family Arcade item" });
+        return;
+      }
+      const clr = e.target.closest("[data-aclear-sec]");
+      if (clr) {
+        const section = clr.dataset.aclearSec;
+        const secLabel = s.secNames[section] || section;
+        window.vipAuth.require(async () => {
+          if (!confirm(s.confirmClear(secLabel))) return;
+          if (section === "monsters") { aData.monsters = []; aData.monsterDraft = null; }
+          else if (section === "bluffs") aData.bluffs = [];
+          else if (section === "superlatives") { aData.superlatives.votes = {}; aData.superlatives.revealed = {}; }
+          else if (section === "quotes") aData.quotes = [];
+          else if (section === "capsule") aData.capsule = [];
+          saveState(); renderArcade();
+          await sendOp({ type: "arcadeClearSection", section });
+        }, { reason: es ? `borrar ${secLabel}` : `clear ${secLabel}` });
+        return;
+      }
+    });
+
+    appEl?.addEventListener("change", (e) => {
+      if (e.target.id === "arcPlayerSel") {
+        aPlayer = e.target.value;
+        savePlayer();
+        if (monMode === "couch" && couchStep === "head") couchPanels.headBy = aPlayer;
+        renderArcade();
+      } else if (e.target.id === "arcCouchCurArtist") {
+        if (couchStep === "head") couchPanels.headBy = e.target.value;
+        else if (couchStep === "torso") couchPanels.torsoBy = e.target.value;
+        else if (couchStep === "legs") couchPanels.legsBy = e.target.value;
+      } else if (e.target.id === "arcCouchNextArtist") {
+        if (couchStep === "curtain_torso") couchPanels.torsoBy = e.target.value;
+        else if (couchStep === "curtain_legs") couchPanels.legsBy = e.target.value;
+      }
+    });
+
+    appEl?.addEventListener("input", (e) => {
+      if (e.target.id === "arcMonTitleInp") couchPanels.title = e.target.value;
+      else if (e.target.id === "arcRelayTitleInp") relayTitleDraft = e.target.value;
+    });
+
+    appEl?.addEventListener("submit", async (e) => {
+      const s = STR[getLang()];
+      if (e.target.id === "arcBluffForm") {
+        e.preventDefault();
+        const stmts = [0, 1, 2].map(i => (document.getElementById(`arcBluffStmt${i}`)?.value || "").trim());
+        if (stmts.some(x => !x)) { toast(s.fillAll3); return; }
+        const bluff = {
+          id: `blf_${Date.now()}_${Math.floor(Math.random() * 999)}`,
+          author: aPlayer, statements: stmts, lieIndex: bluffLiePick, guesses: {}, revealed: false,
+          createdAt: new Date().toISOString().slice(0, 16)
+        };
+        aData.bluffs.unshift(bluff);
+        bluffLiePick = 0;
+        saveState(); renderArcade(); toast(s.bluffPosted); playSfx("ding");
+        await sendOp({ type: "arcadeAddBluff", bluff });
+        return;
+      }
+      if (e.target.id === "arcCustomPromptForm") {
+        e.preventDefault();
+        const inp = document.getElementById("arcCustomPromptInp");
+        const text = (inp?.value || "").trim();
+        if (!text) return;
+        const p = { id: `cp_${Date.now()}_${Math.floor(Math.random() * 999)}`, text, by: aPlayer };
+        aData.superlatives.customPrompts.unshift(p);
+        activePromptId = p.id;
+        saveState(); renderArcade(); playSfx("pop");
+        await sendOp({ type: "arcadeAddPrompt", id: p.id, text, by: aPlayer });
+        return;
+      }
+      if (e.target.id === "arcQuoteForm") {
+        e.preventDefault();
+        const speaker = document.getElementById("arcQuoteSpeaker")?.value || aPlayer;
+        const quote = (document.getElementById("arcQuoteTxt")?.value || "").trim();
+        const context = (document.getElementById("arcQuoteCtx")?.value || "").trim();
+        if (!quote) return;
+        const q = { id: `qt_${Date.now()}_${Math.floor(Math.random() * 999)}`, speaker, quote, context, addedBy: aPlayer, createdAt: new Date().toISOString().slice(0, 16), hearts: 0 };
+        aData.quotes.unshift(q);
+        saveState(); renderArcade(); playSfx("pop");
+        await sendOp({ type: "arcadeAddQuote", id: q.id, speaker, quote, context, addedBy: aPlayer });
+        return;
+      }
+      if (e.target.id === "arcCapsuleForm") {
+        e.preventDefault();
+        const text = (document.getElementById("arcCapTxt")?.value || "").trim();
+        const sealed = !!document.getElementById("arcCapSeal")?.checked;
+        if (!text) return;
+        const cap = { id: `cap_${Date.now()}_${Math.floor(Math.random() * 999)}`, author: aPlayer, text, sealed, createdAt: new Date().toISOString().slice(0, 16) };
+        aData.capsule.unshift(cap);
+        saveState(); renderArcade(); playSfx("ding");
+        await sendOp({ type: "arcadeAddCapsule", id: cap.id, author: aPlayer, text, sealed });
+      }
+    });
+
+    // Spacebar buzzer shortcut on Buzzer tab (guarded against modals, repeat, and form fields)
+    document.addEventListener("keydown", (e) => {
+      if (!activeArcade || aTab !== "buzzer" || e.code !== "Space" || e.repeat) return;
+      if (document.getElementById("vipModal")?.classList.contains("open") || document.getElementById("imageLightbox")?.classList.contains("open")) return;
+      const ae = document.activeElement;
+      const tag = ae?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      if (tag === "BUTTON" && ae.id !== "arcBigBuzzer" && ae.id !== "arcTabBuzzer" && ae.id !== "arcResetBuzzerBtn") return;
+      const btn = document.getElementById("arcBigBuzzer");
+      if (btn && !btn.disabled) { e.preventDefault(); btn.click(); }
+    });
+
+    document.getElementById("arcSyncPill")?.addEventListener("click", () => { aSyncAvail = null; aRecDelay = 1000; clearTimers(); closeWs(); tryConnectSync(); });
+    window.addEventListener("online", () => { if (activeArcade) { aRecDelay = 1000; tryConnectSync(); } });
+    window.addEventListener("offline", () => { if (activeArcade && aSyncAvail === true) setSyncPill("offline"); });
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && activeArcade && (!aWs || aWs.readyState !== WebSocket.OPEN)) { aRecDelay = 1000; tryConnectSync(); } });
+    ["langEnBtn", "langEsBtn"].forEach(id => { document.getElementById(id)?.addEventListener("click", () => { setTimeout(() => { updateChrome(); if (activeArcade) renderArcade(); }, 0); }); });
+
+    updateChrome();
+    if (activeArcade) { renderArcade(); tryConnectSync(); }
   })();
   </script>
 </body>
