@@ -9469,14 +9469,26 @@
     }
     .arc-shelf-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(192px, 224px));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fill, minmax(176px, 214px));
+      gap: 15px;
     }
     .arc-shelf-grid.is-4col {
       grid-template-columns: repeat(4, minmax(0, 1fr));
       max-width: 944px;
       gap: 14px;
     }
+    .arc-shelf.is-xmas .arc-shelf-count { background: #e9f2ec; color: #244734; border-color: #b7d1c0; }
+    .arc-shelf.is-nye .arc-shelf-count { background: #fdf4dc; color: #875d0b; border-color: #e4cb86; }
+    .arc-shelf.is-sp .arc-shelf-count { background: #f2ecf7; color: #563274; border-color: #cfb8e3; }
+    .arc-shelf.is-roster .arc-shelf-count { background: #e6f0f7; color: #1e4b6c; border-color: #b2cde0; }
+    .arc-shelf.is-xmas .arc-tile:hover { border-color: #3f7a58; }
+    .arc-shelf.is-nye .arc-tile:hover { border-color: #e5b84b; }
+    .arc-shelf.is-sp .arc-tile:hover { border-color: #9b6ec4; }
+    .arc-shelf.is-roster .arc-tile:hover { border-color: #4f94c4; }
+    .arc-tile-stat.xmas { background: rgba(34, 78, 53, 0.92); border-color: #9ed4b4; color: #f2fbf5; }
+    .arc-tile-stat.nye { background: rgba(138, 92, 12, 0.92); border-color: #f3d47e; color: #fff8e0; }
+    .arc-tile-stat.sp { background: rgba(88, 48, 122, 0.92); border-color: #d6b8f0; color: #faf4ff; }
+    .arc-tile-stat.roster { background: rgba(29, 76, 110, 0.92); border-color: #9ecae8; color: #f0f8ff; }
     @media (max-width: 699px) {
       .arc-shelf-grid,
       .arc-shelf-grid.is-4col {
@@ -9842,7 +9854,7 @@
     <nav class="nav-bar" aria-label="Primary navigation">
       <div class="tabs-scroll-wrap" id="arcadeTabsWrap">
         <div class="tabs" id="arcadeTabs" role="tablist" aria-label="Family Arcade views">
-          <button class="tab-btn active" id="arcTabHome" type="button" role="tab" aria-selected="true" aria-controls="arcadeApp" data-atab="home">Library <span class="tab-count" id="arcHomeCount">9</span></button>
+          <button class="tab-btn active" id="arcTabHome" type="button" role="tab" aria-selected="true" aria-controls="arcadeApp" data-atab="home">Library <span class="tab-count" id="arcHomeCount">25</span></button>
           <button class="tab-btn" id="arcTabNahla" type="button" role="tab" aria-selected="false" aria-controls="arcadeApp" data-atab="nahla">🐾 Nahla's Games <span class="tab-count" id="arcNahlaCount">4</span></button>
           <button class="tab-btn" id="arcTabMonster" type="button" role="tab" aria-selected="false" aria-controls="arcadeApp" data-atab="monster">Monster Lab <span class="tab-count" id="arcMonsterCount">0</span></button>
           <button class="tab-btn" id="arcTabBluff" type="button" role="tab" aria-selected="false" aria-controls="arcadeApp" data-atab="bluff">2 Truths 1 Lie <span class="tab-count" id="arcBluffCount">0</span></button>
@@ -10820,6 +10832,7 @@
     ];
 
     const thumbSrc = (id) => `assets/${id}.jpg?v=5`;
+    window.getThumbImg = (id) => thumbSrc(id);
 
     const RECIPES = [
       {
@@ -18332,6 +18345,7 @@
     const DEFAULT_PEOPLE = ["Simon", "Jahaida", "Yang", "Nandeep", "Charo", "Emelie", "Ryan", "AJ"];
     const DEFAULT_START = "09:30";
     const R_IMG = (name) => `assets/roster/${name}`;
+    window.getRosterImg = (name) => R_IMG(name);
     const WHEEL_COLORS = ["#1f4b6e", "#2b676e", "#3d6a89", "#536b80", "#2c748a", "#5f839c", "#345973", "#49797f", "#668299", "#285870"];
 
     const PRODUCTS = [
@@ -21424,6 +21438,7 @@
     const DEFAULT_PEOPLE = ["Simon", "Jahaida", "Yang", "Nandeep", "Karim", "Charo", "Emelie", "Ryan", "AJ"];
 
     const N_IMG = (name) => `assets/nye/${name}`;
+    window.getNyeImg = (name) => N_IMG(name);
 
     const CATEGORIES = [
       { id: "all",     en: "All (14)",       es: "Todas (14)" },
@@ -23850,6 +23865,7 @@
     const DEFAULT_PEOPLE = ["Simon", "Jahaida", "Yang", "Nandeep", "Karim", "Charo", "Emelie", "Ryan", "AJ"];
 
     const SP_IMG = (name) => `assets/sp/${name}`;
+    window.getSpImg = (name) => SP_IMG(name);
 
     // Exact artist mapping verified against visible signatures in the uploaded paintings:
     // Emelie ("Emelie"), Simon ("SB ♥ JB"), Charo ("RV'26"), Jahaida ("JB"),
@@ -25479,16 +25495,25 @@
         tabNahla: "🐾 Nahla's Games",
         libBackBtn: "← Library",
         libAll: "All Shelves", libNahla: "🐾 Nahla's Arcade", libParty: "🎉 Couch Party", libStudio: "🎨 Studio & Vault",
+        libXmas: "🎄 Christmas", libNye: "🎆 Peru NYE", libSp: "🖼️ S&P Gallery", libRoster: "🧹 Roster",
         libWhatsLive: "What's Live",
-        libLiveEmpty: "9 family games & creative toys · live-synced across every phone!",
+        libLiveEmpty: "25 family games & activities across every section · tap any cover to jump straight in!",
         libShelfNahla: "🐾 Nahla's Arcade",
         libShelfNahlaDesc: "Play as Nahla with her 5 real toys · live top-5 Family Leaderboards",
         libShelfParty: "🎉 Couch Party & Live Multiplayer",
         libShelfPartyDesc: "Open together on everyone's phones for real-time voting, bluffing & buzzer races",
         libShelfStudio: "🎨 Creative Studio & 2027 Keepsakes",
         libShelfStudioDesc: "Folded-paper monsters, overheard family quotes, wax seals & printable PNG posters",
+        libShelfXmas: "🎄 Christmas Menu Games",
+        libShelfXmasDesc: "Festive trivia, oven-timing pro challenges & recipe puzzles from the Christmas Menu",
+        libShelfNye: "🎆 Peru New Year Games",
+        libShelfNyeDesc: "Midnight grapes blitz, under-the-bed fortune oracle & Peruvian tradition trivia",
+        libShelfSp: "🖼️ S&P Gallery Games",
+        libShelfSpDesc: "Guess the family painter from cropped brushstrokes, spot fake critiques & absurd bids",
+        libShelfRoster: "🧹 Cleaner Roster Game",
+        libShelfRosterDesc: "Spin the wheel of chance to assign household cleaning tasks fairly",
         libViewScores: "🏆 High Scores →",
-        libPlayCta: "▶ Play", libOpenCta: "Open →",
+        libPlayCta: "▶ Play", libOpenCta: "Open →", libJumpCta: "▶ Jump In ↗",
         libTiles: {
           dash:    { title: "Nahla's Zoomie Dash",     tag: "Endless Runner", meta: "1P · Double-Jump & Night Glow 2×" },
           heist:   { title: "Midnight Toy Heist",      tag: "Retro Maze",     meta: "1P · Pac-Man House Labyrinth" },
@@ -25498,7 +25523,23 @@
           likely:  { title: "Most Likely To…",         tag: "Superlatives",   meta: "24+ Prompts · Hidden Tally Reveal" },
           buzzer:  { title: "Live Game-Show Buzzer",   tag: "Race to Buzz",   meta: "Millisecond Order · 6 Sound FX" },
           monster: { title: "Mystery Monster Lab",     tag: "Exquisite Corpse", meta: "Pass-the-Phone or Live Relay · PNG" },
-          vault:   { title: "Quote Vault & 2027",      tag: "Time Capsule",   meta: "Quotes · Wax Seals · Yearbook PNG" }
+          vault:   { title: "Quote Vault & 2027",      tag: "Time Capsule",   meta: "Quotes · Wax Seals · Yearbook PNG" },
+          xMatch:  { title: "Match-Up Puzzle",         tag: "Photo Match",    meta: "Christmas Menu · Pair Dishes & Pics" },
+          xIng:    { title: "Ingredient Match",        tag: "Kitchen Clue",   meta: "Christmas Menu · Guess by Ingredients" },
+          xMem:    { title: "Memory Pairs",            tag: "Card Flip",      meta: "Christmas Menu · Classic Memory Grid" },
+          xQuiz:   { title: "Chef's Quiz",             tag: "Food Trivia",    meta: "Christmas Menu · Timed Leaderboard" },
+          xQuizPro:{ title: "Chef's Quiz Pro",         tag: "Pro Trivia",     meta: "Christmas Menu · Expert Chef Rounds" },
+          xOven:   { title: "Pass the Oven",           tag: "Timing Pro",     meta: "Christmas Menu · Order Oven Starts" },
+          nPapas:  { title: "Las Tres Papas",          tag: "Fortune Oracle", meta: "Peru NYE · 3 Potatoes Under the Bed" },
+          nUvas:   { title: "12 Uvas Blitz",           tag: "Speed Tap",      meta: "Peru NYE · Midnight Grape Reflexes" },
+          nMatch:  { title: "Cábala Match",            tag: "Memory Match",   meta: "Peru NYE · Pair Lucky Traditions" },
+          nTrivia: { title: "NYE Trivia",              tag: "Peru Quiz",      meta: "Peru NYE · Traditions & Cábalas" },
+          nPro:    { title: "NYE Trivia Pro",          tag: "Pro Trivia",     meta: "Peru NYE · Hardcore Peru Edition" },
+          sWho:    { title: "Who Painted It?",         tag: "Detective",      meta: "S&P Gallery · Standard & Hard Crops" },
+          sPair:   { title: "Pair the Crop",           tag: "Canvas Match",   meta: "S&P Gallery · Match Twin Brushstrokes" },
+          sCritic: { title: "Fake Critic",             tag: "Art Bluff",      meta: "S&P Gallery · Spot the Real Critique" },
+          sPrice:  { title: "Price Is Absurd",         tag: "Auction Guess",  meta: "S&P Gallery · Wild Appraisal Estimates" },
+          rWheel:  { title: "Spin & Assign Wheel",     tag: "Chore Wheel",    meta: "Cleaner Roster · Random Task Roulette" }
         },
         tabMonster: "Monster Lab", tabBluff: "2 Truths 1 Lie", tabLikely: "Most Likely", tabBuzzer: "Live Buzzer", tabVault: "Quote Vault",
         // Nahla's Arcade
@@ -25675,16 +25716,25 @@
         tabNahla: "🐾 Juegos de Nahla",
         libBackBtn: "← Biblioteca",
         libAll: "Todas", libNahla: "🐾 Arcade de Nahla", libParty: "🎉 Fiesta en Vivo", libStudio: "🎨 Estudio y 2027",
+        libXmas: "🎄 Navidad", libNye: "🎆 Año Nuevo", libSp: "🖼️ Galería S&P", libRoster: "🧹 Limpieza",
         libWhatsLive: "En Vivo",
-        libLiveEmpty: "9 juegos y actividades familiares · ¡sincronizados en todos los teléfonos!",
+        libLiveEmpty: "25 juegos y actividades familiares en todas las secciones · ¡toca cualquiera para entrar!",
         libShelfNahla: "🐾 Arcade de Nahla",
         libShelfNahlaDesc: "Juega como Nahla con sus 5 juguetes reales · Tabla de Récords en vivo",
         libShelfParty: "🎉 Fiesta en Vivo (Multijugador)",
         libShelfPartyDesc: "Ábranlo juntos en cada teléfono para votar, descubrir mentiras y competir en el timbre",
         libShelfStudio: "🎨 Estudio Creativo y Cápsula 2027",
         libShelfStudioDesc: "Monstruos doblados, frases familiares, sellos de lacre y pósters PNG descargables",
+        libShelfXmas: "🎄 Juegos del Menú Navideño",
+        libShelfXmasDesc: "Trivias culinarias, retos de horno y rompecabezas de la cena navideña",
+        libShelfNye: "🎆 Juegos de Año Nuevo Peruano",
+        libShelfNyeDesc: "12 uvas contrarreloj, oráculo de las tres papas y trivias de cábalas peruanas",
+        libShelfSp: "🖼️ Juegos de la Galería S&P",
+        libShelfSpDesc: "Adivina quién pintó cada lienzo, descubre críticas falsas y precios absurdos",
+        libShelfRoster: "🧹 Juego de Limpieza",
+        libShelfRosterDesc: "Gira la ruleta del azar para asignar las tareas de limpieza en familia",
         libViewScores: "🏆 Récords →",
-        libPlayCta: "▶ Jugar", libOpenCta: "Abrir →",
+        libPlayCta: "▶ Jugar", libOpenCta: "Abrir →", libJumpCta: "▶ Ir al Juego ↗",
         libTiles: {
           dash:    { title: "Zoomies de Nahla",        tag: "Corredor",       meta: "1J · Doble Salto y Brillo 2×" },
           heist:   { title: "Robo de Medianoche",      tag: "Laberinto",      meta: "1J · Laberinto estilo Pac-Man" },
@@ -25694,7 +25744,23 @@
           likely:  { title: "Más Probable…",           tag: "Superlativos",   meta: "24+ Preguntas · Revelación" },
           buzzer:  { title: "Timbre en Vivo",          tag: "Competencia",    meta: "Orden al Milisegundo · 6 Efectos" },
           monster: { title: "Lab de Monstruos",        tag: "Cadáver Exquisito", meta: "Pasar Teléfono o Relevo · PNG" },
-          vault:   { title: "Frases y Cápsula 2027",   tag: "Recuerdos",      meta: "Frases · Lacres · Anuario PNG" }
+          vault:   { title: "Frases y Cápsula 2027",   tag: "Recuerdos",      meta: "Frases · Lacres · Anuario PNG" },
+          xMatch:  { title: "Emparejar Platos",        tag: "Fotos",          meta: "Menú Navideño · Une Platos y Fotos" },
+          xIng:    { title: "Ingredientes Clave",      tag: "Pistas",         meta: "Menú Navideño · Adivina el Plato" },
+          xMem:    { title: "Memoria Navideña",        tag: "Cartas",         meta: "Menú Navideño · Parejas Clásicas" },
+          xQuiz:   { title: "Quiz del Chef",           tag: "Trivia",         meta: "Menú Navideño · Tabla Cronometrada" },
+          xQuizPro:{ title: "Quiz del Chef Pro",       tag: "Trivia Pro",     meta: "Menú Navideño · Nivel Experto" },
+          xOven:   { title: "Pasa el Horno",           tag: "Tiempo Pro",     meta: "Menú Navideño · Ordena el Horno" },
+          nPapas:  { title: "Las Tres Papas",          tag: "Oráculo",        meta: "Año Nuevo · 3 Papas Bajo la Cama" },
+          nUvas:   { title: "12 Uvas Blitz",           tag: "Velocidad",      meta: "Año Nuevo · Reflejos de Medianoche" },
+          nMatch:  { title: "Cábala Match",            tag: "Memoria",        meta: "Año Nuevo · Parejas de Tradiciones" },
+          nTrivia: { title: "Trivia Año Nuevo",        tag: "Quiz Perú",      meta: "Año Nuevo · Tradiciones y Cábalas" },
+          nPro:    { title: "Trivia Pro Perú",         tag: "Trivia Pro",     meta: "Año Nuevo · Edición Experto" },
+          sWho:    { title: "¿Quién Lo Pintó?",        tag: "Detective",      meta: "Galería S&P · Modo Normal y Difícil" },
+          sPair:   { title: "Empareja el Recorte",     tag: "Lienzos",        meta: "Galería S&P · Pinceladas Gemelas" },
+          sCritic: { title: "Crítico Falso",           tag: "Engaño Arte",    meta: "Galería S&P · Detecta la Crítica Real" },
+          sPrice:  { title: "Precio Absurdo",          tag: "Subasta",        meta: "Galería S&P · Adivina la Tasación" },
+          rWheel:  { title: "Ruleta de Limpieza",      tag: "Ruleta",         meta: "Limpieza · Asigna Tareas al Azar" }
         },
         tabMonster: "Monstruos", tabBluff: "2 Verdades 1 Mentira", tabLikely: "Más Probable", tabBuzzer: "Timbre Vivo", tabVault: "Frases y 2027",
         nhDashBtn: "🏃 Zoomies", nhHeistBtn: "👻 Robo", nhToyBtn: "🎪 Lluvia", nhBarkBtn: "🧱 Bark-anoid", nhScoresBtn: "🏆 Récords",
@@ -26381,7 +26447,7 @@
       tabMap.forEach(([id, label, cid]) => {
         const b = document.getElementById(id);
         if (!b) return;
-        const defCnt = cid === "arcHomeCount" ? "9" : cid === "arcNahlaCount" ? "4" : "0";
+        const defCnt = cid === "arcHomeCount" ? "25" : cid === "arcNahlaCount" ? "4" : "0";
         const cnt = document.getElementById(cid)?.textContent || defCnt;
         b.innerHTML = `${esc(label)} <span class="tab-count" id="${cid}">${esc(cnt)}</span>`;
         const on = b.dataset.atab === aTab;
@@ -26694,33 +26760,38 @@
         liveChips.push(`<button type="button" class="arc-live-jump" data-arc-launch="buzzer">🚨 ${esc(es ? `Timbre #${aData.buzzer.roundId}: ${buzzLead.player}` : `Buzzer #${aData.buzzer.roundId}: ${buzzLead.player}`)}</button>`);
       }
 
+      const xThumb = (id) => (typeof window.getThumbImg === "function" ? window.getThumbImg(id) : `assets/${id}.jpg?v=5`);
+      const nThumb = (fn) => (typeof window.getNyeImg === "function" ? window.getNyeImg(fn) : `assets/nye/${fn}`);
+      const sThumb = (fn) => (typeof window.getSpImg === "function" ? window.getSpImg(fn) : `assets/sp/${fn}`);
+
       const shelves = [
         {
           id: "nahla",
+          cls: "",
           title: s.libShelfNahla,
           desc: s.libShelfNahlaDesc,
           actionHtml: `<button type="button" class="btn-outline" style="font-size:12px; padding:4px 10px;" data-arc-launch="nahla:scores">${esc(s.libViewScores)}</button>`,
           tiles: [
             {
-              launch: "nahla:dash", cover: "cover-zoomie-dash.jpg", cta: s.libPlayCta,
+              launch: "nahla:dash", imgSrc: ARC_COVER("cover-zoomie-dash.jpg"), cta: s.libPlayCta,
               ...s.libTiles.dash,
               stat: topDash ? `🏆 ${Number(topDash.score).toLocaleString()} · ${topDash.player}` : (es ? "NUEVO" : "NEW"),
               statCls: topDash ? "gold" : "hot"
             },
             {
-              launch: "nahla:heist", cover: "cover-midnight-heist.jpg", cta: s.libPlayCta,
+              launch: "nahla:heist", imgSrc: ARC_COVER("cover-midnight-heist.jpg"), cta: s.libPlayCta,
               ...s.libTiles.heist,
               stat: topHeist ? `🏆 ${Number(topHeist.score).toLocaleString()} · ${topHeist.player}` : (es ? "NUEVO" : "NEW"),
               statCls: topHeist ? "gold" : "hot"
             },
             {
-              launch: "nahla:frenzy", cover: "cover-toy-frenzy.jpg", cta: s.libPlayCta,
+              launch: "nahla:frenzy", imgSrc: ARC_COVER("cover-toy-frenzy.jpg"), cta: s.libPlayCta,
               ...s.libTiles.frenzy,
               stat: topToy ? `🏆 ${Number(topToy.score).toLocaleString()} · ${topToy.player}` : (es ? "NUEVO" : "NEW"),
               statCls: topToy ? "gold" : "hot"
             },
             {
-              launch: "nahla:bark", cover: "cover-barkanoid.jpg", cta: s.libPlayCta,
+              launch: "nahla:bark", imgSrc: ARC_COVER("cover-barkanoid.jpg"), cta: s.libPlayCta,
               ...s.libTiles.bark,
               stat: topBark ? `🏆 ${Number(topBark.score).toLocaleString()} · ${topBark.player}` : (es ? "NUEVO" : "NEW"),
               statCls: topBark ? "gold" : "hot"
@@ -26729,24 +26800,25 @@
         },
         {
           id: "party",
+          cls: "",
           title: s.libShelfParty,
           desc: s.libShelfPartyDesc,
           actionHtml: "",
           tiles: [
             {
-              launch: "bluff", cover: "cover-bluff.jpg", cta: s.libOpenCta,
+              launch: "bluff", imgSrc: ARC_COVER("cover-bluff.jpg"), cta: s.libOpenCta,
               ...s.libTiles.bluff,
               stat: openBluffs > 0 ? (es ? `${openBluffs} EN VIVO` : `${openBluffs} OPEN`) : `${aData.bluffs.length} ${es ? "RONDAS" : "ROUNDS"}`,
               statCls: openBluffs > 0 ? "hot" : ""
             },
             {
-              launch: "likely", cover: "cover-most-likely.jpg", cta: s.libOpenCta,
+              launch: "likely", imgSrc: ARC_COVER("cover-most-likely.jpg"), cta: s.libOpenCta,
               ...s.libTiles.likely,
               stat: `${totalVotes} ${es ? "VOTOS" : "VOTES"}`,
               statCls: totalVotes > 0 ? "gold" : ""
             },
             {
-              launch: "buzzer", cover: "cover-buzzer.jpg", cta: s.libPlayCta,
+              launch: "buzzer", imgSrc: ARC_COVER("cover-buzzer.jpg"), cta: s.libPlayCta,
               ...s.libTiles.buzzer,
               stat: `${es ? "RONDA" : "ROUND"} #${aData.buzzer.roundId || 1}`,
               statCls: ""
@@ -26755,32 +26827,89 @@
         },
         {
           id: "studio",
+          cls: "",
           title: s.libShelfStudio,
           desc: s.libShelfStudioDesc,
           actionHtml: "",
           tiles: [
             {
-              launch: "monster", cover: "cover-monster-lab.jpg", cta: s.libOpenCta,
+              launch: "monster", imgSrc: ARC_COVER("cover-monster-lab.jpg"), cta: s.libOpenCta,
               ...s.libTiles.monster,
               stat: relayActive ? (es ? "¡RELEVO VIVO!" : "RELAY LIVE!") : `${aData.monsters.length} ${es ? "CREACIONES" : "MONSTERS"}`,
               statCls: relayActive ? "hot" : ""
             },
             {
-              launch: "vault", cover: "cover-quote-vault.jpg", cta: s.libOpenCta,
+              launch: "vault", imgSrc: ARC_COVER("cover-quote-vault.jpg"), cta: s.libOpenCta,
               ...s.libTiles.vault,
               stat: `${aData.quotes.length} 💬 · ${sealedCaps} 🔒`,
               statCls: ""
             }
+          ]
+        },
+        {
+          id: "xmas",
+          cls: "is-xmas",
+          title: s.libShelfXmas,
+          desc: s.libShelfXmasDesc,
+          actionHtml: `<button type="button" class="btn-outline" style="font-size:12px; padding:4px 10px;" data-ext-launch="xmas:leaderboard">${esc(s.libViewScores)}</button>`,
+          tiles: [
+            { extLaunch: "xmas:match",       imgSrc: xThumb("beef-wellington"),       cta: s.libJumpCta, ...s.libTiles.xMatch,   stat: es ? "🎄 NAVIDAD" : "🎄 XMAS", statCls: "xmas" },
+            { extLaunch: "xmas:ingredients", imgSrc: xThumb("cranberry-punch-sumac"), cta: s.libJumpCta, ...s.libTiles.xIng,     stat: es ? "🎄 NAVIDAD" : "🎄 XMAS", statCls: "xmas" },
+            { extLaunch: "xmas:memory",      imgSrc: xThumb("black-and-white-macaroons"), cta: s.libJumpCta, ...s.libTiles.xMem, stat: es ? "🎄 NAVIDAD" : "🎄 XMAS", statCls: "xmas" },
+            { extLaunch: "xmas:quiz",        imgSrc: xThumb("classic-apple-pie"),     cta: s.libJumpCta, ...s.libTiles.xQuiz,    stat: es ? "⏱ QUIZ" : "⏱ QUIZ",       statCls: "xmas" },
+            { extLaunch: "xmas:quizpro",     imgSrc: xThumb("rack-of-pork"),          cta: s.libJumpCta, ...s.libTiles.xQuizPro, stat: "⭐ PRO",                        statCls: "gold" },
+            { extLaunch: "xmas:passoven",    imgSrc: xThumb("classic-roast-potatoes"),cta: s.libJumpCta, ...s.libTiles.xOven,    stat: "🔥 PRO",                        statCls: "hot" }
+          ]
+        },
+        {
+          id: "nye",
+          cls: "is-nye",
+          title: s.libShelfNye,
+          desc: s.libShelfNyeDesc,
+          actionHtml: `<button type="button" class="btn-outline" style="font-size:12px; padding:4px 10px;" data-ext-launch="nye:leaderboard">${esc(s.libViewScores)}</button>`,
+          tiles: [
+            { extLaunch: "nye:papas",     imgSrc: nThumb("potatoes.jpg"),      cta: s.libJumpCta, ...s.libTiles.nPapas,  stat: es ? "🎆 PERÚ" : "🎆 PERU", statCls: "nye" },
+            { extLaunch: "nye:uvas",      imgSrc: nThumb("grapes.jpg"),        cta: s.libJumpCta, ...s.libTiles.nUvas,   stat: "⏱ 12×",                    statCls: "hot" },
+            { extLaunch: "nye:match",     imgSrc: nThumb("ekeko.jpg"),         cta: s.libJumpCta, ...s.libTiles.nMatch,  stat: es ? "🎆 PERÚ" : "🎆 PERU", statCls: "nye" },
+            { extLaunch: "nye:trivia",    imgSrc: nThumb("pisco-toast.jpg"),   cta: s.libJumpCta, ...s.libTiles.nTrivia, stat: es ? "⏱ QUIZ" : "⏱ QUIZ",   statCls: "nye" },
+            { extLaunch: "nye:triviapro", imgSrc: nThumb("florecimiento.jpg"), cta: s.libJumpCta, ...s.libTiles.nPro,    stat: "⭐ PRO",                    statCls: "gold" }
+          ]
+        },
+        {
+          id: "sp",
+          cls: "is-sp",
+          title: s.libShelfSp,
+          desc: s.libShelfSpDesc,
+          actionHtml: `<button type="button" class="btn-outline" style="font-size:12px; padding:4px 10px;" data-ext-launch="sp:leaderboard">${esc(s.libViewScores)}</button>`,
+          tiles: [
+            { extLaunch: "sp:who",    imgSrc: sThumb("crop-emelie-a.jpg"), cta: s.libJumpCta, ...s.libTiles.sWho,    stat: "🖼️ S&P", statCls: "sp" },
+            { extLaunch: "sp:pair",   imgSrc: sThumb("crop-charo-a.jpg"),  cta: s.libJumpCta, ...s.libTiles.sPair,   stat: "🖼️ S&P", statCls: "sp" },
+            { extLaunch: "sp:critic", imgSrc: sThumb("aj.jpg"),            cta: s.libJumpCta, ...s.libTiles.sCritic, stat: "🖼️ S&P", statCls: "sp" },
+            { extLaunch: "sp:price",  imgSrc: sThumb("jahaida.jpg"),       cta: s.libJumpCta, ...s.libTiles.sPrice,  stat: "💰 BID",  statCls: "gold" }
+          ]
+        },
+        {
+          id: "roster",
+          cls: "is-roster",
+          title: s.libShelfRoster,
+          desc: s.libShelfRosterDesc,
+          actionHtml: "",
+          tiles: [
+            { extLaunch: "roster:wheel", imgSrc: "assets/roster-sketch.jpg?v=3", cta: s.libJumpCta, ...s.libTiles.rWheel, stat: es ? "🧹 RULETA" : "🧹 WHEEL", statCls: "roster" }
           ]
         }
       ];
 
       const visibleShelves = arcShelfFilter === "all" ? shelves : shelves.filter(sh => sh.id === arcShelfFilter);
       const filters = [
-        ["all", `${s.libAll} (9)`],
+        ["all", `${s.libAll} (25)`],
         ["nahla", `${s.libNahla} (4)`],
         ["party", `${s.libParty} (3)`],
-        ["studio", `${s.libStudio} (2)`]
+        ["studio", `${s.libStudio} (2)`],
+        ["xmas", `${s.libXmas} (6)`],
+        ["nye", `${s.libNye} (5)`],
+        ["sp", `${s.libSp} (4)`],
+        ["roster", `${s.libRoster} (1)`]
       ];
 
       return `
@@ -26798,7 +26927,7 @@
         </div>
 
         ${visibleShelves.map(sh => `
-          <section class="arc-shelf" aria-labelledby="arcShelfHead_${sh.id}">
+          <section class="arc-shelf ${sh.cls || ""}" aria-labelledby="arcShelfHead_${sh.id}">
             <div class="arc-shelf-head">
               <div class="arc-shelf-title-wrap">
                 <h2 class="arc-shelf-title" id="arcShelfHead_${sh.id}">${esc(sh.title)}</h2>
@@ -26809,8 +26938,8 @@
             <p class="arc-shelf-desc">${esc(sh.desc)}</p>
             <div class="arc-shelf-grid ${sh.tiles.length === 4 ? "is-4col" : ""}">
               ${sh.tiles.map(t => `
-                <button type="button" class="arc-tile" data-arc-launch="${esc(t.launch)}" aria-label="${esc(t.title)} — ${esc(t.meta)}">
-                  <img class="arc-tile-img" src="${ARC_COVER(t.cover)}" alt="" loading="lazy" />
+                <button type="button" class="arc-tile" ${t.extLaunch ? `data-ext-launch="${esc(t.extLaunch)}"` : `data-arc-launch="${esc(t.launch)}"`} aria-label="${esc(t.title)} — ${esc(t.meta)}">
+                  <img class="arc-tile-img" src="${esc(t.imgSrc)}" alt="" loading="lazy" />
                   <div class="arc-tile-top">
                     <span class="arc-tile-tag">${esc(t.tag)}</span>
                     <span class="arc-tile-stat ${t.statCls}">${esc(t.stat)}</span>
@@ -30325,6 +30454,48 @@
         playSfx("pop");
         renderArcade();
         document.getElementById("arcadeTabsWrap")?.scrollIntoView?.({ behavior: "smooth", block: "nearest" });
+        return;
+      }
+      const extLnch = e.target.closest("[data-ext-launch]");
+      if (extLnch) {
+        const [sec, target] = extLnch.dataset.extLaunch.split(":");
+        if (nahlaFocused) toggleNahlaFocus(false);
+        stopNahlaLoop();
+        aTab = "home";
+        playSfx("pop");
+        if (sec === "xmas") {
+          document.getElementById("evtChristmasBtn")?.click();
+          document.getElementById("tabGallery")?.click();
+          setTimeout(() => {
+            const btn = document.querySelector(`[data-gmode="${target}"]`);
+            btn?.click();
+            (document.getElementById("galleryContainer") || btn)?.scrollIntoView?.({ behavior: "smooth", block: "start" });
+          }, 30);
+        } else if (sec === "nye") {
+          document.getElementById("evtNyeBtn")?.click();
+          setTimeout(() => {
+            document.getElementById("nyeTabGames")?.click();
+            setTimeout(() => {
+              document.querySelector(`#nyeApp [data-ngame="${target}"]`)?.click();
+              document.getElementById("nyeTabsWrap")?.scrollIntoView?.({ behavior: "smooth", block: "start" });
+            }, 25);
+          }, 30);
+        } else if (sec === "sp") {
+          document.getElementById("evtSpBtn")?.click();
+          setTimeout(() => {
+            document.getElementById("spTabGames")?.click();
+            setTimeout(() => {
+              document.querySelector(`#spApp [data-sgame="${target}"]`)?.click();
+              document.getElementById("spTabsWrap")?.scrollIntoView?.({ behavior: "smooth", block: "start" });
+            }, 25);
+          }, 30);
+        } else if (sec === "roster") {
+          document.getElementById("evtRosterBtn")?.click();
+          setTimeout(() => {
+            document.querySelector('#rosterTabs [data-rtab="wheel"]')?.click();
+            document.getElementById("rosterTabsWrap")?.scrollIntoView?.({ behavior: "smooth", block: "start" });
+          }, 30);
+        }
         return;
       }
 
