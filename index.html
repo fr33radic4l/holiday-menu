@@ -9994,6 +9994,158 @@
     }
     .tbl-lore-box summary::-webkit-details-marker { display: none; }
 
+    /* Always-accessible How-to-Play (i) button & modal */
+    .arc-topbar-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .arc-help-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1.5px solid var(--pine);
+      background: var(--pine-soft);
+      color: var(--pine);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .arc-help-btn:hover { background: var(--pine); color: #f6fbfa; }
+    .arc-help-ico {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--pine);
+      color: #f6fbfa;
+      font-style: italic;
+      font-family: Georgia, serif;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .arc-help-btn:hover .arc-help-ico { background: #f6fbfa; color: var(--pine); }
+
+    .arc-help-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1050;
+      background: rgba(8, 28, 30, 0.72);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .arc-help-backdrop.open { display: flex; }
+    .arc-help-sheet {
+      position: relative;
+      width: 100%;
+      max-width: 520px;
+      max-height: min(86dvh, 720px);
+      overflow-y: auto;
+      background: #fffdf8;
+      color: #162b2b;
+      border: 2px solid #0f5c5c;
+      border-radius: 14px;
+      padding: 20px 20px 18px;
+      box-shadow: 0 18px 46px rgba(6, 24, 26, 0.36);
+    }
+    .arc-help-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid #c3d7d4;
+      background: #f2f8f7;
+      color: #0f5c5c;
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .arc-help-kicker {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #0f5c5c;
+      margin-bottom: 4px;
+      padding-right: 40px;
+    }
+    .arc-help-sheet h2 {
+      font-family: var(--serif);
+      font-size: 1.4rem;
+      margin: 0 28px 8px 0;
+      color: #102a2a;
+    }
+    .arc-help-steps {
+      margin: 8px 0 14px;
+      padding-left: 18px;
+      display: grid;
+      gap: 6px;
+      font-size: 13.5px;
+      line-height: 1.42;
+      color: #263f3f;
+    }
+    .arc-help-ex-box {
+      background: #f1f8f6;
+      border: 1.5px solid #bdd9d4;
+      border-radius: 10px;
+      padding: 12px 13px;
+      margin: 10px 0 12px;
+    }
+    .arc-help-ex-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: #0f5c5c;
+      margin-bottom: 7px;
+    }
+    .arc-help-ex-list {
+      margin: 0;
+      padding-left: 16px;
+      display: grid;
+      gap: 6px;
+      font-size: 13px;
+      line-height: 1.4;
+      color: #193535;
+    }
+    .arc-help-tip {
+      background: #fdf6e3;
+      border: 1px solid #e3cb89;
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 12.5px;
+      line-height: 1.4;
+      color: #634306;
+    }
+    .arc-help-qspot {
+      background: #fff;
+      border: 1.5px dashed #0f5c5c;
+      border-radius: 8px;
+      padding: 9px 11px;
+      margin-top: 9px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #0d3a3c;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
     .arc-back-btn {
       display: inline-flex;
       align-items: center;
@@ -10458,6 +10610,16 @@
     <div class="sp-modal-sheet">
       <button class="sp-modal-close" id="spModalCloseBtn" type="button" aria-label="Close artwork placard">&times;</button>
       <div id="spModalBody"></div>
+    </div>
+  </div>
+
+  <!-- ARCADE HOW-TO-PLAY HELP MODAL -->
+  <div class="arc-help-backdrop" id="arcHelpModal" role="dialog" aria-modal="true" aria-labelledby="arcHelpTitle">
+    <div class="arc-help-sheet">
+      <button class="arc-help-close" id="arcHelpCloseBtn" type="button" aria-label="Close instructions">&times;</button>
+      <div class="arc-help-kicker" id="arcHelpKicker">How to Play</div>
+      <h2 id="arcHelpTitle">Game Instructions</h2>
+      <div id="arcHelpBody"></div>
     </div>
   </div>
 
@@ -27100,6 +27262,7 @@
 
     // ===== RENDERERS =====
     function renderTopBar(es, s) {
+      const showHelp = aTab !== "home";
       return `
         <div class="arc-topbar">
           <div class="arc-player-wrap">
@@ -27109,10 +27272,13 @@
               ${DEFAULT_PEOPLE.map(p => `<option value="${esc(p)}" ${p === aPlayer ? "selected" : ""}>${esc(p)}</option>`).join("")}
             </select>
           </div>
-          <button type="button" class="arc-sound-btn" id="arcSoundBtn" aria-pressed="${soundOn}">
-            <span aria-hidden="true">${soundOn ? "🔊" : "🔇"}</span>
-            <span>${esc(soundOn ? s.soundOn : s.soundOff)}</span>
-          </button>
+          <div class="arc-topbar-actions">
+            ${showHelp ? `<button type="button" class="arc-help-btn" id="arcHelpBtn" aria-label="${esc(es ? "Cómo jugar y ejemplos" : "How to play & examples")}"><span class="arc-help-ico" aria-hidden="true">i</span><span>${esc(es ? "Cómo Jugar" : "How to Play")}</span></button>` : ""}
+            <button type="button" class="arc-sound-btn" id="arcSoundBtn" aria-pressed="${soundOn}">
+              <span aria-hidden="true">${soundOn ? "🔊" : "🔇"}</span>
+              <span>${esc(soundOn ? s.soundOn : s.soundOff)}</span>
+            </button>
+          </div>
         </div>
       `;
     }
@@ -30668,6 +30834,7 @@
                 <span class="nahla-hud-badge" id="nhHudHearts" aria-label="${esc(s.nhAriaLives)}">❤️❤️❤️</span>
                 <button type="button" class="nahla-hud-btn" id="nhPauseBtn" aria-label="${esc(s.nhPauseAria)}" title="Pause (P)">⏸</button>
                 <button type="button" class="nahla-hud-btn" id="nhHudSoundBtn" aria-label="${esc(s.nhMuteAria)}" aria-pressed="${soundOn}">${soundOn ? "🔊" : "🔇"}</button>
+                <button type="button" class="nahla-hud-btn" id="nhHudHelpBtn" aria-label="${esc(es ? "Cómo jugar" : "How to play")}" title="How to play">ⓘ</button>
                 <button type="button" class="nahla-hud-btn" id="nhFocusBtn" aria-label="${esc(s.nhFocusAria)}" title="Fullscreen stage">${nahlaFocused ? "✕" : "⛶"}</button>
               </div>
             </div>
@@ -31108,6 +31275,7 @@
               <div class="tbl-timer-big ${left <= 30 ? "urgent" : ""}" id="sfTimerVal">${fmtSec(left)}</div>
             </div>
             <div style="display:flex; flex-wrap:wrap; gap:6px;">
+              <button type="button" class="btn-outline" id="sfQuestionIdeasBtn">💡 ${esc(es ? "Ideas de Preguntas" : "Question Ideas")}</button>
               ${sf.status === "playing" ? `<button type="button" class="btn-primary" id="sfGoVoteBtn">🗳️ ${esc(es ? "Votar al Espía" : "Call a Vote")}</button>` : ""}
               <button type="button" class="btn-outline" id="sfRevealBtn">👁 ${esc(es ? "Revelar Todo" : "Reveal Spy")}</button>
             </div>
@@ -31921,6 +32089,506 @@
       `;
     }
 
+    // ===== ALWAYS-ACCESSIBLE HOW-TO-PLAY GUIDES & TABLE INTERACTION EXAMPLES =====
+    const SPYFALL_SAMPLE_QS = {
+      en: [
+        "What's the biggest thing that could go wrong here?",
+        "Are we dressed fancy, cozy, or risking a stain right now?",
+        "Would Nahla be welcome here, or trying to sneak in?",
+        "What is the first thing you smell when you walk into this moment?",
+        "Who at this table would immediately try to take charge here?",
+        "Is the vibe loud and chaotic, or quiet and sneaky?",
+        "What's in your hands right now?",
+        "Would you rather be here before dinner or after 2 drinks?",
+        "If someone fell asleep here, would anyone notice?",
+        "What's the #1 rule you'd break here if nobody was watching?"
+      ],
+      es: [
+        "¿Qué es lo peor que podría salir mal en este momento?",
+        "¿Estamos vestidos elegantes, cómodos o en riesgo de mancharnos?",
+        "¿Nahla estaría invitada aquí o intentando colarse?",
+        "¿Qué es lo primero que hueles al entrar a esta escena?",
+        "¿Quién de esta mesa intentaría tomar el mando aquí?",
+        "¿El ambiente es ruidoso y caótico, o silencioso y sigiloso?",
+        "¿Qué tienes en las manos en este momento?",
+        "¿Prefieres estar aquí antes de cenar o después de un par de copas?",
+        "Si alguien se quedara dormido aquí, ¿alguien se daría cuenta?",
+        "¿Qué regla romperías aquí si nadie estuviera mirando?"
+      ]
+    };
+
+    function getArcadeGuide(key, es) {
+      const G = {
+        spyfall: es ? {
+          kicker: "Espía Navideño · 6–10 min · 1 o Todos los Teléfonos",
+          title: "Cómo Jugar: ¿Quién Olvidó el Horno?",
+          steps: [
+            "<strong>Repartan los roles:</strong> Todos reciben la misma <em>escena secreta</em> y un rol único—excepto <strong>1 Espía</strong> que no sabe dónde está.",
+            "<strong>Hagan preguntas por turnos:</strong> Pregunta a una persona de la mesa algo sutil (ni muy obvio ni muy vago). Quien responde pregunta al siguiente.",
+            "<strong>Atrapen o roben:</strong> Cuando suene el reloj (o sospechen), voten al Espía. ¡Si el Espía adivina la escena secreta, roba la victoria!"
+          ],
+          exTitle: "💬 Ejemplos de Preguntas Inteligentes",
+          examples: [
+            "<strong>Para probar a alguien sin delatar el lugar:</strong> <em>«¿Nahla estaría invitada aquí o intentando colarse?»</em>",
+            "<strong>Pregunta de ambiente:</strong> <em>«¿Qué es lo primero que hueles al entrar?»</em> o <em>«¿Estamos elegantes o en riesgo de mancharnos?»</em>",
+            "<strong>Cómo disimular si eres el Espía:</strong> Responde con confianza pero vago: <em>«Depende de quién esté a cargo hoy»</em> o <em>«Definitivamente un poco caótico con esta familia»</em>."
+          ],
+          tip: "Consejo: Abre la lista de escenas posibles abajo y toca cada una para tacharla mientras escuchas pistas.",
+          hasSpyQ: true
+        } : {
+          kicker: "Holiday Spyfall · 6–10 min · Own Phone or Pass-One",
+          title: "How to Play: Who Forgot the Oven?",
+          steps: [
+            "<strong>Deal secret roles:</strong> Everyone gets the same <em>secret holiday scene</em> plus a quirky role—except <strong>1 Secret Spy</strong> who has no idea where they are.",
+            "<strong>Ask around the table:</strong> Ask one player a clever question—specific enough to test if they know the scene, vague enough not to give it away to the Spy! Whoever answers asks someone else next.",
+            "<strong>Vote or Steal:</strong> Call a vote before time runs out. If the Spy is caught—or anytime during voting—the Spy gets <strong>1 final guess</strong> at the secret scene to steal the win!"
+          ],
+          exTitle: "💬 Example Questions to Ask (and How to Bluff!)",
+          examples: [
+            "<strong>Great non-spy test:</strong> <em>“Would Nahla be invited here, or trying to sneak in?”</em>",
+            "<strong>Sensory clue:</strong> <em>“What's the first thing you smell here?”</em> or <em>“Are we dressed fancy, cozy, or risking a stain?”</em>",
+            "<strong>Social clue:</strong> <em>“Who at this table would try to take charge here?”</em>",
+            "<strong>If you're the Spy (how to bluff):</strong> Sound confident and slightly vague—<em>“Honestly, it depends who's hosting!”</em> or <em>“Definitely a little chaotic with this crew.”</em>"
+          ],
+          tip: "Pro tip: Tap “Possible Holiday Scenes” on your phone to cross off locations as you eliminate them!",
+          hasSpyQ: true
+        },
+        taboo: es ? {
+          kicker: "Tabú Familiar · 3–5 min · Pasar 1 Teléfono",
+          title: "Cómo Jugar: Tabú Familiar",
+          steps: [
+            "<strong>Dividan la mesa en 2 equipos</strong> (Equipo Nahla vs Equipo Chef).",
+            "<strong>Describe la palabra de arriba</strong> sin decir ninguna de las 4 palabras prohibidas en rojo (ni partes de la palabra).",
+            "<strong>Vigilancia rival:</strong> Alguien del equipo contrario mira tu pantalla para pulsar <strong>🚨 TABÚ -1</strong> si se te escapa una prohibida."
+          ],
+          exTitle: "🗣️ Ejemplo de Carta y Giros Caos",
+          examples: [
+            "<strong>Palabra:</strong> <em>Beef Wellington</em> (Prohibidas: beef, pastry, mushroom, roast) → ✅ Di: <em>«¡El plato estrella navideño de Gordon Ramsay envuelto en masa dorada!»</em>",
+            "<strong>⚡ Giro 1-Palabra (×2 pts):</strong> Solo puedes dar pistas de una palabra: <em>«¡Gordon! ¡Corteza! ¡Navidad!»</em>",
+            "<strong>🎭 Giro Mímica (×2 pts):</strong> ¡Sin hablar—actúalo para tu equipo!"
+          ],
+          tip: "Consejo: Si te trabas en una carta, pulsa ⏭ PASAR rápido—¡no cuesta puntos!"
+        } : {
+          kicker: "Family Taboo · 3–5 min · Pass 1 Phone",
+          title: "How to Play: Family Taboo",
+          steps: [
+            "<strong>Split the table into 2 teams</strong> (Team Nahla vs Team Chef).",
+            "<strong>Get your team to shout the top word</strong> without saying any of the 4 red forbidden words (or rhyming / spelling them!).",
+            "<strong>Opponent watches your screen:</strong> One person from the other team peeks over your shoulder ready to smash <strong>🚨 TABOO -1</strong> if you slip!"
+          ],
+          exTitle: "🗣️ Example Turn & Chaos Twists",
+          examples: [
+            "<strong>Card:</strong> <em>Beef Wellington</em> (Forbidden: beef, pastry, mushroom, roast) → ✅ Say: <em>“Gordon Ramsay's famous Christmas centerpiece wrapped in golden crust!”</em> · ❌ Don't say: <em>“It's a beef roast!”</em>",
+            "<strong>⚡ 1-Word Clues Twist (×2 pts):</strong> Give single-word clues only: <em>“Gordon!” “Crust!” “Fancy!”</em>",
+            "<strong>🎭 Act It Out Twist (×2 pts):</strong> Zero talking—instant charades!"
+          ],
+          tip: "Pro tip: Stuck on a tough card? Smash ⏭ SKIP immediately—skips are free!"
+        },
+        feud: es ? {
+          kicker: "100 Familiares Dijeron · 6–10 min · Encuesta en Vivo",
+          title: "Cómo Jugar: Table Feud",
+          steps: [
+            "<strong>Encuesta rápida (o Tablero Instantáneo):</strong> En modo En Vivo, todos envían 1–2 respuestas cortas desde su teléfono (o pasando uno).",
+            "<strong>Volteen el tablero:</strong> El equipo en turno dice respuestas en voz alta; el anfitrión toca los espacios ocultos para voltearlos y sumar al bote.",
+            "<strong>3 Strikes = Robo:</strong> Tras 3 fallos (✕ ✕ ✕), el otro equipo tiene <strong>1 intento</strong> para robar todo el bote."
+          ],
+          exTitle: "📋 Ejemplo en la Mesa",
+          examples: [
+            "<strong>Pregunta:</strong> <em>«¿Peor tarea del Cleaner Roster?»</em> → Respuestas cortas como <em>«Baños»</em> o <em>«Sótano»</em> se agrupan automáticamente.",
+            "<strong>En juego:</strong> <em>«¡Fregar el baño con el paño rojo!»</em> → ¡Ding! #1 en el tablero (+36 pts)."
+          ],
+          tip: "Consejo: En la encuesta en vivo, escriban respuestas de 1–2 palabras para que las coincidencias se agrupen mejor."
+        } : {
+          kicker: "Family Feud · 6–10 min · Own Phone or Pass-One",
+          title: "How to Play: Table Feud Poll",
+          steps: [
+            "<strong>Poll the table (or Instant Play):</strong> Tap <em>Poll Our Table Live</em> so everyone submits 1–2 short answers on their phone, then tap <em>Reveal Feud Board</em> to auto-cluster them into ranked slots!",
+            "<strong>Guess aloud & flip:</strong> Team A calls out guesses; the host taps matching slots to flip them and build the pot, or hits <strong>🚨 Strike (✕)</strong> on misses.",
+            "<strong>3 Strikes = Steal!</strong> After ✕ ✕ ✕, the other team huddles for <strong>1 collective guess</strong> to steal the entire pot!"
+          ],
+          exTitle: "📋 Example Table Round",
+          examples: [
+            "<strong>Prompt:</strong> <em>“Worst chore on the Cleaner Roster?”</em> → Short entries like <em>“Toilets”</em> or <em>“Basement”</em> cluster together automatically.",
+            "<strong>Table shout:</strong> <em>“Scrubbing toilets with the red cloth!”</em> → Host taps #1 slot → <em>Ding! +36 pts into the pot!</em>"
+          ],
+          tip: "Pro tip: Want zero setup? Tap ⚡ Instant Play Board for pre-built family survey boards right away!"
+        },
+        court: es ? {
+          kicker: "Corte de Nahla · 3–5 min · Quiplash o Debate Oral",
+          title: "Cómo Jugar: La Corte de Nahla",
+          steps: [
+            "<strong>Elige el estilo de la ronda:</strong> <em>Respuestas Secretas (Quiplash)</em> para escribir frases anónimas, o <em>Debate 30s</em> para que 2 acusados discutan en voz alta.",
+            "<strong>Presenten su caso:</strong> Defiendan lo indefendible, echen la culpa a otro o convenzan a la Jueza Nahla.",
+            "<strong>Voto y Mazo:</strong> Todos votan por el argumento más gracioso (+10 pts por voto) y la Jueza dicta sentencia."
+          ],
+          exTitle: "⚖️ Ejemplo de Juicio",
+          examples: [
+            "<strong>Caso:</strong> <em>«Desapareció el Beef Wellington y hay un juguete amarillo junto al horno. ¡Tu coartada!»</em>",
+            "<strong>Ejemplo de defensa:</strong> <em>«¡Señoría, yo estaba protegiendo heroicamente el Baked Brie—miren la mancha de salsa en la manga de Simon!»</em>"
+          ],
+          tip: "Consejo: ¿Usan solo 1 teléfono? Cambia el selector de jugador tras cada defensa secreta—el campo se vacía solo para mantener el suspenso."
+        } : {
+          kicker: "Court of Nahla · 3–5 min · Quiplash or 30s Live Pitch",
+          title: "How to Play: Court of Nahla",
+          steps: [
+            "<strong>Pick the round style:</strong> <em>Secret Phone Punchlines</em> (everyone submits a witty 1-liner anonymously) OR <em>30s Live Table Pitch</em> (2 players argue aloud with a 30s timer!).",
+            "<strong>Make your case:</strong> Blame a sibling, flatter Judge Nahla, or spin a hilarious alibi.",
+            "<strong>Vote & Bang the Gavel:</strong> Everyone votes for the funniest defense (+10 pts per vote) and reveals the winner!"
+          ],
+          exTitle: "⚖️ Example Courtroom Exchange",
+          examples: [
+            "<strong>Case:</strong> <em>“The Christmas Beef Wellington vanished and there's a yellow Earth Rated toy by the oven. Give your alibi!”</em>",
+            "<strong>Winning punchline:</strong> <em>“Your Honor, I was heroically guarding the Baked Brie—check the gravy smudge on Simon's sleeve!”</em>",
+            "<strong>Verbal mode tip:</strong> Tap <em>🎲 Re-roll Pair</em> if someone picked isn't at the table right now."
+          ],
+          tip: "Pro tip: Playing on 1 phone? Use the Pitching-as / Voter dropdown—it auto-advances and hides previous answers!"
+        },
+        telephone: es ? {
+          kicker: "Teléfono Roto · 10–15 min · Pasar 1 Teléfono o Todos",
+          title: "Cómo Jugar: Teléfono Roto",
+          steps: [
+            "<strong>Paso 1 (Escribir):</strong> Empieza con una frase familiar absurda (o pulsa 🎲 <em>Dame una Idea</em>).",
+            "<strong>Paso 2 (Dibujar):</strong> La siguiente persona ve solo tu frase y la dibuja rápido con el dedo.",
+            "<strong>Paso 3 (Adivinar):</strong> El siguiente ve solo el dibujo e intenta adivinar qué es—¡alternen hasta revelar la cadena completa!"
+          ],
+          exTitle: "📞 Ejemplo de Cadena Cómica",
+          examples: [
+            "📝 <strong>Inicio:</strong> <em>«Nahla robando un dumpling de cordero de la mesa»</em>",
+            "🎨 <strong>Dibujo:</strong> Un perrito de palitos mordiendo una media luna rara.",
+            "💬 <strong>Adivinanza:</strong> <em>«Mapache furioso robando un croissant de un OVNI»</em>"
+          ],
+          tip: "Consejo: ¡Los dibujos malos hacen el juego 10 veces más gracioso—no pienses demasiado y usa muñecos de palitos!"
+        } : {
+          kicker: "Holiday Telephone · 10–15 min · Pass-One or Live Multi-Phone",
+          title: "How to Play: Holiday Telephone",
+          steps: [
+            "<strong>Step 1 (Write):</strong> Start with a funny holiday sentence (or tap 🎲 <em>Inspire Me</em> for a family prompt).",
+            "<strong>Step 2 (Draw):</strong> The next player sees ONLY your sentence and sketches it fast with their finger.",
+            "<strong>Step 3 (Caption):</strong> The next player sees ONLY the drawing and guesses what it is—keep alternating until the comedy slideshow reveal!"
+          ],
+          exTitle: "📞 Example Comedy Evolution",
+          examples: [
+            "📝 <strong>Start:</strong> <em>“Nahla stealing a warm lamb dumpling off the table”</em>",
+            "🎨 <strong>Drawing:</strong> A rushed stick-figure dog grabbing a lumpy crescent.",
+            "💬 <strong>Next caption:</strong> <em>“Angry raccoon stealing a croissant from a UFO”</em>"
+          ],
+          tip: "Pro tip: Bad stick-figure drawings make this game 10× funnier—don't overthink the art!"
+        },
+        dash: es ? {
+          kicker: "Arcade de Nahla · 1 Jugador",
+          title: "Cómo Jugar: Zoomies de Nahla",
+          steps: [
+            "<strong>Saltar y Doble Salto:</strong> Toca la pantalla, Espacio o el botón derecho para saltar—toca otra vez en el aire para el Doble Salto con Orejas Radar.",
+            "<strong>Patada / Caída:</strong> Desliza hacia abajo o pulsa el botón izquierdo para patear el balón Mitre (+60 pts).",
+            "<strong>Poderes:</strong> 3 pelotas Chuckit! activan Modo Noche 2×; el juguete amarillo activa Zoomies invencible; la conejita restaura ❤️."
+          ],
+          exTitle: "🐾 Truco Rápido",
+          examples: [
+            "¡Un toque corto hace un salto bajo preciso; mantener el botón hace un salto alto!",
+            "También puedes caer directo encima del balón Mitre para rebotar y sumar puntos."
+          ],
+          tip: "Pulsa ⛶ arriba a la derecha para pantalla completa."
+        } : {
+          kicker: "Nahla's Arcade · 1 Player",
+          title: "How to Play: Nahla's Zoomie Dash",
+          steps: [
+            "<strong>Jump & Radar-Ear Flutter:</strong> Tap canvas, Space, or the right button to jump—tap again mid-air to double-jump!",
+            "<strong>Pounce-Bonk:</strong> Swipe down or tap the left button to fast-fall and kick rolling Mitre soccer balls (+60 pts).",
+            "<strong>Toy Power-Ups:</strong> 3 Chuckit! balls trigger 2× Night Glow; Yellow Earth Rated triggers Invincible Zoomies; Pink Bunny restores ❤️!"
+          ],
+          exTitle: "🐾 Pro Moves",
+          examples: [
+            "Short tap = crisp hop; hold Jump slightly longer = full arc over hopping BOO!! plushes.",
+            "Landing straight onto a Mitre ball from above counts as an aerial BOOP!"
+          ],
+          tip: "Tap ⛶ in the HUD bar for distraction-free fullscreen play."
+        },
+        heist: es ? {
+          kicker: "Arcade de Nahla · 1 Jugador",
+          title: "Cómo Jugar: Robo de Medianoche",
+          steps: [
+            "<strong>Muévete:</strong> Desliza en el laberinto, desliza tu pulgar en la cruceta o usa las flechas/WASD.",
+            "<strong>Pelotas Chuckit! (4 esquinas):</strong> Vuelven azules a los peluches BOO!! para que Nahla los persiga y sume combos.",
+            "<strong>Juguetes extra:</strong> Conejita (+500), Juguete Amarillo (velocidad Zoomie) y Balón Mitre (¡lo patea por el pasillo!)."
+          ],
+          exTitle: "🐾 Truco Rápido",
+          examples: [
+            "Usa el túnel secreto izquierdo/derecho en la fila central para escapar de los BOO!!.",
+            "Puedes girar un instante antes de llegar a la esquina—Nahla recordará tu giro."
+          ],
+          tip: "¡Cuidado cuando los BOO!! azules parpadean en blanco: el poder está por terminar!"
+        } : {
+          kicker: "Nahla's Arcade · 1 Player",
+          title: "How to Play: Midnight Toy Heist",
+          steps: [
+            "<strong>Steer Nahla:</strong> Swipe on the maze, slide your thumb across the D-pad, or use Arrow keys / WASD.",
+            "<strong>4 Corner Chuckit! Balls:</strong> Turn BOO!! plushes electric-blue so Nahla can chomp them for escalating combos!",
+            "<strong>Bonus Toys:</strong> Pink Bunny (+500), Yellow Earth Rated (Zoomie Speed), and Mitre Ball (auto-kicks down the hallway like a bowling strike!)."
+          ],
+          exTitle: "🐾 Pro Moves",
+          examples: [
+            "Use the left/right doggy wrap tunnel in the middle row to juke chasing BOO!!s.",
+            "Queue turns slightly early—Nahla snaps cleanly around corners!"
+          ],
+          tip: "Watch for scared BOO!!s flashing white—Power Pellet time is almost up!"
+        },
+        frenzy: es ? {
+          kicker: "Arcade de Nahla · 1 Jugador",
+          title: "Cómo Jugar: Lluvia de Juguetes",
+          steps: [
+            "<strong>Mueve a Nahla:</strong> Arrastra el dedo en la pantalla o usa los botones ◀ ▶ con el pulgar izquierdo.",
+            "<strong>Salto-Boop:</strong> Pulsa el botón derecho (o toca con un 2º dedo) para cabecear el balón Mitre y golpear a BOO!! en el aire.",
+            "<strong>No pierdas vidas:</strong> ¡No dejes caer a BOO!! ni el primer toque del balón Mitre!"
+          ],
+          exTitle: "🐾 Combos",
+          examples: [
+            "Golpear a BOO!! en el aire activa <strong>Fiebre Chillona 2×</strong> con confeti.",
+            "Las conejitas con ❤️ en su paracaídas restauran una vida perdida."
+          ],
+          tip: "Fíjate en las flechas de arriba y las sombras en el suelo para saber dónde caerá cada juguete."
+        } : {
+          kicker: "Nahla's Arcade · 1 Player",
+          title: "How to Play: Nahla's Toy Frenzy",
+          steps: [
+            "<strong>Move Nahla:</strong> Drag directly on screen or hold ◀ ▶ with your left thumb.",
+            "<strong>Leap-Boop:</strong> Tap the right-thumb button (or tap with a 2nd finger while dragging!) to nose-juggle Mitre balls and swat BOO!!s mid-air.",
+            "<strong>Protect your hearts:</strong> Don't drop BOO!! plushes or a first-fall Mitre ball!"
+          ],
+          exTitle: "🐾 Big-Score Combos",
+          examples: [
+            "Leap-booping BOO!! mid-air triggers <strong>2× Squeaky Fever</strong>; catching Chuckit! triggers <strong>2× Lights Out</strong>.",
+            "Watch for Pink Bunnies with a ❤️ on their parachute—they restore a lost heart!"
+          ],
+          tip: "Watch the top-edge drop arrows and floor shadows to line up juggles early."
+        },
+        bark: es ? {
+          kicker: "Arcade de Nahla · 1 Jugador",
+          title: "Cómo Jugar: Bark-anoid de Nahla",
+          steps: [
+            "<strong>Apunta y lanza:</strong> Cuando el balón esté sobre Nahla, espera la flecha dorada y toca la pantalla o 🚀 Lanzar.",
+            "<strong>Controla el ángulo:</strong> Rebota el balón en los bordes de la paleta para tiros diagonales hacia los bumpers amarillos (+100).",
+            "<strong>Mini-Jefe BOO!!:</strong> Vacía su barra de vida para +350 pts y una cápsula de premio."
+          ],
+          exTitle: "🐾 Cápsulas",
+          examples: [
+            "<strong>Cápsula Verde Chuckit!:</strong> ¡Multibola de hasta 4 balones a la vez!",
+            "<strong>Cápsula Rosa Conejita:</strong> Paleta Orejas Anchas 12s + recupera ❤️."
+          ],
+          tip: "Los cojines con grietas solo necesitan 1 golpe más para romperse."
+        } : {
+          kicker: "Nahla's Arcade · 1 Player",
+          title: "How to Play: Nahla's Bark-anoid",
+          steps: [
+            "<strong>Aim & Launch:</strong> Watch the oscillating golden aim line on Nahla, then tap anywhere or hit 🚀 Launch Ball.",
+            "<strong>Steer rebounds:</strong> Catch the Mitre ball near the edges of Nahla's paddle to angle shots into the Earth Rated pinball bumpers (+100 BOING!).",
+            "<strong>KO the BOO!! Mini-Boss:</strong> Drain its HP bar for +350 pts and a guaranteed power-up drop!"
+          ],
+          exTitle: "🐾 Power-Up Capsules",
+          examples: [
+            "<strong>Green Chuckit! Capsule:</strong> Launches up to 4 glowing balls at once!",
+            "<strong>Pink Bunny Capsule:</strong> Widens Nahla's paddle for 12s + restores ❤️!"
+          ],
+          tip: "Cracked pillow bricks have 1 HP left; chain brick hits without touching the paddle for streak bonuses!"
+        },
+        monster: es ? {
+          kicker: "Estudio Creativo · Pasar o Relevo en Vivo",
+          title: "Cómo Jugar: Lab de Monstruos",
+          steps: [
+            "<strong>3 artistas dibujan a ciegas:</strong> Cabeza → Torso → Piernas.",
+            "<strong>Usa las marcas del borde:</strong> Solo verás 12px del dibujo anterior para alinear el cuello o la cintura.",
+            "<strong>¡Desdobla y nombra!</strong> Guárdalo en el Salón o expórtalo como póster PNG."
+          ],
+          exTitle: "🎨 Ejemplo",
+          examples: [
+            "Artista 1 dibuja una cabeza de pirata con corona → Artista 2 continúa un torso de pulpo → Artista 3 termina con botas de cowboy."
+          ],
+          tip: "Prueba «Relevo en Vivo» para que 3 teléfonos dibujen cada parte por separado."
+        } : {
+          kicker: "Creative Studio · Pass-One or Live Relay",
+          title: "How to Play: Mystery Monster Lab",
+          steps: [
+            "<strong>3 artists draw blindly:</strong> Head → Torso → Legs & Feet.",
+            "<strong>Line up the 12px folded seam:</strong> You only see the tiny edge of the previous artist's lines to connect the neck or waist.",
+            "<strong>Unfold the stitched masterpiece!</strong> Name it, save it to the Hall, or export a framed PNG poster."
+          ],
+          exTitle: "🎨 Example",
+          examples: [
+            "Artist 1 draws a crowned schnauzer head → Artist 2 connects an octopus torso → Artist 3 finishes with roller skates!"
+          ],
+          tip: "Try Live Relay mode so 3 different phones secretly complete each body part!"
+        },
+        bluff: es ? {
+          kicker: "Fiesta en Vivo · Todos los Teléfonos",
+          title: "Cómo Jugar: 2 Verdades y 1 Mentira",
+          steps: [
+            "<strong>Publica 3 frases:</strong> Dos verdades y una mentira marcada con el botón rojo.",
+            "<strong>Adivinen en vivo:</strong> Todos tocan desde su teléfono cuál creen que es la mentira.",
+            "<strong>Revela y suma puntos:</strong> +10 pts a cada detective y +5 pts al autor por cada persona engañada."
+          ],
+          exTitle: "🕵️ Ejemplo",
+          examples: [
+            "<em>«1) Una vez quemé agua hirviendo · 2) Gané un trofeo de baile · 3) Nunca he probado la palta»</em> — ¡mezcla una verdad rara con una mentira creíble!"
+          ],
+          tip: "Pulsa «Dame Ideas» si necesitas inspiración rápida."
+        } : {
+          kicker: "Live Bluffing · Everyone's Phone",
+          title: "How to Play: 2 Truths & a Lie",
+          steps: [
+            "<strong>Post 3 statements:</strong> Two true facts and one sneaky lie (mark which one is THE LIE).",
+            "<strong>Table interrogation:</strong> Ask the author follow-up questions aloud, then everyone locks in their guess on their phone.",
+            "<strong>Reveal!</strong> Detectives earn +10 pts; the author earns +5 pts for every person they fooled!"
+          ],
+          exTitle: "🕵️ Example Bluff",
+          examples: [
+            "Mix one weirdly specific truth with one super believable lie—e.g. <em>“I once met a celebrity in an airport”</em> vs <em>“I've never eaten cilantro.”</em>"
+          ],
+          tip: "Tap “Inspire Me” for quick starter prompts if you draw a blank!"
+        },
+        likely: es ? {
+          kicker: "Superlativos · Todos los Teléfonos",
+          title: "Cómo Jugar: ¿Quién es Más Probable…?",
+          steps: [
+            "<strong>Lean la pregunta en voz alta</strong> para toda la mesa.",
+            "<strong>Voten en secreto</strong> desde su teléfono (el conteo permanece oculto).",
+            "<strong>Revelen el veredicto</strong> para coronar al ganador en el Salón de la Fama."
+          ],
+          exTitle: "👑 Ejemplo",
+          examples: [
+            "<em>«¿Quién es más probable que intente darle comida a Nahla bajo la mesa?»</em> — ¡dejen que todos se defiendan antes de revelar!"
+          ],
+          tip: "Pueden añadir sus propias preguntas familiares abajo en cualquier momento."
+        } : {
+          kicker: "Superlatives · Everyone's Phone",
+          title: "How to Play: Most Likely To…",
+          steps: [
+            "<strong>Read the prompt aloud</strong> at the dinner table.",
+            "<strong>Vote secretly on your phone</strong> while the tally stays hidden for suspense.",
+            "<strong>Tap Reveal Verdict</strong> to crown the winner in the Family Hall of Fame!"
+          ],
+          exTitle: "👑 Table Fun",
+          examples: [
+            "Give everyone 10 seconds to plead innocence before hitting Reveal—then watch who actually got nominated!"
+          ],
+          tip: "Add your own family inside-joke superlatives anytime right below the votes."
+        },
+        buzzer: es ? {
+          kicker: "Timbre en Vivo · Todos los Teléfonos",
+          title: "Cómo Jugar: Timbre Familiar",
+          steps: [
+            "<strong>Un anfitrión lee una pregunta</strong> de trivia, canción o mímica.",
+            "<strong>¡El dedo más rápido gana!</strong> El servidor registra el orden exacto al milisegundo.",
+            "<strong>Usa la consola de efectos</strong> (redoble, trombón triste, ta-chán) para animar la mesa."
+          ],
+          exTitle: "🚨 Ideas de Uso",
+          examples: [
+            "Adivina la canción en 3 segundos, trivia familiar improvisada o desempates de Table Feud."
+          ],
+          tip: "Toca «Preparar Siguiente Ronda» para limpiar el timbre al instante en todos los teléfonos."
+        } : {
+          kicker: "Live Buzzer · Everyone's Phone",
+          title: "How to Play: Live Game-Show Buzzer",
+          steps: [
+            "<strong>One host asks a trivia question</strong> or plays 3 seconds of a song.",
+            "<strong>Fastest finger wins!</strong> The server clocks exact arrival order down to the millisecond across every phone.",
+            "<strong>Fire the Pocket Soundboard</strong> (Drumroll, Ba-Dum-Tss, Sad Trombone) for instant comedy!"
+          ],
+          exTitle: "🚨 Great Ways to Use It",
+          examples: [
+            "Name That Tune, impromptu family trivia, charades speed-guessing, or Face-Off buzz-ins for Family Feud!"
+          ],
+          tip: "Tap “Arm Next Round” to reset every phone simultaneously."
+        },
+        vault: es ? {
+          kicker: "Recuerdos · Muro y Cápsula 2027",
+          title: "Cómo Usar: Frases y Cápsula 2027",
+          steps: [
+            "<strong>Fija frases épicas</strong> que alguien acaba de decir en la cena (con contexto opcional).",
+            "<strong>Sella predicciones para 2027</strong> con lacre rojo para ocultarlas hasta el próximo año.",
+            "<strong>Exporta el Anuario PNG</strong> al final de las fiestas para guardar el recuerdo."
+          ],
+          exTitle: "💬 Ejemplo",
+          examples: [
+            "<em>«“No es que esté quemado, es estilo caramelizado” — Chef de turno, 19:42»</em>"
+          ],
+          tip: "Los sellos de lacre se pueden romper y volver a sellar cuando quieran."
+        } : {
+          kicker: "Keepsakes · Quotes & 2027 Capsule",
+          title: "How to Use: Quote Vault & 2027 Capsule",
+          steps: [
+            "<strong>Pin hilarious overheard quotes</strong> the moment someone says something legendary at dinner.",
+            "<strong>Drop wax-sealed 2027 predictions</strong> (hidden behind a red seal until someone breaks it next year!).",
+            "<strong>Export the Holiday Yearbook PNG</strong> at the end of the trip as a keepsake poster."
+          ],
+          exTitle: "💬 Example",
+          examples: [
+            "<em>“It's not burnt, it's rustic caramelization.” — Kitchen Chief, 7:42 PM</em>"
+          ],
+          tip: "Heart your favorite quotes so the best ones shine in the Yearbook!"
+        }
+      };
+      return G[key] || G.spyfall;
+    }
+
+    function currentArcadeGuideKey() {
+      if (aTab === "table") return tableSub || "spyfall";
+      if (aTab === "nahla") return nahlaSub === "scores" ? "dash" : (nahlaSub || "dash");
+      return aTab || "spyfall";
+    }
+
+    let helpSpyQIdx = 0;
+    function openArcadeHelpModal(forceKey = null) {
+      const modal = document.getElementById("arcHelpModal");
+      if (!modal) return;
+      if (nahlaPlaying) pauseNahlaGame();
+      const es = getLang() === "es";
+      const key = forceKey || currentArcadeGuideKey();
+      const g = getArcadeGuide(key, es);
+      const qList = SPYFALL_SAMPLE_QS[es ? "es" : "en"];
+      helpSpyQIdx = Math.floor(Math.random() * qList.length);
+      document.getElementById("arcHelpKicker").textContent = g.kicker;
+      document.getElementById("arcHelpTitle").textContent = g.title;
+      document.getElementById("arcHelpBody").innerHTML = `
+        <ol class="arc-help-steps">
+          ${g.steps.map(st => `<li>${st}</li>`).join("")}
+        </ol>
+        <div class="arc-help-ex-box">
+          <div class="arc-help-ex-title">${esc(g.exTitle)}</div>
+          <ul class="arc-help-ex-list">
+            ${g.examples.map(ex => `<li>${ex}</li>`).join("")}
+          </ul>
+          ${g.hasSpyQ ? `
+            <div class="arc-help-qspot">
+              <span id="arcHelpSpyQTxt">“${esc(qList[helpSpyQIdx])}”</span>
+              <button type="button" class="btn-outline" id="arcHelpNextSpyQ" style="flex-shrink:0; font-size:12px; padding:5px 9px;">🎲 ${esc(es ? "Otra" : "Another")}</button>
+            </div>
+          ` : ""}
+        </div>
+        <div class="arc-help-tip">💡 ${esc(g.tip)}</div>
+        <div style="text-align:right; margin-top:12px;">
+          <button type="button" class="btn-primary" id="arcHelpGotItBtn">${esc(es ? "¡Entendido!" : "Got It!")}</button>
+        </div>
+      `;
+      modal.classList.add("open");
+      playSfx("pop");
+    }
+
+    function closeArcadeHelpModal() {
+      document.getElementById("arcHelpModal")?.classList.remove("open");
+    }
+
+    document.getElementById("arcHelpCloseBtn")?.addEventListener("click", closeArcadeHelpModal);
+    document.getElementById("arcHelpModal")?.addEventListener("click", (e) => {
+      if (e.target.id === "arcHelpModal" || e.target.closest("#arcHelpGotItBtn")) { closeArcadeHelpModal(); return; }
+      if (e.target.closest("#arcHelpNextSpyQ")) {
+        const es = getLang() === "es";
+        const qList = SPYFALL_SAMPLE_QS[es ? "es" : "en"];
+        helpSpyQIdx = (helpSpyQIdx + 1) % qList.length;
+        const el = document.getElementById("arcHelpSpyQTxt");
+        if (el) el.textContent = `“${qList[helpSpyQIdx]}”`;
+        playSfx("pop");
+      }
+    });
+
     function renderTableTab(es, s) {
       const subs = [
         ["spyfall", es ? "🕵️ Espía" : "🕵️ Spyfall"],
@@ -32122,6 +32790,16 @@
 
     appEl?.addEventListener("click", async (e) => {
       const es = getLang() === "es", s = STR[es ? "es" : "en"];
+
+      // Always-accessible How-to-Play (i) button
+      if (e.target.closest("#arcHelpBtn") || e.target.closest("#nhHudHelpBtn")) {
+        openArcadeHelpModal();
+        return;
+      }
+      if (e.target.closest("#sfQuestionIdeasBtn")) {
+        openArcadeHelpModal("spyfall");
+        return;
+      }
 
       // Steam Library navigation & shelf filters
       if (e.target.closest("#arcBackHomeBtn")) {
@@ -33175,7 +33853,10 @@
     // Keyboard controls for Nahla's Arcade + Buzzer Spacebar shortcut
     document.addEventListener("keydown", (e) => {
       if (!activeArcade) return;
-      if (document.getElementById("vipModal")?.classList.contains("open") || document.getElementById("imageLightbox")?.classList.contains("open")) return;
+      if (e.code === "Escape" && document.getElementById("arcHelpModal")?.classList.contains("open")) {
+        e.preventDefault(); closeArcadeHelpModal(); return;
+      }
+      if (document.getElementById("vipModal")?.classList.contains("open") || document.getElementById("imageLightbox")?.classList.contains("open") || document.getElementById("arcHelpModal")?.classList.contains("open")) return;
       const ae = document.activeElement;
       const tag = ae?.tagName;
       if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
