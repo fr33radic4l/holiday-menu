@@ -3733,6 +3733,17 @@
       }
     }
     /* Fixed per-page theme colors (never shift based on which page is open!) */
+    .event-btn[data-event="holidaze"] {
+      background: #e3eaf7;
+      color: #1e3a6d;
+      border-color: #b8c9e8;
+    }
+    .event-btn[data-event="holidaze"]:hover { background: #d4e0f4; }
+    .event-btn[data-event="holidaze"].active {
+      background: #1e3a6d;
+      color: #f9fbff;
+      border-color: #14284d;
+    }
     .event-btn[data-event="christmas"] {
       background: #eaf0ec;
       color: #1f3a2f;
@@ -3982,7 +3993,8 @@
       body.mode-roster,
       body.mode-nye,
       body.mode-sp,
-      body.mode-arcade {
+      body.mode-arcade,
+      body.mode-holidaze {
         --bg: #ffffff;
         --surface: #ffffff;
         background-color: #ffffff !important;
@@ -8550,7 +8562,8 @@
       .dmp-masthead,
       .rst-masthead,
       .nye-masthead,
-      .sp-masthead {
+      .sp-masthead,
+      .hz-masthead {
         min-height: 0 !important;
         padding: 0 0 16px !important;
         justify-content: flex-start !important;
@@ -8559,14 +8572,16 @@
       .dmp-masthead::after,
       .rst-masthead::after,
       .nye-masthead::after,
-      .sp-masthead::after {
+      .sp-masthead::after,
+      .hz-masthead::after {
         display: none !important;
       }
       .masthead .masthead-sketch-btn,
       .dmp-masthead .masthead-sketch-btn,
       .rst-masthead .masthead-sketch-btn,
       .nye-masthead .masthead-sketch-btn,
-      .sp-masthead .masthead-sketch-btn {
+      .sp-masthead .masthead-sketch-btn,
+      .hz-masthead .masthead-sketch-btn {
         position: relative !important;
         inset: auto !important;
         right: auto !important;
@@ -8585,7 +8600,8 @@
       .dmp-masthead .masthead-sketch,
       .rst-masthead .masthead-sketch-btn .masthead-sketch,
       .nye-masthead .masthead-sketch,
-      .sp-masthead .masthead-sketch {
+      .sp-masthead .masthead-sketch,
+      .hz-masthead .masthead-sketch {
         position: static !important;
         width: 100% !important;
         height: 100% !important;
@@ -8599,12 +8615,14 @@
       .dmp-masthead .masthead-sketch { object-position: 64% 36% !important; mix-blend-mode: normal !important; }
       .rst-masthead .masthead-sketch-btn .masthead-sketch,
       .nye-masthead .masthead-sketch,
-      .sp-masthead .masthead-sketch { object-position: center center !important; mix-blend-mode: normal !important; }
+      .sp-masthead .masthead-sketch,
+      .hz-masthead .masthead-sketch { object-position: center center !important; mix-blend-mode: normal !important; }
       .masthead .masthead-title-block,
       .dmp-masthead .masthead-title-block,
       .rst-masthead .masthead-title-block,
       .nye-masthead .masthead-title-block,
-      .sp-masthead .masthead-title-block {
+      .sp-masthead .masthead-title-block,
+      .hz-masthead .masthead-title-block {
         max-width: 100% !important;
         padding: 0 !important;
       }
@@ -8612,7 +8630,8 @@
       .dmp-masthead .dmp-meta,
       .rst-masthead .dmp-meta,
       .nye-masthead .dmp-meta,
-      .sp-masthead .dmp-meta {
+      .sp-masthead .dmp-meta,
+      .hz-masthead .dmp-meta {
         background: transparent !important;
         padding: 0 !important;
         text-shadow: none !important;
@@ -10734,6 +10753,1249 @@
       body.mode-arcade .arc-quote-card,
       body.mode-arcade .arc-capsule-card { break-inside: avoid; }
     }
+
+    /* ===== HOLIDAZE HQ — MONTREAL WINTER PAPER & COBALT/BERRY THEME ===== */
+    body.mode-holidaze {
+      --bg: #f6f2ea;
+      --surface: #fdfbf7;
+      --surface-subtle: #ebe4d7;
+      --border: #d5cbb8;
+      --border-strong: #b6a890;
+      --ink: #1b2232;
+      --ink-secondary: #414d66;
+      --ink-muted: #5a657d;
+      --pine: #1e3a6d;
+      --pine-soft: #e0e8f5;
+      --oxblood: #b52b65;
+      --oxblood-soft: #f8e4ed;
+      background-color: var(--bg);
+      color: var(--ink);
+    }
+    body:not(.mode-holidaze) #holidazeMasthead,
+    body:not(.mode-holidaze) #holidazeTabsWrap,
+    body:not(.mode-holidaze) #holidazeApp {
+      display: none !important;
+    }
+    body.mode-holidaze #christmasMasthead,
+    body.mode-holidaze #tabsScrollWrap,
+    body.mode-holidaze #viewGallery,
+    body.mode-holidaze #viewMenu,
+    body.mode-holidaze #viewShopping,
+    body.mode-holidaze #viewMise,
+    body.mode-holidaze #dumplingsMasthead,
+    body.mode-holidaze #dumplingsTabsWrap,
+    body.mode-holidaze #dumplingsApp,
+    body.mode-holidaze #rosterMasthead,
+    body.mode-holidaze #rosterTabsWrap,
+    body.mode-holidaze #rosterApp,
+    body.mode-holidaze #nyeMasthead,
+    body.mode-holidaze #nyeTabsWrap,
+    body.mode-holidaze #nyeApp,
+    body.mode-holidaze #spMasthead,
+    body.mode-holidaze #spTabsWrap,
+    body.mode-holidaze #spApp,
+    body.mode-holidaze #arcadeMasthead,
+    body.mode-holidaze #arcadeTabsWrap,
+    body.mode-holidaze #arcadeApp,
+    body.mode-holidaze #menuCardBtn,
+    body.mode-holidaze #unitToggleGroup {
+      display: none !important;
+    }
+    body.mode-holidaze .tab-btn.active { border-bottom-color: var(--pine); }
+    body.mode-holidaze .tab-count { color: var(--pine); background: var(--pine-soft); }
+    body.mode-holidaze.hz-board-wide .container { max-width: 1380px; }
+
+    .hz-masthead {
+      position: relative;
+      border-bottom: 1.5px solid var(--pine);
+      padding: 20px 0 18px;
+      margin-bottom: 22px;
+      min-height: 270px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      overflow: hidden;
+    }
+    .hz-masthead h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.15rem, 4.5vw, 3.4rem);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1.04;
+      color: var(--ink);
+      margin: 0;
+      text-shadow: 0 1px 12px rgba(246, 242, 234, 0.96);
+    }
+    .hz-masthead::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, rgba(246, 242, 234, 0.95) 0%, rgba(246, 242, 234, 0.85) 36%, rgba(246, 242, 234, 0) 56%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .hz-masthead .masthead-kicker {
+      color: var(--pine);
+      text-shadow: 0 1px 8px rgba(246, 242, 234, 0.95);
+    }
+    .hz-masthead .dmp-meta {
+      background: rgba(246, 242, 234, 0.9);
+      padding: 3px 9px;
+      border-radius: 2px;
+      color: var(--ink);
+      backdrop-filter: blur(3px);
+    }
+    .hz-masthead .masthead-sketch-btn {
+      position: absolute;
+      left: auto;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: auto;
+      height: 100%;
+      border: 0;
+      padding: 0;
+      background: transparent;
+      cursor: zoom-in;
+      z-index: 0;
+    }
+    .hz-masthead .masthead-sketch {
+      width: auto;
+      height: 100%;
+      max-width: none;
+      object-fit: contain;
+      object-position: right center;
+      mix-blend-mode: multiply;
+      opacity: 0.95;
+      display: block;
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.5) 7%, #000 16%, #000 96%, transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.5) 7%, #000 16%, #000 96%, transparent 100%);
+    }
+    .hz-masthead .masthead-title-block,
+    .hz-masthead .dmp-summary-row {
+      position: relative;
+      z-index: 1;
+      pointer-events: none;
+    }
+    .hz-masthead .masthead-title-block { max-width: 48%; }
+    .hz-masthead .sync-vip-group,
+    .hz-masthead .sync-pill,
+    .hz-masthead .vip-pill,
+    .hz-masthead .player-pill { pointer-events: auto; }
+    #holidazeTabs {
+      overflow-x: auto;
+      scrollbar-width: none;
+      gap: 18px;
+      padding-right: 22px;
+    }
+    #holidazeTabs::-webkit-scrollbar { display: none; }
+    #holidazeTabs .tab-btn {
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Holidaze Toolbar & Category Legend */
+    .hz-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 12px;
+      padding: 12px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      margin-bottom: 12px;
+    }
+    .hz-toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+    .hz-btn-primary {
+      background: var(--pine);
+      color: #f9fbff;
+      border: 1px solid #14284d;
+      border-radius: 4px;
+      padding: 7px 13px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .hz-btn-primary:hover { background: #162e59; }
+    .hz-btn-berry {
+      background: #fdf0f5;
+      color: #9e1e55;
+      border: 1.5px solid #df9cb8;
+      border-radius: 4px;
+      padding: 7px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .hz-btn-berry:hover { background: #b52b65; color: #fff; border-color: #8f1d4d; }
+    .hz-btn-ghost {
+      background: var(--surface);
+      color: var(--ink-secondary);
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 34px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .hz-btn-ghost:hover { background: var(--pine-soft); color: var(--pine); border-color: var(--pine); }
+    .hz-btn-ghost.active { background: var(--pine); color: #fff; border-color: #14284d; }
+    .hz-seg {
+      display: inline-flex;
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      overflow: hidden;
+      background: var(--surface-subtle);
+    }
+    .hz-seg-btn {
+      border: 0;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 12px;
+      cursor: pointer;
+      min-height: 34px;
+    }
+    .hz-seg-btn.active { background: var(--pine); color: #fff; }
+
+    .hz-legend-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      margin-bottom: 14px;
+    }
+    .hz-cat-chip {
+      border: 1.5px solid transparent;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.12s ease, opacity 0.12s ease, box-shadow 0.12s ease;
+    }
+    .hz-cat-chip:hover { transform: translateY(-1px); }
+    .hz-cat-chip.is-dim { opacity: 0.45; }
+    .hz-cat-chip.active { box-shadow: 0 0 0 2px var(--ink); }
+    .hz-graffiti {
+      margin-left: auto;
+      font-family: "Georgia", serif;
+      font-style: italic;
+      font-size: 12px;
+      color: #b52b65;
+      background: #fff5f9;
+      border: 1px dashed #e2a5be;
+      padding: 3px 9px;
+      border-radius: 999px;
+      transform: rotate(-1deg);
+      white-space: nowrap;
+    }
+
+    /* Category Colors (Faithful to Wall Poster!) */
+    .hz-c-out     { background: #1e4282; color: #f7faff; border-color: #132d5c; }
+    .hz-c-home    { background: #a8c74a; color: #1d2a08; border-color: #829f2c; }
+    .hz-c-give    { background: #0f766e; color: #f2fffd; border-color: #09524c; }
+    .hz-c-cook    { background: #c95a38; color: #fffaf7; border-color: #9e3f22; }
+    .hz-c-teen    { background: #eab829; color: #2b2004; border-color: #c29514; }
+    .hz-c-eat     { background: #c72c74; color: #fff7fb; border-color: #961953; }
+    .hz-c-bar     { background: #262933; color: #f6f7fa; border-color: #11131a; }
+    .hz-c-errand  { background: #dcd7cc; color: #29261f; border-color: #b7b0a1; }
+    .hz-c-special { background: #b71c36; color: #fff7f8; border-color: #871024; }
+    .hz-c-metime  { background: #dcd0f2; color: #362259; border-color: #b6a2de; }
+
+    /* 4-Week Calendar Grid (Sat → Fri matching poster!) */
+    .hz-board-scroll {
+      overflow-x: auto;
+      padding-bottom: 6px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .hz-board {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(175px, 1fr));
+      border: 2px solid #232836;
+      border-radius: 6px;
+      overflow: hidden;
+      background: #232836;
+      gap: 1.5px;
+      min-width: 1120px;
+    }
+    .hz-dow-hdr {
+      background: #232836;
+      color: #f6f2ea;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-align: center;
+      padding: 8px 6px;
+    }
+    .hz-dow-hdr.is-huddle { background: #1e3a6d; color: #ffe58f; }
+    .hz-day-cell {
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      min-height: 292px;
+      position: relative;
+      transition: background 0.14s ease;
+    }
+    .hz-day-cell.is-today {
+      box-shadow: inset 0 0 0 2.5px #e6a800;
+      background: #fffdf5;
+    }
+    .hz-day-cell.is-dragover {
+      background: #eef4ff;
+      box-shadow: inset 0 0 0 2px var(--pine);
+    }
+    .hz-day-cell.is-bar-dim {
+      opacity: 0.36;
+      filter: grayscale(0.25);
+    }
+    .hz-day-cell.is-bar-match {
+      box-shadow: inset 0 0 0 2.5px var(--pine);
+    }
+    .hz-day-head {
+      background: #232836;
+      color: #fff;
+      padding: 6px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+    .hz-day-cell.is-special-red .hz-day-head { background: #b71c36; }
+    .hz-day-cell.is-special-gold .hz-day-head { background: #d49613; color: #1f1703; }
+    .hz-day-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .hz-day-tag {
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      opacity: 0.92;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 1px 5px;
+      border-radius: 3px;
+      white-space: nowrap;
+    }
+    .hz-day-cell.is-special-gold .hz-day-tag { background: rgba(0, 0, 0, 0.12); }
+    .hz-day-head-btns {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      flex-shrink: 0;
+    }
+    .hz-micro-btn {
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.14);
+      color: inherit;
+      font-size: 10.5px;
+      font-weight: 800;
+      border-radius: 3px;
+      padding: 2px 5px;
+      cursor: pointer;
+      line-height: 1.2;
+    }
+    .hz-micro-btn:hover { background: rgba(255, 255, 255, 0.32); }
+    .hz-today-badge {
+      background: #f5c518;
+      color: #1f1703;
+      border: 1px solid #8a6b00;
+      font-size: 9.5px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      padding: 1px 5px;
+      border-radius: 3px;
+      text-transform: uppercase;
+    }
+
+    .hz-day-meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 7px;
+      background: #f3eee4;
+      border-bottom: 1px solid var(--border);
+      min-height: 22px;
+    }
+    .hz-travel-pill {
+      background: #1d212b;
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 3px;
+      border: 0;
+      cursor: pointer;
+    }
+    .hz-travel-pill:hover { background: #3b4459; }
+    .hz-vibe-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: 2.5px;
+      margin-left: auto;
+      background: transparent;
+      border: 0;
+      padding: 1px 3px;
+      cursor: pointer;
+    }
+    .hz-vdot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+      border: 1px solid rgba(0, 0, 0, 0.2);
+    }
+    .hz-vdot.v-green  { background: #3da35d; }
+    .hz-vdot.v-yellow { background: #f2be22; }
+    .hz-vdot.v-blue   { background: #4678b8; }
+    .hz-vdot.v-red    { background: #d64550; }
+
+    .hz-sheet-banner {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+      width: calc(100% - 10px);
+      margin: 5px 5px 2px;
+      padding: 6px 8px;
+      border-radius: 4px;
+      border: 1.5px solid #b81b68;
+      background: linear-gradient(135deg, #f9e6f0 0%, #fff4db 100%);
+      color: #7d1546;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: left;
+    }
+    .hz-sheet-banner:hover { background: #b81b68; color: #fff; }
+    .hz-sheet-banner-badge {
+      background: rgba(184, 27, 104, 0.14);
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 10px;
+      white-space: nowrap;
+    }
+    .hz-sheet-banner:hover .hz-sheet-banner-badge { background: rgba(255, 255, 255, 0.22); }
+
+    .hz-slots {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .hz-slot {
+      flex: 1 0 auto;
+      padding: 5px 6px 5px 22px;
+      position: relative;
+      border-bottom: 1px dashed #ded5c5;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-height: 56px;
+    }
+    .hz-slot:last-child { border-bottom: 0; }
+    .hz-slot-lbl {
+      position: absolute;
+      left: 3px;
+      top: 50%;
+      transform: translateY(-50%) rotate(-90deg);
+      font-size: 8.5px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      pointer-events: none;
+      user-select: none;
+    }
+    .hz-card {
+      position: relative;
+      border-radius: 4px;
+      border: 1px solid rgba(0, 0, 0, 0.18);
+      padding: 5px 7px;
+      font-size: 11.5px;
+      line-height: 1.25;
+      text-align: left;
+      box-shadow: 0 1px 2px rgba(27, 34, 50, 0.12);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      width: 100%;
+      flex-shrink: 0;
+    }
+    .hz-card:hover { transform: translateY(-1px); box-shadow: 0 3px 7px rgba(27, 34, 50, 0.18); }
+    .hz-card-hit {
+      border: 0;
+      background: transparent;
+      color: inherit;
+      padding: 0;
+      margin: 0;
+      width: 100%;
+      text-align: left;
+      font: inherit;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .hz-card.is-done { opacity: 0.62; }
+    .hz-card.is-done .hz-card-title { text-decoration: line-through; }
+    .hz-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 4px;
+    }
+    .hz-card-title { font-weight: 800; word-break: break-word; }
+    .hz-card-sub { font-size: 10.5px; opacity: 0.88; word-break: break-word; }
+    .hz-card-pin {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(0, 0, 0, 0.35);
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+    .hz-card-link {
+      align-self: flex-start;
+      margin-top: 2px;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.24);
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      color: inherit;
+      cursor: pointer;
+    }
+    .hz-c-home .hz-card-link,
+    .hz-c-teen .hz-card-link,
+    .hz-c-errand .hz-card-link,
+    .hz-c-metime .hz-card-link {
+      background: rgba(0, 0, 0, 0.1);
+      border-color: rgba(0, 0, 0, 0.22);
+    }
+
+    .hz-bar-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 5px 7px;
+      background: #ece6d9;
+      border-top: 1px solid var(--border);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+    }
+    .hz-bar-select {
+      font-size: 11px;
+      font-weight: 800;
+      border-radius: 3px;
+      border: 1px solid #1d212b;
+      padding: 2px 6px;
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      max-width: 112px;
+    }
+    .hz-bar-select.has-bar {
+      background: #1d212b;
+      color: #f9fbff;
+    }
+
+    .hz-board-bank-panel {
+      grid-column: span 3;
+      background: #c7d972;
+      color: #1f2b09;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .hz-board-how-panel {
+      grid-column: span 2;
+      background: #232836;
+      color: #f6f2ea;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    .hz-board-how-panel h4,
+    .hz-board-bank-panel h4 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 16px;
+      letter-spacing: 0.02em;
+    }
+    .hz-board-how-panel ol {
+      margin: 4px 0 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    /* Mobile-Friendly Agenda View */
+    .hz-agenda-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .hz-agenda-week-hdr {
+      font-family: var(--serif);
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--pine);
+      border-bottom: 1.5px solid var(--border-strong);
+      padding-bottom: 4px;
+      margin-top: 8px;
+    }
+    .hz-agenda-day {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .hz-agenda-day.is-today {
+      border-color: #d49613;
+      box-shadow: 0 0 0 2px rgba(245, 197, 24, 0.35);
+    }
+    .hz-agenda-slots {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      padding: 10px 12px;
+    }
+    .hz-agenda-slot-col {
+      background: #f8f4ec;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .hz-agenda-slot-title {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+    }
+    @media (max-width: 720px) {
+      .hz-agenda-slots { grid-template-columns: 1fr; }
+    }
+
+    /* === VIBE CHECK BOARD === */
+    .hz-vibe-legend {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 760px) {
+      .hz-vibe-legend { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .hz-vibe-box {
+      border-radius: 6px;
+      padding: 10px 12px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .hz-vibe-box:hover { transform: translateY(-1px); }
+    .hz-vibe-box.active { box-shadow: 0 0 0 2.5px #1b2232; }
+    .hz-vibe-box.vb-green  { background: #5ea36e; color: #0e2413; border-color: #3f7e4e; }
+    .hz-vibe-box.vb-yellow { background: #f2be22; color: #2b1f02; border-color: #c5950c; }
+    .hz-vibe-box.vb-blue   { background: #3d6496; color: #ffffff; border-color: #28466e; }
+    .hz-vibe-box.vb-red    { background: #b5383f; color: #ffffff; border-color: #872026; }
+    .hz-vibe-box-k { font-size: 10px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.9; }
+    .hz-vibe-box-t { font-size: 15px; font-weight: 800; margin: 2px 0; }
+    .hz-vibe-box-d { font-size: 11.5px; opacity: 0.92; line-height: 1.3; }
+
+    .hz-quick-vibe {
+      background: var(--surface);
+      border: 1.5px solid var(--pine);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 14px;
+    }
+    .hz-quick-vibe-dots {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .hz-vdot-btn {
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 34px;
+    }
+    .hz-vdot-btn.active { border-color: #1b2232; background: #eef2fa; box-shadow: 0 0 0 1.5px #1b2232; }
+
+    .hz-vibe-table-wrap {
+      overflow-x: auto;
+      border: 2px solid #232836;
+      border-radius: 6px;
+      background: var(--surface);
+      -webkit-overflow-scrolling: touch;
+    }
+    .hz-vibe-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 980px;
+    }
+    .hz-vibe-table th,
+    .hz-vibe-table td {
+      border: 1px solid #cfc5b3;
+      text-align: center;
+      padding: 4px 3px;
+      vertical-align: middle;
+    }
+    .hz-vibe-table thead th {
+      background: #232836;
+      color: #f6f2ea;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 6px 4px;
+      white-space: nowrap;
+    }
+    .hz-vibe-table thead th.is-wknd { background: #3b5390; }
+    .hz-vibe-table thead th.is-xmas { background: #b71c36; }
+    .hz-vibe-table thead th.is-nye  { background: #d49613; color: #1f1703; }
+    .hz-vibe-table thead th.is-today-col { box-shadow: inset 0 -3px 0 #f5c518; }
+    .hz-vibe-sticky {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      background: var(--surface);
+      min-width: 106px;
+      text-align: left !important;
+      padding: 5px 8px !important;
+      border-right: 2px solid #232836 !important;
+    }
+    .hz-crew-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      width: 100%;
+      padding: 5px 8px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 800;
+      border: 0;
+      cursor: pointer;
+    }
+    .hz-vcell-btn {
+      width: 34px;
+      height: 30px;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 4px;
+      padding: 0;
+    }
+    .hz-vcell-btn:hover { background: rgba(30, 58, 109, 0.1); }
+    .hz-vdot-lg {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: inline-block;
+      border: 1.5px solid rgba(0, 0, 0, 0.22);
+      box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.14);
+    }
+    .hz-vdot-lg.v-green  { background: #3da35d; }
+    .hz-vdot-lg.v-yellow { background: #f2be22; }
+    .hz-vdot-lg.v-blue   { background: #4678b8; }
+    .hz-vdot-lg.v-red    { background: #d64550; }
+    .hz-vdot-empty {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 1px dashed #c4baa8;
+      display: inline-block;
+    }
+    .hz-vtravel-cell {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      min-height: 30px;
+    }
+    .hz-vtravel-tag {
+      display: inline-block;
+      background: #1d212b;
+      color: #fff;
+      font-size: 8.5px;
+      font-weight: 800;
+      padding: 1px 4px;
+      border-radius: 3px;
+      line-height: 1.1;
+      max-width: 58px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      border: 0;
+      cursor: pointer;
+    }
+    .hz-metime-row td {
+      background: #ede6f7;
+      padding: 2px 3px;
+      height: 22px;
+    }
+    .hz-metime-row .hz-vibe-sticky {
+      background: #e1d5f2;
+      font-size: 10px;
+      font-weight: 700;
+      color: #4c3575;
+      font-style: italic;
+    }
+    .hz-metime-btn {
+      width: 100%;
+      min-height: 19px;
+      border: 0;
+      background: transparent;
+      color: #3a2363;
+      font-size: 9.5px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 1px 2px;
+      border-radius: 3px;
+      white-space: nowrap;
+      max-width: 72px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .hz-metime-btn:hover { background: rgba(76, 53, 117, 0.14); }
+
+    .hz-vibe-rules {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+    @media (max-width: 760px) {
+      .hz-vibe-rules { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .hz-vibe-rule-card {
+      background: var(--surface);
+      border: 1.5px solid #232836;
+      border-radius: 6px;
+      padding: 10px 12px;
+      font-size: 12px;
+      line-height: 1.4;
+    }
+    .hz-vibe-rule-card.is-lilac { background: #e8def5; border-color: #6d4f9c; }
+    .hz-vibe-rule-card strong { display: block; margin-bottom: 4px; font-size: 13px; }
+
+    /* === DAY SHEETS (CHEF SIMON'S KITCHEN POSTER & CUSTOM SHEETS) === */
+    .hz-sheet-poster {
+      background: #e6dce8;
+      border: 2px solid #232836;
+      border-radius: 10px;
+      padding: 22px 24px;
+      color: #211f26;
+      box-shadow: 0 6px 20px rgba(27, 34, 50, 0.1);
+      margin-bottom: 18px;
+    }
+    .hz-sheet-poster.theme-cobalt { background: #e5ecf7; }
+    .hz-sheet-poster.theme-gold   { background: #f7eed6; }
+    .hz-sheet-poster.theme-pine   { background: #e4efe8; }
+    .hz-sheet-poster.theme-berry  { background: #f5e2ec; }
+    .hz-sheet-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .hz-sheet-h2 {
+      font-family: var(--serif);
+      font-size: clamp(28px, 4.5vw, 44px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.02;
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .hz-hand-circle {
+      display: inline-block;
+      border: 2.5px solid #8c5a2b;
+      border-radius: 50%;
+      padding: 2px 12px;
+      font-family: "Georgia", serif;
+      font-style: italic;
+      color: #7c4b1e;
+      font-size: 0.72em;
+      transform: rotate(-4deg);
+    }
+    .hz-hand-67 {
+      display: inline-block;
+      border: 2px dashed #d64550;
+      border-radius: 14px;
+      padding: 2px 9px;
+      color: #c72c48;
+      font-size: 0.56em;
+      font-weight: 900;
+      transform: rotate(5deg);
+    }
+    .hz-sheet-ribbon {
+      display: inline-block;
+      margin-top: 10px;
+      background: #b81b68;
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border: 2px solid #232836;
+      box-shadow: 3px 3px 0 #232836;
+    }
+    .hz-sheet-sub {
+      margin: 12px 0 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: #211f26;
+    }
+    .hz-sheet-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 22px;
+      margin-top: 18px;
+    }
+    @media (max-width: 780px) {
+      .hz-sheet-grid { grid-template-columns: 1fr; }
+      .hz-sheet-poster { padding: 16px; }
+    }
+    .hz-sheet-col-hdr {
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #463a72;
+      margin: 0 0 12px;
+    }
+    .hz-sched-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 11px;
+    }
+    .hz-time-pill {
+      min-width: 74px;
+      text-align: center;
+      font-weight: 900;
+      font-size: 13.5px;
+      padding: 6px 8px;
+      border: 2px solid #232836;
+      background: #f5c542;
+      color: #1f1703;
+      box-shadow: 2px 2px 0 #232836;
+      flex-shrink: 0;
+    }
+    .hz-time-pill.is-hi { background: #b81b68; color: #ffffff; }
+    .hz-sched-text { font-size: 14.5px; line-height: 1.3; }
+    .hz-sched-text.is-hi { font-weight: 800; }
+
+    .hz-job-row {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 0;
+      border-bottom: 1.5px solid #443e4f;
+    }
+    .hz-job-role { font-size: 14px; font-weight: 800; }
+    .hz-job-row.is-done .hz-job-role { text-decoration: line-through; opacity: 0.65; }
+    .hz-job-sel {
+      min-width: 116px;
+      padding: 5px 8px;
+      border: 1.5px solid #232836;
+      border-radius: 4px;
+      background: #fff;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #1b2232;
+    }
+    .hz-job-chk {
+      width: 32px;
+      height: 32px;
+      border-radius: 4px;
+      border: 1.5px solid #232836;
+      background: #fff;
+      color: #b71c36;
+      font-size: 16px;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hz-job-chk.on { background: #b71c36; color: #fff; }
+    .hz-house-rule {
+      margin-top: 20px;
+      background: #1a1820;
+      color: #f5c542;
+      font-weight: 900;
+      font-size: 13.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-align: center;
+      padding: 12px 16px;
+      border-bottom: 4px solid #e12d84;
+      border-radius: 3px;
+    }
+
+    /* === IDEAS BANK === */
+    .hz-bank-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .hz-bank-card {
+      border-radius: 6px;
+      padding: 12px;
+      border: 1.5px solid rgba(0, 0, 0, 0.2);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: 0 2px 6px rgba(27, 34, 50, 0.08);
+    }
+    .hz-bank-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: auto;
+      padding-top: 6px;
+    }
+    .hz-bank-pin-btn {
+      border: 1px solid rgba(0, 0, 0, 0.25);
+      background: rgba(255, 255, 255, 0.88);
+      color: #1b2232;
+      border-radius: 4px;
+      padding: 5px 9px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .hz-bank-pin-btn:hover { background: #fff; }
+
+    /* === HOLIDAZE MODAL === */
+    .hz-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 26, 38, 0.56);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1090;
+    }
+    .hz-modal-backdrop.open { display: flex; }
+    .hz-modal-sheet {
+      position: relative;
+      background: var(--surface);
+      color: var(--ink);
+      border: 2px solid var(--pine);
+      border-radius: 10px;
+      max-width: 600px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 20px 22px;
+      box-shadow: 0 18px 46px rgba(15, 23, 42, 0.34);
+    }
+    .hz-modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-subtle);
+      color: var(--ink);
+      font-size: 20px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hz-form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 12px;
+      margin-top: 12px;
+    }
+    @media (max-width: 560px) {
+      .hz-form-grid { grid-template-columns: 1fr; }
+    }
+    .hz-field { display: flex; flex-direction: column; gap: 4px; }
+    .hz-field.full { grid-column: 1 / -1; }
+    .hz-field label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+    }
+    .hz-field input,
+    .hz-field select,
+    .hz-field textarea {
+      font-family: inherit;
+      font-size: 13.5px;
+      padding: 8px 10px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 5px;
+      background: #fff;
+      color: var(--ink);
+      min-height: 38px;
+    }
+    .hz-modal-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .hz-btn-danger {
+      background: #fff0f2;
+      color: #a61c34;
+      border: 1.5px solid #e0a4ae;
+      border-radius: 4px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .hz-btn-danger:hover { background: #a61c34; color: #fff; }
+    .hz-travel-day-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .hz-travel-day-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #fff;
+    }
+    @media (max-width: 600px) {
+      .hz-toolbar { padding: 9px 10px; gap: 7px; }
+      .hz-toolbar-group { gap: 6px; }
+      .hz-btn-primary, .hz-btn-berry, .hz-btn-ghost { padding: 6px 10px; font-size: 12px; min-height: 32px; }
+      .hz-legend-bar { padding: 8px 9px; gap: 5px; }
+      .hz-cat-chip { padding: 3px 8px; font-size: 11px; }
+    }
+    @media print {
+      body.mode-holidaze .event-switcher-bar,
+      body.mode-holidaze .nav-bar,
+      body.mode-holidaze .hz-toolbar,
+      body.mode-holidaze .hz-quick-vibe,
+      body.mode-holidaze .hz-micro-btn,
+      body.mode-holidaze #hzAddSheetBtn,
+      body.mode-holidaze [data-hz-edit-sheet],
+      body.mode-holidaze [data-hz-link-ev],
+      body.mode-holidaze #hzResetBoardBtn,
+      body.mode-holidaze .hz-modal-backdrop { display: none !important; }
+      body.mode-holidaze .hz-c-out,
+      body.mode-holidaze .hz-c-home,
+      body.mode-holidaze .hz-c-give,
+      body.mode-holidaze .hz-c-cook,
+      body.mode-holidaze .hz-c-teen,
+      body.mode-holidaze .hz-c-eat,
+      body.mode-holidaze .hz-c-bar,
+      body.mode-holidaze .hz-c-errand,
+      body.mode-holidaze .hz-c-special,
+      body.mode-holidaze .hz-c-metime,
+      body.mode-holidaze .hz-day-head,
+      body.mode-holidaze .hz-vdot,
+      body.mode-holidaze .hz-vdot-lg,
+      body.mode-holidaze .hz-vibe-box,
+      body.mode-holidaze .hz-crew-badge,
+      body.mode-holidaze .hz-sheet-poster,
+      body.mode-holidaze .hz-sheet-ribbon,
+      body.mode-holidaze .hz-time-pill,
+      body.mode-holidaze .hz-house-rule {
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+      }
+      body.mode-holidaze .hz-board-scroll,
+      body.mode-holidaze .hz-vibe-table-wrap { overflow: visible !important; }
+      body.mode-holidaze .hz-board { min-width: 0 !important; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+      body.mode-holidaze .hz-vibe-table { min-width: 0 !important; font-size: 9px; }
+      body.mode-holidaze .hz-agenda-day,
+      body.mode-holidaze .hz-sheet-poster { break-inside: avoid; }
+    }
   </style>
 </head>
 <body>
@@ -10741,7 +12003,8 @@
     <div class="event-switcher-bar" id="eventSwitcherBar" role="region" aria-label="Menu collection">
       <div class="event-switcher-wrap">
         <div class="event-switcher" id="eventSwitcherGroup" role="group" aria-label="Choose event">
-          <button class="event-btn active" id="evtChristmasBtn" type="button" data-event="christmas" aria-pressed="true">Christmas Menu</button>
+          <button class="event-btn active" id="evtHolidazeBtn" type="button" data-event="holidaze" aria-pressed="true">Holidaze HQ</button>
+          <button class="event-btn" id="evtChristmasBtn" type="button" data-event="christmas" aria-pressed="false">Christmas Menu</button>
           <button class="event-btn" id="evtDumplingsBtn" type="button" data-event="dumplings" aria-pressed="false">Dumplings Day</button>
           <button class="event-btn" id="evtRosterBtn" type="button" data-event="roster" aria-pressed="false">Cleaner Roster</button>
           <button class="event-btn" id="evtNyeBtn" type="button" data-event="nye" aria-pressed="false">Peru New Year</button>
@@ -10755,6 +12018,30 @@
       <button class="arcade-return-btn" id="arcadeReturnBtn" type="button">← Back to Family Arcade</button>
       <span class="arcade-return-note" id="arcadeReturnNote">Opened from Family Arcade</span>
     </div>
+
+    <header class="hz-masthead" id="holidazeMasthead">
+      <button class="masthead-sketch-btn" id="hzSketchBtn" type="button" aria-label="View full Holidaze HQ illustration" title="View full Holidaze HQ illustration">
+        <img class="masthead-sketch" src="assets/holidaze-sketch.jpg?v=1" alt="" />
+      </button>
+      <div class="masthead-title-block">
+        <div class="masthead-kicker" id="hzKicker">19 Dec → 10 Jan · Montreal</div>
+        <h1 id="hzTitle">Holidaze HQ</h1>
+      </div>
+      <div class="dmp-summary-row">
+        <div class="dmp-meta" id="hzHeaderSummary">Loading family board…</div>
+        <div class="sync-vip-group">
+          <button class="player-pill is-empty" type="button" data-player-pill="1" title="Choose who is logged in">👤 <span data-player-pill-label="1">Pick player</span></button>
+          <button class="sync-pill" id="hzSyncPill" type="button" data-sync="local" title="Holidaze HQ shared sync status">
+            <span class="sync-dot" aria-hidden="true"></span>
+            <span id="hzSyncLabel" role="status" aria-live="polite">Saved locally</span>
+          </button>
+          <button class="vip-pill" type="button" data-vip-btn="1" data-vip-state="locked" title="VIP login for clearing and resetting data" aria-label="VIP Login">
+            <svg class="vip-ico" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4 7V5a4 4 0 1 1 8 0v2h1a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h1zm2 0h4V5a2 2 0 1 0-4 0v2z"/></svg>
+            <span data-vip-label="1">VIP</span>
+          </button>
+        </div>
+      </div>
+    </header>
 
     <header class="masthead" id="christmasMasthead">
       <button class="masthead-sketch-btn" id="headerSketchBtn" type="button" data-sketch-lightbox="1" aria-label="View full family sketch" title="View full family sketch">
@@ -10901,6 +12188,14 @@
     </header>
 
     <nav class="nav-bar" aria-label="Primary navigation">
+      <div class="tabs-scroll-wrap" id="holidazeTabsWrap">
+        <div class="tabs" id="holidazeTabs" role="tablist" aria-label="Holidaze HQ views">
+          <button class="tab-btn active" id="hzTabCalendar" type="button" role="tab" aria-selected="true" aria-controls="holidazeApp" data-htab="calendar">Calendar <span class="tab-count" id="hzCalCount">23</span></button>
+          <button class="tab-btn" id="hzTabVibe" type="button" role="tab" aria-selected="false" aria-controls="holidazeApp" data-htab="vibe">Vibe Check <span class="tab-count" id="hzVibeCount">9</span></button>
+          <button class="tab-btn" id="hzTabSheets" type="button" role="tab" aria-selected="false" aria-controls="holidazeApp" data-htab="sheets">Day Sheets <span class="tab-count" id="hzSheetCount">1</span></button>
+          <button class="tab-btn" id="hzTabBank" type="button" role="tab" aria-selected="false" aria-controls="holidazeApp" data-htab="bank">Ideas Bank <span class="tab-count" id="hzBankCount">0</span></button>
+        </div>
+      </div>
       <div class="tabs-scroll-wrap" id="arcadeTabsWrap">
         <div class="tabs" id="arcadeTabs" role="tablist" aria-label="Family Arcade views">
           <button class="tab-btn active" id="arcTabHome" type="button" role="tab" aria-selected="true" aria-controls="arcadeApp" data-atab="home">Library <span class="tab-count" id="arcHomeCount">30</span></button>
@@ -11105,6 +12400,7 @@
     <section id="spApp" role="tabpanel" aria-labelledby="spTabGallery" aria-label="S&amp;P Gallery"></section>
 
     <section id="arcadeApp" role="tabpanel" aria-labelledby="arcTabHome" aria-label="Family Arcade"></section>
+    <section id="holidazeApp" role="tabpanel" aria-labelledby="hzTabCalendar" aria-label="Holidaze HQ"></section>
     </main>
   </div>
 
@@ -11194,6 +12490,14 @@
     </div>
   </div>
 
+  <!-- HOLIDAZE HQ COMPOSER & DAY SHEET MODAL -->
+  <div class="hz-modal-backdrop" id="hzModal" role="dialog" aria-modal="true" aria-labelledby="hzModalTitle">
+    <div class="hz-modal-sheet">
+      <button class="hz-modal-close" id="hzModalCloseBtn" type="button" aria-label="Close dialog">&times;</button>
+      <div id="hzModalBody"></div>
+    </div>
+  </div>
+
   <!-- VIP PASSWORD MODAL -->
   <div class="vip-modal-backdrop" id="vipModal" role="dialog" aria-modal="true" aria-labelledby="vipModalTitle">
     <div class="vip-modal-sheet">
@@ -11233,7 +12537,8 @@
         "spClearBids",
         "clearRecipeNotes",
         "arcadeDeleteItem",
-        "arcadeClearSection"
+        "arcadeClearSection",
+        "hzResetBoard"
       ]);
       const LOCK_SVG = '<svg class="vip-ico" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4 7V5a4 4 0 1 1 8 0v2h1a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h1zm2 0h4V5a2 2 0 1 0-4 0v2z"/></svg>';
       const UNLOCK_SVG = '<svg class="vip-ico" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M11 1a4 4 0 0 1 3.9 3.1l-1.95.44A2 2 0 0 0 9 5v2h4a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4V5a4 4 0 0 1 4-4z"/></svg>';
@@ -11305,7 +12610,7 @@
       }
 
       function syncBodyScrollLock() {
-        const ids = ["recipeModal", "imageLightbox", "menuCardOverlay", "playWarnOverlay", "rosterModal", "nyeModal", "spModal", "arcHelpModal", "vipModal", "playerPickerModal"];
+        const ids = ["recipeModal", "imageLightbox", "menuCardOverlay", "playWarnOverlay", "rosterModal", "nyeModal", "spModal", "arcHelpModal", "hzModal", "vipModal", "playerPickerModal"];
         const anyOpen = ids.some(id => document.getElementById(id)?.classList.contains("open"));
         document.body.style.overflow = anyOpen ? "hidden" : "";
       }
@@ -11752,7 +13057,7 @@
         try {
           if (!window.history || !window.history.replaceState || location.protocol === "file:") return;
           const u = new URL(location.href);
-          if (evt && evt !== "christmas") u.searchParams.set("event", evt);
+          if (evt && evt !== "holidaze") u.searchParams.set("event", evt);
           else u.searchParams.delete("event");
           u.searchParams.delete("tab");
           u.searchParams.delete("game");
@@ -11761,7 +13066,7 @@
               if (v) u.searchParams.set(k, String(v));
             }
           }
-          const stateObj = { hubEvent: evt || "christmas", ...(extraParams || {}), fromArcade: Boolean(arcadeReturnOrigin) };
+          const stateObj = { hubEvent: evt || "holidaze", ...(extraParams || {}), fromArcade: Boolean(arcadeReturnOrigin) };
           if (push && window.history.pushState) window.history.pushState(stateObj, "", u.pathname + u.search + u.hash);
           else window.history.replaceState(stateObj, "", u.pathname + u.search + u.hash);
         } catch {}
@@ -17985,7 +19290,7 @@
       xPending.push(payload);
       saveXPending();
     };
-    const isChristmasActive = () => !document.body.classList.contains("mode-dumplings") && !document.body.classList.contains("mode-roster") && !document.body.classList.contains("mode-nye") && !document.body.classList.contains("mode-sp") && !document.body.classList.contains("mode-arcade");
+    const isChristmasActive = () => !document.body.classList.contains("mode-holidaze") && !document.body.classList.contains("mode-dumplings") && !document.body.classList.contains("mode-roster") && !document.body.classList.contains("mode-nye") && !document.body.classList.contains("mode-sp") && !document.body.classList.contains("mode-arcade");
     const noteDebounceTimers = new Map();
     const pendingNotes = new Map();
 
@@ -18539,7 +19844,7 @@
     // Keyboard focus trap for open modal/lightbox/menu-card dialogs (highest z-index first)
     document.addEventListener("keydown", (e) => {
       if (e.key !== "Tab") return;
-      const priorityIds = ["playerPickerModal", "vipModal", "arcHelpModal", "playWarnOverlay", "imageLightbox", "menuCardOverlay", "recipeModal", "rosterModal", "nyeModal", "spModal"];
+      const priorityIds = ["playerPickerModal", "vipModal", "hzModal", "arcHelpModal", "playWarnOverlay", "imageLightbox", "menuCardOverlay", "recipeModal", "rosterModal", "nyeModal", "spModal"];
       const openDialog = priorityIds.map(id => document.getElementById(id)).find(el => el && el.classList.contains("open"));
       if (!openDialog) return;
       const focusable = Array.from(openDialog.querySelectorAll('button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'))
@@ -18580,7 +19885,7 @@
   (function() {
     "use strict";
 
-    const EVENT_KEY = "holiday_active_event_v1";
+    const EVENT_KEY = "holiday_active_event_v2";
     const DMP_KEY = "dumplings_day_ledger_v1";
     const DMP_PENDING_KEY = "dumplings_day_pending_v1";
     const SYNC_BASE = "https://holiday-menu-sync.d12017k.workers.dev/dumplings";
@@ -19185,13 +20490,13 @@
     let dmpTab = "recipes";
     let dmpHideChecked = false;
     let dmpHideDone = false;
-    let activeEvent = "christmas";
+    let activeEvent = "holidaze";
     try {
       const qp = new URLSearchParams(location.search).get("event");
-      if (qp === "dumplings" || qp === "christmas" || qp === "roster" || qp === "nye" || qp === "sp" || qp === "arcade") activeEvent = qp;
+      if (qp === "holidaze" || qp === "dumplings" || qp === "christmas" || qp === "roster" || qp === "nye" || qp === "sp" || qp === "arcade") activeEvent = qp;
       else {
         const savedEvt = localStorage.getItem(EVENT_KEY);
-        if (savedEvt === "dumplings" || savedEvt === "roster" || savedEvt === "nye" || savedEvt === "sp" || savedEvt === "arcade") activeEvent = savedEvt;
+        if (savedEvt === "holidaze" || savedEvt === "christmas" || savedEvt === "dumplings" || savedEvt === "roster" || savedEvt === "nye" || savedEvt === "sp" || savedEvt === "arcade") activeEvent = savedEvt;
       }
     } catch (e) {}
 
@@ -19555,15 +20860,19 @@
     function updateEventChrome() {
       const es = getLang() === "es";
       const s = DMP_STR[es ? "es" : "en"];
+      const isHz = activeEvent === "holidaze";
       const isDmp = activeEvent === "dumplings";
       const isRst = activeEvent === "roster";
       const isNye = activeEvent === "nye";
       const isSp = activeEvent === "sp";
       const isArc = activeEvent === "arcade";
       document.body.classList.toggle("mode-dumplings", isDmp);
+      if (activeEvent === "christmas" || isDmp) document.body.classList.remove("mode-holidaze");
+      const hBtn = document.getElementById("evtHolidazeBtn");
       const cBtn = document.getElementById("evtChristmasBtn");
       const dBtn = document.getElementById("evtDumplingsBtn");
-      if (cBtn) { cBtn.textContent = s.christmasBtn; cBtn.classList.toggle("active", !isDmp && !isRst && !isNye && !isSp && !isArc); cBtn.setAttribute("aria-pressed", String(!isDmp && !isRst && !isNye && !isSp && !isArc)); }
+      if (hBtn && (activeEvent === "christmas" || isDmp)) { hBtn.classList.remove("active"); hBtn.setAttribute("aria-pressed", "false"); }
+      if (cBtn) { cBtn.textContent = s.christmasBtn; cBtn.classList.toggle("active", !isHz && !isDmp && !isRst && !isNye && !isSp && !isArc); cBtn.setAttribute("aria-pressed", String(!isHz && !isDmp && !isRst && !isNye && !isSp && !isArc)); }
       if (dBtn) { dBtn.textContent = s.dumplingsBtn; dBtn.classList.toggle("active", isDmp); dBtn.setAttribute("aria-pressed", String(isDmp)); }
       const tag = document.getElementById("eventSwitcherTag");
       if (tag) tag.textContent = s.eventTag;
@@ -19579,7 +20888,7 @@
       if (syncPill) syncPill.setAttribute("title", s.syncTitle);
       const syncLbl = document.getElementById("dmpSyncLabel");
       if (syncLbl) syncLbl.textContent = syncLabelForMode(dmpSyncMode);
-      if (!isRst && !isNye && !isSp && !isArc) {
+      if (!isHz && !isRst && !isNye && !isSp && !isArc) {
         document.title = isDmp
           ? (es ? "Día de Dumplings — Sesión y Lista" : "Dumplings Day — Folding Session & Market List")
           : (es ? "Menú Navideño — Mise en Place y Lista de Compras" : "Holiday Menu — Mise en Place & Market List");
@@ -19915,7 +21224,7 @@
     }
 
     function setActiveEvent(evt, opts) {
-      if (evt !== "christmas" && evt !== "dumplings" && evt !== "roster" && evt !== "nye" && evt !== "sp" && evt !== "arcade") return;
+      if (evt !== "holidaze" && evt !== "christmas" && evt !== "dumplings" && evt !== "roster" && evt !== "nye" && evt !== "sp" && evt !== "arcade") return;
       activeEvent = evt;
       try { localStorage.setItem(EVENT_KEY, evt); } catch (e) {}
       if (!(opts && opts.fromArcade) && window.hubNav) window.hubNav.clearArcadeReturn();
@@ -19932,6 +21241,9 @@
       if (window.menuSync && typeof window.menuSync.activate === "function") {
         window.menuSync.activate(evt === "christmas");
       }
+      if (evt !== "holidaze" && typeof window.deactivateHolidaze === "function") {
+        window.deactivateHolidaze();
+      }
       if (window.hubNav) {
         window.hubNav.scrollActiveEventBtn(evt);
         if (!(opts && opts.skipUrl)) window.hubNav.syncUrl(evt);
@@ -19940,6 +21252,7 @@
     }
     window.activateHubEvent = setActiveEvent;
 
+    document.getElementById("evtHolidazeBtn")?.addEventListener("click", () => setActiveEvent("holidaze"));
     document.getElementById("evtChristmasBtn")?.addEventListener("click", () => setActiveEvent("christmas"));
     document.getElementById("dmpSketchBtn")?.addEventListener("click", () => {
       if (typeof window.openCustomLightbox === "function") {
@@ -20128,7 +21441,7 @@
   (function() {
     "use strict";
 
-    const EVENT_KEY = "holiday_active_event_v1";
+    const EVENT_KEY = "holiday_active_event_v2";
     const RST_KEY = "cleaner_roster_ledger_v1";
     const RST_PENDING_KEY = "cleaner_roster_pending_v1";
     const RST_START_KEY = "cleaner_roster_start_v1";
@@ -20834,7 +22147,7 @@
     try {
       const qp = new URLSearchParams(location.search).get("event");
       if (qp === "roster") activeRoster = true;
-      else if (qp !== "christmas" && qp !== "dumplings" && qp !== "nye" && qp !== "sp" && qp !== "arcade" && localStorage.getItem(EVENT_KEY) === "roster") activeRoster = true;
+      else if (qp !== "holidaze" && qp !== "christmas" && qp !== "dumplings" && qp !== "nye" && qp !== "sp" && qp !== "arcade" && localStorage.getItem(EVENT_KEY) === "roster") activeRoster = true;
     } catch (e) {}
 
     function saveState() { try { localStorage.setItem(RST_KEY, JSON.stringify(rState)); } catch (e) {} }
@@ -21101,11 +22414,12 @@
       const rBtn = document.getElementById("evtRosterBtn");
       if (rBtn) { rBtn.textContent = s.btn; rBtn.classList.toggle("active", activeRoster); rBtn.setAttribute("aria-pressed", String(activeRoster)); }
       if (activeRoster) {
+        document.body.classList.remove("mode-holidaze");
         document.body.classList.remove("mode-dumplings");
         document.body.classList.remove("mode-nye");
         document.body.classList.remove("mode-sp");
         document.body.classList.remove("mode-arcade");
-        ["evtChristmasBtn", "evtDumplingsBtn", "evtNyeBtn", "evtSpBtn", "evtArcadeBtn"].forEach(id => { const b = document.getElementById(id); if (b) { b.classList.remove("active"); b.setAttribute("aria-pressed", "false"); } });
+        ["evtHolidazeBtn", "evtChristmasBtn", "evtDumplingsBtn", "evtNyeBtn", "evtSpBtn", "evtArcadeBtn"].forEach(id => { const b = document.getElementById(id); if (b) { b.classList.remove("active"); b.setAttribute("aria-pressed", "false"); } });
         document.title = es ? "Turnos de Limpieza — Ruleta, Guía y Horario" : "Cleaner Roster — Chore Wheel, Guide & Schedule";
       }
       const tabsEl = document.getElementById("rosterTabs"), appEl = document.getElementById("rosterApp"), pill = document.getElementById("rstSyncPill"), lbl = document.getElementById("rstSyncLabel"), mc = document.getElementById("rstModalCloseBtn");
@@ -22084,6 +23398,7 @@
       );
     });
     document.getElementById("evtRosterBtn")?.addEventListener("click", () => activateRoster(true));
+    document.getElementById("evtHolidazeBtn")?.addEventListener("click", () => activateRoster(false));
     document.getElementById("evtChristmasBtn")?.addEventListener("click", () => activateRoster(false));
     document.getElementById("evtDumplingsBtn")?.addEventListener("click", () => activateRoster(false));
     document.getElementById("evtNyeBtn")?.addEventListener("click", () => activateRoster(false));
@@ -23316,7 +24631,7 @@
   (function() {
     "use strict";
 
-    const EVENT_KEY = "holiday_active_event_v1";
+    const EVENT_KEY = "holiday_active_event_v2";
     const NYE_KEY = "peru_nye_ledger_v1";
     const NYE_PENDING_KEY = "peru_nye_pending_v1";
     const NYE_PLAYER_KEY = "peru_nye_player_v1";
@@ -24237,7 +25552,7 @@
     try {
       const qp = new URLSearchParams(location.search).get("event");
       if (qp === "nye") activeNye = true;
-      else if (qp !== "christmas" && qp !== "dumplings" && qp !== "roster" && qp !== "sp" && qp !== "arcade" && localStorage.getItem(EVENT_KEY) === "nye") activeNye = true;
+      else if (qp !== "holidaze" && qp !== "christmas" && qp !== "dumplings" && qp !== "roster" && qp !== "sp" && qp !== "arcade" && localStorage.getItem(EVENT_KEY) === "nye") activeNye = true;
     } catch (e) {}
 
     let openModalId = null;
@@ -24557,11 +25872,12 @@
       const nBtn = document.getElementById("evtNyeBtn");
       if (nBtn) { nBtn.textContent = s.btn; nBtn.classList.toggle("active", activeNye); nBtn.setAttribute("aria-pressed", String(activeNye)); }
       if (activeNye) {
+        document.body.classList.remove("mode-holidaze");
         document.body.classList.remove("mode-dumplings");
         document.body.classList.remove("mode-roster");
         document.body.classList.remove("mode-sp");
         document.body.classList.remove("mode-arcade");
-        ["evtChristmasBtn", "evtDumplingsBtn", "evtRosterBtn", "evtSpBtn", "evtArcadeBtn"].forEach(id => {
+        ["evtHolidazeBtn", "evtChristmasBtn", "evtDumplingsBtn", "evtRosterBtn", "evtSpBtn", "evtArcadeBtn"].forEach(id => {
           const b = document.getElementById(id);
           if (b) { b.classList.remove("active"); b.setAttribute("aria-pressed", "false"); }
         });
@@ -25504,6 +26820,7 @@
     };
 
     document.getElementById("evtNyeBtn")?.addEventListener("click", () => activateNye(true));
+    document.getElementById("evtHolidazeBtn")?.addEventListener("click", () => activateNye(false));
     document.getElementById("evtChristmasBtn")?.addEventListener("click", () => activateNye(false));
     document.getElementById("evtDumplingsBtn")?.addEventListener("click", () => activateNye(false));
     document.getElementById("evtRosterBtn")?.addEventListener("click", () => activateNye(false));
@@ -25961,7 +27278,7 @@
   (function() {
     "use strict";
 
-    const EVENT_KEY = "holiday_active_event_v1";
+    const EVENT_KEY = "holiday_active_event_v2";
     const SP_KEY = "sp_gallery_ledger_v1";
     const SP_PENDING_KEY = "sp_gallery_pending_v1";
     const SP_PLAYER_KEY = "sp_gallery_player_v1";
@@ -26297,7 +27614,7 @@
     try {
       const qp = new URLSearchParams(location.search).get("event");
       if (qp === "sp") activeSp = true;
-      else if (qp !== "christmas" && qp !== "dumplings" && qp !== "roster" && qp !== "nye" && qp !== "arcade" && localStorage.getItem(EVENT_KEY) === "sp") activeSp = true;
+      else if (qp !== "holidaze" && qp !== "christmas" && qp !== "dumplings" && qp !== "roster" && qp !== "nye" && qp !== "arcade" && localStorage.getItem(EVENT_KEY) === "sp") activeSp = true;
     } catch (e) {}
 
     let openModalId = null, lastFocus = null, lastTriggerId = null, modalHistoryPushed = false;
@@ -26552,8 +27869,8 @@
       const btn = document.getElementById("evtSpBtn");
       if (btn) { btn.textContent = s.btn; btn.classList.toggle("active", activeSp); btn.setAttribute("aria-pressed", String(activeSp)); }
       if (activeSp) {
-        ["mode-dumplings", "mode-roster", "mode-nye", "mode-arcade"].forEach(c => document.body.classList.remove(c));
-        ["evtChristmasBtn", "evtDumplingsBtn", "evtRosterBtn", "evtNyeBtn", "evtArcadeBtn"].forEach(id => {
+        ["mode-holidaze", "mode-dumplings", "mode-roster", "mode-nye", "mode-arcade"].forEach(c => document.body.classList.remove(c));
+        ["evtHolidazeBtn", "evtChristmasBtn", "evtDumplingsBtn", "evtRosterBtn", "evtNyeBtn", "evtArcadeBtn"].forEach(id => {
           const b = document.getElementById(id); if (b) { b.classList.remove("active"); b.setAttribute("aria-pressed", "false"); }
         });
         document.title = es ? "Galería S&P — Exposición, Subasta y Juegos" : "S&P Gallery — Exhibition, Auction & Art Games";
@@ -27266,7 +28583,7 @@
     };
 
     document.getElementById("evtSpBtn")?.addEventListener("click", () => activateSp(true));
-    ["evtChristmasBtn", "evtDumplingsBtn", "evtRosterBtn", "evtNyeBtn", "evtArcadeBtn"].forEach(id => document.getElementById(id)?.addEventListener("click", () => activateSp(false)));
+    ["evtHolidazeBtn", "evtChristmasBtn", "evtDumplingsBtn", "evtRosterBtn", "evtNyeBtn", "evtArcadeBtn"].forEach(id => document.getElementById(id)?.addEventListener("click", () => activateSp(false)));
     document.getElementById("spSketchBtn")?.addEventListener("click", () => {
       const es = getLang() === "es";
       openZoom("assets/sp-sketch-full.jpg?v=2", es ? "Muro de la Galería S&P" : "S&P Gallery salon wall", es ? "Galería S&P — Retrospectiva Sip & Paint" : "S&P Gallery — Sip & Paint Salon Wall");
@@ -27685,7 +29002,7 @@
   (function() {
     "use strict";
 
-    const EVENT_KEY = "holiday_active_event_v1";
+    const EVENT_KEY = "holiday_active_event_v2";
     const ARC_KEY = "family_arcade_ledger_v1";
     const ARC_PENDING_KEY = "family_arcade_pending_v1";
     const ARC_PLAYER_KEY = "family_arcade_player_v1";
@@ -28487,7 +29804,7 @@
     try {
       const qp = new URLSearchParams(location.search).get("event");
       if (qp === "arcade") activeArcade = true;
-      else if (qp !== "christmas" && qp !== "dumplings" && qp !== "roster" && qp !== "nye" && qp !== "sp" && localStorage.getItem(EVENT_KEY) === "arcade") activeArcade = true;
+      else if (qp !== "holidaze" && qp !== "christmas" && qp !== "dumplings" && qp !== "roster" && qp !== "nye" && qp !== "sp" && localStorage.getItem(EVENT_KEY) === "arcade") activeArcade = true;
     } catch (e) {}
 
     function saveState() {
@@ -28913,8 +30230,8 @@
       const btn = document.getElementById("evtArcadeBtn");
       if (btn) { btn.textContent = s.btn; btn.classList.toggle("active", activeArcade); btn.setAttribute("aria-pressed", String(activeArcade)); }
       if (activeArcade) {
-        ["mode-dumplings", "mode-roster", "mode-nye", "mode-sp"].forEach(c => document.body.classList.remove(c));
-        ["evtChristmasBtn", "evtDumplingsBtn", "evtRosterBtn", "evtNyeBtn", "evtSpBtn"].forEach(id => {
+        ["mode-holidaze", "mode-dumplings", "mode-roster", "mode-nye", "mode-sp"].forEach(c => document.body.classList.remove(c));
+        ["evtHolidazeBtn", "evtChristmasBtn", "evtDumplingsBtn", "evtRosterBtn", "evtNyeBtn", "evtSpBtn"].forEach(id => {
           const b = document.getElementById(id); if (b) { b.classList.remove("active"); b.setAttribute("aria-pressed", "false"); }
         });
         btn?.scrollIntoView?.({ inline: "nearest", block: "nearest" });
@@ -35001,7 +36318,7 @@
       if (window.hubNav) window.hubNav.clearArcadeReturn();
       activateArcade(true);
     });
-    ["evtChristmasBtn", "evtDumplingsBtn", "evtRosterBtn", "evtNyeBtn", "evtSpBtn"].forEach(id => {
+    ["evtHolidazeBtn", "evtChristmasBtn", "evtDumplingsBtn", "evtRosterBtn", "evtNyeBtn", "evtSpBtn"].forEach(id => {
       document.getElementById(id)?.addEventListener("click", () => activateArcade(false));
     });
 
@@ -36501,6 +37818,2092 @@
 
     updateChrome();
     if (activeArcade) { renderArcade(); tryConnectSync(); }
+  })();
+  </script>
+
+  <script>
+  (function () {
+    "use strict";
+
+    const EVENT_KEY = "holiday_active_event_v2";
+    const HZ_KEY = "holidaze_hq_state_v1";
+    const HZ_PENDING_KEY = "holidaze_hq_pending_v1";
+    const SYNC_BASE = "https://holiday-menu-sync.d12017k.workers.dev/holidaze";
+    const WS_BASE = SYNC_BASE.replace(/^http/, "ws") + "/ws";
+
+    const CREW = [
+      { name: "Simon",   bg: "#e67635", fg: "#1f1207" },
+      { name: "Jahaida", bg: "#e56d9b", fg: "#260c17" },
+      { name: "Karim",   bg: "#4f72b8", fg: "#f7faff" },
+      { name: "Charo",   bg: "#e5b924", fg: "#261c03" },
+      { name: "Yang",    bg: "#9ec242", fg: "#1a2606" },
+      { name: "Nandeep", bg: "#2b8280", fg: "#f2fffd" },
+      { name: "AJ",      bg: "#5e4696", fg: "#f9f6ff" },
+      { name: "Emelie",  bg: "#4fb7d6", fg: "#09232c" },
+      { name: "Ryan",    bg: "#3b4354", fg: "#f6f8fc" }
+    ];
+    const CREW_NAMES = CREW.map(c => c.name);
+
+    const DAYS = [
+      { iso: "2026-12-19", dow: "SAT", num: "19", mon: "DEC", wk: 1, tagEn: "WELCOME!",       tagEs: "¡BIENVENIDOS!",  special: "" },
+      { iso: "2026-12-20", dow: "SUN", num: "20", mon: "DEC", wk: 1, tagEn: "",               tagEs: "",               special: "" },
+      { iso: "2026-12-21", dow: "MON", num: "21", mon: "DEC", wk: 1, tagEn: "",               tagEs: "",               special: "" },
+      { iso: "2026-12-22", dow: "TUE", num: "22", mon: "DEC", wk: 1, tagEn: "",               tagEs: "",               special: "" },
+      { iso: "2026-12-23", dow: "WED", num: "23", mon: "DEC", wk: 1, tagEn: "",               tagEs: "",               special: "" },
+      { iso: "2026-12-24", dow: "THU", num: "24", mon: "DEC", wk: 1, tagEn: "CHRISTMAS EVE",  tagEs: "NOCHEBUENA",     special: "red" },
+      { iso: "2026-12-25", dow: "FRI", num: "25", mon: "DEC", wk: 1, tagEn: "XMAS",           tagEs: "NAVIDAD",        special: "red" },
+      { iso: "2026-12-26", dow: "SAT", num: "26", mon: "DEC", wk: 2, tagEn: "BOXING DAY",     tagEs: "BOXING DAY",     special: "" },
+      { iso: "2026-12-27", dow: "SUN", num: "27", mon: "DEC", wk: 2, tagEn: "",               tagEs: "",               special: "" },
+      { iso: "2026-12-28", dow: "MON", num: "28", mon: "DEC", wk: 2, tagEn: "",               tagEs: "",               special: "" },
+      { iso: "2026-12-29", dow: "TUE", num: "29", mon: "DEC", wk: 2, tagEn: "",               tagEs: "",               special: "" },
+      { iso: "2026-12-30", dow: "WED", num: "30", mon: "DEC", wk: 2, tagEn: "",               tagEs: "",               special: "" },
+      { iso: "2026-12-31", dow: "THU", num: "31", mon: "DEC", wk: 2, tagEn: "NEW YEAR'S EVE", tagEs: "FIN DE AÑO",     special: "gold" },
+      { iso: "2027-01-01", dow: "FRI", num: "1",  mon: "JAN", wk: 2, tagEn: "NEW YEAR",       tagEs: "AÑO NUEVO",      special: "gold" },
+      { iso: "2027-01-02", dow: "SAT", num: "2",  mon: "JAN", wk: 3, tagEn: "",               tagEs: "",               special: "" },
+      { iso: "2027-01-03", dow: "SUN", num: "3",  mon: "JAN", wk: 3, tagEn: "LAST MARKET DAY",tagEs: "ÚLT. MERCADO",   special: "" },
+      { iso: "2027-01-04", dow: "MON", num: "4",  mon: "JAN", wk: 3, tagEn: "",               tagEs: "",               special: "" },
+      { iso: "2027-01-05", dow: "TUE", num: "5",  mon: "JAN", wk: 3, tagEn: "",               tagEs: "",               special: "" },
+      { iso: "2027-01-06", dow: "WED", num: "6",  mon: "JAN", wk: 3, tagEn: "THREE KINGS",    tagEs: "REYES MAGOS",    special: "" },
+      { iso: "2027-01-07", dow: "THU", num: "7",  mon: "JAN", wk: 3, tagEn: "",               tagEs: "",               special: "" },
+      { iso: "2027-01-08", dow: "FRI", num: "8",  mon: "JAN", wk: 3, tagEn: "",               tagEs: "",               special: "" },
+      { iso: "2027-01-09", dow: "SAT", num: "9",  mon: "JAN", wk: 4, tagEn: "LAST HUDDLE",    tagEs: "ÚLT. REUNIÓN",   special: "" },
+      { iso: "2027-01-10", dow: "SUN", num: "10", mon: "JAN", wk: 4, tagEn: "",               tagEs: "",               special: "" }
+    ];
+    const DAY_MAP = Object.fromEntries(DAYS.map(d => [d.iso, d]));
+    const DOW_ES = { SAT: "SÁB", SUN: "DOM", MON: "LUN", TUE: "MAR", WED: "MIÉ", THU: "JUE", FRI: "VIE" };
+    const MON_ES = { DEC: "DIC", JAN: "ENE" };
+
+    const CATS = [
+      { id: "out",     en: "Out & about",   es: "Salidas" },
+      { id: "home",    en: "Home hangs",    es: "En casa" },
+      { id: "give",    en: "Giving back",   es: "Solidario" },
+      { id: "cook",    en: "We cook",       es: "Cocinamos" },
+      { id: "teen",    en: "Teen faves",    es: "Favoritos" },
+      { id: "eat",     en: "Eat out",       es: "Salir a comer" },
+      { id: "bar",     en: "The bar",       es: "El bar" },
+      { id: "errand",  en: "Errands",       es: "Recados" },
+      { id: "special", en: "Special days",  es: "Días especiales" },
+      { id: "metime",  en: "Me-time",       es: "Tiempo propio" }
+    ];
+    const CAT_MAP = Object.fromEntries(CATS.map(c => [c.id, c]));
+
+    const VIBES = [
+      { id: "green",  enK: "GREEN",  esK: "VERDE",    enT: "Fully charged", esT: "A tope",        enD: "Up for anything. Count me in!",          esD: "Me apunto a todo. ¡Cuenten conmigo!" },
+      { id: "yellow", enK: "YELLOW", esK: "AMARILLO", enT: "Chill mode",    esT: "Modo tranqui",  enD: "Happy to join. Something easy.",         esD: "Me uno feliz a algo relajado." },
+      { id: "blue",   enK: "BLUE",   esK: "AZUL",     enT: "Low battery",   esT: "Batería baja",  enD: "Tired or a bit meh. Cosy company welcome.", esD: "Cansado/a. Compañía tranquila bienvenida." },
+      { id: "red",    enK: "RED",    esK: "ROJO",     enT: "Do not disturb",esT: "No molestar",   enD: "Me-time today, please. Nothing personal!", esD: "Tiempo para mí hoy. ¡Nada personal!" }
+    ];
+    const VIBE_ORDER = ["", "green", "yellow", "blue", "red"];
+
+    const LINK_TARGETS = [
+      { ev: "",          en: "None",                       es: "Ninguno" },
+      { ev: "christmas", en: "Christmas Menu",             es: "Menú Navideño" },
+      { ev: "dumplings", en: "Dumplings Day",              es: "Día de Dumplings" },
+      { ev: "roster",    en: "Cleaner Roster",             es: "Turnos de Limpieza" },
+      { ev: "nye",       en: "Peru New Year",              es: "Año Nuevo Peruano" },
+      { ev: "sp",        en: "S&P Gallery",                es: "Galería S&P" },
+      { ev: "arcade",    en: "Family Arcade",              es: "Recreo Familiar" }
+    ];
+
+    const STR = {
+      en: {
+        btn: "Holidaze HQ",
+        kicker: "19 Dec → 10 Jan · Montreal",
+        title: "Holidaze HQ",
+        tabCal: "Calendar",
+        tabVibe: "Vibe Check",
+        tabSheets: "Day Sheets",
+        tabBank: "Ideas Bank",
+        addCard: "+ Add Card",
+        todayBtn: "Jump to Today",
+        xmasSheetBtn: "🦃 Thu 24 · Chef Simon's Kitchen",
+        boardView: "4-Week Board",
+        agendaView: "Agenda",
+        allCats: "All",
+        allCrew: "All Bartenders",
+        slotDay: "DAY",
+        slotFood: "FOOD",
+        slotNight: "NIGHT",
+        bartender: "BARTENDER",
+        unassigned: "—",
+        todayPin: "TODAY",
+        setToday: "Pin TODAY here",
+        arrives: "arrives",
+        leaves: "leaves",
+        openSheet: "Sheet →",
+        howItWorks: "How It Works",
+        howRules: [
+          "Saturday huddle (30 min): lock in plans, food & me-time.",
+          "Pinned = locked in. No more \"what are we doing today?\"",
+          "Bartender of the day: pin your name, pick the drinks.",
+          "Morning vibe check on the other board, then we tweak.",
+          "Join, skip or swap anything. Me-time is always allowed."
+        ],
+        vibeQuickTitle: "Quick Morning Vibe Check",
+        vibeBrush: "Tap Brush:",
+        vibeCycle: "Cycle",
+        vibeClear: "Erase",
+        vibeMeTimePh: "Me-time hours (e.g. 2–5 pm)…",
+        saveMeTime: "Save",
+        vibeRules: [
+          { t: "Morning vibe check · 2 min", d: "At breakfast, everyone taps one dot in today's box. No explanations needed. Then we check the calendar and tweak the day." },
+          { t: "Me-time is sacred", d: "Write your quiet hours in your lilac strip (e.g. 2–5 pm). If it's marked, we don't knock, ask or plan you in. + Phone time 4 a win ♡", lilac: true },
+          { t: "Red or blue day?", d: "Skip any plan, no questions asked. Red = give me space. Blue = cosy company and a hot chocolate are welcome." },
+          { t: "Saturday huddle", d: "Plan next week's me-time together so everyone knows when not to disturb whom. Not here that day? Check arrivals & departures." }
+        ],
+        sheetsIntro: "Attach a full day rundown & crew job checklist to any calendar day. Click any role to claim it live across phones.",
+        addSheetBtn: "+ Attach Day Sheet to Another Day",
+        editSheetBtn: "Edit Sheet",
+        deleteSheetBtn: "Remove Sheet",
+        crewJobsHdr: "CREW JOBS · NO COOKING",
+        theDayHdr: "THE DAY",
+        openMenu: "Open Christmas Menu →",
+        openMise: "Mise en Place →",
+        bankIntro: "Pin ideas here until they're picked at the Saturday huddle — or tap any card to drop it straight onto a day.",
+        writeOwnHdr: "Write Your Own — Quick Start by Category",
+        pinToDay: "Pin to Day →",
+        resetBoardBtn: "Reset Board to Poster Defaults",
+        confirmReset: "Reset all cards, bartenders, vibe dots, travel tags & day sheets back to the original poster defaults?",
+        savedLocal: "Saved locally",
+        syncLive: "Shared live",
+        syncing: "Syncing…",
+        syncOffline: "Offline · queued",
+        syncTitle: "Holidaze HQ live sync status (click to reconnect)",
+        editCard: "Edit Card",
+        newCard: "Add Calendar Card",
+        titleLbl: "Title",
+        subLbl: "Subtitle / Detail",
+        dayLbl: "Day (or Ideas Bank)",
+        slotLbl: "Time Band",
+        catLbl: "Category Color",
+        linkLbl: "Link to Hub Tab (Optional)",
+        doneLbl: "Mark as done",
+        saveBtn: "Save",
+        deleteBtn: "Delete",
+        cancelBtn: "Cancel",
+        toBankBtn: "Move to Ideas Bank",
+        travelTitle: "Arrivals & Departures",
+        arriveDate: "Arrives on",
+        arriveTime: "Arrival time (optional)",
+        leaveDate: "Leaves on",
+        leaveTime: "Departure time (optional)",
+        noDate: "Always here / none",
+        meTimeTitle: "Lilac Me-Time Strip",
+        meTimeHint: "Write quiet hours or note (leave empty to clear).",
+        sheetModalTitle: "Edit Day Accompaniment Sheet",
+        sheetNewTitle: "Attach Day Sheet",
+        sheetDayLbl: "Attach to Day",
+        sheetTitleLbl: "Headline",
+        sheetKickerLbl: "Banner Ribbon",
+        sheetSubLbl: "Subtitle",
+        sheetRuleLbl: "House Rule Footer",
+        sheetThemeLbl: "Poster Theme",
+        sheetSchedLbl: "Schedule Lines (one per line: HH:MM | Description | * for highlight)",
+        sheetJobsLbl: "Crew Job Roles (one per line)",
+        sheetNotesLbl: "Extra Notes",
+        ideasBankOpt: "Ideas Bank (Unscheduled)",
+        sketchAria: "View full Holidaze HQ illustration",
+        sketchCap: "Holidaze HQ — Montreal Family Board (19 Dec → 10 Jan)",
+        bankHdr: "IDEAS BANK",
+        confirmDeleteSheet: "Remove this day sheet and its crew job assignments?",
+        noBarMatches: "No days match this bartender filter yet.",
+        vipResetReason: "Reset Holidaze HQ board to poster defaults",
+        ariaCalLayout: "Calendar layout",
+        ariaCatFilter: "Category filter",
+        ariaCrewMember: "Crew member",
+        ariaDay: "Day",
+        phTitle: "e.g. Bagel run, Escape room, Raclette night…",
+        phSub: "e.g. Old Port · 2:00 pm",
+        phArrTime: "e.g. 2:30 PM",
+        phLveTime: "e.g. 11:00 AM",
+        phMeModal: "e.g. 2:00–5:00 PM · Nap / reading",
+        themeXmas: "Lavender & Magenta (Xmas Poster)",
+        themeCobalt: "Montreal Cobalt",
+        themeGold: "New Year Gold",
+        themePine: "Evergreen Pine",
+        themeBerry: "Berry Rose",
+        dayTravelTitle: "Arrivals & Departures on",
+        editPersonTravel: "Edit",
+        defSheetTitle: "Special Day Plan",
+        defSheetKick: "FAMILY PLAN",
+        defSched1: "Morning kickoff",
+        defSched2: "Main event",
+        defJob1: "Host / Coordinator",
+        defJob2: "Playlist / DJ",
+        defJob3: "Drinks & Snacks"
+      },
+      es: {
+        btn: "Holidaze HQ",
+        kicker: "19 Dic → 10 Ene · Montreal",
+        title: "Holidaze HQ",
+        tabCal: "Calendario",
+        tabVibe: "Vibe Check",
+        tabSheets: "Hojas del Día",
+        tabBank: "Banco de Ideas",
+        addCard: "+ Nueva Tarjeta",
+        todayBtn: "Ir a Hoy",
+        xmasSheetBtn: "🦃 Jue 24 · Cocina del Chef Simon",
+        boardView: "Tablero 4 Sem.",
+        agendaView: "Agenda",
+        allCats: "Todo",
+        allCrew: "Todos los Bartenders",
+        slotDay: "DÍA",
+        slotFood: "COMIDA",
+        slotNight: "NOCHE",
+        bartender: "BARTENDER",
+        unassigned: "—",
+        todayPin: "HOY",
+        setToday: "Marcar HOY aquí",
+        arrives: "llega",
+        leaves: "se va",
+        openSheet: "Hoja →",
+        howItWorks: "Cómo Funciona",
+        howRules: [
+          "Reunión del sábado (30 min): fijar planes, comidas y tiempo propio.",
+          "Fijado = confirmado. Adiós al \"¿qué hacemos hoy?\"",
+          "Bartender del día: pon tu nombre y elige las bebidas.",
+          "Vibe check en la mañana en el otro tablero y ajustamos.",
+          "Súmate, salta o cambia cualquier plan. El tiempo propio siempre vale."
+        ],
+        vibeQuickTitle: "Vibe Check Rápido de Hoy",
+        vibeBrush: "Pincel:",
+        vibeCycle: "Rotar",
+        vibeClear: "Borrar",
+        vibeMeTimePh: "Horas de tiempo propio (ej. 2–5 pm)…",
+        saveMeTime: "Guardar",
+        vibeRules: [
+          { t: "Vibe check matutino · 2 min", d: "En el desayuno cada uno pone su punto de color. Sin explicaciones. Luego revisamos el calendario y ajustamos." },
+          { t: "El tiempo propio es sagrado", d: "Escribe tus horas tranquilas en tu franja lila (ej. 2–5 pm). Si está marcado, no tocamos ni te anotamos. + Phone time 4 a win ♡", lilac: true },
+          { t: "¿Día rojo o azul?", d: "Salta cualquier plan sin preguntas. Rojo = dame espacio. Azul = compañía tranquila y chocolate caliente bienvenidos." },
+          { t: "Reunión del sábado", d: "Planificamos el tiempo propio de la semana y revisamos llegadas y salidas." }
+        ],
+        sheetsIntro: "Adjunta un horario detallado y lista de roles a cualquier día. Toca un rol para asignarlo en vivo.",
+        addSheetBtn: "+ Adjuntar Hoja a Otro Día",
+        editSheetBtn: "Editar Hoja",
+        deleteSheetBtn: "Quitar Hoja",
+        crewJobsHdr: "ROLES DEL EQUIPO · SIN COCINAR",
+        theDayHdr: "EL DÍA",
+        openMenu: "Abrir Menú Navideño →",
+        openMise: "Mise en Place →",
+        bankIntro: "Guarda ideas aquí hasta la reunión del sábado — o toca cualquier tarjeta para fijarla directo en un día.",
+        writeOwnHdr: "Escribe la Tuya — Inicio Rápido por Categoría",
+        pinToDay: "Fijar en Día →",
+        resetBoardBtn: "Restablecer Tablero al Póster Original",
+        confirmReset: "¿Restablecer todas las tarjetas, bartenders, vibe check, viajes y hojas del día al estado original del póster?",
+        savedLocal: "Guardado local",
+        syncLive: "En vivo",
+        syncing: "Sincronizando…",
+        syncOffline: "Sin conexión · en cola",
+        syncTitle: "Estado de sincronización de Holidaze HQ",
+        editCard: "Editar Tarjeta",
+        newCard: "Nueva Tarjeta del Calendario",
+        titleLbl: "Título",
+        subLbl: "Subtítulo / Detalle",
+        dayLbl: "Día (o Banco de Ideas)",
+        slotLbl: "Franja",
+        catLbl: "Categoría / Color",
+        linkLbl: "Enlazar a Sección del Hub (Opcional)",
+        doneLbl: "Marcar como hecho",
+        saveBtn: "Guardar",
+        deleteBtn: "Eliminar",
+        cancelBtn: "Cancelar",
+        toBankBtn: "Mover al Banco de Ideas",
+        travelTitle: "Llegadas y Salidas",
+        arriveDate: "Fecha de llegada",
+        arriveTime: "Hora de llegada (opcional)",
+        leaveDate: "Fecha de salida",
+        leaveTime: "Hora de salida (opcional)",
+        noDate: "Siempre aquí / ninguna",
+        meTimeTitle: "Franja Lila de Tiempo Propio",
+        meTimeHint: "Escribe tus horas tranquilas o nota (vacío para borrar).",
+        sheetModalTitle: "Editar Hoja del Día",
+        sheetNewTitle: "Adjuntar Hoja del Día",
+        sheetDayLbl: "Adjuntar al Día",
+        sheetTitleLbl: "Título",
+        sheetKickerLbl: "Cinta / Encabezado",
+        sheetSubLbl: "Subtítulo",
+        sheetRuleLbl: "Regla de la Casa (Pie)",
+        sheetThemeLbl: "Tema del Póster",
+        sheetSchedLbl: "Horario (una línea por ítem: HH:MM | Descripción | * para destacar)",
+        sheetJobsLbl: "Roles del Equipo (uno por línea)",
+        sheetNotesLbl: "Notas Extra",
+        ideasBankOpt: "Banco de Ideas (Sin fecha)",
+        sketchAria: "Ver ilustración completa de Holidaze HQ",
+        sketchCap: "Holidaze HQ — Tablero Familiar en Montreal (19 Dic → 10 Ene)",
+        bankHdr: "BANCO DE IDEAS",
+        confirmDeleteSheet: "¿Eliminar esta hoja del día y sus roles asignados?",
+        noBarMatches: "Aún no hay días con este bartender.",
+        vipResetReason: "Restablecer Holidaze HQ a los valores originales del póster",
+        ariaCalLayout: "Vista del calendario",
+        ariaCatFilter: "Filtrar por categoría",
+        ariaCrewMember: "Miembro del equipo",
+        ariaDay: "Día",
+        phTitle: "ej. Bagels, Escape room, Noche de raclette…",
+        phSub: "ej. Puerto Viejo · 2:00 pm",
+        phArrTime: "ej. 2:30 PM",
+        phLveTime: "ej. 11:00 AM",
+        phMeModal: "ej. 2:00–5:00 PM · Siesta / lectura",
+        themeXmas: "Lavanda y Magenta (Póster Navidad)",
+        themeCobalt: "Cobalto Montreal",
+        themeGold: "Dorado Año Nuevo",
+        themePine: "Pino Invernal",
+        themeBerry: "Rosa Frambuesa",
+        dayTravelTitle: "Llegadas y Salidas del",
+        editPersonTravel: "Editar",
+        defSheetTitle: "Plan Especial del Día",
+        defSheetKick: "PLAN FAMILIAR",
+        defSched1: "Arranque de la mañana",
+        defSched2: "Actividad principal",
+        defJob1: "Anfitrión / Coordinador",
+        defJob2: "Música / DJ",
+        defJob3: "Bebidas y Snacks"
+      }
+    };
+
+    function buildDefaultHolidazeData() {
+      const cards = [
+        // SAT 19 DEC
+        { id: "hz_19_1", day: "2026-12-19", slot: "food",  cat: "cook",    title: "Pasta night", sub: "Italian", linkEvent: "", linkTab: "", pinned: true, done: false, order: 1 },
+        { id: "hz_19_2", day: "2026-12-19", slot: "night", cat: "home",    title: "Board games night", sub: "", linkEvent: "arcade", linkTab: "home", pinned: true, done: false, order: 2 },
+        { id: "hz_19_3", day: "2026-12-19", slot: "night", cat: "bar",     title: "Hot chocolate bar", sub: "+ toppings", linkEvent: "", linkTab: "", pinned: true, done: false, order: 3 },
+        // SUN 20 DEC
+        { id: "hz_20_1", day: "2026-12-20", slot: "day",   cat: "out",     title: "Cinema", sub: "", linkEvent: "", linkTab: "", pinned: true, done: false, order: 1 },
+        { id: "hz_20_2", day: "2026-12-20", slot: "food",  cat: "eat",     title: "Local 75 burger night", sub: "", linkEvent: "", linkTab: "", pinned: true, done: false, order: 2 },
+        // MON 21 DEC
+        { id: "hz_21_1", day: "2026-12-21", slot: "day",   cat: "errand",  title: "SAQ run", sub: "wine & drinks", linkEvent: "", linkTab: "", pinned: true, done: false, order: 1 },
+        { id: "hz_21_2", day: "2026-12-21", slot: "day",   cat: "out",     title: "Christmas market", sub: "Old Port · to Jan 3", linkEvent: "", linkTab: "", pinned: true, done: false, order: 2 },
+        { id: "hz_21_3", day: "2026-12-21", slot: "food",  cat: "cook",    title: "We cook: LUMAMIJU", sub: "Peruvian leftovers tradition", linkEvent: "", linkTab: "", pinned: true, done: false, order: 3 },
+        { id: "hz_21_4", day: "2026-12-21", slot: "night", cat: "out",     title: "Zumba class", sub: "", linkEvent: "", linkTab: "", pinned: true, done: false, order: 4 },
+        // TUE 22 DEC
+        { id: "hz_22_1", day: "2026-12-22", slot: "day",   cat: "errand",  title: "Supermarket run", sub: "list on the fridge", linkEvent: "christmas", linkTab: "shopping", pinned: true, done: false, order: 1 },
+        { id: "hz_22_2", day: "2026-12-22", slot: "day",   cat: "out",     title: "Old Montreal stroll", sub: "+ hot chocolate", linkEvent: "", linkTab: "", pinned: true, done: false, order: 2 },
+        { id: "hz_22_3", day: "2026-12-22", slot: "food",  cat: "cook",    title: "BBQ night", sub: "grill & sides", linkEvent: "", linkTab: "", pinned: true, done: false, order: 3 },
+        { id: "hz_22_4", day: "2026-12-22", slot: "night", cat: "teen",    title: "Make ornaments & Christmas cards", sub: "", linkEvent: "", linkTab: "", pinned: true, done: false, order: 4 },
+        // WED 23 DEC
+        { id: "hz_23_1", day: "2026-12-23", slot: "day",   cat: "errand",  title: "JB Hair Day", sub: "", linkEvent: "", linkTab: "", pinned: true, done: false, order: 1 },
+        { id: "hz_23_2", day: "2026-12-23", slot: "food",  cat: "cook",    title: "Soup & fresh bread", sub: "", linkEvent: "", linkTab: "", pinned: true, done: false, order: 2 },
+        { id: "hz_23_3", day: "2026-12-23", slot: "food",  cat: "eat",     title: "Restaurant: Miraflores", sub: "Peruvian", linkEvent: "", linkTab: "", pinned: true, done: false, order: 3 },
+        { id: "hz_23_4", day: "2026-12-23", slot: "night", cat: "out",     title: "AURA light show", sub: "Notre-Dame Basilica", linkEvent: "", linkTab: "", pinned: true, done: false, order: 4 },
+        // THU 24 DEC (CHRISTMAS EVE + Chef Simon's Kitchen accompaniment!)
+        { id: "hz_24_1", day: "2026-12-24", slot: "day",   cat: "home",    title: "Gingerbread houses", sub: "", linkEvent: "", linkTab: "", pinned: true, done: false, order: 1 },
+        { id: "hz_24_2", day: "2026-12-24", slot: "food",  cat: "special", title: "Réveillon", sub: "Christmas Eve dinner · Chef Simon", linkEvent: "christmas", linkTab: "menu", pinned: true, done: false, order: 2 },
+        { id: "hz_24_3", day: "2026-12-24", slot: "night", cat: "home",    title: "Movie marathon", sub: "Christmas classics", linkEvent: "", linkTab: "", pinned: true, done: false, order: 3 },
+        // FRI 25 DEC (XMAS)
+        { id: "hz_25_1", day: "2026-12-25", slot: "day",   cat: "special", title: "Gifts & PJ brunch", sub: "Christmas morning", linkEvent: "", linkTab: "", pinned: true, done: false, order: 1 },
+        { id: "hz_25_2", day: "2026-12-25", slot: "food",  cat: "home",    title: "Baking cookies", sub: "", linkEvent: "", linkTab: "", pinned: true, done: false, order: 2 },
+        { id: "hz_25_3", day: "2026-12-25", slot: "night", cat: "give",    title: "Donation run", sub: "food bank drop-off", linkEvent: "", linkTab: "", pinned: true, done: false, order: 3 },
+        // SAT 26 DEC (BOXING DAY)
+        { id: "hz_26_1", day: "2026-12-26", slot: "day",   cat: "metime",  title: "Sleep-in morning", sub: "", linkEvent: "", linkTab: "", pinned: true, done: false, order: 1 },
+        { id: "hz_26_2", day: "2026-12-26", slot: "day",   cat: "special", title: "Boxing Day", sub: "leftovers & lazy", linkEvent: "", linkTab: "", pinned: true, done: false, order: 2 },
+        { id: "hz_26_3", day: "2026-12-26", slot: "food",  cat: "cook",    title: "Dumplings", sub: "Asian · we fold", linkEvent: "dumplings", linkTab: "recipes", pinned: true, done: false, order: 3 },
+        { id: "hz_26_4", day: "2026-12-26", slot: "night", cat: "home",    title: "Dumpling-folding party", sub: "", linkEvent: "dumplings", linkTab: "steps", pinned: true, done: false, order: 4 },
+        // SUN 27 DEC
+        { id: "hz_27_1", day: "2026-12-27", slot: "day",   cat: "errand",  title: "Supermarket run", sub: "list on the fridge", linkEvent: "", linkTab: "", pinned: true, done: false, order: 1 },
+        { id: "hz_27_2", day: "2026-12-27", slot: "day",   cat: "out",     title: "Group run", sub: "", linkEvent: "", linkTab: "", pinned: true, done: false, order: 2 },
+        { id: "hz_27_3", day: "2026-12-27", slot: "day",   cat: "out",     title: "Escape room", sub: "", linkEvent: "", linkTab: "", pinned: true, done: false, order: 3 },
+        { id: "hz_27_4", day: "2026-12-27", slot: "food",  cat: "cook",    title: "We cook: Beef Wellington", sub: "", linkEvent: "christmas", linkTab: "menu", pinned: true, done: false, order: 4 },
+        // MON 28 DEC
+        { id: "hz_28_1", day: "2026-12-28", slot: "food",  cat: "cook",    title: "We cook: Mexican", sub: "", linkEvent: "", linkTab: "", pinned: true, done: false, order: 1 },
+        { id: "hz_28_2", day: "2026-12-28", slot: "food",  cat: "teen",    title: "Nuggets & fries", sub: "", linkEvent: "", linkTab: "", pinned: true, done: false, order: 2 },
+        { id: "hz_28_3", day: "2026-12-28", slot: "night", cat: "home",    title: "Karaoke night", sub: "", linkEvent: "", linkTab: "", pinned: true, done: false, order: 3 },
+        // TUE 29 DEC
+        { id: "hz_29_1", day: "2026-12-29", slot: "day",   cat: "out",     title: "Snowshoe walk", sub: "Mount Royal", linkEvent: "", linkTab: "", pinned: true, done: false, order: 1 },
+        { id: "hz_29_2", day: "2026-12-29", slot: "day",   cat: "eat",     title: "Bagel run", sub: "St-Viateur", linkEvent: "", linkTab: "", pinned: true, done: false, order: 2 },
+        { id: "hz_29_3", day: "2026-12-29", slot: "food",  cat: "eat",     title: "Eat out: Pub", sub: "", linkEvent: "", linkTab: "", pinned: true, done: false, order: 3 },
+        { id: "hz_29_4", day: "2026-12-29", slot: "night", cat: "home",    title: "Sip & paint", sub: "8 family canvases", linkEvent: "sp", linkTab: "gallery", pinned: true, done: false, order: 4 },
+        // WED 30 DEC
+        { id: "hz_30_1", day: "2026-12-30", slot: "food",  cat: "teen",    title: "Grilled cheese + tomato soup", sub: "", linkEvent: "", linkTab: "", pinned: true, done: false, order: 1 },
+        { id: "hz_30_2", day: "2026-12-30", slot: "night", cat: "cook",    title: "Stir-fry & rice", sub: "Asian", linkEvent: "", linkTab: "", pinned: true, done: false, order: 2 },
+        // THU 31 DEC (NYE)
+        { id: "hz_31_1", day: "2026-12-31", slot: "day",   cat: "errand",  title: "Cleaning House", sub: "Full family roster", linkEvent: "roster", linkTab: "dashboard", pinned: true, done: false, order: 1 },
+        { id: "hz_31_2", day: "2026-12-31", slot: "food",  cat: "teen",    title: "Pizza bagels", sub: "", linkEvent: "", linkTab: "", pinned: true, done: false, order: 2 },
+        { id: "hz_31_3", day: "2026-12-31", slot: "night", cat: "special", title: "New Year's Eve countdown party", sub: "12 grapes · Peru traditions", linkEvent: "nye", linkTab: "plan", pinned: true, done: false, order: 3 },
+        { id: "hz_31_4", day: "2026-12-31", slot: "night", cat: "home",    title: "Family quiz night", sub: "Party games & buzzer", linkEvent: "arcade", linkTab: "home", pinned: true, done: false, order: 4 },
+        // FRI 1 JAN (NEW YEAR)
+        { id: "hz_01_1", day: "2027-01-01", slot: "day",   cat: "metime",  title: "Sleep-in morning", sub: "", linkEvent: "", linkTab: "", pinned: true, done: false, order: 1 },
+        { id: "hz_01_2", day: "2027-01-01", slot: "day",   cat: "out",     title: "Sledding", sub: "Mount Royal", linkEvent: "", linkTab: "", pinned: true, done: false, order: 2 },
+        { id: "hz_01_3", day: "2027-01-01", slot: "food",  cat: "special", title: "New Year's Day brunch & a walk", sub: "", linkEvent: "", linkTab: "", pinned: true, done: false, order: 3 },
+        { id: "hz_01_4", day: "2027-01-01", slot: "food",  cat: "out",     title: "Kondiaronk lookout", sub: "Mount Royal", linkEvent: "", linkTab: "", pinned: true, done: false, order: 4 },
+        { id: "hz_01_5", day: "2027-01-01", slot: "night", cat: "eat",     title: "Dim sum", sub: "Chinatown", linkEvent: "", linkTab: "", pinned: true, done: false, order: 5 },
+        // SAT 2 JAN
+        { id: "hz_02_1", day: "2027-01-02", slot: "day",   cat: "errand",  title: "Supermarket run", sub: "list on the fridge", linkEvent: "", linkTab: "", pinned: true, done: false, order: 1 },
+        { id: "hz_02_2", day: "2027-01-02", slot: "day",   cat: "give",    title: "Care kits", sub: "socks, snacks, notes", linkEvent: "", linkTab: "", pinned: true, done: false, order: 2 },
+        { id: "hz_02_3", day: "2027-01-02", slot: "food",  cat: "eat",     title: "Local 75 burger night", sub: "", linkEvent: "", linkTab: "", pinned: true, done: false, order: 3 },
+        // SUN 3 JAN
+        { id: "hz_03_1", day: "2027-01-03", slot: "day",   cat: "give",    title: "Serve a meal at a shelter", sub: "", linkEvent: "", linkTab: "", pinned: true, done: false, order: 1 },
+        { id: "hz_03_2", day: "2027-01-03", slot: "day",   cat: "out",     title: "Group run", sub: "", linkEvent: "", linkTab: "", pinned: true, done: false, order: 2 },
+        { id: "hz_03_3", day: "2027-01-03", slot: "food",  cat: "cook",    title: "Sushi bowls", sub: "Asian", linkEvent: "", linkTab: "", pinned: true, done: false, order: 3 },
+        // MON 4 JAN
+        { id: "hz_04_1", day: "2027-01-04", slot: "day",   cat: "out",     title: "Zumba class", sub: "", linkEvent: "", linkTab: "", pinned: true, done: false, order: 1 },
+        { id: "hz_04_2", day: "2027-01-04", slot: "night", cat: "home",    title: "Board games night", sub: "Family Arcade", linkEvent: "arcade", linkTab: "table", pinned: true, done: false, order: 2 },
+        // TUE 5 JAN
+        { id: "hz_05_1", day: "2027-01-05", slot: "day",   cat: "out",     title: "Day trip", sub: "Mont-Tremblant", linkEvent: "", linkTab: "", pinned: true, done: false, order: 1 },
+        { id: "hz_05_2", day: "2027-01-05", slot: "food",  cat: "eat",     title: "Eat out", sub: "", linkEvent: "", linkTab: "", pinned: true, done: false, order: 2 },
+        // WED 6 JAN (THREE KINGS)
+        { id: "hz_06_1", day: "2027-01-06", slot: "day",   cat: "out",     title: "Museum of Fine Arts", sub: "", linkEvent: "", linkTab: "", pinned: true, done: false, order: 1 },
+        { id: "hz_06_2", day: "2027-01-06", slot: "food",  cat: "cook",    title: "Souvlaki night", sub: "Greek", linkEvent: "", linkTab: "", pinned: true, done: false, order: 2 },
+        // THU 7 JAN
+        { id: "hz_07_1", day: "2027-01-07", slot: "day",   cat: "out",     title: "Bowling & arcade", sub: "", linkEvent: "arcade", linkTab: "nahla", pinned: true, done: false, order: 1 },
+        { id: "hz_07_2", day: "2027-01-07", slot: "food",  cat: "eat",     title: "Takeout night", sub: "", linkEvent: "", linkTab: "", pinned: true, done: false, order: 2 },
+        // SUN 10 JAN
+        { id: "hz_10_1", day: "2027-01-10", slot: "food",  cat: "cook",    title: "Lomo saltado", sub: "Peruvian", linkEvent: "", linkTab: "", pinned: true, done: false, order: 1 },
+        // IDEAS BANK STARTERS (Unscheduled)
+        { id: "hz_bk_1", day: "bank", slot: "day",   cat: "out",     title: "Ice skating", sub: "Old Port or Beaver Lake", linkEvent: "", linkTab: "", pinned: false, done: false, order: 1 },
+        { id: "hz_bk_2", day: "bank", slot: "food",  cat: "eat",     title: "Smoked meat / Poutine run", sub: "Montreal classic", linkEvent: "", linkTab: "", pinned: false, done: false, order: 2 },
+        { id: "hz_bk_3", day: "bank", slot: "night", cat: "home",    title: "Dinner Table Party Games", sub: "Imposter, Taboo, Court of Nahla", linkEvent: "arcade", linkTab: "table", pinned: false, done: false, order: 3 },
+        { id: "hz_bk_4", day: "bank", slot: "day",   cat: "metime",  title: "Spa / reading afternoon", sub: "Quiet recharge block", linkEvent: "", linkTab: "", pinned: false, done: false, order: 4 }
+      ];
+
+      const bartenders = {
+        "2026-12-19": "Ryan",
+        "2026-12-20": "Karim",
+        "2026-12-21": "Karim",
+        "2026-12-22": "Karim",
+        "2026-12-23": "Nandeep",
+        "2026-12-27": "Ryan",
+        "2026-12-28": "Yang"
+      };
+
+      const travel = {
+        Karim:   { arrive: "",           arriveTime: "", leave: "2026-12-27", leaveTime: "" },
+        Charo:   { arrive: "",           arriveTime: "", leave: "2027-01-10", leaveTime: "" },
+        Yang:    { arrive: "2026-12-19", arriveTime: "", leave: "2027-01-09", leaveTime: "" },
+        Nandeep: { arrive: "2026-12-19", arriveTime: "", leave: "2027-01-09", leaveTime: "" },
+        AJ:      { arrive: "2026-12-19", arriveTime: "", leave: "2027-01-05", leaveTime: "" },
+        Emelie:  { arrive: "2026-12-19", arriveTime: "", leave: "2027-01-05", leaveTime: "" },
+        Ryan:    { arrive: "2026-12-19", arriveTime: "", leave: "2027-01-05", leaveTime: "" }
+      };
+
+      const vibes = {};
+      const setV = (p, list, col) => list.forEach(d => { vibes[`${p}::${d}`] = col; });
+      setV("Simon", ["2026-12-20","2026-12-22","2026-12-23","2026-12-24","2026-12-25","2026-12-26","2026-12-27","2026-12-28","2026-12-29","2026-12-30","2026-12-31","2027-01-02","2027-01-03","2027-01-04","2027-01-05","2027-01-06","2027-01-07","2027-01-08","2027-01-09"], "green");
+      setV("Simon", ["2026-12-21"], "red");
+      setV("Simon", ["2027-01-01"], "yellow");
+      setV("Jahaida", ["2027-01-01"], "red");
+      setV("Karim", ["2026-12-19","2026-12-20","2026-12-21","2026-12-22","2026-12-23","2026-12-24","2026-12-25","2026-12-26"], "green");
+      setV("Charo", ["2026-12-19","2026-12-20","2026-12-21","2026-12-22","2026-12-23","2026-12-24","2026-12-25","2026-12-26","2026-12-27","2026-12-28","2026-12-29","2026-12-30","2026-12-31","2027-01-01","2027-01-02","2027-01-03","2027-01-04","2027-01-05","2027-01-06","2027-01-07","2027-01-08","2027-01-09"], "green");
+      setV("Yang", ["2026-12-20","2026-12-24","2026-12-25","2026-12-26"], "green");
+      setV("Yang", ["2026-12-21","2026-12-22","2026-12-23"], "yellow");
+      setV("Nandeep", ["2026-12-21","2026-12-22","2026-12-23","2026-12-24","2026-12-25"], "green");
+      setV("Nandeep", ["2026-12-26"], "red");
+      setV("Emelie", ["2026-12-21","2026-12-22","2026-12-23","2026-12-24","2026-12-25","2026-12-26","2026-12-28","2026-12-30","2026-12-31","2027-01-02","2027-01-04"], "green");
+      setV("Emelie", ["2026-12-27"], "blue");
+      setV("Emelie", ["2026-12-29","2027-01-01"], "red");
+      setV("Emelie", ["2027-01-03"], "yellow");
+      setV("Ryan", ["2026-12-20"], "blue");
+      setV("Ryan", ["2026-12-21","2026-12-22"], "green");
+
+      const meTime = {
+        "Ryan::2026-12-22": "100%",
+        "Ryan::2026-12-27": "8:20–9:45 PM"
+      };
+
+      const daySheets = {
+        "2026-12-24": {
+          title: "Christmas Day",
+          kicker: "THU 24 DEC · CHEF SIMON'S KITCHEN",
+          subtitle: "Simon cooks. Everyone else is off duty.",
+          houseRule: "HOUSE RULE: THE CHEF COOKS, THE CREW CLEANS UP.",
+          theme: "xmas-pink",
+          schedule: [
+            { id: "s1", time: "9:00",  text: "PJs, stockings & gifts", highlight: false },
+            { id: "s2", time: "10:30", text: "Big Christmas brunch", highlight: false },
+            { id: "s3", time: "12:30", text: "Kitchen closes: Chef Simon starts cooking", highlight: true },
+            { id: "s4", time: "13:00", text: "Lazy afternoon: games, films, naps, a walk", highlight: false },
+            { id: "s5", time: "17:00", text: "Christmas cocktails & mocktails", highlight: false },
+            { id: "s6", time: "18:00", text: "Christmas dinner by Chef Simon", highlight: true },
+            { id: "s7", time: "20:00", text: "Dessert, games & a Christmas movie", highlight: false }
+          ],
+          jobs: [
+            { id: "j1", role: "Bartender",        assignee: "", done: false },
+            { id: "j2", role: "Mocktail maker",   assignee: "", done: false },
+            { id: "j3", role: "Table & decor",    assignee: "", done: false },
+            { id: "j4", role: "Playlist / DJ",    assignee: "", done: false },
+            { id: "j5", role: "Photographer",     assignee: "", done: false },
+            { id: "j6", role: "The toast",        assignee: "", done: false },
+            { id: "j7", role: "Game host",        assignee: "", done: false },
+            { id: "j8", role: "Dish crew",        assignee: "", done: false },
+            { id: "j9", role: "Sous-chef on call",assignee: "", done: false }
+          ],
+          notes: ""
+        }
+      };
+
+      return { cards, bartenders, todayDate: "", vibes, meTime, travel, daySheets };
+    }
+
+    function esc(v) {
+      return String(v == null ? "" : v)
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    }
+    function getLang() { return document.documentElement.lang === "es" ? "es" : "en"; }
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => el.classList.remove("show"), 2300);
+    }
+    function fmtDayLabel(iso, es) {
+      const d = DAY_MAP[iso];
+      if (!d) return iso;
+      return `${es ? DOW_ES[d.dow] : d.dow} ${d.num} ${es ? MON_ES[d.mon] : d.mon}`;
+    }
+    function detectDefaultToday() {
+      try {
+        const now = new Date();
+        const iso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+        if (DAY_MAP[iso]) return iso;
+      } catch {}
+      return "2027-01-02";
+    }
+
+    function loadState() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(HZ_KEY) || "null");
+        if (raw && Array.isArray(raw.cards)) {
+          return {
+            cards: raw.cards,
+            bartenders: raw.bartenders && typeof raw.bartenders === "object" ? raw.bartenders : {},
+            todayDate: typeof raw.todayDate === "string" ? raw.todayDate : "",
+            vibes: raw.vibes && typeof raw.vibes === "object" ? raw.vibes : {},
+            meTime: raw.meTime && typeof raw.meTime === "object" ? raw.meTime : {},
+            travel: raw.travel && typeof raw.travel === "object" ? raw.travel : {},
+            daySheets: raw.daySheets && typeof raw.daySheets === "object" ? raw.daySheets : {}
+          };
+        }
+      } catch {}
+      return buildDefaultHolidazeData();
+    }
+    function loadPending() {
+      try {
+        const a = JSON.parse(localStorage.getItem(HZ_PENDING_KEY) || "[]");
+        return Array.isArray(a) ? a : [];
+      } catch { return []; }
+    }
+
+    let hData = loadState();
+    let hPending = loadPending();
+    let activeHz = true;
+    try {
+      const qp = new URLSearchParams(location.search).get("event");
+      if (qp) activeHz = qp === "holidaze";
+      else {
+        const saved = localStorage.getItem(EVENT_KEY);
+        if (saved && saved !== "holidaze") activeHz = false;
+      }
+    } catch {}
+
+    let hTab = "calendar"; // "calendar" | "vibe" | "sheets" | "bank"
+    let hCalView = (window.innerWidth && window.innerWidth <= 760) ? "agenda" : "board";
+    let hCatFilter = "all";
+    let hBarFilter = "all";
+    let hVibeBrush = "cycle"; // "cycle" | "green" | "yellow" | "blue" | "red" | "clear"
+    let hQuickPerson = (window.familyPlayer && window.familyPlayer.get()) || "Simon";
+    let hQuickDay = "";
+    let hSelectedSheetDay = "2026-12-24";
+    let dragCardId = null;
+
+    let hWs = null, hSyncAvail = null, hSyncMode = "local", hRecDelay = 1000, hRecTimer = null, hHbTimer = null, hPongTimer = null, hFlushing = false;
+    const hClientId = "hz_" + Math.random().toString(36).slice(2, 10);
+
+    function saveState() { try { localStorage.setItem(HZ_KEY, JSON.stringify(hData)); } catch {} }
+    function savePending() { try { localStorage.setItem(HZ_PENDING_KEY, JSON.stringify(hPending)); } catch {} }
+    function getTodayIso() { return (hData.todayDate && DAY_MAP[hData.todayDate]) ? hData.todayDate : detectDefaultToday(); }
+
+    function queueOp(op) {
+      if (op.type === "hzSetVibe" || op.type === "hzSetMeTime") {
+        hPending = hPending.filter(x => !(x.type === op.type && x.person === op.person && x.day === op.day));
+      } else if (op.type === "hzSetBartender") {
+        hPending = hPending.filter(x => !(x.type === op.type && x.day === op.day));
+      } else if (op.type === "hzSetToday") {
+        hPending = hPending.filter(x => x.type !== "hzSetToday");
+      } else if (op.type === "hzUpsertCard" && op.card?.id) {
+        hPending = hPending.filter(x => !(x.type === "hzUpsertCard" && x.card?.id === op.card.id));
+      }
+      hPending.push(op);
+      if (hPending.length > 120) hPending = hPending.slice(-120);
+      savePending();
+    }
+
+    function syncLabel(mode) {
+      const s = STR[getLang()];
+      if (mode === "live") return s.syncLive;
+      if (mode === "connecting") return s.syncing;
+      if (mode === "offline") return s.syncOffline;
+      return s.savedLocal;
+    }
+    function setSyncPill(mode) {
+      hSyncMode = mode;
+      const pill = document.getElementById("hzSyncPill");
+      const lbl = document.getElementById("hzSyncLabel");
+      if (pill) pill.setAttribute("data-sync", mode);
+      if (lbl) lbl.textContent = syncLabel(mode);
+    }
+
+    function clearSyncTimers() {
+      if (hRecTimer) { clearTimeout(hRecTimer); hRecTimer = null; }
+      if (hHbTimer) { clearInterval(hHbTimer); hHbTimer = null; }
+      if (hPongTimer) { clearTimeout(hPongTimer); hPongTimer = null; }
+    }
+    function closeWs() {
+      clearSyncTimers();
+      if (hWs) {
+        const old = hWs;
+        hWs = null;
+        try { old.close(1000, "switch"); } catch {}
+      }
+    }
+    function scheduleReconnect() {
+      if (!activeHz || hSyncAvail === false || hRecTimer) return;
+      hRecTimer = setTimeout(() => { hRecTimer = null; tryConnectSync(); }, hRecDelay);
+      hRecDelay = Math.min(30000, Math.round(hRecDelay * 1.6));
+    }
+
+    async function postSingleOp(op) {
+      const payload = window.vipAuth ? window.vipAuth.attach(op) : { ...op };
+      const headers = { "Content-Type": "application/json", ...(window.vipAuth ? window.vipAuth.headers() : {}) };
+      return fetch(SYNC_BASE + "/op", { method: "POST", headers, body: JSON.stringify(payload) });
+    }
+
+    async function flushPending() {
+      if (!hPending.length) return true;
+      if (hFlushing) return false;
+      hFlushing = true;
+      try {
+        const snapshotQueue = hPending.slice();
+        const keep = [];
+        for (let i = 0; i < snapshotQueue.length; i++) {
+          const op = snapshotQueue[i];
+          try {
+            let res = await postSingleOp(op);
+            if (res.status === 404) { hSyncAvail = false; return false; }
+            if (res.status === 409) {
+              // Room wasn't initialized yet — initialize first, then retry this op
+              const initRes = await postSingleOp({ type: "init", state: { holidazeData: hData }, senderId: hClientId });
+              if (initRes.ok) res = await postSingleOp(op);
+            }
+            if (res.status === 403) continue;
+            if (!res.ok) { keep.push(op); continue; }
+          } catch {
+            keep.push(...snapshotQueue.slice(i));
+            const addedDuringFlush = hPending.slice(snapshotQueue.length);
+            hPending = [...keep, ...addedDuringFlush];
+            savePending();
+            return false;
+          }
+        }
+        const addedDuringFlush = hPending.slice(snapshotQueue.length);
+        hPending = [...keep, ...addedDuringFlush];
+        savePending();
+        return hPending.length === 0;
+      } finally {
+        hFlushing = false;
+      }
+    }
+
+    async function sendOp(op) {
+      const full = { ...op, senderId: hClientId };
+      if (hPending.length > 0) {
+        queueOp(full);
+        if (hSyncAvail !== false) {
+          const ok = await flushPending();
+          if (!ok) { setSyncPill("offline"); scheduleReconnect(); }
+        }
+        return;
+      }
+      if (hWs && hWs.readyState === WebSocket.OPEN) {
+        try {
+          const payload = window.vipAuth ? window.vipAuth.attach(full) : full;
+          hWs.send(JSON.stringify(payload));
+          return;
+        } catch {}
+      }
+      if (hSyncAvail === false) return;
+      try {
+        let res = await postSingleOp(full);
+        if (res.status === 404) { hSyncAvail = false; setSyncPill("local"); return; }
+        if (res.status === 409) {
+          const initRes = await postSingleOp({ type: "init", state: { holidazeData: hData }, senderId: hClientId });
+          if (initRes.ok) res = await postSingleOp(full);
+        }
+        if (res.status === 403) {
+          const j = await res.json().catch(() => ({}));
+          if (window.vipAuth) window.vipAuth.handleDenied(j.code, j.error);
+          tryConnectSync();
+          return;
+        }
+        if (res.ok) { hSyncAvail = true; return; }
+      } catch {}
+      queueOp(full);
+      setSyncPill("offline");
+      scheduleReconnect();
+    }
+
+    function applySnapshot(msg) {
+      const remote = msg && msg.state && msg.state.holidazeData;
+      if (!remote || !Array.isArray(remote.cards)) return;
+      hData = {
+        cards: remote.cards,
+        bartenders: remote.bartenders || {},
+        todayDate: remote.todayDate || "",
+        vibes: remote.vibes || {},
+        meTime: remote.meTime || {},
+        travel: remote.travel || {},
+        daySheets: remote.daySheets || {}
+      };
+      saveState();
+      if (activeHz) renderHolidaze();
+    }
+
+    function applyRemoteOp(op) {
+      if (!op || op.type !== "hzSlice") return;
+      const { slice, data } = op;
+      if (slice && slice in hData) {
+        hData[slice] = data;
+        saveState();
+        if (activeHz) renderHolidaze();
+      }
+    }
+
+    function connectWS() {
+      if (!activeHz || hSyncAvail === false) return;
+      if (hWs && (hWs.readyState === WebSocket.OPEN || hWs.readyState === WebSocket.CONNECTING)) return;
+      clearSyncTimers();
+      setSyncPill("connecting");
+      let sock;
+      try { sock = new WebSocket(WS_BASE); } catch { setSyncPill("local"); scheduleReconnect(); return; }
+      hWs = sock;
+      sock.addEventListener("open", () => {
+        if (hWs !== sock) return;
+        hRecDelay = 1000;
+        hSyncAvail = true;
+        setSyncPill("live");
+        if (hPending.length > 0) flushPending().catch(() => {});
+        hHbTimer = setInterval(() => {
+          if (hWs && hWs.readyState === WebSocket.OPEN) {
+            try {
+              hWs.send("ping");
+              if (hPongTimer) clearTimeout(hPongTimer);
+              hPongTimer = setTimeout(() => { hPongTimer = null; try { if (hWs === sock) sock.close(); } catch {} }, 10000);
+            } catch {}
+          }
+        }, 25000);
+      });
+      sock.addEventListener("message", (ev) => {
+        if (ev.data === "pong") {
+          if (hPongTimer) { clearTimeout(hPongTimer); hPongTimer = null; }
+          return;
+        }
+        try {
+          const msg = JSON.parse(ev.data);
+          if (msg.type === "snapshot") {
+            if (!msg.initialized) {
+              postSingleOp({ type: "init", state: { holidazeData: hData }, senderId: hClientId }).catch(() => {});
+            } else if (!hPending.length) {
+              applySnapshot(msg);
+            }
+          } else if (msg.type === "op") {
+            if (msg.op && msg.op.type === "hzSlice") {
+              applyRemoteOp(msg.op);
+            }
+          } else if (msg.type === "error" && msg.code === "NOT_INITIALIZED") {
+            tryConnectSync();
+          } else if (msg.type === "error" && msg.code === "VIP_REQUIRED" && window.vipAuth) {
+            window.vipAuth.handleDenied(msg.code, msg.error);
+            tryConnectSync();
+          }
+        } catch {}
+      });
+      sock.addEventListener("close", () => {
+        if (hWs !== sock) return;
+        hWs = null;
+        clearSyncTimers();
+        if (activeHz) { setSyncPill("offline"); scheduleReconnect(); }
+      });
+      sock.addEventListener("error", () => { try { sock.close(); } catch {} });
+    }
+
+    async function tryConnectSync() {
+      if (!activeHz) return;
+      try {
+        setSyncPill("connecting");
+        const res = await fetch(SYNC_BASE + "/state", { cache: "no-store" });
+        if (!res.ok) { if (res.status === 404) hSyncAvail = false; setSyncPill("local"); return; }
+        if (!activeHz) return;
+        hSyncAvail = true;
+        const snap = await res.json();
+        if (!snap.initialized) {
+          // Initialize room BEFORE flushing any queued edits so default poster data is never wiped
+          const initRes = await postSingleOp({ type: "init", state: { holidazeData: hData }, senderId: hClientId });
+          if (initRes.ok) {
+            hPending = hPending.filter(op => op.type !== "init");
+            savePending();
+          }
+        }
+        if (hPending.length > 0) {
+          const ok = await flushPending();
+          if (!ok) { setSyncPill("offline"); scheduleReconnect(); return; }
+          const freshRes = await fetch(SYNC_BASE + "/state", { cache: "no-store" });
+          if (freshRes.ok) applySnapshot(await freshRes.json());
+        } else if (snap.initialized) {
+          applySnapshot(snap);
+        }
+        connectWS();
+      } catch {
+        setSyncPill("offline");
+        scheduleReconnect();
+      }
+    }
+
+    function updateHzTabsOverflow() {
+      const wrap = document.getElementById("holidazeTabsWrap");
+      const tabs = document.getElementById("holidazeTabs");
+      if (!wrap || !tabs) return;
+      const more = tabs.scrollWidth > tabs.clientWidth + 4 && tabs.scrollLeft + tabs.clientWidth < tabs.scrollWidth - 4;
+      wrap.classList.toggle("has-overflow-right", more);
+    }
+
+    function updateChrome() {
+      const es = getLang() === "es", s = STR[es ? "es" : "en"];
+      document.body.classList.toggle("mode-holidaze", activeHz);
+      document.body.classList.toggle("hz-board-wide", activeHz && (hTab === "calendar" && hCalView === "board" || hTab === "vibe"));
+      const btn = document.getElementById("evtHolidazeBtn");
+      if (btn) { btn.textContent = s.btn; btn.classList.toggle("active", activeHz); btn.setAttribute("aria-pressed", String(activeHz)); }
+      if (activeHz) {
+        ["mode-dumplings", "mode-roster", "mode-nye", "mode-sp", "mode-arcade"].forEach(c => document.body.classList.remove(c));
+        ["evtChristmasBtn", "evtDumplingsBtn", "evtRosterBtn", "evtNyeBtn", "evtSpBtn", "evtArcadeBtn"].forEach(id => {
+          const b = document.getElementById(id); if (b) { b.classList.remove("active"); b.setAttribute("aria-pressed", "false"); }
+        });
+        document.title = es ? "Holidaze HQ — Calendario Familiar y Vibe Check" : "Holidaze HQ — Family Holiday Calendar & Vibe Check";
+      }
+      const k = document.getElementById("hzKicker"), t = document.getElementById("hzTitle");
+      if (k) k.textContent = s.kicker;
+      if (t) t.textContent = s.title;
+      const pinnedCount = hData.cards.filter(c => c.day !== "bank").length;
+      const bankCount = hData.cards.filter(c => c.day === "bank").length;
+      const sheetCount = Object.keys(hData.daySheets || {}).length;
+      const tabDefs = [
+        ["hzTabCalendar", s.tabCal, "hzCalCount", String(pinnedCount)],
+        ["hzTabVibe",     s.tabVibe, "hzVibeCount", String(CREW.length)],
+        ["hzTabSheets",   s.tabSheets, "hzSheetCount", String(sheetCount)],
+        ["hzTabBank",     s.tabBank, "hzBankCount", String(bankCount)]
+      ];
+      tabDefs.forEach(([id, label, cid, cnt]) => {
+        const b = document.getElementById(id);
+        if (!b) return;
+        b.innerHTML = `${esc(label)} <span class="tab-count" id="${cid}">${esc(cnt)}</span>`;
+        const on = b.dataset.htab === hTab;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-selected", String(on));
+      });
+      const appNode = document.getElementById("holidazeApp");
+      const activeTabId = ({ calendar: "hzTabCalendar", vibe: "hzTabVibe", sheets: "hzTabSheets", bank: "hzTabBank" })[hTab] || "hzTabCalendar";
+      if (appNode) appNode.setAttribute("aria-labelledby", activeTabId);
+      const sum = document.getElementById("hzHeaderSummary");
+      if (sum) {
+        const today = getTodayIso();
+        const todayBar = hData.bartenders[today];
+        const todayVibes = CREW_NAMES.filter(p => hData.vibes[`${p}::${today}`]).length;
+        const barPart = todayBar ? (es ? ` · Bar hoy: ${todayBar}` : ` · Today's bar: ${todayBar}`) : "";
+        sum.innerHTML = es
+          ? `<strong>23 días</strong> · ${pinnedCount} planes fijados · ${todayVibes}/9 vibes hoy${esc(barPart)}`
+          : `<strong>23 days</strong> · ${pinnedCount} pinned plans · ${todayVibes}/9 vibes today${esc(barPart)}`;
+      }
+      const pill = document.getElementById("hzSyncPill");
+      const lbl = document.getElementById("hzSyncLabel");
+      if (pill) { pill.setAttribute("title", s.syncTitle); pill.setAttribute("data-sync", hSyncMode); }
+      if (lbl) lbl.textContent = syncLabel(hSyncMode);
+    }
+
+    function openDeepLink(ev, tab) {
+      if (!ev) return;
+      const btnMap = {
+        holidaze: "evtHolidazeBtn",
+        christmas: "evtChristmasBtn",
+        dumplings: "evtDumplingsBtn",
+        roster: "evtRosterBtn",
+        nye: "evtNyeBtn",
+        sp: "evtSpBtn",
+        arcade: "evtArcadeBtn"
+      };
+      const btnId = btnMap[ev];
+      if (btnId) document.getElementById(btnId)?.click();
+      if (!tab) return;
+      setTimeout(() => {
+        const safeTab = (window.CSS && typeof CSS.escape === "function") ? CSS.escape(tab) : String(tab).replace(/[^a-zA-Z0-9_-]/g, "");
+        if (ev === "christmas") {
+          const map = { gallery: "tabGallery", menu: "tabMenu", shopping: "tabShopping", mise: "tabMise" };
+          document.getElementById(map[tab] || "tabMenu")?.click();
+        } else if (ev === "dumplings") {
+          document.querySelector(`#dumplingsTabs [data-dtab="${safeTab}"]`)?.click();
+        } else if (ev === "roster") {
+          document.querySelector(`#rosterTabs [data-rtab="${safeTab}"]`)?.click();
+        } else if (ev === "nye") {
+          document.querySelector(`#nyeTabs [data-ntab="${safeTab}"]`)?.click();
+        } else if (ev === "sp") {
+          document.querySelector(`#spTabs [data-stab="${safeTab}"]`)?.click();
+        } else if (ev === "arcade") {
+          document.querySelector(`#arcadeTabs [data-atab="${safeTab}"]`)?.click();
+        }
+      }, 40);
+    }
+
+    function travelForDay(iso) {
+      const out = [];
+      for (const p of CREW_NAMES) {
+        const t = hData.travel[p];
+        if (!t) continue;
+        if (t.arrive === iso) out.push({ person: p, kind: "arrive", time: t.arriveTime || "" });
+        if (t.leave === iso) out.push({ person: p, kind: "leave", time: t.leaveTime || "" });
+      }
+      return out;
+    }
+
+    function renderCardHtml(card, es) {
+      const linkObj = card.linkEvent ? LINK_TARGETS.find(x => x.ev === card.linkEvent) : null;
+      const linkLbl = linkObj ? (es ? linkObj.es : linkObj.en) : "";
+      return `<div class="hz-card hz-c-${esc(card.cat)}${card.done ? " is-done" : ""}" draggable="true" data-hz-drag-card="${esc(card.id)}">
+        <button class="hz-card-hit" type="button" data-hz-card="${esc(card.id)}">
+          <div class="hz-card-top">
+            <span class="hz-card-title">${card.done ? "✓ " : ""}${esc(card.title)}</span>
+            ${card.pinned ? '<span class="hz-card-pin" aria-hidden="true"></span>' : ""}
+          </div>
+          ${card.sub ? `<div class="hz-card-sub">${esc(card.sub)}</div>` : ""}
+        </button>
+        ${linkLbl ? `<button class="hz-card-link" type="button" data-hz-link-ev="${esc(card.linkEvent)}" data-hz-link-tab="${esc(card.linkTab || "")}">↗ ${esc(linkLbl)}</button>` : ""}
+      </div>`;
+    }
+
+    function renderDayCell(day, es, s, isAgenda) {
+      const todayIso = getTodayIso();
+      const isToday = day.iso === todayIso;
+      const specialCls = day.special === "red" ? " is-special-red" : day.special === "gold" ? " is-special-gold" : "";
+      const tag = es ? day.tagEs : day.tagEn;
+      const dayCards = hData.cards.filter(c => {
+        if (c.day !== day.iso) return false;
+        if (hCatFilter !== "all" && c.cat !== hCatFilter) return false;
+        return true;
+      }).sort((a, b) => (a.order || 0) - (b.order || 0));
+
+      const bar = hData.bartenders[day.iso] || "";
+      if (isAgenda && hBarFilter !== "all" && bar !== hBarFilter) {
+        return "";
+      }
+      const barBoardCls = (!isAgenda && hBarFilter !== "all") ? (bar === hBarFilter ? " is-bar-match" : " is-bar-dim") : "";
+
+      const travels = travelForDay(day.iso);
+      const dayVibes = CREW_NAMES.map(p => ({ p, v: hData.vibes[`${p}::${day.iso}`] })).filter(x => x.v);
+      const sheet = hData.daySheets && hData.daySheets[day.iso];
+      const jobsDone = sheet ? sheet.jobs.filter(j => j.assignee || j.done).length : 0;
+      const jobsTotal = sheet ? sheet.jobs.length : 0;
+
+      const travelHtml = travels.length ? (() => {
+        const arr = travels.filter(x => x.kind === "arrive");
+        const lve = travels.filter(x => x.kind === "leave");
+        const pills = [];
+        if (arr.length) {
+          const names = arr.length > 2 ? `${arr[0].person} +${arr.length - 1}` : arr.map(x => x.person).join(", ");
+          pills.push(`<button class="hz-travel-pill" type="button" data-hz-travel-day="${esc(day.iso)}" title="${esc(arr.map(x => x.person + (x.time ? " " + x.time : "")).join(", "))}">✈ ${esc(names)} ${esc(s.arrives)}</button>`);
+        }
+        if (lve.length) {
+          const names = lve.length > 2 ? `${lve[0].person} +${lve.length - 1}` : lve.map(x => x.person).join(", ");
+          pills.push(`<button class="hz-travel-pill" type="button" data-hz-travel-day="${esc(day.iso)}" title="${esc(lve.map(x => x.person + (x.time ? " " + x.time : "")).join(", "))}">✈ ${esc(names)} ${esc(s.leaves)}</button>`);
+        }
+        return pills.join("");
+      })() : "";
+
+      const vibeMiniHtml = `<button class="hz-vibe-mini" type="button" data-hz-open-vibe="${esc(day.iso)}" title="${esc(es ? "Ver Vibe Check de este día" : "Open Vibe Check for this day")}">${
+        dayVibes.length
+          ? dayVibes.map(x => `<span class="hz-vdot v-${esc(x.v)}" title="${esc(x.p)}"></span>`).join("")
+          : `<span style="font-size:9.5px;color:var(--ink-muted);">vibes</span>`
+      }</button>`;
+
+      const sheetBanner = sheet
+        ? `<button class="hz-sheet-banner" type="button" data-hz-open-sheet="${esc(day.iso)}">
+             <span>🦃 ${esc(sheet.title)}</span>
+             <span class="hz-sheet-banner-badge">${jobsDone}/${jobsTotal} · ${esc(s.openSheet)}</span>
+           </button>`
+        : "";
+
+      const barSelect = `<div class="hz-bar-strip">
+        <span>${esc(s.bartender)} →</span>
+        <select class="hz-bar-select${bar ? " has-bar" : ""}" data-hz-bar-day="${esc(day.iso)}" aria-label="${esc(s.bartender + " " + fmtDayLabel(day.iso, es))}">
+          <option value="">${esc(s.unassigned)}</option>
+          ${CREW_NAMES.map(p => `<option value="${esc(p)}"${bar === p ? " selected" : ""}>BAR · ${esc(p)}</option>`).join("")}
+        </select>
+      </div>`;
+
+      const headerHtml = `<div class="hz-day-head">
+        <div style="display:flex;align-items:center;gap:5px;min-width:0;flex-wrap:wrap;">
+          <span class="hz-day-label">${esc(fmtDayLabel(day.iso, es))}</span>
+          ${isToday ? `<span class="hz-today-badge">${esc(s.todayPin)}</span>` : ""}
+          ${tag ? `<span class="hz-day-tag">${esc(tag)}</span>` : ""}
+        </div>
+        <div class="hz-day-head-btns">
+          ${!isToday ? `<button class="hz-micro-btn" type="button" data-hz-set-today="${esc(day.iso)}" title="${esc(s.setToday)}">★</button>` : ""}
+          <button class="hz-micro-btn" type="button" data-hz-add-day="${esc(day.iso)}" title="${esc(s.addCard)}">+</button>
+        </div>
+      </div>`;
+
+      if (isAgenda) {
+        return `<article class="hz-agenda-day${isToday ? " is-today" : ""}${specialCls}" id="hzDay_${esc(day.iso)}">
+          ${headerHtml}
+          <div class="hz-day-meta-strip">${travelHtml}${vibeMiniHtml}</div>
+          ${sheetBanner}
+          <div class="hz-agenda-slots">
+            ${[["day", s.slotDay], ["food", s.slotFood], ["night", s.slotNight]].map(([slotId, slotLbl]) => {
+              const list = dayCards.filter(c => c.slot === slotId);
+              return `<div class="hz-agenda-slot-col">
+                <div class="hz-agenda-slot-title">${esc(slotLbl)}</div>
+                ${list.length ? list.map(c => renderCardHtml(c, es)).join("") : `<span style="font-size:11px;color:var(--ink-muted);opacity:0.7;">—</span>`}
+              </div>`;
+            }).join("")}
+          </div>
+          ${barSelect}
+        </article>`;
+      }
+
+      return `<div class="hz-day-cell${isToday ? " is-today" : ""}${specialCls}${barBoardCls}" id="hzDay_${esc(day.iso)}" data-hz-drop-day="${esc(day.iso)}">
+        ${headerHtml}
+        <div class="hz-day-meta-strip">${travelHtml}${vibeMiniHtml}</div>
+        ${sheetBanner}
+        <div class="hz-slots">
+          ${[["day", s.slotDay], ["food", s.slotFood], ["night", s.slotNight]].map(([slotId, slotLbl]) => {
+            const list = dayCards.filter(c => c.slot === slotId);
+            return `<div class="hz-slot" data-hz-drop-day="${esc(day.iso)}" data-hz-drop-slot="${esc(slotId)}">
+              <span class="hz-slot-lbl">${esc(slotLbl)}</span>
+              ${list.map(c => renderCardHtml(c, es)).join("")}
+            </div>`;
+          }).join("")}
+        </div>
+        ${barSelect}
+      </div>`;
+    }
+
+    function renderCalendarView(es, s) {
+      const bankCount = hData.cards.filter(c => c.day === "bank").length;
+      const toolbar = `<div class="hz-toolbar">
+        <div class="hz-toolbar-group">
+          <button class="hz-btn-primary" type="button" id="hzNewCardBtn">${esc(s.addCard)}</button>
+          <button class="hz-btn-berry" type="button" data-hz-open-sheet="2026-12-24">${esc(s.xmasSheetBtn)}</button>
+          <button class="hz-btn-ghost" type="button" id="hzJumpTodayBtn">★ ${esc(s.todayBtn)}</button>
+        </div>
+        <div class="hz-toolbar-group">
+          <select class="hz-bar-select" id="hzBarFilterSel" aria-label="${esc(s.allCrew)}" style="min-height:34px;max-width:165px;">
+            <option value="all">${esc(s.allCrew)}</option>
+            ${CREW_NAMES.map(p => `<option value="${esc(p)}"${hBarFilter === p ? " selected" : ""}>BAR · ${esc(p)}</option>`).join("")}
+          </select>
+          <div class="hz-seg" role="group" aria-label="${esc(s.ariaCalLayout)}">
+            <button class="hz-seg-btn${hCalView === "board" ? " active" : ""}" type="button" data-hz-view="board">${esc(s.boardView)}</button>
+            <button class="hz-seg-btn${hCalView === "agenda" ? " active" : ""}" type="button" data-hz-view="agenda">${esc(s.agendaView)}</button>
+          </div>
+        </div>
+      </div>`;
+
+      const legend = `<div class="hz-legend-bar" role="group" aria-label="${esc(s.ariaCatFilter)}">
+        <button class="hz-cat-chip${hCatFilter === "all" ? " active" : ""}" type="button" data-hz-cat="all" style="background:var(--surface-subtle);color:var(--ink);border-color:var(--border-strong);">${esc(s.allCats)}</button>
+        ${CATS.map(c => `<button class="hz-cat-chip hz-c-${esc(c.id)}${hCatFilter === c.id ? " active" : (hCatFilter !== "all" ? " is-dim" : "")}" type="button" data-hz-cat="${esc(c.id)}">${esc(es ? c.es : c.en)}</button>`).join("")}
+        <span class="hz-graffiti" title="Original wall poster graffiti">☆ Emelie is the favorite child ♡</span>
+      </div>`;
+
+      if (hCalView === "agenda") {
+        const weeks = [
+          { wk: 1, en: "Week 1 · Welcome & Christmas (19–25 Dec)", es: "Semana 1 · Bienvenida y Navidad (19–25 Dic)" },
+          { wk: 2, en: "Week 2 · Dumplings, S&P & New Year (26 Dec–1 Jan)", es: "Semana 2 · Dumplings, S&P y Año Nuevo (26 Dic–1 Ene)" },
+          { wk: 3, en: "Week 3 · Montreal, Tremblant & Three Kings (2–8 Jan)", es: "Semana 3 · Montreal, Tremblant y Reyes (2–8 Ene)" },
+          { wk: 4, en: "Week 4 · Last Huddle & Send-Off (9–10 Jan)", es: "Semana 4 · Última Reunión y Despedida (9–10 Ene)" }
+        ];
+        const body = weeks.map(w => {
+          const cells = DAYS.filter(d => d.wk === w.wk).map(d => renderDayCell(d, es, s, true)).filter(Boolean).join("");
+          if (!cells) return "";
+          return `<div class="hz-agenda-week-hdr">${esc(es ? w.es : w.en)}</div>${cells}`;
+        }).join("");
+        return toolbar + legend + `<div class="hz-agenda-list">${body || `<div class="empty-state">${esc(s.noBarMatches)}</div>`}</div>`;
+      }
+
+      const dows = es
+        ? ["SÁBADO · REUNIÓN", "DOMINGO", "LUNES", "MARTES", "MIÉRCOLES", "JUEVES", "VIERNES"]
+        : ["SATURDAY · HUDDLE", "SUNDAY", "MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY"];
+
+      const bankPreview = hData.cards.filter(c => c.day === "bank").slice(0, 4);
+      const boardHtml = `<div class="hz-board-scroll"><div class="hz-board">
+        ${dows.map((lbl, idx) => `<div class="hz-dow-hdr${idx === 0 ? " is-huddle" : ""}">${esc(lbl)}</div>`).join("")}
+        ${DAYS.map(d => renderDayCell(d, es, s, false)).join("")}
+        <div class="hz-board-bank-panel">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <h4>${esc(s.bankHdr)} (${bankCount})</h4>
+            <button class="hz-bank-pin-btn" type="button" data-hz-go-tab="bank">${esc(es ? "Abrir Banco →" : "Open Bank →")}</button>
+          </div>
+          <p style="margin:0;font-size:12px;">${esc(s.bankIntro)}</p>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:6px;">
+            ${bankPreview.map(c => renderCardHtml(c, es)).join("")}
+          </div>
+        </div>
+        <div class="hz-board-how-panel">
+          <h4>${esc(s.howItWorks)}</h4>
+          <ol>${s.howRules.map(r => `<li>${esc(r)}</li>`).join("")}</ol>
+        </div>
+      </div></div>`;
+
+      return toolbar + legend + boardHtml;
+    }
+
+    function renderVibeView(es, s) {
+      const todayIso = hQuickDay && DAY_MAP[hQuickDay] ? hQuickDay : getTodayIso();
+      if (!CREW_NAMES.includes(hQuickPerson)) hQuickPerson = CREW_NAMES[0];
+      const curVibe = hData.vibes[`${hQuickPerson}::${todayIso}`] || "";
+      const curMe = hData.meTime[`${hQuickPerson}::${todayIso}`] || "";
+
+      const legend = `<div class="hz-vibe-legend">
+        ${VIBES.map(v => `<button class="hz-vibe-box vb-${esc(v.id)}${hVibeBrush === v.id ? " active" : ""}" type="button" data-hz-brush="${esc(v.id)}">
+          <div class="hz-vibe-box-k">${esc(es ? v.esK : v.enK)}</div>
+          <div class="hz-vibe-box-t">${esc(es ? v.esT : v.enT)}</div>
+          <div class="hz-vibe-box-d">${esc(es ? v.esD : v.enD)}</div>
+        </button>`).join("")}
+      </div>`;
+
+      const quickBar = `<div class="hz-quick-vibe">
+        <div style="font-weight:800;font-size:13px;color:var(--pine);">${esc(s.vibeQuickTitle)}</div>
+        <select class="hz-bar-select" id="hzQuickPersonSel" aria-label="${esc(s.ariaCrewMember)}" style="min-height:34px;">
+          ${CREW_NAMES.map(p => `<option value="${esc(p)}"${p === hQuickPerson ? " selected" : ""}>${esc(p)}</option>`).join("")}
+        </select>
+        <select class="hz-bar-select" id="hzQuickDaySel" aria-label="${esc(s.ariaDay)}" style="min-height:34px;max-width:140px;">
+          ${DAYS.map(d => `<option value="${esc(d.iso)}"${d.iso === todayIso ? " selected" : ""}>${esc(fmtDayLabel(d.iso, es))}</option>`).join("")}
+        </select>
+        <div class="hz-quick-vibe-dots">
+          ${VIBES.map(v => `<button class="hz-vdot-btn${curVibe === v.id ? " active" : ""}" type="button" data-hz-quick-vibe="${esc(v.id)}"><span class="hz-vdot v-${esc(v.id)}"></span> ${esc(es ? v.esT : v.enT)}</button>`).join("")}
+          ${curVibe ? `<button class="hz-vdot-btn" type="button" data-hz-quick-vibe="">✕</button>` : ""}
+        </div>
+        <form id="hzQuickMeForm" style="display:inline-flex;gap:6px;align-items:center;flex:1;min-width:210px;">
+          <input type="text" id="hzQuickMeInput" value="${esc(curMe)}" maxlength="80" placeholder="${esc(s.vibeMeTimePh)}" style="flex:1;min-height:34px;padding:5px 9px;border:1.5px solid #9d82c7;background:#f5f0fc;border-radius:5px;font-size:12.5px;" />
+          <button class="hz-btn-primary" type="submit" style="min-height:34px;padding:5px 11px;">${esc(s.saveMeTime)}</button>
+        </form>
+      </div>`;
+
+      const brushBar = `<div class="hz-toolbar" style="margin-bottom:10px;">
+        <div class="hz-toolbar-group">
+          <strong style="font-size:12px;">${esc(s.vibeBrush)}</strong>
+          <button class="hz-btn-ghost${hVibeBrush === "cycle" ? " active" : ""}" type="button" data-hz-brush="cycle">↻ ${esc(s.vibeCycle)}</button>
+          ${VIBES.map(v => `<button class="hz-btn-ghost${hVibeBrush === v.id ? " active" : ""}" type="button" data-hz-brush="${esc(v.id)}"><span class="hz-vdot v-${esc(v.id)}"></span> ${esc(es ? v.esK : v.enK)}</button>`).join("")}
+          <button class="hz-btn-ghost${hVibeBrush === "clear" ? " active" : ""}" type="button" data-hz-brush="clear">✕ ${esc(s.vibeClear)}</button>
+        </div>
+        <span style="font-size:11.5px;color:var(--ink-muted);">${esc(es ? "Toca un nombre para editar llegadas/salidas · Toca la franja lila para tiempo propio" : "Tap any name to edit arrivals/departures · Tap any lilac cell for me-time")}</span>
+      </div>`;
+
+      const actualToday = getTodayIso();
+      const thead = `<thead>
+        <tr>
+          <th class="hz-vibe-sticky" style="background:#232836;color:#f6f2ea;">${esc(es ? "EL EQUIPO" : "THE CREW")}</th>
+          ${DAYS.map(d => {
+            const cls = d.special === "red" ? "is-xmas" : d.special === "gold" ? "is-nye" : (d.dow === "SAT" || d.dow === "SUN") ? "is-wknd" : "";
+            const tCls = d.iso === actualToday ? " is-today-col" : "";
+            return `<th class="${cls}${tCls}">${esc(es ? DOW_ES[d.dow] : d.dow)}<br>${esc(d.num)} ${esc(es ? MON_ES[d.mon] : d.mon)}</th>`;
+          }).join("")}
+        </tr>
+      </thead>`;
+
+      const tbody = `<tbody>${CREW.map(member => {
+        const tr = hData.travel[member.name] || {};
+        const mainRow = `<tr>
+          <td class="hz-vibe-sticky">
+            <button class="hz-crew-badge" type="button" data-hz-edit-travel="${esc(member.name)}" style="background:${member.bg};color:${member.fg};" title="${esc(s.travelTitle)}">
+              <span>${esc(member.name)}</span>
+              <span style="font-size:10px;opacity:0.85;">✈</span>
+            </button>
+          </td>
+          ${DAYS.map(d => {
+            const v = hData.vibes[`${member.name}::${d.iso}`] || "";
+            const isArr = tr.arrive === d.iso;
+            const isLve = tr.leave === d.iso;
+            if (isArr || isLve) {
+              const lbl = isArr ? `${member.name} ${s.arrives}` : `${member.name} ${s.leaves}`;
+              const tm = isArr ? tr.arriveTime : tr.leaveTime;
+              return `<td>
+                <div class="hz-vtravel-cell">
+                  <button class="hz-vtravel-tag" type="button" data-hz-edit-travel="${esc(member.name)}" title="${esc(lbl + (tm ? " · " + tm : ""))}">${esc(isArr ? "✈ Arr" : "✈ Lve")}${tm ? " " + esc(tm) : ""}</button>
+                  <button class="hz-vcell-btn" type="button" data-hz-vcell="${esc(member.name)}::${esc(d.iso)}" style="height:20px;" aria-label="${esc(member.name + " " + d.iso)}">
+                    ${v ? `<span class="hz-vdot-lg v-${esc(v)}" style="width:15px;height:15px;"></span>` : `<span class="hz-vdot-empty" style="width:11px;height:11px;"></span>`}
+                  </button>
+                </div>
+              </td>`;
+            }
+            return `<td>
+              <button class="hz-vcell-btn" type="button" data-hz-vcell="${esc(member.name)}::${esc(d.iso)}" aria-label="${esc(member.name + " " + d.iso + " " + (v || "empty"))}">
+                ${v ? `<span class="hz-vdot-lg v-${esc(v)}"></span>` : `<span class="hz-vdot-empty"></span>`}
+              </button>
+            </td>`;
+          }).join("")}
+        </tr>`;
+
+        const meRow = `<tr class="hz-metime-row">
+          <td class="hz-vibe-sticky">${esc(es ? "tiempo propio" : "me-time")}</td>
+          ${DAYS.map(d => {
+            const mt = hData.meTime[`${member.name}::${d.iso}`] || "";
+            return `<td><button class="hz-metime-btn" type="button" data-hz-mecell="${esc(member.name)}::${esc(d.iso)}" title="${esc(mt || (es ? "Añadir tiempo propio" : "Add me-time"))}">${mt ? esc(mt) : "·"}</button></td>`;
+          }).join("")}
+        </tr>`;
+
+        return mainRow + meRow;
+      }).join("")}</tbody>`;
+
+      const rules = `<div class="hz-vibe-rules">
+        ${s.vibeRules.map(r => `<div class="hz-vibe-rule-card${r.lilac ? " is-lilac" : ""}"><strong>${esc(r.t)}</strong>${esc(r.d)}</div>`).join("")}
+      </div>`;
+
+      return legend + quickBar + brushBar + `<div class="hz-vibe-table-wrap"><table class="hz-vibe-table">${thead}${tbody}</table></div>` + rules;
+    }
+
+    function renderSheetsView(es, s) {
+      const sheetDays = Object.keys(hData.daySheets || {}).sort();
+      if (sheetDays.length && !hData.daySheets[hSelectedSheetDay]) hSelectedSheetDay = sheetDays[0];
+
+      const topBar = `<div class="hz-toolbar">
+        <div class="hz-toolbar-group">
+          ${sheetDays.map(iso => `<button class="hz-btn-ghost${iso === hSelectedSheetDay ? " active" : ""}" type="button" data-hz-pick-sheet="${esc(iso)}">📄 ${esc(fmtDayLabel(iso, es))} · ${esc(hData.daySheets[iso].title)}</button>`).join("")}
+        </div>
+        <button class="hz-btn-primary" type="button" id="hzAddSheetBtn">${esc(s.addSheetBtn)}</button>
+      </div>`;
+
+      const sheet = hData.daySheets && hData.daySheets[hSelectedSheetDay];
+      if (!sheet) {
+        return topBar + `<div class="empty-state">${esc(s.sheetsIntro)}</div>`;
+      }
+
+      const isXmas24 = hSelectedSheetDay === "2026-12-24";
+      const themeCls = sheet.theme && sheet.theme !== "xmas-pink" ? ` theme-${esc(sheet.theme)}` : "";
+      const doneJobs = sheet.jobs.filter(j => j.done).length;
+      const assignedJobs = sheet.jobs.filter(j => j.assignee).length;
+
+      const poster = `<div class="hz-sheet-poster${themeCls}">
+        <div class="hz-sheet-top">
+          <div>
+            <h2 class="hz-sheet-h2">
+              <span>${esc(sheet.title)}</span>
+              ${isXmas24 ? '<span class="hz-hand-circle">24th</span><span class="hz-hand-67">67!</span>' : ""}
+            </h2>
+            ${sheet.kicker ? `<div class="hz-sheet-ribbon">${esc(sheet.kicker)}</div>` : ""}
+            ${sheet.subtitle ? `<p class="hz-sheet-sub">${esc(sheet.subtitle)}</p>` : ""}
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+            ${isXmas24 ? `<button class="hz-btn-primary" type="button" data-hz-link-ev="christmas" data-hz-link-tab="menu">${esc(s.openMenu)}</button>
+            <button class="hz-btn-ghost" type="button" data-hz-link-ev="christmas" data-hz-link-tab="mise" style="background:#fff;">${esc(s.openMise)}</button>` : ""}
+            <button class="hz-btn-ghost" type="button" data-hz-edit-sheet="${esc(hSelectedSheetDay)}" style="background:#fff;">✎ ${esc(s.editSheetBtn)}</button>
+          </div>
+        </div>
+
+        <div class="hz-sheet-grid">
+          <div>
+            <h3 class="hz-sheet-col-hdr">${esc(s.theDayHdr)}</h3>
+            ${sheet.schedule.map(row => `<div class="hz-sched-row">
+              <div class="hz-time-pill${row.highlight ? " is-hi" : ""}">${esc(row.time)}</div>
+              <div class="hz-sched-text${row.highlight ? " is-hi" : ""}">${esc(row.text)}</div>
+            </div>`).join("")}
+            ${sheet.notes ? `<div style="margin-top:14px;padding:10px 12px;background:rgba(255,255,255,0.65);border-left:3px solid #e12d84;font-size:13px;">${esc(sheet.notes)}</div>` : ""}
+          </div>
+
+          <div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+              <h3 class="hz-sheet-col-hdr" style="margin:0;">${esc(s.crewJobsHdr)}</h3>
+              <span style="font-size:11.5px;font-weight:800;color:#463a72;">${assignedJobs}/${sheet.jobs.length} ${esc(es ? "asignados" : "claimed")} · ${doneJobs} ✓</span>
+            </div>
+            ${sheet.jobs.map(j => `<div class="hz-job-row${j.done ? " is-done" : ""}">
+              <span class="hz-job-role">${esc(j.role)}</span>
+              <select class="hz-job-sel" data-hz-job-assign="${esc(hSelectedSheetDay)}::${esc(j.id)}" aria-label="${esc(j.role)}">
+                <option value="">${esc(es ? "Sin asignar" : "Unassigned")}</option>
+                ${CREW_NAMES.map(p => `<option value="${esc(p)}"${j.assignee === p ? " selected" : ""}>${esc(p)}</option>`).join("")}
+              </select>
+              <button class="hz-job-chk${j.done ? " on" : ""}" type="button" data-hz-job-done="${esc(hSelectedSheetDay)}::${esc(j.id)}" aria-pressed="${String(!!j.done)}" title="${esc(es ? "Marcar listo" : "Toggle done")}">✓</button>
+            </div>`).join("")}
+          </div>
+        </div>
+
+        ${sheet.houseRule ? `<div class="hz-house-rule">${esc(sheet.houseRule)}</div>` : ""}
+      </div>`;
+
+      return topBar + `<p style="font-size:13px;color:var(--ink-secondary);margin:0 0 12px;">${esc(s.sheetsIntro)}</p>` + poster;
+    }
+
+    function renderBankView(es, s) {
+      const bankCards = hData.cards.filter(c => c.day === "bank");
+      const quickCats = `<div class="hz-toolbar" style="flex-direction:column;align-items:stretch;">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+          <strong style="font-size:13px;color:var(--pine);">${esc(s.writeOwnHdr)}</strong>
+          <button class="hz-btn-primary" type="button" id="hzNewBankCardBtn">${esc(s.addCard)}</button>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;">
+          ${CATS.map(c => `<button class="hz-cat-chip hz-c-${esc(c.id)}" type="button" data-hz-quick-cat="${esc(c.id)}">+ ${esc(es ? c.es : c.en)}</button>`).join("")}
+        </div>
+      </div>`;
+
+      const cardsGrid = bankCards.length
+        ? `<div class="hz-bank-grid">${bankCards.map(c => `<div class="hz-bank-card hz-c-${esc(c.cat)}">
+            <div>
+              <div style="font-weight:800;font-size:14px;">${esc(c.title)}</div>
+              ${c.sub ? `<div style="font-size:12px;opacity:0.9;margin-top:2px;">${esc(c.sub)}</div>` : ""}
+            </div>
+            <div class="hz-bank-actions">
+              <select class="hz-bar-select" data-hz-pin-day-sel="${esc(c.id)}" aria-label="${esc(s.dayLbl)}" style="max-width:130px;">
+                ${DAYS.map(d => `<option value="${esc(d.iso)}"${d.iso === getTodayIso() ? " selected" : ""}>${esc(fmtDayLabel(d.iso, es))}</option>`).join("")}
+              </select>
+              <button class="hz-bank-pin-btn" type="button" data-hz-pin-now="${esc(c.id)}">${esc(s.pinToDay)}</button>
+              <button class="hz-bank-pin-btn" type="button" data-hz-card="${esc(c.id)}">✎</button>
+            </div>
+          </div>`).join("")}</div>`
+        : `<div class="empty-state">${esc(s.bankIntro)}</div>`;
+
+      const vipFoot = `<div style="margin-top:22px;padding-top:14px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;">
+        <button class="hz-btn-danger" type="button" id="hzResetBoardBtn" data-vip-gate="1">${esc(s.resetBoardBtn)}</button>
+      </div>`;
+
+      return quickCats + cardsGrid + vipFoot;
+    }
+
+    function captureHzDraft() {
+      const inp = document.getElementById("hzQuickMeInput");
+      if (!inp) return null;
+      const focused = document.activeElement === inp;
+      return { value: inp.value, focused, start: inp.selectionStart, end: inp.selectionEnd };
+    }
+    function restoreHzDraft(snap) {
+      if (!snap) return;
+      const inp = document.getElementById("hzQuickMeInput");
+      if (!inp) return;
+      if (snap.focused) {
+        inp.value = snap.value;
+        inp.focus();
+        try { if (snap.start != null) inp.setSelectionRange(snap.start, snap.end); } catch {}
+      }
+    }
+
+    function renderHolidaze() {
+      const draftSnap = captureHzDraft();
+      updateChrome();
+      const app = document.getElementById("holidazeApp");
+      if (!app || !activeHz) return;
+      const es = getLang() === "es", s = STR[es ? "es" : "en"];
+      if (hTab === "calendar") app.innerHTML = renderCalendarView(es, s);
+      else if (hTab === "vibe") app.innerHTML = renderVibeView(es, s);
+      else if (hTab === "sheets") app.innerHTML = renderSheetsView(es, s);
+      else app.innerHTML = renderBankView(es, s);
+      restoreHzDraft(draftSnap);
+      updateHzTabsOverflow();
+    }
+
+    // === MODAL SYSTEM (Card Composer, Travel Editor, Me-Time Editor, Day Sheet Editor) ===
+    let lastFocus = null;
+    function openHzModal(html) {
+      const m = document.getElementById("hzModal");
+      const b = document.getElementById("hzModalBody");
+      if (!m || !b) return;
+      lastFocus = document.activeElement;
+      b.innerHTML = html;
+      m.classList.add("open");
+      if (window.syncBodyScrollLock) window.syncBodyScrollLock();
+      const firstInput = b.querySelector("input, select, textarea, button");
+      if (firstInput) setTimeout(() => firstInput.focus(), 20);
+    }
+    function closeHzModal() {
+      const m = document.getElementById("hzModal");
+      if (!m || !m.classList.contains("open")) return;
+      m.classList.remove("open");
+      if (window.syncBodyScrollLock) window.syncBodyScrollLock();
+      if (lastFocus && typeof lastFocus.focus === "function") try { lastFocus.focus(); } catch {}
+    }
+
+    function openCardModal(cardOrDefaults) {
+      const es = getLang() === "es", s = STR[es ? "es" : "en"];
+      const isEdit = Boolean(cardOrDefaults && cardOrDefaults.id);
+      const c = isEdit ? cardOrDefaults : {
+        id: "",
+        day: (cardOrDefaults && cardOrDefaults.day) || getTodayIso(),
+        slot: (cardOrDefaults && cardOrDefaults.slot) || "day",
+        cat: (cardOrDefaults && cardOrDefaults.cat) || "out",
+        title: "",
+        sub: "",
+        linkEvent: "",
+        linkTab: "",
+        pinned: true,
+        done: false
+      };
+      openHzModal(`
+        <h2 id="hzModalTitle" style="margin:0 36px 4px 0;font-family:var(--serif);font-size:24px;">${esc(isEdit ? s.editCard : s.newCard)}</h2>
+        <form id="hzCardForm" data-card-id="${esc(c.id)}">
+          <div class="hz-form-grid">
+            <div class="hz-field full">
+              <label for="hzFTitle">${esc(s.titleLbl)}</label>
+              <input id="hzFTitle" type="text" required maxlength="120" value="${esc(c.title)}" placeholder="${esc(s.phTitle)}" />
+            </div>
+            <div class="hz-field full">
+              <label for="hzFSub">${esc(s.subLbl)}</label>
+              <input id="hzFSub" type="text" maxlength="140" value="${esc(c.sub)}" placeholder="${esc(s.phSub)}" />
+            </div>
+            <div class="hz-field">
+              <label for="hzFDay">${esc(s.dayLbl)}</label>
+              <select id="hzFDay">
+                <option value="bank"${c.day === "bank" ? " selected" : ""}>${esc(s.ideasBankOpt)}</option>
+                ${DAYS.map(d => `<option value="${esc(d.iso)}"${c.day === d.iso ? " selected" : ""}>${esc(fmtDayLabel(d.iso, es))}${d.tagEn ? " · " + esc(es ? d.tagEs : d.tagEn) : ""}</option>`).join("")}
+              </select>
+            </div>
+            <div class="hz-field">
+              <label for="hzFSlot">${esc(s.slotLbl)}</label>
+              <select id="hzFSlot">
+                <option value="day"${c.slot === "day" ? " selected" : ""}>${esc(s.slotDay)}</option>
+                <option value="food"${c.slot === "food" ? " selected" : ""}>${esc(s.slotFood)}</option>
+                <option value="night"${c.slot === "night" ? " selected" : ""}>${esc(s.slotNight)}</option>
+              </select>
+            </div>
+            <div class="hz-field">
+              <label for="hzFCat">${esc(s.catLbl)}</label>
+              <select id="hzFCat">
+                ${CATS.map(cat => `<option value="${esc(cat.id)}"${c.cat === cat.id ? " selected" : ""}>${esc(es ? cat.es : cat.en)}</option>`).join("")}
+              </select>
+            </div>
+            <div class="hz-field">
+              <label for="hzFLink">${esc(s.linkLbl)}</label>
+              <select id="hzFLink">
+                ${LINK_TARGETS.map(lt => `<option value="${esc(lt.ev)}"${c.linkEvent === lt.ev ? " selected" : ""}>${esc(es ? lt.es : lt.en)}</option>`).join("")}
+              </select>
+            </div>
+            <div class="hz-field full" style="flex-direction:row;align-items:center;gap:8px;margin-top:4px;">
+              <input id="hzFDone" type="checkbox"${c.done ? " checked" : ""} style="min-height:auto;width:18px;height:18px;" />
+              <label for="hzFDone" style="margin:0;cursor:pointer;">${esc(s.doneLbl)}</label>
+            </div>
+          </div>
+          <div class="hz-modal-foot">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              ${isEdit ? `<button class="hz-btn-danger" type="button" id="hzDeleteCardBtn">${esc(s.deleteBtn)}</button>` : ""}
+              ${isEdit && c.day !== "bank" ? `<button class="hz-btn-ghost" type="button" id="hzMoveBankBtn">${esc(s.toBankBtn)}</button>` : ""}
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button class="hz-btn-ghost" type="button" id="hzModalCancelBtn">${esc(s.cancelBtn)}</button>
+              <button class="hz-btn-primary" type="submit">${esc(s.saveBtn)}</button>
+            </div>
+          </div>
+        </form>
+      `);
+    }
+
+    function openTravelDayModal(iso) {
+      const es = getLang() === "es", s = STR[es ? "es" : "en"];
+      const list = travelForDay(iso);
+      if (list.length === 1) { openTravelModal(list[0].person); return; }
+      openHzModal(`
+        <h2 id="hzModalTitle" style="margin:0 36px 4px 0;font-family:var(--serif);font-size:23px;">✈ ${esc(s.dayTravelTitle)} ${esc(fmtDayLabel(iso, es))}</h2>
+        <div class="hz-travel-day-list">
+          ${list.map(item => `<div class="hz-travel-day-row">
+            <div>
+              <strong>${esc(item.person)}</strong>
+              <span style="margin-left:6px;font-size:12px;color:var(--ink-secondary);">${esc(item.kind === "arrive" ? s.arrives : s.leaves)}${item.time ? " · " + esc(item.time) : ""}</span>
+            </div>
+            <button class="hz-btn-ghost" type="button" data-hz-edit-travel-modal="${esc(item.person)}">✎ ${esc(s.editPersonTravel)}</button>
+          </div>`).join("")}
+        </div>
+        <div class="hz-modal-foot">
+          <span></span>
+          <button class="hz-btn-primary" type="button" id="hzModalCancelBtn">${esc(s.cancelBtn)}</button>
+        </div>
+      `);
+    }
+
+    function openTravelModal(person) {
+      const es = getLang() === "es", s = STR[es ? "es" : "en"];
+      const tr = hData.travel[person] || { arrive: "", arriveTime: "", leave: "", leaveTime: "" };
+      openHzModal(`
+        <h2 id="hzModalTitle" style="margin:0 36px 4px 0;font-family:var(--serif);font-size:24px;">✈ ${esc(person)} — ${esc(s.travelTitle)}</h2>
+        <form id="hzTravelForm" data-person="${esc(person)}">
+          <div class="hz-form-grid">
+            <div class="hz-field">
+              <label for="hzTrArr">${esc(s.arriveDate)}</label>
+              <select id="hzTrArr">
+                <option value="">${esc(s.noDate)}</option>
+                ${DAYS.map(d => `<option value="${esc(d.iso)}"${tr.arrive === d.iso ? " selected" : ""}>${esc(fmtDayLabel(d.iso, es))}</option>`).join("")}
+              </select>
+            </div>
+            <div class="hz-field">
+              <label for="hzTrArrT">${esc(s.arriveTime)}</label>
+              <input id="hzTrArrT" type="text" maxlength="24" value="${esc(tr.arriveTime || "")}" placeholder="${esc(s.phArrTime)}" />
+            </div>
+            <div class="hz-field">
+              <label for="hzTrLve">${esc(s.leaveDate)}</label>
+              <select id="hzTrLve">
+                <option value="">${esc(s.noDate)}</option>
+                ${DAYS.map(d => `<option value="${esc(d.iso)}"${tr.leave === d.iso ? " selected" : ""}>${esc(fmtDayLabel(d.iso, es))}</option>`).join("")}
+              </select>
+            </div>
+            <div class="hz-field">
+              <label for="hzTrLveT">${esc(s.leaveTime)}</label>
+              <input id="hzTrLveT" type="text" maxlength="24" value="${esc(tr.leaveTime || "")}" placeholder="${esc(s.phLveTime)}" />
+            </div>
+          </div>
+          <div class="hz-modal-foot">
+            <span></span>
+            <div style="display:flex;gap:8px;">
+              <button class="hz-btn-ghost" type="button" id="hzModalCancelBtn">${esc(s.cancelBtn)}</button>
+              <button class="hz-btn-primary" type="submit">${esc(s.saveBtn)}</button>
+            </div>
+          </div>
+        </form>
+      `);
+    }
+
+    function openMeTimeModal(person, iso) {
+      const es = getLang() === "es", s = STR[es ? "es" : "en"];
+      const val = hData.meTime[`${person}::${iso}`] || "";
+      openHzModal(`
+        <h2 id="hzModalTitle" style="margin:0 36px 4px 0;font-family:var(--serif);font-size:22px;">💜 ${esc(person)} · ${esc(fmtDayLabel(iso, es))}</h2>
+        <p style="margin:4px 0 10px;font-size:13px;color:var(--ink-secondary);">${esc(s.meTimeHint)}</p>
+        <form id="hzMeTimeForm" data-person="${esc(person)}" data-day="${esc(iso)}">
+          <div class="hz-field full">
+            <label for="hzMeInp">${esc(s.meTimeTitle)}</label>
+            <input id="hzMeInp" type="text" maxlength="80" value="${esc(val)}" placeholder="${esc(s.phMeModal)}" />
+          </div>
+          <div class="hz-modal-foot">
+            <button class="hz-btn-ghost" type="button" id="hzClearMeBtn">${esc(s.vibeClear)}</button>
+            <div style="display:flex;gap:8px;">
+              <button class="hz-btn-ghost" type="button" id="hzModalCancelBtn">${esc(s.cancelBtn)}</button>
+              <button class="hz-btn-primary" type="submit">${esc(s.saveBtn)}</button>
+            </div>
+          </div>
+        </form>
+      `);
+    }
+
+    function openSheetEditorModal(isoOrEmpty) {
+      const es = getLang() === "es", s = STR[es ? "es" : "en"];
+      const isEdit = Boolean(isoOrEmpty && hData.daySheets[isoOrEmpty]);
+      const dayIso = isEdit ? isoOrEmpty : (DAYS.find(d => !hData.daySheets[d.iso])?.iso || "2026-12-31");
+      const sh = isEdit ? hData.daySheets[isoOrEmpty] : {
+        title: s.defSheetTitle,
+        kicker: `${fmtDayLabel(dayIso, es).toUpperCase()} · ${s.defSheetKick}`,
+        subtitle: "",
+        houseRule: "",
+        theme: "cobalt",
+        schedule: [
+          { id: "s1", time: "10:00", text: s.defSched1, highlight: false },
+          { id: "s2", time: "18:00", text: s.defSched2, highlight: true }
+        ],
+        jobs: [
+          { id: "j1", role: s.defJob1, assignee: "", done: false },
+          { id: "j2", role: s.defJob2, assignee: "", done: false },
+          { id: "j3", role: s.defJob3, assignee: "", done: false }
+        ],
+        notes: ""
+      };
+      const schedTxt = sh.schedule.map(r => `${r.time} | ${r.text}${r.highlight ? " | *" : ""}`).join("\n");
+      const jobsTxt = sh.jobs.map(j => j.role).join("\n");
+      openHzModal(`
+        <h2 id="hzModalTitle" style="margin:0 36px 4px 0;font-family:var(--serif);font-size:23px;">${esc(isEdit ? s.sheetModalTitle : s.sheetNewTitle)}</h2>
+        <form id="hzSheetForm" data-orig-day="${esc(isEdit ? isoOrEmpty : "")}">
+          <div class="hz-form-grid">
+            <div class="hz-field">
+              <label for="hzShDay">${esc(s.sheetDayLbl)}</label>
+              <select id="hzShDay"${isEdit ? " disabled" : ""}>
+                ${DAYS.map(d => `<option value="${esc(d.iso)}"${d.iso === dayIso ? " selected" : ""}>${esc(fmtDayLabel(d.iso, es))}</option>`).join("")}
+              </select>
+            </div>
+            <div class="hz-field">
+              <label for="hzShTheme">${esc(s.sheetThemeLbl)}</label>
+              <select id="hzShTheme">
+                <option value="xmas-pink"${sh.theme === "xmas-pink" ? " selected" : ""}>${esc(s.themeXmas)}</option>
+                <option value="cobalt"${sh.theme === "cobalt" ? " selected" : ""}>${esc(s.themeCobalt)}</option>
+                <option value="gold"${sh.theme === "gold" ? " selected" : ""}>${esc(s.themeGold)}</option>
+                <option value="pine"${sh.theme === "pine" ? " selected" : ""}>${esc(s.themePine)}</option>
+                <option value="berry"${sh.theme === "berry" ? " selected" : ""}>${esc(s.themeBerry)}</option>
+              </select>
+            </div>
+            <div class="hz-field full">
+              <label for="hzShTitle">${esc(s.sheetTitleLbl)}</label>
+              <input id="hzShTitle" type="text" required maxlength="100" value="${esc(sh.title)}" />
+            </div>
+            <div class="hz-field full">
+              <label for="hzShKicker">${esc(s.sheetKickerLbl)}</label>
+              <input id="hzShKicker" type="text" maxlength="100" value="${esc(sh.kicker || "")}" />
+            </div>
+            <div class="hz-field full">
+              <label for="hzShSub">${esc(s.sheetSubLbl)}</label>
+              <input id="hzShSub" type="text" maxlength="160" value="${esc(sh.subtitle || "")}" />
+            </div>
+            <div class="hz-field full">
+              <label for="hzShSched">${esc(s.sheetSchedLbl)}</label>
+              <textarea id="hzShSched" rows="5">${esc(schedTxt)}</textarea>
+            </div>
+            <div class="hz-field full">
+              <label for="hzShJobs">${esc(s.sheetJobsLbl)}</label>
+              <textarea id="hzShJobs" rows="4">${esc(jobsTxt)}</textarea>
+            </div>
+            <div class="hz-field full">
+              <label for="hzShRule">${esc(s.sheetRuleLbl)}</label>
+              <input id="hzShRule" type="text" maxlength="180" value="${esc(sh.houseRule || "")}" />
+            </div>
+            <div class="hz-field full">
+              <label for="hzShNotes">${esc(s.sheetNotesLbl)}</label>
+              <textarea id="hzShNotes" rows="2">${esc(sh.notes || "")}</textarea>
+            </div>
+          </div>
+          <div class="hz-modal-foot">
+            <div>${isEdit ? `<button class="hz-btn-danger" type="button" id="hzDeleteSheetBtn">${esc(s.deleteSheetBtn)}</button>` : ""}</div>
+            <div style="display:flex;gap:8px;">
+              <button class="hz-btn-ghost" type="button" id="hzModalCancelBtn">${esc(s.cancelBtn)}</button>
+              <button class="hz-btn-primary" type="submit">${esc(s.saveBtn)}</button>
+            </div>
+          </div>
+        </form>
+      `);
+    }
+
+    // === ACTIVATION & EVENT HANDLERS ===
+    function activateHolidaze(on) {
+      activeHz = on;
+      if (on) {
+        try { localStorage.setItem(EVENT_KEY, "holidaze"); } catch {}
+        if (window.hubNav) {
+          window.hubNav.clearArcadeReturn();
+          window.hubNav.scrollActiveEventBtn("holidaze");
+          window.hubNav.syncUrl("holidaze");
+          window.hubNav.updateArcadeReturnBar();
+        }
+        renderHolidaze();
+        if (hSyncAvail === null || !hWs || hWs.readyState !== WebSocket.OPEN) {
+          hRecDelay = 1000;
+          tryConnectSync();
+        }
+      } else {
+        closeWs();
+        document.body.classList.remove("mode-holidaze", "hz-board-wide");
+        const b = document.getElementById("evtHolidazeBtn");
+        if (b) { b.classList.remove("active"); b.setAttribute("aria-pressed", "false"); }
+      }
+    }
+    window.deactivateHolidaze = () => activateHolidaze(false);
+
+    document.getElementById("evtHolidazeBtn")?.addEventListener("click", () => activateHolidaze(true));
+    ["evtChristmasBtn", "evtDumplingsBtn", "evtRosterBtn", "evtNyeBtn", "evtSpBtn", "evtArcadeBtn"].forEach(id => {
+      document.getElementById(id)?.addEventListener("click", () => activateHolidaze(false));
+    });
+
+    document.getElementById("hzSketchBtn")?.addEventListener("click", () => {
+      if (typeof window.openCustomLightbox === "function") {
+        const s = STR[getLang()];
+        window.openCustomLightbox("assets/holidaze-sketch-full.jpg?v=1", s.sketchAria, s.sketchCap);
+      }
+    });
+
+    const hzTabs = document.getElementById("holidazeTabs");
+    hzTabs?.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-htab]");
+      if (!b) return;
+      hTab = b.dataset.htab;
+      renderHolidaze();
+    });
+    hzTabs?.addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      const order = ["calendar", "vibe", "sheets", "bank"];
+      const idx = order.indexOf(hTab);
+      if (idx === -1) return;
+      e.preventDefault();
+      hTab = order[(idx + (e.key === "ArrowRight" ? 1 : -1) + order.length) % order.length];
+      renderHolidaze();
+      hzTabs.querySelector(`[data-htab="${hTab}"]`)?.focus();
+    });
+
+    hzTabs?.addEventListener("scroll", updateHzTabsOverflow);
+    window.addEventListener("resize", updateHzTabsOverflow);
+
+    const appEl = document.getElementById("holidazeApp");
+    appEl?.addEventListener("click", (e) => {
+      const linkBtn = e.target.closest("[data-hz-link-ev]");
+      if (linkBtn) {
+        e.stopPropagation();
+        openDeepLink(linkBtn.dataset.hzLinkEv, linkBtn.dataset.hzLinkTab);
+        return;
+      }
+      if (e.target.closest("#hzNewCardBtn")) { openCardModal({ day: getTodayIso(), slot: "day", cat: "out" }); return; }
+      if (e.target.closest("#hzNewBankCardBtn")) { openCardModal({ day: "bank", slot: "day", cat: "home" }); return; }
+      if (e.target.closest("#hzJumpTodayBtn")) {
+        const target = document.getElementById(`hzDay_${getTodayIso()}`);
+        target?.scrollIntoView({ behavior: "smooth", block: "center", inline: "center" });
+        return;
+      }
+      const viewBtn = e.target.closest("[data-hz-view]");
+      if (viewBtn) { hCalView = viewBtn.dataset.hzView; renderHolidaze(); return; }
+      const catBtn = e.target.closest("[data-hz-cat]");
+      if (catBtn) { hCatFilter = catBtn.dataset.hzCat; renderHolidaze(); return; }
+      const addDayBtn = e.target.closest("[data-hz-add-day]");
+      if (addDayBtn) { openCardModal({ day: addDayBtn.dataset.hzAddDay, slot: "day", cat: "out" }); return; }
+      const setTodayBtn = e.target.closest("[data-hz-set-today]");
+      if (setTodayBtn) {
+        const iso = setTodayBtn.dataset.hzSetToday;
+        hData.todayDate = iso;
+        saveState(); renderHolidaze();
+        sendOp({ type: "hzSetToday", day: iso });
+        toast(`TODAY → ${fmtDayLabel(iso, getLang() === "es")}`);
+        return;
+      }
+      const openSheetBtn = e.target.closest("[data-hz-open-sheet]");
+      if (openSheetBtn) {
+        hSelectedSheetDay = openSheetBtn.dataset.hzOpenSheet;
+        hTab = "sheets";
+        renderHolidaze();
+        window.scrollTo?.({ top: 0, behavior: "smooth" });
+        return;
+      }
+      const openVibeBtn = e.target.closest("[data-hz-open-vibe]");
+      if (openVibeBtn) {
+        hQuickDay = openVibeBtn.dataset.hzOpenVibe;
+        hTab = "vibe";
+        renderHolidaze();
+        return;
+      }
+      const goTabBtn = e.target.closest("[data-hz-go-tab]");
+      if (goTabBtn) { hTab = goTabBtn.dataset.hzGoTab; renderHolidaze(); return; }
+      const cardEl = e.target.closest("[data-hz-card]");
+      if (cardEl) {
+        const found = hData.cards.find(c => c.id === cardEl.dataset.hzCard);
+        if (found) openCardModal(found);
+        return;
+      }
+      const travelDayBtn = e.target.closest("[data-hz-travel-day]");
+      if (travelDayBtn) {
+        openTravelDayModal(travelDayBtn.dataset.hzTravelDay);
+        return;
+      }
+      const editTravelBtn = e.target.closest("[data-hz-edit-travel]");
+      if (editTravelBtn) { openTravelModal(editTravelBtn.dataset.hzEditTravel); return; }
+      const brushBtn = e.target.closest("[data-hz-brush]");
+      if (brushBtn) { hVibeBrush = brushBtn.dataset.hzBrush; renderHolidaze(); return; }
+      const quickVibeBtn = e.target.closest("[data-hz-quick-vibe]");
+      if (quickVibeBtn) {
+        const dayIso = hQuickDay && DAY_MAP[hQuickDay] ? hQuickDay : getTodayIso();
+        const v = quickVibeBtn.dataset.hzQuickVibe;
+        const key = `${hQuickPerson}::${dayIso}`;
+        if (v) hData.vibes[key] = v; else delete hData.vibes[key];
+        saveState(); renderHolidaze();
+        sendOp({ type: "hzSetVibe", person: hQuickPerson, day: dayIso, vibe: v });
+        return;
+      }
+      const vcellBtn = e.target.closest("[data-hz-vcell]");
+      if (vcellBtn) {
+        const [person, iso] = vcellBtn.dataset.hzVcell.split("::");
+        const key = `${person}::${iso}`;
+        let nextV = "";
+        if (hVibeBrush === "cycle") {
+          const cur = hData.vibes[key] || "";
+          nextV = VIBE_ORDER[(VIBE_ORDER.indexOf(cur) + 1) % VIBE_ORDER.length];
+        } else if (hVibeBrush === "clear") {
+          nextV = "";
+        } else {
+          nextV = hData.vibes[key] === hVibeBrush ? "" : hVibeBrush;
+        }
+        if (nextV) hData.vibes[key] = nextV; else delete hData.vibes[key];
+        saveState(); renderHolidaze();
+        sendOp({ type: "hzSetVibe", person, day: iso, vibe: nextV });
+        return;
+      }
+      const meCellBtn = e.target.closest("[data-hz-mecell]");
+      if (meCellBtn) {
+        const [person, iso] = meCellBtn.dataset.hzMecell.split("::");
+        openMeTimeModal(person, iso);
+        return;
+      }
+      const pickSheetBtn = e.target.closest("[data-hz-pick-sheet]");
+      if (pickSheetBtn) { hSelectedSheetDay = pickSheetBtn.dataset.hzPickSheet; renderHolidaze(); return; }
+      if (e.target.closest("#hzAddSheetBtn")) { openSheetEditorModal(""); return; }
+      const editSheetBtn = e.target.closest("[data-hz-edit-sheet]");
+      if (editSheetBtn) { openSheetEditorModal(editSheetBtn.dataset.hzEditSheet); return; }
+      const jobDoneBtn = e.target.closest("[data-hz-job-done]");
+      if (jobDoneBtn) {
+        const [iso, jobId] = jobDoneBtn.dataset.hzJobDone.split("::");
+        const sh = hData.daySheets[iso];
+        if (!sh) return;
+        const job = sh.jobs.find(j => j.id === jobId);
+        if (!job) return;
+        job.done = !job.done;
+        saveState(); renderHolidaze();
+        sendOp({ type: "hzSetSheetJob", day: iso, jobId, done: job.done });
+        return;
+      }
+      const quickCatBtn = e.target.closest("[data-hz-quick-cat]");
+      if (quickCatBtn) { openCardModal({ day: "bank", slot: "day", cat: quickCatBtn.dataset.hzQuickCat }); return; }
+      const pinNowBtn = e.target.closest("[data-hz-pin-now]");
+      if (pinNowBtn) {
+        const cid = pinNowBtn.dataset.hzPinNow;
+        const sel = appEl.querySelector(`[data-hz-pin-day-sel="${cid}"]`);
+        const targetDay = sel ? sel.value : getTodayIso();
+        const card = hData.cards.find(c => c.id === cid);
+        if (!card) return;
+        card.day = targetDay;
+        card.pinned = true;
+        saveState(); renderHolidaze();
+        sendOp({ type: "hzMoveCard", id: cid, day: targetDay, slot: card.slot, pinned: true });
+        toast(`${card.title} → ${fmtDayLabel(targetDay, getLang() === "es")}`);
+        return;
+      }
+      if (e.target.closest("#hzResetBoardBtn")) {
+        const s = STR[getLang()];
+        const doReset = () => {
+          if (!confirm(s.confirmReset)) return;
+          hData = buildDefaultHolidazeData();
+          saveState(); renderHolidaze();
+          sendOp({ type: "hzResetBoard", data: hData });
+          toast(getLang() === "es" ? "Tablero restablecido" : "Board reset to poster defaults");
+        };
+        if (window.vipAuth) window.vipAuth.require(doReset, { reason: s.vipResetReason });
+        else doReset();
+      }
+    });
+
+    appEl?.addEventListener("change", (e) => {
+      const barSel = e.target.closest("[data-hz-bar-day]");
+      if (barSel) {
+        const iso = barSel.dataset.hzBarDay;
+        const name = barSel.value;
+        if (name) hData.bartenders[iso] = name; else delete hData.bartenders[iso];
+        saveState(); renderHolidaze();
+        sendOp({ type: "hzSetBartender", day: iso, name });
+        return;
+      }
+      if (e.target.id === "hzBarFilterSel") { hBarFilter = e.target.value; renderHolidaze(); return; }
+      if (e.target.id === "hzQuickPersonSel") { hQuickPerson = e.target.value; renderHolidaze(); return; }
+      if (e.target.id === "hzQuickDaySel") { hQuickDay = e.target.value; renderHolidaze(); return; }
+      const jobSel = e.target.closest("[data-hz-job-assign]");
+      if (jobSel) {
+        const [iso, jobId] = jobSel.dataset.hzJobAssign.split("::");
+        const sh = hData.daySheets[iso];
+        if (!sh) return;
+        const job = sh.jobs.find(j => j.id === jobId);
+        if (!job) return;
+        job.assignee = jobSel.value;
+        saveState(); renderHolidaze();
+        sendOp({ type: "hzSetSheetJob", day: iso, jobId, assignee: job.assignee });
+      }
+    });
+
+    appEl?.addEventListener("submit", (e) => {
+      if (e.target.id === "hzQuickMeForm") {
+        e.preventDefault();
+        const dayIso = hQuickDay && DAY_MAP[hQuickDay] ? hQuickDay : getTodayIso();
+        const txt = (document.getElementById("hzQuickMeInput")?.value || "").trim().slice(0, 80);
+        const key = `${hQuickPerson}::${dayIso}`;
+        if (txt) hData.meTime[key] = txt; else delete hData.meTime[key];
+        saveState(); renderHolidaze();
+        sendOp({ type: "hzSetMeTime", person: hQuickPerson, day: dayIso, text: txt });
+        toast(getLang() === "es" ? "Tiempo propio guardado" : "Me-time saved");
+      }
+    });
+
+    // Drag & Drop between days/slots on the 4-week board
+    appEl?.addEventListener("dragstart", (e) => {
+      const cardEl = e.target.closest("[data-hz-drag-card]");
+      if (!cardEl) return;
+      dragCardId = cardEl.dataset.hzDragCard;
+      try { e.dataTransfer.setData("text/plain", dragCardId); e.dataTransfer.effectAllowed = "move"; } catch {}
+    });
+    appEl?.addEventListener("dragover", (e) => {
+      const slot = e.target.closest("[data-hz-drop-day]");
+      if (!slot || !dragCardId) return;
+      e.preventDefault();
+      slot.closest(".hz-day-cell")?.classList.add("is-dragover");
+    });
+    appEl?.addEventListener("dragleave", (e) => {
+      const cell = e.target.closest(".hz-day-cell");
+      if (cell && !cell.contains(e.relatedTarget)) cell.classList.remove("is-dragover");
+    });
+    appEl?.addEventListener("drop", (e) => {
+      const drop = e.target.closest("[data-hz-drop-day]");
+      appEl.querySelectorAll(".hz-day-cell.is-dragover").forEach(el => el.classList.remove("is-dragover"));
+      if (!drop || !dragCardId) return;
+      e.preventDefault();
+      const targetDay = drop.dataset.hzDropDay;
+      const targetSlot = drop.dataset.hzDropSlot;
+      const card = hData.cards.find(c => c.id === dragCardId);
+      dragCardId = null;
+      if (!card || !targetDay) return;
+      card.day = targetDay;
+      if (targetSlot) card.slot = targetSlot;
+      card.pinned = targetDay !== "bank";
+      saveState(); renderHolidaze();
+      sendOp({ type: "hzMoveCard", id: card.id, day: card.day, slot: card.slot, pinned: card.pinned });
+      toast(`${card.title} → ${fmtDayLabel(targetDay, getLang() === "es")}`);
+    });
+    appEl?.addEventListener("dragend", () => {
+      dragCardId = null;
+      appEl.querySelectorAll(".hz-day-cell.is-dragover").forEach(el => el.classList.remove("is-dragover"));
+    });
+
+    // Modal Listeners
+    const hzModal = document.getElementById("hzModal");
+    document.getElementById("hzModalCloseBtn")?.addEventListener("click", closeHzModal);
+    hzModal?.addEventListener("click", (e) => {
+      if (e.target === hzModal || e.target.id === "hzModalCancelBtn") { closeHzModal(); return; }
+      if (e.target.id === "hzDeleteCardBtn") {
+        const form = document.getElementById("hzCardForm");
+        const id = form?.dataset.cardId;
+        if (!id) return;
+        hData.cards = hData.cards.filter(c => c.id !== id);
+        saveState(); closeHzModal(); renderHolidaze();
+        sendOp({ type: "hzDeleteCard", id });
+        return;
+      }
+      if (e.target.id === "hzMoveBankBtn") {
+        const form = document.getElementById("hzCardForm");
+        const id = form?.dataset.cardId;
+        const card = hData.cards.find(c => c.id === id);
+        if (!card) return;
+        card.day = "bank"; card.pinned = false;
+        saveState(); closeHzModal(); renderHolidaze();
+        sendOp({ type: "hzMoveCard", id, day: "bank", slot: card.slot, pinned: false });
+        return;
+      }
+      if (e.target.id === "hzClearMeBtn") {
+        const form = document.getElementById("hzMeTimeForm");
+        if (!form) return;
+        const person = form.dataset.person, day = form.dataset.day;
+        delete hData.meTime[`${person}::${day}`];
+        saveState(); closeHzModal(); renderHolidaze();
+        sendOp({ type: "hzSetMeTime", person, day, text: "" });
+        return;
+      }
+      const editPersonTravelBtn = e.target.closest("[data-hz-edit-travel-modal]");
+      if (editPersonTravelBtn) {
+        openTravelModal(editPersonTravelBtn.dataset.hzEditTravelModal);
+        return;
+      }
+      if (e.target.id === "hzDeleteSheetBtn") {
+        const form = document.getElementById("hzSheetForm");
+        const origDay = form?.dataset.origDay;
+        if (!origDay) return;
+        if (!confirm(STR[getLang()].confirmDeleteSheet)) return;
+        delete hData.daySheets[origDay];
+        saveState(); closeHzModal(); renderHolidaze();
+        sendOp({ type: "hzDeleteDaySheet", day: origDay });
+      }
+    });
+
+    hzModal?.addEventListener("submit", (e) => {
+      if (e.target.id === "hzCardForm") {
+        e.preventDefault();
+        const id = e.target.dataset.cardId || `hz_${Date.now()}_${Math.floor(Math.random() * 999)}`;
+        const title = (document.getElementById("hzFTitle")?.value || "").trim().slice(0, 120);
+        if (!title) return;
+        const day = document.getElementById("hzFDay")?.value || "bank";
+        const existing = hData.cards.find(c => c.id === id);
+        const nextLinkEvent = document.getElementById("hzFLink")?.value || "";
+        const card = {
+          id,
+          day,
+          slot: document.getElementById("hzFSlot")?.value || "day",
+          cat: document.getElementById("hzFCat")?.value || "out",
+          title,
+          sub: (document.getElementById("hzFSub")?.value || "").trim().slice(0, 140),
+          linkEvent: nextLinkEvent,
+          linkTab: (existing && existing.linkEvent === nextLinkEvent) ? (existing.linkTab || "") : "",
+          pinned: day !== "bank",
+          done: Boolean(document.getElementById("hzFDone")?.checked),
+          order: existing ? existing.order : hData.cards.length
+        };
+        if (existing) hData.cards = hData.cards.map(c => (c.id === id ? card : c));
+        else hData.cards.push(card);
+        saveState(); closeHzModal(); renderHolidaze();
+        sendOp({ type: "hzUpsertCard", card });
+        return;
+      }
+      if (e.target.id === "hzTravelForm") {
+        e.preventDefault();
+        const person = e.target.dataset.person;
+        const arrive = document.getElementById("hzTrArr")?.value || "";
+        const arriveTime = (document.getElementById("hzTrArrT")?.value || "").trim().slice(0, 24);
+        const leave = document.getElementById("hzTrLve")?.value || "";
+        const leaveTime = (document.getElementById("hzTrLveT")?.value || "").trim().slice(0, 24);
+        if (arrive || leave || arriveTime || leaveTime) hData.travel[person] = { arrive, arriveTime, leave, leaveTime };
+        else delete hData.travel[person];
+        saveState(); closeHzModal(); renderHolidaze();
+        sendOp({ type: "hzSetTravel", person, arrive, arriveTime, leave, leaveTime });
+        return;
+      }
+      if (e.target.id === "hzMeTimeForm") {
+        e.preventDefault();
+        const person = e.target.dataset.person, day = e.target.dataset.day;
+        const text = (document.getElementById("hzMeInp")?.value || "").trim().slice(0, 80);
+        if (text) hData.meTime[`${person}::${day}`] = text; else delete hData.meTime[`${person}::${day}`];
+        saveState(); closeHzModal(); renderHolidaze();
+        sendOp({ type: "hzSetMeTime", person, day, text });
+        return;
+      }
+      if (e.target.id === "hzSheetForm") {
+        e.preventDefault();
+        const origDay = e.target.dataset.origDay;
+        const day = origDay || document.getElementById("hzShDay")?.value || "2026-12-31";
+        const prev = hData.daySheets[day];
+        const schedLines = (document.getElementById("hzShSched")?.value || "").split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+        const schedule = schedLines.map((line, i) => {
+          const parts = line.split("|").map(x => x.trim());
+          let highlight = false;
+          if (parts.length >= 2 && parts[parts.length - 1] === "*") {
+            highlight = true;
+            parts.pop();
+          }
+          const time = parts.length >= 2 ? parts[0] : "";
+          const text = parts.length >= 2 ? parts.slice(1).join(" | ") : (parts[0] || "");
+          return { id: `s_${i + 1}`, time, text, highlight };
+        }).filter(r => r.time || r.text);
+        const jobLines = (document.getElementById("hzShJobs")?.value || "").split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+        const jobs = jobLines.map((role, i) => {
+          const match = prev?.jobs?.find(j => j.role.toLowerCase() === role.toLowerCase());
+          return { id: match ? match.id : `j_${i + 1}_${Date.now() % 999}`, role, assignee: match ? match.assignee : "", done: match ? match.done : false };
+        });
+        const sheet = {
+          title: (document.getElementById("hzShTitle")?.value || "Day Plan").trim().slice(0, 100),
+          kicker: (document.getElementById("hzShKicker")?.value || "").trim().slice(0, 100),
+          subtitle: (document.getElementById("hzShSub")?.value || "").trim().slice(0, 160),
+          houseRule: (document.getElementById("hzShRule")?.value || "").trim().slice(0, 180),
+          theme: document.getElementById("hzShTheme")?.value || "cobalt",
+          schedule,
+          jobs,
+          notes: (document.getElementById("hzShNotes")?.value || "").trim().slice(0, 1000)
+        };
+        hData.daySheets[day] = sheet;
+        hSelectedSheetDay = day;
+        hTab = "sheets";
+        saveState(); closeHzModal(); renderHolidaze();
+        sendOp({ type: "hzSaveDaySheet", day, sheet });
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && hzModal?.classList.contains("open")) {
+        e.stopImmediatePropagation();
+        closeHzModal();
+      }
+    });
+
+    if (window.familyPlayer && typeof window.familyPlayer.onChange === "function") {
+      window.familyPlayer.onChange((who) => {
+        if (who && CREW_NAMES.includes(who)) {
+          hQuickPerson = who;
+          if (activeHz && hTab === "vibe") renderHolidaze();
+        }
+      });
+    }
+
+    document.getElementById("hzSyncPill")?.addEventListener("click", () => { hSyncAvail = null; hRecDelay = 1000; closeWs(); tryConnectSync(); });
+    window.addEventListener("online", () => { if (activeHz) { hRecDelay = 1000; tryConnectSync(); } });
+    window.addEventListener("offline", () => { if (activeHz && hSyncAvail === true) setSyncPill("offline"); });
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible" && activeHz && (!hWs || hWs.readyState !== WebSocket.OPEN)) {
+        hRecDelay = 1000; tryConnectSync();
+      }
+    });
+    ["langEnBtn", "langEsBtn"].forEach(id => {
+      document.getElementById(id)?.addEventListener("click", () => {
+        setTimeout(() => { updateChrome(); if (activeHz) renderHolidaze(); }, 0);
+      });
+    });
+
+    updateChrome();
+    if (activeHz) { renderHolidaze(); tryConnectSync(); }
   })();
   </script>
 </body>
