@@ -407,6 +407,96 @@
       color: #fff;
     }
 
+    /* Shared Player Picker Modal & Unselected Dropdown Highlight */
+    .player-picker-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1210;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(24, 21, 18, 0.56);
+      backdrop-filter: blur(2px);
+    }
+
+    .player-picker-backdrop.open {
+      display: flex;
+    }
+
+    .player-picker-sheet {
+      position: relative;
+      width: 100%;
+      max-width: 400px;
+      background: #fbf9f4;
+      color: #241f1a;
+      border: 1px solid #c9bea8;
+      border-radius: 16px;
+      padding: 22px 20px 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.30);
+      font-family: inherit;
+    }
+
+    .player-picker-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 9px;
+      margin: 14px 0 12px;
+    }
+
+    .player-pick-btn {
+      min-height: 46px;
+      padding: 10px 8px;
+      border-radius: 10px;
+      border: 1.5px solid #cfc4ae;
+      background: #fff;
+      color: #241f1a;
+      font-size: 14px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .player-pick-btn:hover,
+    .player-pick-btn:focus-visible {
+      background: #f4efe4;
+      border-color: var(--pine, #1f5c4d);
+      color: var(--pine, #1f5c4d);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      outline: none;
+    }
+
+    .player-pick-btn:active {
+      transform: scale(0.97);
+    }
+
+    .player-pick-btn.is-selected {
+      background: var(--pine, #1f5c4d);
+      border-color: var(--pine, #1f5c4d);
+      color: #fff;
+    }
+
+    .player-picker-foot {
+      margin: 0;
+      font-size: 12px;
+      color: #6b6154;
+      text-align: center;
+      line-height: 1.4;
+    }
+
+    select.needs-player {
+      border-color: #b86b14 !important;
+      background-color: #fff8eb !important;
+      color: #6b4305 !important;
+      font-weight: 600;
+    }
+
     .vip-btn-primary:hover {
       background: #533304;
       border-color: #533304;
@@ -10633,6 +10723,18 @@
     </div>
   </div>
 
+  <!-- SHARED PLAYER PICKER MODAL -->
+  <div class="player-picker-backdrop" id="playerPickerModal" role="dialog" aria-modal="true" aria-labelledby="playerPickerTitle">
+    <div class="player-picker-sheet">
+      <button class="vip-modal-close" id="playerPickerCloseBtn" type="button" aria-label="Close player picker">&times;</button>
+      <div class="vip-modal-kicker" id="playerPickerKicker">Family Games</div>
+      <h2 class="vip-modal-title" id="playerPickerTitle">Who's Playing?</h2>
+      <p class="vip-modal-desc" id="playerPickerDesc">Pick your name to start playing — we'll remember it across all tabs and games on this browser.</p>
+      <div class="player-picker-grid" id="playerPickerGrid"></div>
+      <p class="player-picker-foot" id="playerPickerFoot">You can switch players anytime from the Player menu.</p>
+    </div>
+  </div>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
@@ -10939,6 +11041,176 @@
       };
       updateUi();
       verifyExistingSession();
+
+      // === SHARED FAMILY PLAYER SELECTION (unselected by default, synced across tabs & sessions) ===
+      const PLAYER_PEOPLE = ["Simon", "Jahaida", "Yang", "Nandeep", "Karim", "Charo", "Emelie", "Ryan", "AJ"];
+      const PLAYER_STORAGE_KEY = "family_hub_player_v2";
+      const PLAYER_EPOCH_KEY = "family_hub_player_epoch";
+      // Bump PLAYER_RESET_EPOCH on any deploy where every browser should reset back to unselected:
+      const PLAYER_RESET_EPOCH = "2027-01-02-r1";
+      const LEGACY_PLAYER_KEYS = [
+        "holiday_menu_player_v1",
+        "peru_nye_player_v1",
+        "sp_gallery_player_v1",
+        "family_arcade_player_v1"
+      ];
+
+      // One-time deploy reset: clear legacy + current player keys when epoch changes
+      try {
+        if (localStorage.getItem(PLAYER_EPOCH_KEY) !== PLAYER_RESET_EPOCH) {
+          LEGACY_PLAYER_KEYS.forEach(k => localStorage.removeItem(k));
+          localStorage.removeItem(PLAYER_STORAGE_KEY);
+          localStorage.setItem(PLAYER_EPOCH_KEY, PLAYER_RESET_EPOCH);
+        }
+      } catch {}
+
+      const playerListeners = new Set();
+      let pickerOnReady = null;
+      let pickerOnCancel = null;
+      let pickerLastFocus = null;
+
+      function getPlayer() {
+        try {
+          const val = localStorage.getItem(PLAYER_STORAGE_KEY) || "";
+          return PLAYER_PEOPLE.includes(val) ? val : "";
+        } catch {
+          return "";
+        }
+      }
+
+      function emitPlayerChange(next) {
+        playerListeners.forEach(fn => { try { fn(next); } catch {} });
+        try {
+          window.dispatchEvent(new CustomEvent("family-player-changed", { detail: { player: next } }));
+        } catch {}
+      }
+
+      function setPlayer(name) {
+        const clean = PLAYER_PEOPLE.includes(name) ? name : "";
+        try {
+          if (clean) localStorage.setItem(PLAYER_STORAGE_KEY, clean);
+          else localStorage.removeItem(PLAYER_STORAGE_KEY);
+        } catch {}
+        emitPlayerChange(clean);
+        return clean;
+      }
+
+      function onPlayerChange(fn) {
+        if (typeof fn === "function") playerListeners.add(fn);
+        return () => playerListeners.delete(fn);
+      }
+
+      function placeholderLabel(esOverride) {
+        const isEs = typeof esOverride === "boolean" ? esOverride : (getLangNow() === "es");
+        return isEs ? "— Elegir jugador —" : "— Select player —";
+      }
+
+      function optionsHtml(selected, peopleList, esOverride) {
+        const list = Array.isArray(peopleList) && peopleList.length ? peopleList : PLAYER_PEOPLE;
+        const cur = list.includes(selected) ? selected : "";
+        const ph = placeholderLabel(esOverride);
+        return `<option value="" disabled ${!cur ? "selected" : ""}>${escapeAttr(ph)}</option>` +
+          list.map(p => `<option value="${escapeAttr(p)}" ${p === cur ? "selected" : ""}>${escapeAttr(p)}</option>`).join("");
+      }
+
+      function renderPickerModal(opts) {
+        const kicker = document.getElementById("playerPickerKicker");
+        const title = document.getElementById("playerPickerTitle");
+        const desc = document.getElementById("playerPickerDesc");
+        const grid = document.getElementById("playerPickerGrid");
+        const foot = document.getElementById("playerPickerFoot");
+        const closeBtn = document.getElementById("playerPickerCloseBtn");
+        if (!grid) return;
+        const cur = getPlayer();
+        const gameTitle = opts && opts.game ? String(opts.game) : "";
+        if (closeBtn) closeBtn.setAttribute("aria-label", t("Close player picker", "Cerrar selector de jugador"));
+        if (kicker) kicker.textContent = gameTitle || t("Family Games", "Juegos Familiares");
+        if (title) title.textContent = t("Who's Playing?", "¿Quién Juega?");
+        if (desc) {
+          desc.textContent = gameTitle
+            ? t(`Pick your name to jump into ${gameTitle} — we'll remember it across all tabs and games on this browser.`, `Elige tu nombre para jugar ${gameTitle} — lo recordaremos en todas las pestañas y juegos de este navegador.`)
+            : t("Pick your name to start playing — we'll remember it across all tabs and games on this browser.", "Elige tu nombre para empezar a jugar — lo recordaremos en todas las pestañas y juegos de este navegador.");
+        }
+        if (foot) foot.textContent = t("You can switch players anytime from the Player menu.", "Puedes cambiar de jugador en cualquier momento en el menú Jugador.");
+        grid.innerHTML = PLAYER_PEOPLE.map(p => `
+          <button type="button" class="player-pick-btn ${p === cur ? "is-selected" : ""}" data-pick-player="${escapeAttr(p)}">${escapeAttr(p)}</button>
+        `).join("");
+      }
+
+      function openPicker(opts) {
+        const backdrop = document.getElementById("playerPickerModal");
+        if (!backdrop) return;
+        pickerLastFocus = document.activeElement;
+        renderPickerModal(opts || {});
+        backdrop.classList.add("open");
+        const firstBtn = backdrop.querySelector(".player-pick-btn.is-selected") || backdrop.querySelector(".player-pick-btn");
+        setTimeout(() => { if (firstBtn) firstBtn.focus(); }, 20);
+      }
+
+      function closePicker(cancelled) {
+        const backdrop = document.getElementById("playerPickerModal");
+        if (backdrop) backdrop.classList.remove("open");
+        const cancelCb = pickerOnCancel;
+        pickerOnReady = null;
+        pickerOnCancel = null;
+        if (cancelled && typeof cancelCb === "function") cancelCb();
+        if (pickerLastFocus && typeof pickerLastFocus.focus === "function") {
+          try { pickerLastFocus.focus(); } catch {}
+        }
+        pickerLastFocus = null;
+      }
+
+      function requirePlayer(onReady, opts) {
+        const cur = getPlayer();
+        if (cur) {
+          if (typeof onReady === "function") onReady(cur);
+          return true;
+        }
+        pickerOnReady = typeof onReady === "function" ? onReady : null;
+        pickerOnCancel = opts && typeof opts.onCancel === "function" ? opts.onCancel : null;
+        openPicker(opts || {});
+        return false;
+      }
+
+      document.addEventListener("click", (e) => {
+        const backdrop = document.getElementById("playerPickerModal");
+        if (!backdrop || !backdrop.classList.contains("open")) return;
+        if (e.target && e.target.id === "playerPickerModal") { closePicker(true); return; }
+        const btn = e.target.closest("[data-pick-player]");
+        if (btn) {
+          const chosen = setPlayer(btn.dataset.pickPlayer || "");
+          const cb = pickerOnReady;
+          pickerOnReady = null;
+          pickerOnCancel = null;
+          closePicker(false);
+          if (chosen && typeof cb === "function") cb(chosen);
+        }
+      });
+      document.getElementById("playerPickerCloseBtn")?.addEventListener("click", () => closePicker(true));
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && document.getElementById("playerPickerModal")?.classList.contains("open")) {
+          e.stopPropagation();
+          closePicker(true);
+        }
+      });
+      window.addEventListener("storage", (e) => {
+        if (e.key === PLAYER_STORAGE_KEY) {
+          emitPlayerChange(getPlayer());
+        }
+      });
+
+      window.familyPlayer = {
+        PEOPLE: PLAYER_PEOPLE.slice(),
+        EPOCH: PLAYER_RESET_EPOCH,
+        get: getPlayer,
+        set: setPlayer,
+        require: requirePlayer,
+        openPicker,
+        closePicker,
+        onChange: onPlayerChange,
+        placeholderLabel,
+        optionsHtml
+      };
     })();
   </script>
 
@@ -14705,32 +14977,50 @@
     document.getElementById("tabGallery").addEventListener("click", () => setView("gallery"));
     document.getElementById("tabMenu").addEventListener("click", () => setView("menu"));
 
+    const XMAS_GAME_MODES = new Set(["match", "ingredients", "memory", "quiz", "quizpro", "passoven"]);
+
     document.getElementById("galleryModes").addEventListener("click", (e) => {
       const btn = e.target.closest("[data-gmode]");
       if (!btn) return;
-      galleryMode = btn.dataset.gmode;
-      document.querySelectorAll("[data-gmode]").forEach(b => {
-        const active = b === btn;
-        b.classList.toggle("active", active);
-        b.setAttribute("aria-pressed", String(active));
-      });
-      if (galleryMode === "match" && matchItems.length === 0) initMatchRound();
-      if (galleryMode === "ingredients" && ingItems.length === 0) initIngredientRound();
-      if (galleryMode === "memory" && memCards.length === 0) initMemoryRound();
-      if (galleryMode === "quiz" && (quizQuestions.length === 0 || activeQuizMode !== "quiz")) initQuizRound();
-      if (galleryMode === "quizpro" && (quizQuestions.length === 0 || activeQuizMode !== "quizpro")) initQuizProRound();
-      if (galleryMode === "passoven" && poItems.length === 0) initPassOvenRound();
-      renderGallery();
+      const targetMode = btn.dataset.gmode;
+      const activateMode = () => {
+        galleryMode = targetMode;
+        document.querySelectorAll("[data-gmode]").forEach(b => {
+          const active = b === btn;
+          b.classList.toggle("active", active);
+          b.setAttribute("aria-pressed", String(active));
+        });
+        if (galleryMode === "match" && matchItems.length === 0) initMatchRound();
+        if (galleryMode === "ingredients" && ingItems.length === 0) initIngredientRound();
+        if (galleryMode === "memory" && memCards.length === 0) initMemoryRound();
+        if (galleryMode === "quiz" && (quizQuestions.length === 0 || activeQuizMode !== "quiz")) initQuizRound();
+        if (galleryMode === "quizpro" && (quizQuestions.length === 0 || activeQuizMode !== "quizpro")) initQuizProRound();
+        if (galleryMode === "passoven" && poItems.length === 0) initPassOvenRound();
+        renderGallery();
+      };
+      if (XMAS_GAME_MODES.has(targetMode) && window.familyPlayer) {
+        const lbl = btn.querySelector(".gmode-label")?.textContent?.trim() || "";
+        window.familyPlayer.require(activateMode, { game: lbl });
+        return;
+      }
+      activateMode();
     });
 
     document.getElementById("puzzleNewRoundBtn").addEventListener("click", () => {
-      if (galleryMode === "match") initMatchRound();
-      else if (galleryMode === "ingredients") initIngredientRound();
-      else if (galleryMode === "memory") initMemoryRound();
-      else if (galleryMode === "quiz") initQuizRound();
-      else if (galleryMode === "quizpro") initQuizProRound();
-      else if (galleryMode === "passoven") initPassOvenRound();
-      renderGallery();
+      const doReset = () => {
+        if (galleryMode === "match") initMatchRound();
+        else if (galleryMode === "ingredients") initIngredientRound();
+        else if (galleryMode === "memory") initMemoryRound();
+        else if (galleryMode === "quiz") initQuizRound();
+        else if (galleryMode === "quizpro") initQuizProRound();
+        else if (galleryMode === "passoven") initPassOvenRound();
+        renderGallery();
+      };
+      if (XMAS_GAME_MODES.has(galleryMode) && window.familyPlayer) {
+        window.familyPlayer.require(doReset);
+        return;
+      }
+      doReset();
     });
 
     document.getElementById("galleryChefOnlyBtn").addEventListener("click", (e) => {
@@ -14898,12 +15188,16 @@
       }
       const poBtn = e.target.closest("[data-po-pick]");
       if (poBtn && !poChecked) {
-        const pid = poBtn.dataset.poPick;
-        if (!poStartedAt) poStartedAt = Date.now();
-        const at = poPicks.indexOf(pid);
-        if (at >= 0) poPicks.splice(at, 1);
-        else if (poPicks.length < poItems.length) poPicks.push(pid);
-        renderGallery();
+        const runPo = () => {
+          const pid = poBtn.dataset.poPick;
+          if (!poStartedAt) poStartedAt = Date.now();
+          const at = poPicks.indexOf(pid);
+          if (at >= 0) poPicks.splice(at, 1);
+          else if (poPicks.length < poItems.length) poPicks.push(pid);
+          renderGallery();
+        };
+        if (window.familyPlayer) window.familyPlayer.require(runPo);
+        else runPo();
         return;
       }
       const goLbBtn = e.target.closest("[data-goto-leaderboard]");
@@ -14921,23 +15215,31 @@
       if (ingClueBtn && !ingLock) {
         const cid = ingClueBtn.dataset.pickIngClue;
         if (ingMatched.has(cid)) return;
-        markRoundStarted();
-        selectedIngClueId = (selectedIngClueId === cid) ? null : cid;
-        renderGallery();
-        attemptIngMatchCheck();
+        const runIngC = () => {
+          markRoundStarted();
+          selectedIngClueId = (selectedIngClueId === cid) ? null : cid;
+          renderGallery();
+          attemptIngMatchCheck();
+        };
+        if (window.familyPlayer) window.familyPlayer.require(runIngC);
+        else runIngC();
         return;
       }
       const ingPhotoBtn = e.target.closest("[data-pick-ing-photo]");
       if (ingPhotoBtn && !ingLock) {
         const pid = ingPhotoBtn.dataset.pickIngPhoto;
-        markRoundStarted();
         if (ingMatched.has(pid)) {
           openModal(pid);
           return;
         }
-        selectedIngPhotoId = (selectedIngPhotoId === pid) ? null : pid;
-        renderGallery();
-        attemptIngMatchCheck();
+        const runIngP = () => {
+          markRoundStarted();
+          selectedIngPhotoId = (selectedIngPhotoId === pid) ? null : pid;
+          renderGallery();
+          attemptIngMatchCheck();
+        };
+        if (window.familyPlayer) window.familyPlayer.require(runIngP);
+        else runIngP();
         return;
       }
       const quizOptBtn = e.target.closest("[data-quiz-opt]");
@@ -14946,38 +15248,50 @@
         const q = quizQuestions[quizIndex];
         const chosen = q && q.options.find(o => o.id === oid);
         if (!chosen) return;
-        quizSelectedOpt = oid;
-        if (chosen.correct) {
-          quizScore += 1;
-          quizStreak += 1;
-          if (quizStreak > quizBestStreak) quizBestStreak = quizStreak;
-        } else {
-          quizStreak = 0;
-        }
-        renderGallery();
+        const runQ = () => {
+          quizSelectedOpt = oid;
+          if (chosen.correct) {
+            quizScore += 1;
+            quizStreak += 1;
+            if (quizStreak > quizBestStreak) quizBestStreak = quizStreak;
+          } else {
+            quizStreak = 0;
+          }
+          renderGallery();
+        };
+        if (window.familyPlayer) window.familyPlayer.require(runQ);
+        else runQ();
         return;
       }
       const wordBtn = e.target.closest("[data-pick-word]");
       if (wordBtn && !matchLock) {
         const wid = wordBtn.dataset.pickWord;
         if (matchMatched.has(wid)) return;
-        markRoundStarted();
-        selectedWordId = (selectedWordId === wid) ? null : wid;
-        renderGallery();
-        attemptMatchCheck();
+        const runW = () => {
+          markRoundStarted();
+          selectedWordId = (selectedWordId === wid) ? null : wid;
+          renderGallery();
+          attemptMatchCheck();
+        };
+        if (window.familyPlayer) window.familyPlayer.require(runW);
+        else runW();
         return;
       }
       const photoBtn = e.target.closest("[data-pick-photo]");
       if (photoBtn && !matchLock) {
         const pid = photoBtn.dataset.pickPhoto;
-        markRoundStarted();
         if (matchMatched.has(pid)) {
           openModal(pid);
           return;
         }
-        selectedPhotoId = (selectedPhotoId === pid) ? null : pid;
-        renderGallery();
-        attemptMatchCheck();
+        const runP = () => {
+          markRoundStarted();
+          selectedPhotoId = (selectedPhotoId === pid) ? null : pid;
+          renderGallery();
+          attemptMatchCheck();
+        };
+        if (window.familyPlayer) window.familyPlayer.require(runP);
+        else runP();
         return;
       }
       const memBtn = e.target.closest("[data-mem-idx]");
@@ -14985,30 +15299,34 @@
         const idx = parseInt(memBtn.dataset.memIdx, 10);
         const card = memCards[idx];
         if (!card || memMatched.has(card.pairId) || memFlipped.includes(idx)) return;
-        if (!memStartedAt) memStartedAt = Date.now();
-        memFlipped.push(idx);
-        renderGallery();
-        if (memFlipped.length === 2) {
-          memMoves += 1;
-          const [i1, i2] = memFlipped;
-          if (memCards[i1].pairId === memCards[i2].pairId) {
-            memMatched.add(memCards[i1].pairId);
-            memFlipped = [];
-            if (memMatched.size === memCards.length / 2) {
-              const secs = memStartedAt ? Math.max(1, Math.round((Date.now() - memStartedAt) / 1000)) : 0;
-              const saved = window.recordGameScore ? window.recordGameScore("memory", { moves: memMoves }) : null;
-              lastGameResult.memory = { secs, rank: saved ? saved.rank : null, player: saved ? saved.player : "" };
-            }
-            renderGallery();
-          } else {
-            memLock = true;
-            setTimeout(() => {
+        const runMem = () => {
+          if (!memStartedAt) memStartedAt = Date.now();
+          memFlipped.push(idx);
+          renderGallery();
+          if (memFlipped.length === 2) {
+            memMoves += 1;
+            const [i1, i2] = memFlipped;
+            if (memCards[i1].pairId === memCards[i2].pairId) {
+              memMatched.add(memCards[i1].pairId);
               memFlipped = [];
-              memLock = false;
+              if (memMatched.size === memCards.length / 2) {
+                const secs = memStartedAt ? Math.max(1, Math.round((Date.now() - memStartedAt) / 1000)) : 0;
+                const saved = window.recordGameScore ? window.recordGameScore("memory", { moves: memMoves }) : null;
+                lastGameResult.memory = { secs, rank: saved ? saved.rank : null, player: saved ? saved.player : "" };
+              }
               renderGallery();
-            }, 780);
+            } else {
+              memLock = true;
+              setTimeout(() => {
+                memFlipped = [];
+                memLock = false;
+                renderGallery();
+              }, 780);
+            }
           }
-        }
+        };
+        if (window.familyPlayer) window.familyPlayer.require(runMem);
+        else runMem();
         return;
       }
       const removeBtn = e.target.closest("[data-remove-custom]");
@@ -15248,7 +15566,6 @@
   (function () {
     const UNITS_KEY = "holiday_menu_units_v1";
     const ME_KEY = "holiday_menu_me_v1";
-    const PLAYER_KEY = "holiday_menu_player_v1";
 
     let unitSystem = "us";
     try { const u = localStorage.getItem(UNITS_KEY); if (u === "metric" || u === "us") unitSystem = u; } catch (e) {}
@@ -15258,25 +15575,32 @@
       if (m && state.helpers.includes(m)) window.miseHelperFilter = m;
       else if (m) localStorage.removeItem(ME_KEY);
     } catch (e) {}
-    let savedPlayerName = "";
-    try { const pn = localStorage.getItem(PLAYER_KEY); if (pn) savedPlayerName = pn; } catch (e) {}
 
     const L = (en, es) => (currentLang === "es" ? es : en);
-    const getPlayerName = () => {
-      const list = Array.isArray(state.helpers) ? state.helpers : [];
-      if (savedPlayerName && list.includes(savedPlayerName)) return savedPlayerName;
-      if (list.length) return list[0];
-      return savedPlayerName || L("Family", "Familia");
-    };
+    const getPlayerName = () => (window.familyPlayer ? window.familyPlayer.get() : "");
 
     window.renderPlayerSelect = function (selectId) {
-      const list = Array.isArray(state.helpers) && state.helpers.length ? state.helpers : [L("Family", "Familia")];
+      const list = Array.isArray(state.helpers) && state.helpers.length ? state.helpers : (window.familyPlayer ? window.familyPlayer.PEOPLE : []);
       const active = getPlayerName();
+      const opts = window.familyPlayer
+        ? window.familyPlayer.optionsHtml(active, list, currentLang === "es")
+        : `<option value="">${escapeHtml(L("— Select player —", "— Elegir jugador —"))}</option>` + list.map(h => `<option value="${escapeHtml(h)}" ${h === active ? "selected" : ""}>${escapeHtml(h)}</option>`).join("");
       return `<label class="player-bar" for="${selectId}">
         <span>${escapeHtml(L("Player:", "Jugador:"))}</span>
-        <select id="${selectId}" data-player-select="1">${list.map(h => `<option value="${escapeHtml(h)}" ${h === active ? "selected" : ""}>${escapeHtml(h)}</option>`).join("")}</select>
+        <select id="${selectId}" data-player-select="1" class="${!active ? "needs-player" : ""}">${opts}</select>
       </label>`;
     };
+
+    if (window.familyPlayer) {
+      window.familyPlayer.onChange((nextPlayer) => {
+        document.querySelectorAll("[data-player-select]").forEach(sel => {
+          if (sel.value !== nextPlayer) sel.value = nextPlayer;
+          sel.classList.toggle("needs-player", !nextPlayer);
+        });
+        const bn = document.getElementById("ballotName");
+        if (bn && !bn.value.trim() && nextPlayer) bn.value = nextPlayer;
+      });
+    }
 
     // === #9 Unit Converter (US / Metric) ===
     const LIQUID_ITEM_RE = /\b(champagne|bourbon|wine|vino|tea|té|juice|jugo|water|agua|cider|sidra|stock|caldo|milk|leche|oil|aceite|vinegar|vinagre|sauce|salsa|syrup|sirope|maple|arce|honey|miel|extract|extracto|bitters|amargo)\b/i;
@@ -16798,13 +17122,10 @@
       }
       const ps = e.target.closest("[data-player-select]");
       if (ps) {
-        savedPlayerName = ps.value;
-        try {
-          if (savedPlayerName) localStorage.setItem(PLAYER_KEY, savedPlayerName);
-          else localStorage.removeItem(PLAYER_KEY);
-        } catch (err) {}
+        const next = window.familyPlayer ? window.familyPlayer.set(ps.value) : ps.value;
         document.querySelectorAll("[data-player-select]").forEach(sel => {
-          if (sel.value !== savedPlayerName) sel.value = savedPlayerName;
+          if (sel.value !== next) sel.value = next;
+          sel.classList.toggle("needs-player", !next);
         });
         return;
       }
@@ -16825,9 +17146,17 @@
     document.addEventListener("submit", (e) => {
       if (e.target.id === "tastingBallotForm") {
         e.preventDefault();
-        const name = (document.getElementById("ballotName").value || "").trim() || L("Family", "Familia");
-        savedPlayerName = name;
-        try { localStorage.setItem(PLAYER_KEY, name); } catch (err) {}
+        const name = (document.getElementById("ballotName").value || "").trim() || getPlayerName();
+        if (!name) {
+          if (window.familyPlayer) {
+            window.familyPlayer.require((chosen) => {
+              const inp = document.getElementById("ballotName");
+              if (inp) inp.value = chosen;
+            });
+          }
+          return;
+        }
+        if (window.familyPlayer && window.familyPlayer.PEOPLE.includes(name)) window.familyPlayer.set(name);
         const rawPicks = [
           document.getElementById("ballot1").value,
           document.getElementById("ballot2").value,
@@ -22842,11 +23171,7 @@
     let nTab = "traditions"; // "traditions" | "games" | "plan" | "wishes"
     let nCat = "all";
     let nGame = "papas"; // "papas" | "uvas" | "match" | "trivia" | "triviapro" | "leaderboard"
-    let nPlayer = DEFAULT_PEOPLE[0];
-    try {
-      const savedP = localStorage.getItem(NYE_PLAYER_KEY);
-      if (savedP && nState.helpers.includes(savedP)) nPlayer = savedP;
-    } catch (e) {}
+    let nPlayer = window.familyPlayer ? window.familyPlayer.get() : "";
     try {
       const qp = new URLSearchParams(location.search).get("event");
       if (qp === "nye") activeNye = true;
@@ -22895,7 +23220,17 @@
 
     function saveState() { try { localStorage.setItem(NYE_KEY, JSON.stringify(nState)); } catch (e) {} }
     function savePending() { try { localStorage.setItem(NYE_PENDING_KEY, JSON.stringify(nPending)); } catch (e) {} }
-    function savePlayer() { try { localStorage.setItem(NYE_PLAYER_KEY, nPlayer); } catch (e) {} }
+    function savePlayer() { if (window.familyPlayer) window.familyPlayer.set(nPlayer); }
+    if (window.familyPlayer) {
+      window.familyPlayer.onChange((p) => {
+        nPlayer = p;
+        const sel1 = document.getElementById("nyePlayerSel");
+        const sel2 = document.getElementById("nyeWishPlayerSel");
+        if (sel1) { sel1.value = p; sel1.classList.toggle("needs-player", !p); }
+        if (sel2) { sel2.value = p; sel2.classList.toggle("needs-player", !p); }
+        if (activeNye && !(nTab === "games" && nGame === "uvas" && uvasState.running)) scheduleSafeRender();
+      });
+    }
 
     // ===== LIVE SYNC (/nye Durable Object room) =====
     const clientId = "nc_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 8);
@@ -23207,13 +23542,16 @@
 
     function renderPlayerBar(es, s) {
       const players = nState.helpers.length ? nState.helpers : DEFAULT_PEOPLE;
-      if (!players.includes(nPlayer)) nPlayer = players[0];
+      if (nPlayer && !players.includes(nPlayer)) nPlayer = "";
+      const opts = window.familyPlayer
+        ? window.familyPlayer.optionsHtml(nPlayer, players, es)
+        : players.map(p => `<option value="${esc(p)}" ${p === nPlayer ? "selected" : ""}>${esc(p)}</option>`).join("");
       return `
         <div class="nye-player-bar">
           <div style="display:flex; align-items:center; flex-wrap:wrap; gap:6px;">
             <label for="nyePlayerSel">${esc(s.playerLabel)}:</label>
-            <select id="nyePlayerSel">
-              ${players.map(p => `<option value="${esc(p)}" ${p === nPlayer ? "selected" : ""}>${esc(p)}</option>`).join("")}
+            <select id="nyePlayerSel" class="${!nPlayer ? "needs-player" : ""}">
+              ${opts}
             </select>
           </div>
           <div style="display:flex; align-items:center; gap:8px;">
@@ -23727,15 +24065,18 @@
       const wishes = (nState.customItems || []).filter(x => x && x.aisle === "wish");
       const burned = Number(nState.servings?.__burnedCount || 0);
       const players = nState.helpers.length ? nState.helpers : DEFAULT_PEOPLE;
-      if (!players.includes(nPlayer)) nPlayer = players[0];
+      if (nPlayer && !players.includes(nPlayer)) nPlayer = "";
+      const wOpts = window.familyPlayer
+        ? window.familyPlayer.optionsHtml(nPlayer, players, es)
+        : players.map(p => `<option value="${esc(p)}" ${p === nPlayer ? "selected" : ""}>${esc(p)}</option>`).join("");
       return `
         <div class="nye-two-col">
           <div class="nye-game-panel">
             <h2 style="font-family:var(--serif); font-size:22px; margin:0 0 4px;">✨ ${esc(s.wishesTitle)}</h2>
             <p style="font-size:13px; color:var(--ink-secondary); margin:0 0 12px;">${esc(s.wishesSub)}</p>
             <form id="nyeWishForm" style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
-              <select id="nyeWishPlayerSel" aria-label="${esc(s.playerLabel)}" style="padding:7px 9px; border:1px solid var(--border-strong); background:var(--surface); border-radius:2px; font-weight:600; font-size:13px;">
-                ${players.map(p => `<option value="${esc(p)}" ${p === nPlayer ? "selected" : ""}>${esc(p)}</option>`).join("")}
+              <select id="nyeWishPlayerSel" class="${!nPlayer ? "needs-player" : ""}" aria-label="${esc(s.playerLabel)}" style="padding:7px 9px; border:1px solid var(--border-strong); background:var(--surface); border-radius:2px; font-weight:600; font-size:13px;">
+                ${wOpts}
               </select>
               <input id="nyeWishInput" type="text" maxlength="140" aria-label="${esc(s.wishPlaceholder)}" placeholder="${esc(s.wishPlaceholder)}" style="flex:1; min-width:180px; padding:7px 10px; border:1px solid var(--border-strong); background:var(--surface); border-radius:2px; font-size:13.5px;" />
               <button class="btn-primary" type="submit">${esc(s.addWishBtn)}</button>
@@ -24056,18 +24397,23 @@
       const papaBtn = e.target.closest("[data-npapa]");
       if (papaBtn && papasPickedIdx === null) {
         const slotIdx = Number(papaBtn.dataset.npapa);
-        papasPickedIdx = slotIdx;
-        const potato = POTATO_OUTCOMES[papasSlots[slotIdx]];
-        const color = UNDERWEAR_COLORS[Math.floor(Math.random() * UNDERWEAR_COLORS.length)];
-        const dareIdx = Math.floor(Math.random() * FAMILY_DARES.length);
-        const dare = FAMILY_DARES[dareIdx];
-        papasLastResult = { player: nPlayer, potato, color, dare };
-        playTone(potato.tier === 3 ? 880 : (potato.tier === 2 ? 660 : 523), 0.35, "triangle", 0.08);
-        const payload = JSON.stringify({ p: potato.key, c: color.id, d: dareIdx });
-        nState.recipeNotes[nPlayer] = { rating: potato.tier, note: payload };
-        saveState();
-        renderNye();
-        await sendOp({ type: "setRecipeNote", rid: nPlayer, rating: potato.tier, note: payload });
+        const doPapa = async (who) => {
+          nPlayer = who;
+          papasPickedIdx = slotIdx;
+          const potato = POTATO_OUTCOMES[papasSlots[slotIdx]];
+          const color = UNDERWEAR_COLORS[Math.floor(Math.random() * UNDERWEAR_COLORS.length)];
+          const dareIdx = Math.floor(Math.random() * FAMILY_DARES.length);
+          const dare = FAMILY_DARES[dareIdx];
+          papasLastResult = { player: nPlayer, potato, color, dare };
+          playTone(potato.tier === 3 ? 880 : (potato.tier === 2 ? 660 : 523), 0.35, "triangle", 0.08);
+          const payload = JSON.stringify({ p: potato.key, c: color.id, d: dareIdx });
+          nState.recipeNotes[nPlayer] = { rating: potato.tier, note: payload };
+          saveState();
+          renderNye();
+          await sendOp({ type: "setRecipeNote", rid: nPlayer, rating: potato.tier, note: payload });
+        };
+        if (window.familyPlayer) window.familyPlayer.require((who) => { doPapa(who); }, { game: STR[getLang()].papasTitle });
+        else await doPapa(nPlayer);
         return;
       }
       if (e.target.id === "nyePapasResetBtn") {
@@ -24078,7 +24424,11 @@
       }
 
       // Game 2: 12 Uvas Blitz
-      if (e.target.id === "nyeUvasStartBtn") { startUvasBlitz(); return; }
+      if (e.target.id === "nyeUvasStartBtn") {
+        if (window.familyPlayer) window.familyPlayer.require((who) => { nPlayer = who; startUvasBlitz(); }, { game: STR[getLang()].uvasTitle });
+        else startUvasBlitz();
+        return;
+      }
       const uvaSlot = e.target.closest("[data-nuvaslot]");
       if (uvaSlot && uvasState.running && !uvasState.tappedThisChime) {
         const idx = Number(uvaSlot.dataset.nuvaslot);
@@ -24110,45 +24460,57 @@
       }
 
       // Game 3: Cábala Match
-      if (e.target.closest("[data-nmatch-reset]")) { initMatchRound(); renderNye(); return; }
+      if (e.target.closest("[data-nmatch-reset]")) {
+        if (window.familyPlayer) window.familyPlayer.require((who) => { nPlayer = who; initMatchRound(); renderNye(); }, { game: STR[getLang()].matchTitle });
+        else { initMatchRound(); renderNye(); }
+        return;
+      }
       const mw = e.target.closest("[data-nmwish]");
       const mt = e.target.closest("[data-nmtrad]");
       if ((mw || mt) && matchState) {
-        if (!matchState.startMs) matchState.startMs = Date.now();
-        matchState.wrongPair = null;
-        if (mw) matchState.selWish = mw.dataset.nmwish;
-        if (mt) matchState.selTrad = mt.dataset.nmtrad;
-        if (matchState.selWish && matchState.selTrad) {
-          if (matchState.selWish === matchState.selTrad) {
-            matchState.matched[matchState.selWish] = true;
-            matchState.selWish = null; matchState.selTrad = null;
-            playTone(740, 0.16, "triangle", 0.07);
-            if (Object.keys(matchState.matched).length === matchState.wishes.length) {
-              matchState.doneSecs = Math.max(1, Math.round((Date.now() - matchState.startMs) / 1000));
-              matchState.donePlayer = nPlayer;
-              const es = getLang() === "es";
-              const entry = { player: matchState.donePlayer, secs: matchState.doneSecs, at: new Date().toISOString().slice(0, 10) };
-              nState.gameScores.match.push(entry);
-              nState.gameScores.match.sort((a, b) => a.secs - b.secs);
-              nState.gameScores.match = nState.gameScores.match.slice(0, 5);
-              matchState.placedMsg = computeRankMsg(nState.gameScores.match, entry, es);
-              saveState();
-              renderNye();
-              const res = await sendOp({ type: "recordScore", game: "match", entry });
-              if (res && res.gameScores && matchState && matchState.doneSecs !== null) {
-                matchState.placedMsg = computeRankMsg(nState.gameScores.match, entry, getLang() === "es");
+        const wishVal = mw ? mw.dataset.nmwish : null;
+        const tradVal = mt ? mt.dataset.nmtrad : null;
+        const doMatchTap = async (who) => {
+          nPlayer = who;
+          if (!matchState) return;
+          if (!matchState.startMs) matchState.startMs = Date.now();
+          matchState.wrongPair = null;
+          if (wishVal) matchState.selWish = wishVal;
+          if (tradVal) matchState.selTrad = tradVal;
+          if (matchState.selWish && matchState.selTrad) {
+            if (matchState.selWish === matchState.selTrad) {
+              matchState.matched[matchState.selWish] = true;
+              matchState.selWish = null; matchState.selTrad = null;
+              playTone(740, 0.16, "triangle", 0.07);
+              if (Object.keys(matchState.matched).length === matchState.wishes.length) {
+                matchState.doneSecs = Math.max(1, Math.round((Date.now() - matchState.startMs) / 1000));
+                matchState.donePlayer = nPlayer;
+                const es = getLang() === "es";
+                const entry = { player: matchState.donePlayer, secs: matchState.doneSecs, at: new Date().toISOString().slice(0, 10) };
+                nState.gameScores.match.push(entry);
+                nState.gameScores.match.sort((a, b) => a.secs - b.secs);
+                nState.gameScores.match = nState.gameScores.match.slice(0, 5);
+                matchState.placedMsg = computeRankMsg(nState.gameScores.match, entry, es);
+                saveState();
                 renderNye();
+                const res = await sendOp({ type: "recordScore", game: "match", entry });
+                if (res && res.gameScores && matchState && matchState.doneSecs !== null) {
+                  matchState.placedMsg = computeRankMsg(nState.gameScores.match, entry, getLang() === "es");
+                  renderNye();
+                }
+                return;
               }
-              return;
+            } else {
+              matchState.mistakes++;
+              matchState.wrongPair = [matchState.selWish, matchState.selTrad];
+              matchState.selWish = null; matchState.selTrad = null;
+              playTone(210, 0.2, "sawtooth", 0.06);
             }
-          } else {
-            matchState.mistakes++;
-            matchState.wrongPair = [matchState.selWish, matchState.selTrad];
-            matchState.selWish = null; matchState.selTrad = null;
-            playTone(210, 0.2, "sawtooth", 0.06);
           }
-        }
-        renderNye();
+          renderNye();
+        };
+        if (window.familyPlayer) window.familyPlayer.require((who) => { doMatchTap(who); }, { game: STR[getLang()].matchTitle });
+        else await doMatchTap(nPlayer);
         return;
       }
 
@@ -24156,20 +24518,27 @@
       const qs = currentQuiz();
       const qOpt = e.target.closest("[data-nqopt]");
       if (qOpt && qs && qs.picked === null) {
-        if (!qs.startMs) qs.startMs = Date.now();
         const pos = Number(qOpt.dataset.nqopt);
-        qs.picked = pos;
-        const cur = qs.questions[qs.idx];
-        if (pos === cur.correctPos) {
-          qs.score++;
-          qs.streak++;
-          if (qs.streak > qs.bestStreak) qs.bestStreak = qs.streak;
-          playTone(880, 0.16, "triangle", 0.07);
-        } else {
-          qs.streak = 0;
-          playTone(220, 0.2, "sawtooth", 0.06);
-        }
-        renderNye();
+        const doTriviaTap = (who) => {
+          nPlayer = who;
+          const qCur = currentQuiz();
+          if (!qCur || qCur.picked !== null) return;
+          if (!qCur.startMs) qCur.startMs = Date.now();
+          qCur.picked = pos;
+          const cur = qCur.questions[qCur.idx];
+          if (pos === cur.correctPos) {
+            qCur.score++;
+            qCur.streak++;
+            if (qCur.streak > qCur.bestStreak) qCur.bestStreak = qCur.streak;
+            playTone(880, 0.16, "triangle", 0.07);
+          } else {
+            qCur.streak = 0;
+            playTone(220, 0.2, "sawtooth", 0.06);
+          }
+          renderNye();
+        };
+        if (window.familyPlayer) window.familyPlayer.require(doTriviaTap, { game: qs.pro ? STR[getLang()].trivProTitle : STR[getLang()].trivTitle });
+        else doTriviaTap(nPlayer);
         return;
       }
       if (e.target.id === "nyeQuizNextBtn" && qs) {
@@ -24296,13 +24665,17 @@
         const sel = document.getElementById("nyeWishPlayerSel");
         const raw = (inp?.value || "").trim().slice(0, 140);
         if (!raw) return;
-        const who = sel ? sel.value : nPlayer;
-        nPlayer = who; savePlayer();
-        const item = { id: "w_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 6), aisle: "wish", text: `${who}::${raw}` };
-        nState.customItems.push(item);
-        inp.value = "";
-        saveState(); renderNye();
-        await sendOp({ type: "addCustomItem", item });
+        const submitWish = async (who) => {
+          nPlayer = who; savePlayer();
+          const item = { id: "w_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 6), aisle: "wish", text: `${who}::${raw}` };
+          nState.customItems.push(item);
+          if (inp) inp.value = "";
+          saveState(); renderNye();
+          await sendOp({ type: "addCustomItem", item });
+        };
+        const chosen = sel ? sel.value : nPlayer;
+        if (chosen) { await submitWish(chosen); }
+        else if (window.familyPlayer) { window.familyPlayer.require((who) => { submitWish(who); }, { game: STR[getLang()].wishesTitle }); }
       } else if (e.target.id === "nyeBurnForm") {
         e.preventDefault();
         const inp = document.getElementById("nyeBurnInput");
@@ -24684,11 +25057,7 @@
     let sCurrency = "cad";
     let sSort = "lot"; // "lot" | "artist" | "est" | "bid"
     let sFilterAdmired = false;
-    let sPlayer = DEFAULT_PEOPLE[0];
-    try {
-      const sp = localStorage.getItem(SP_PLAYER_KEY);
-      if (sp && sState.helpers.includes(sp)) sPlayer = sp;
-    } catch (e) {}
+    let sPlayer = window.familyPlayer ? window.familyPlayer.get() : "";
     try {
       const qp = new URLSearchParams(location.search).get("event");
       if (qp === "sp") activeSp = true;
@@ -24698,6 +25067,7 @@
     let openModalId = null, lastFocus = null, lastTriggerId = null, modalHistoryPushed = false;
     let draftBallot = {}; // awardId -> paintingId
     function loadDraftForPlayer(name) {
+      if (!name) { draftBallot = {}; return; }
       const vid = voterVoteId(name);
       const existing = (sState.tastingVotes || []).find(v => v.id === vid || v.name === name);
       const next = {};
@@ -24719,7 +25089,16 @@
 
     function saveState() { try { localStorage.setItem(SP_KEY, JSON.stringify(sState)); } catch (e) {} }
     function savePending() { try { localStorage.setItem(SP_PENDING_KEY, JSON.stringify(sPending)); } catch (e) {} }
-    function savePlayer() { try { localStorage.setItem(SP_PLAYER_KEY, sPlayer); } catch (e) {} }
+    function savePlayer() { if (window.familyPlayer) window.familyPlayer.set(sPlayer); }
+    if (window.familyPlayer) {
+      window.familyPlayer.onChange((p) => {
+        sPlayer = p;
+        loadDraftForPlayer(sPlayer);
+        const sel = document.getElementById("spPlayerSel");
+        if (sel) { sel.value = p; sel.classList.toggle("needs-player", !p); }
+        if (activeSp && sTab === "awards") scheduleRender();
+      });
+    }
 
     function parseBid(pid) {
       const raw = sState.recipeNotes?.[pid]?.note;
@@ -24925,13 +25304,16 @@
 
     function renderPlayerBar(es, s, showCurr = false) {
       const players = sState.helpers.length ? sState.helpers : DEFAULT_PEOPLE;
-      if (!players.includes(sPlayer)) sPlayer = players[0];
+      if (sPlayer && !players.includes(sPlayer)) sPlayer = "";
+      const opts = window.familyPlayer
+        ? window.familyPlayer.optionsHtml(sPlayer, players, es)
+        : players.map(p => `<option value="${esc(p)}" ${p === sPlayer ? "selected" : ""}>${esc(p)}</option>`).join("");
       return `
         <div class="sp-player-bar">
           <div style="display:flex; align-items:center; flex-wrap:wrap; gap:8px 14px;">
             <div>
               <label for="spPlayerSel">${esc(s.playerLabel)}:</label>
-              <select id="spPlayerSel">${players.map(p => `<option value="${esc(p)}" ${p === sPlayer ? "selected" : ""}>${esc(p)}</option>`).join("")}</select>
+              <select id="spPlayerSel" class="${!sPlayer ? "needs-player" : ""}">${opts}</select>
             </div>
             ${showCurr ? `
               <div>
@@ -25666,11 +26048,19 @@
       // Who Painted It
       const wo = e.target.closest("[data-swhoopt]");
       if (wo && whoState && !whoState.picked) {
-        if (!whoState.startMs) whoState.startMs = Date.now();
-        whoState.picked = wo.dataset.swhoopt;
-        if (whoState.picked === whoState.qs[whoState.idx].p.id) { whoState.score++; whoState.streak++; whoState.bestStreak = Math.max(whoState.bestStreak, whoState.streak); }
-        else whoState.streak = 0;
-        renderSp(); return;
+        const pickedId = wo.dataset.swhoopt;
+        const doWho = (who) => {
+          sPlayer = who;
+          if (!whoState || whoState.picked) return;
+          if (!whoState.startMs) whoState.startMs = Date.now();
+          whoState.picked = pickedId;
+          if (whoState.picked === whoState.qs[whoState.idx].p.id) { whoState.score++; whoState.streak++; whoState.bestStreak = Math.max(whoState.bestStreak, whoState.streak); }
+          else whoState.streak = 0;
+          renderSp();
+        };
+        if (window.familyPlayer) window.familyPlayer.require(doWho, { game: STR[getLang()].gWho });
+        else doWho(sPlayer);
+        return;
       }
       if (e.target.id === "spWhoNextBtn" && whoState) {
         if (whoState.idx + 1 < whoState.qs.length) { whoState.idx++; whoState.picked = null; renderSp(); }
@@ -25686,43 +26076,68 @@
         }
         return;
       }
-      if (e.target.id === "spWhoRestartBtn") { initWho(); renderSp(); return; }
+      if (e.target.id === "spWhoRestartBtn") {
+        if (window.familyPlayer) window.familyPlayer.require((who) => { sPlayer = who; initWho(); renderSp(); }, { game: STR[getLang()].gWho });
+        else { initWho(); renderSp(); }
+        return;
+      }
 
       // Pair the Crop
-      if (e.target.closest("[data-spair-reset]")) { initPair(); renderSp(); return; }
+      if (e.target.closest("[data-spair-reset]")) {
+        if (window.familyPlayer) window.familyPlayer.require((who) => { sPlayer = who; initPair(); renderSp(); }, { game: STR[getLang()].gPair });
+        else { initPair(); renderSp(); }
+        return;
+      }
       const pc = e.target.closest("[data-spcrop]"), pn = e.target.closest("[data-spname]");
       if ((pc || pn) && pairState) {
-        if (!pairState.startMs) pairState.startMs = Date.now();
-        pairState.wrongPair = null;
-        if (pc) pairState.selCrop = pc.dataset.spcrop;
-        if (pn) pairState.selName = pn.dataset.spname;
-        if (pairState.selCrop && pairState.selName) {
-          if (pairState.selCrop === pairState.selName) {
-            pairState.matched[pairState.selCrop] = true; pairState.selCrop = null; pairState.selName = null;
-            if (Object.keys(pairState.matched).length === PAINTINGS.length) {
-              const run = pairState;
-              const gk = cropGameKey("spmatch", run.mode);
-              run.doneSecs = Math.max(1, Math.round((Date.now() - run.startMs) / 1000)); run.donePlayer = sPlayer;
-              const entry = { player: run.donePlayer, secs: run.doneSecs, at: new Date().toISOString().slice(0, 10) };
-              sState.gameScores[gk].push(entry); sState.gameScores[gk].sort((a, b) => (a.secs || 1e9) - (b.secs || 1e9)); sState.gameScores[gk] = sState.gameScores[gk].slice(0, 5);
-              run.placedRank = rankIdx(sState.gameScores[gk], entry); saveState(); renderSp();
-              const res = await sendOp({ type: "recordScore", game: gk, entry });
-              if (res?.gameScores && pairState === run && run.doneSecs !== null) { run.placedRank = rankIdx(sState.gameScores[gk], entry); renderSp(); }
-              return;
-            }
-          } else { pairState.mistakes++; pairState.wrongPair = [pairState.selCrop, pairState.selName]; pairState.selCrop = null; pairState.selName = null; }
-        }
-        renderSp(); return;
+        const cropId = pc ? pc.dataset.spcrop : null;
+        const nameId = pn ? pn.dataset.spname : null;
+        const doPair = async (who) => {
+          sPlayer = who;
+          if (!pairState) return;
+          if (!pairState.startMs) pairState.startMs = Date.now();
+          pairState.wrongPair = null;
+          if (cropId) pairState.selCrop = cropId;
+          if (nameId) pairState.selName = nameId;
+          if (pairState.selCrop && pairState.selName) {
+            if (pairState.selCrop === pairState.selName) {
+              pairState.matched[pairState.selCrop] = true; pairState.selCrop = null; pairState.selName = null;
+              if (Object.keys(pairState.matched).length === PAINTINGS.length) {
+                const run = pairState;
+                const gk = cropGameKey("spmatch", run.mode);
+                run.doneSecs = Math.max(1, Math.round((Date.now() - run.startMs) / 1000)); run.donePlayer = sPlayer;
+                const entry = { player: run.donePlayer, secs: run.doneSecs, at: new Date().toISOString().slice(0, 10) };
+                sState.gameScores[gk].push(entry); sState.gameScores[gk].sort((a, b) => (a.secs || 1e9) - (b.secs || 1e9)); sState.gameScores[gk] = sState.gameScores[gk].slice(0, 5);
+                run.placedRank = rankIdx(sState.gameScores[gk], entry); saveState(); renderSp();
+                const res = await sendOp({ type: "recordScore", game: gk, entry });
+                if (res?.gameScores && pairState === run && run.doneSecs !== null) { run.placedRank = rankIdx(sState.gameScores[gk], entry); renderSp(); }
+                return;
+              }
+            } else { pairState.mistakes++; pairState.wrongPair = [pairState.selCrop, pairState.selName]; pairState.selCrop = null; pairState.selName = null; }
+          }
+          renderSp();
+        };
+        if (window.familyPlayer) window.familyPlayer.require((who) => { doPair(who); }, { game: STR[getLang()].gPair });
+        else await doPair(sPlayer);
+        return;
       }
 
       // Fake Critic
       const co = e.target.closest("[data-scriticopt]");
       if (co && criticState && !criticState.picked) {
-        if (!criticState.startMs) criticState.startMs = Date.now();
-        criticState.picked = co.dataset.scriticopt;
-        if (criticState.picked === criticState.qs[criticState.idx].p.id) { criticState.score++; criticState.streak++; criticState.bestStreak = Math.max(criticState.bestStreak, criticState.streak); }
-        else criticState.streak = 0;
-        renderSp(); return;
+        const pickedId = co.dataset.scriticopt;
+        const doCritic = (who) => {
+          sPlayer = who;
+          if (!criticState || criticState.picked) return;
+          if (!criticState.startMs) criticState.startMs = Date.now();
+          criticState.picked = pickedId;
+          if (criticState.picked === criticState.qs[criticState.idx].p.id) { criticState.score++; criticState.streak++; criticState.bestStreak = Math.max(criticState.bestStreak, criticState.streak); }
+          else criticState.streak = 0;
+          renderSp();
+        };
+        if (window.familyPlayer) window.familyPlayer.require(doCritic, { game: STR[getLang()].gCritic });
+        else doCritic(sPlayer);
+        return;
       }
       if (e.target.id === "spCriticNextBtn" && criticState) {
         if (criticState.idx + 1 < criticState.qs.length) { criticState.idx++; criticState.picked = null; renderSp(); }
@@ -25737,16 +26152,28 @@
         }
         return;
       }
-      if (e.target.id === "spCriticRestartBtn") { initCritic(); renderSp(); return; }
+      if (e.target.id === "spCriticRestartBtn") {
+        if (window.familyPlayer) window.familyPlayer.require((who) => { sPlayer = who; initCritic(); renderSp(); }, { game: STR[getLang()].gCritic });
+        else { initCritic(); renderSp(); }
+        return;
+      }
 
       // Price Is Absurd
       const po = e.target.closest("[data-spriceopt]");
       if (po && priceState && !priceState.picked) {
-        if (!priceState.startMs) priceState.startMs = Date.now();
-        priceState.picked = po.dataset.spriceopt;
-        if (priceState.picked === priceState.qs[priceState.idx].p.id) { priceState.score++; priceState.streak++; priceState.bestStreak = Math.max(priceState.bestStreak, priceState.streak); }
-        else priceState.streak = 0;
-        renderSp(); return;
+        const pickedId = po.dataset.spriceopt;
+        const doPrice = (who) => {
+          sPlayer = who;
+          if (!priceState || priceState.picked) return;
+          if (!priceState.startMs) priceState.startMs = Date.now();
+          priceState.picked = pickedId;
+          if (priceState.picked === priceState.qs[priceState.idx].p.id) { priceState.score++; priceState.streak++; priceState.bestStreak = Math.max(priceState.bestStreak, priceState.streak); }
+          else priceState.streak = 0;
+          renderSp();
+        };
+        if (window.familyPlayer) window.familyPlayer.require(doPrice, { game: STR[getLang()].gPrice });
+        else doPrice(sPlayer);
+        return;
       }
       if (e.target.id === "spPriceNextBtn" && priceState) {
         if (priceState.idx + 1 < priceState.qs.length) { priceState.idx++; priceState.picked = null; renderSp(); }
@@ -25761,7 +26188,11 @@
         }
         return;
       }
-      if (e.target.id === "spPriceRestartBtn") { initPrice(); renderSp(); return; }
+      if (e.target.id === "spPriceRestartBtn") {
+        if (window.familyPlayer) window.familyPlayer.require((who) => { sPlayer = who; initPrice(); renderSp(); }, { game: STR[getLang()].gPrice });
+        else { initPrice(); renderSp(); }
+        return;
+      }
 
       // Clear leaderboard
       const clr = e.target.closest("[data-sclearlb]");
@@ -25823,12 +26254,17 @@
           toast(s.bidTooLow(fmtMoney(cur.amt, cur.unit, es)));
           return;
         }
-        const payload = JSON.stringify({ amt: val, unit: sCurrency, who: sPlayer, at: new Date().toISOString().slice(0, 10) });
-        sState.recipeNotes[pid] = { rating: 5, note: payload };
-        if (inp) inp.value = "";
-        saveState(); renderSp();
-        toast(s.bidPlaced(sPlayer, fmtMoney(val, sCurrency, es)));
-        await sendOp({ type: "setRecipeNote", rid: pid, rating: 5, note: payload });
+        const doBid = async (who) => {
+          sPlayer = who;
+          const payload = JSON.stringify({ amt: val, unit: sCurrency, who: sPlayer, at: new Date().toISOString().slice(0, 10) });
+          sState.recipeNotes[pid] = { rating: 5, note: payload };
+          if (inp) inp.value = "";
+          saveState(); renderSp();
+          toast(s.bidPlaced(sPlayer, fmtMoney(val, sCurrency, es)));
+          await sendOp({ type: "setRecipeNote", rid: pid, rating: 5, note: payload });
+        };
+        if (window.familyPlayer) window.familyPlayer.require((who) => { doBid(who); }, { game: s.tabAuction });
+        else await doBid(sPlayer);
         return;
       }
       if (e.target.id === "spBallotForm") {
@@ -25836,12 +26272,17 @@
         const s = STR[getLang()];
         const picks = AWARDS.filter(a => draftBallot[a.id]).map(a => `${a.id}::${draftBallot[a.id]}`);
         if (!picks.length) { toast(s.pickAtLeastOne); return; }
-        const vid = voterVoteId(sPlayer);
-        const vote = { id: vid, name: sPlayer, top3: picks.slice(0, 5) };
-        sState.tastingVotes = (sState.tastingVotes || []).filter(v => v.id !== vid && v.name !== sPlayer);
-        sState.tastingVotes.push(vote);
-        saveState(); renderSp(); toast(s.voteSaved);
-        await sendOp({ type: "addVote", vote });
+        const doBallot = async (who) => {
+          sPlayer = who;
+          const vid = voterVoteId(sPlayer);
+          const vote = { id: vid, name: sPlayer, top3: picks.slice(0, 5) };
+          sState.tastingVotes = (sState.tastingVotes || []).filter(v => v.id !== vid && v.name !== sPlayer);
+          sState.tastingVotes.push(vote);
+          saveState(); renderSp(); toast(s.voteSaved);
+          await sendOp({ type: "addVote", vote });
+        };
+        if (window.familyPlayer) window.familyPlayer.require((who) => { doBallot(who); }, { game: s.tabAwards });
+        else await doBallot(sPlayer);
       }
     });
 
@@ -26637,11 +27078,7 @@
     let nahlaRaf = null;
     let nahlaPlaying = false;
     let nahlaLastResult = null;
-    let aPlayer = DEFAULT_PEOPLE[0];
-    try {
-      const sp = localStorage.getItem(ARC_PLAYER_KEY);
-      if (sp && DEFAULT_PEOPLE.includes(sp)) aPlayer = sp;
-    } catch (e) {}
+    let aPlayer = window.familyPlayer ? window.familyPlayer.get() : "";
     try {
       const qp = new URLSearchParams(location.search).get("event");
       if (qp === "arcade") activeArcade = true;
@@ -26651,7 +27088,27 @@
     function saveState() { try { localStorage.setItem(ARC_KEY, JSON.stringify(aData)); } catch (e) {} }
     function saveScores() { try { localStorage.setItem(ARC_SCORES_KEY, JSON.stringify(aScores)); } catch (e) {} }
     function savePending() { try { localStorage.setItem(ARC_PENDING_KEY, JSON.stringify(aPending)); } catch (e) {} }
-    function savePlayer() { try { localStorage.setItem(ARC_PLAYER_KEY, aPlayer); } catch (e) {} }
+    function savePlayer() { if (window.familyPlayer) window.familyPlayer.set(aPlayer); }
+    if (window.familyPlayer) {
+      window.familyPlayer.onChange((p) => {
+        aPlayer = p;
+        feudPassPlayer = p;
+        courtPassPlayer = p;
+        courtPassVoter = p;
+        spyPassVoter = p;
+        if (monMode === "couch" && couchStep === "head" && p) {
+          couchPanels.headBy = p;
+          const idx = DEFAULT_PEOPLE.indexOf(p);
+          if (idx >= 0) {
+            if (couchPanels.torsoBy === p) couchPanels.torsoBy = DEFAULT_PEOPLE[(idx + 1) % DEFAULT_PEOPLE.length];
+            if (couchPanels.legsBy === p) couchPanels.legsBy = DEFAULT_PEOPLE[(idx + 2) % DEFAULT_PEOPLE.length];
+          }
+        }
+        const sel = document.getElementById("arcPlayerSel");
+        if (sel) { sel.value = p; sel.classList.toggle("needs-player", !p); }
+        if (activeArcade && !isUserBusyDrawing()) renderArcade(true);
+      });
+    }
 
     // Local interactive UI state (never clobbered by remote renders!)
     let monMode = "couch"; // "couch" | "relay"
@@ -27263,13 +27720,16 @@
     // ===== RENDERERS =====
     function renderTopBar(es, s) {
       const showHelp = aTab !== "home";
+      const opts = window.familyPlayer
+        ? window.familyPlayer.optionsHtml(aPlayer, DEFAULT_PEOPLE, es)
+        : DEFAULT_PEOPLE.map(p => `<option value="${esc(p)}" ${p === aPlayer ? "selected" : ""}>${esc(p)}</option>`).join("");
       return `
         <div class="arc-topbar">
           <div class="arc-player-wrap">
             ${aTab !== "home" ? `<button type="button" class="arc-back-btn" id="arcBackHomeBtn">${esc(s.libBackBtn)}</button>` : ""}
             <label for="arcPlayerSel">${esc(s.playerLabel)}:</label>
-            <select id="arcPlayerSel" class="arc-select">
-              ${DEFAULT_PEOPLE.map(p => `<option value="${esc(p)}" ${p === aPlayer ? "selected" : ""}>${esc(p)}</option>`).join("")}
+            <select id="arcPlayerSel" class="arc-select ${!aPlayer ? "needs-player" : ""}">
+              ${opts}
             </select>
           </div>
           <div class="arc-topbar-actions">
@@ -27642,8 +28102,8 @@
             ${!isRelay ? `
               <div style="display:flex; align-items:center; justify-content:center; gap:8px; margin-bottom:8px; font-size:12.5px;">
                 <label for="arcCouchCurArtist" style="font-weight:600;">${esc(s.artistLbl)}:</label>
-                <select id="arcCouchCurArtist" class="arc-select" style="min-height:30px; padding:3px 8px;">
-                  ${DEFAULT_PEOPLE.map(p => `<option value="${esc(p)}" ${p === curArtistVal ? "selected" : ""}>${esc(p)}</option>`).join("")}
+                <select id="arcCouchCurArtist" class="arc-select ${!curArtistVal ? "needs-player" : ""}" style="min-height:30px; padding:3px 8px;">
+                  ${window.familyPlayer ? window.familyPlayer.optionsHtml(curArtistVal, DEFAULT_PEOPLE, es) : DEFAULT_PEOPLE.map(p => `<option value="${esc(p)}" ${p === curArtistVal ? "selected" : ""}>${esc(p)}</option>`).join("")}
                 </select>
               </div>
             ` : ""}
@@ -27844,7 +28304,7 @@
               </div>
             `).join("")}
             <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-top:4px;">
-              <span style="font-size:12px; color:var(--ink-muted);">${esc(es ? `Publicando como ${aPlayer}` : `Posting as ${aPlayer}`)}</span>
+              <span style="font-size:12px; color:var(--ink-muted);">${esc(aPlayer ? (es ? `Publicando como ${aPlayer}` : `Posting as ${aPlayer}`) : (es ? "Elegirás tu nombre al publicar" : "You'll pick your name when publishing"))}</span>
               <button type="submit" class="btn-primary">${esc(s.publishBluff)}</button>
             </div>
           </form>
@@ -27922,7 +28382,7 @@
             </div>
           </div>
 
-          <div style="font-size:13px; font-weight:600; color:var(--ink);">${esc(s.voteAsPrompt(aPlayer))}</div>
+          <div style="font-size:13px; font-weight:600; color:var(--ink);">${esc(aPlayer ? s.voteAsPrompt(aPlayer) : (es ? "Toca un nombre para votar (te preguntaremos quién eres):" : "Tap a nominee to vote (we'll ask who you are):"))}</div>
           <div class="arc-nominee-grid">
             ${DEFAULT_PEOPLE.map(nom => `
               <button type="button" class="arc-nom-btn ${myVote === nom ? "voted" : ""}" data-asup-nom="${esc(nom)}" data-apid="${esc(cur.id)}" aria-pressed="${myVote === nom}">
@@ -28051,8 +28511,8 @@
           </div>
           <form id="arcQuoteForm" style="display:grid; gap:8px; margin-bottom:14px;">
             <div style="display:flex; flex-wrap:wrap; gap:8px;">
-              <select id="arcQuoteSpeaker" class="arc-select" aria-label="${esc(s.whoSaidLbl)}">
-                ${DEFAULT_PEOPLE.map(p => `<option value="${esc(p)}" ${p === aPlayer ? "selected" : ""}>${esc(p)}</option>`).join("")}
+              <select id="arcQuoteSpeaker" class="arc-select ${!aPlayer ? "needs-player" : ""}" aria-label="${esc(s.whoSaidLbl)}">
+                ${window.familyPlayer ? window.familyPlayer.optionsHtml(aPlayer, DEFAULT_PEOPLE, es) : DEFAULT_PEOPLE.map(p => `<option value="${esc(p)}" ${p === aPlayer ? "selected" : ""}>${esc(p)}</option>`).join("")}
               </select>
               <input type="text" id="arcQuoteTxt" class="arc-input" style="flex:1; min-width:200px;" maxlength="280" placeholder="${esc(s.quotePh)}" required />
             </div>
@@ -30627,6 +31087,15 @@
     }
 
     function startNahlaGame() {
+      const s = STR[getLang()];
+      const gameName = nahlaSub === "dash" ? s.nhDashTitle : nahlaSub === "heist" ? s.nhHeistTitle : nahlaSub === "frenzy" ? s.nhToyTitle : s.nhBarkTitle;
+      if (window.familyPlayer && !window.familyPlayer.get()) {
+        window.familyPlayer.require((who) => {
+          aPlayer = who;
+          startNahlaGame();
+        }, { game: gameName });
+        return;
+      }
       preloadNahlaSprites();
       stopNahlaLoop();
       const canvas = document.getElementById("nahlaCanvas");
@@ -31283,7 +31752,10 @@
 
           ${!isPass ? `
             <div class="tbl-secret-box">
-              ${!inGame ? `<p style="margin:0; color:#d6ebe8;">${esc(es ? `${aPlayer} es espectador en esta ronda.` : `${aPlayer} is spectating this round.`)}</p>` : !spyLiveRevealed ? `
+              ${!aPlayer ? `
+                <div style="font-size:12px; color:#bfe2dd; margin-bottom:8px;">${esc(es ? "Elige quién eres para ver tu carta secreta" : "Pick who you are to peek at your secret role")}</div>
+                <button type="button" class="nahla-play-btn" id="sfPickPlayerBtn">👤 ${esc(es ? "Elegir Mi Nombre" : "Pick Who I Am")}</button>
+              ` : !inGame ? `<p style="margin:0; color:#d6ebe8;">${esc(es ? `${aPlayer} es espectador en esta ronda.` : `${aPlayer} is spectating this round.`)}</p>` : !spyLiveRevealed ? `
                 <div style="font-size:12px; color:#bfe2dd; margin-bottom:8px;">${esc(es ? `Carta secreta de ${aPlayer} (se oculta en 6s)` : `${aPlayer}'s Secret Card (auto-hides in 6s)`)}</div>
                 <button type="button" class="nahla-play-btn" id="sfLivePeekBtn">👁 ${esc(es ? "Tocar para Espiar Mi Rol" : "Tap to Peek My Secret Role")}</button>
               ` : isSpy ? `
@@ -31513,7 +31985,8 @@
           <div style="background:var(--surface-subtle); border:1.5px solid var(--border); border-radius:10px; padding:12px; margin:10px 0;">
             <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:8px;">
               <label for="fdSubPlayerSel" style="font-size:12.5px; font-weight:700;">${esc(es ? "Respondiendo como:" : "Submitting as:")}</label>
-              <select id="fdSubPlayerSel" class="arc-select">
+              <select id="fdSubPlayerSel" class="arc-select ${!feudPassPlayer ? "needs-player" : ""}">
+                ${!feudPassPlayer ? `<option value="" disabled selected>${esc(window.familyPlayer ? window.familyPlayer.placeholderLabel(es) : (es ? "— Elegir jugador —" : "— Select player —"))}</option>` : ""}
                 ${DEFAULT_PEOPLE.map(p => `<option value="${esc(p)}" ${p === feudPassPlayer ? "selected" : ""}>${esc(p)}${fd.submissions?.[p] ? " ✓" : ""}</option>`).join("")}
               </select>
             </div>
@@ -31667,7 +32140,8 @@
             <div style="background:var(--surface-subtle); border:1.5px solid var(--border); border-radius:10px; padding:12px; margin:10px 0;">
               <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:8px;">
                 <label for="ctPassPlayerSel" style="font-size:12.5px; font-weight:700;">💬 ${esc(es ? "Defensa de:" : "Pitching as:")}</label>
-                <select id="ctPassPlayerSel" class="arc-select">
+                <select id="ctPassPlayerSel" class="arc-select ${!courtPassPlayer ? "needs-player" : ""}">
+                  ${!courtPassPlayer ? `<option value="" disabled selected>${esc(window.familyPlayer ? window.familyPlayer.placeholderLabel(es) : (es ? "— Elegir jugador —" : "— Select player —"))}</option>` : ""}
                   ${DEFAULT_PEOPLE.map(p => `<option value="${esc(p)}" ${p === courtPassPlayer ? "selected" : ""}>${esc(p)}${ct.pitches?.[p] ? " ✓" : ""}</option>`).join("")}
                 </select>
               </div>
@@ -31686,7 +32160,8 @@
                 <strong>🗳️ ${esc(es ? `Vota por el mejor argumento (${voteEntries.length} votos):` : `Vote for the winning case! (${voteEntries.length} votes in)`)}</strong>
                 <div style="display:inline-flex; align-items:center; gap:6px;">
                   <label for="ctPassVoterSel" style="font-size:12px; font-weight:700;">${esc(es ? "Votante:" : "Voter:")}</label>
-                  <select id="ctPassVoterSel" class="arc-select" style="padding:4px 8px; font-size:12px;">
+                  <select id="ctPassVoterSel" class="arc-select ${!courtPassVoter ? "needs-player" : ""}" style="padding:4px 8px; font-size:12px;">
+                    ${!courtPassVoter ? `<option value="" disabled selected>${esc(window.familyPlayer ? window.familyPlayer.placeholderLabel(es) : (es ? "— Elegir jugador —" : "— Select player —"))}</option>` : ""}
                     ${DEFAULT_PEOPLE.map(p => `<option value="${esc(p)}" ${p === courtPassVoter ? "selected" : ""}>${esc(p)}${ct.votes?.[p] ? " ✓" : ""}</option>`).join("")}
                   </select>
                 </div>
@@ -31978,7 +32453,14 @@
           return (tl.chains[ci]?.steps?.length || 0) > tl.stepIndex;
         });
         let myWorkHtml = "";
-        if (myIdx < 0) {
+        if (!aPlayer) {
+          myWorkHtml = `
+            <div class="tbl-secret-box">
+              <div style="font-size:12.5px; color:#bfe2dd; margin-bottom:8px;">${esc(es ? "Elige quién eres para ver tu turno en la cadena" : "Pick who you are to join your live chain")}</div>
+              <button type="button" class="nahla-play-btn" id="telPickPlayerBtn">👤 ${esc(es ? "Elegir Mi Nombre" : "Pick Who I Am")}</button>
+            </div>
+          `;
+        } else if (myIdx < 0) {
           myWorkHtml = `<p class="arc-sub">${esc(es ? `${aPlayer} es espectador en esta cadena en vivo.` : `${aPlayer} is watching this live chain.`)}</p>`;
         } else {
           const myChainIdx = (myIdx + tl.stepIndex) % tl.players.length;
@@ -32860,30 +33342,39 @@
       }
       if (e.target.closest("#sfStartBtn")) {
         if (spySelectedPlayers.length < 3) return;
-        const pool = allSpyfallScenes().filter(sc => spyVibeFilter === "mixed" || sc.vibe === spyVibeFilter);
-        const pickPool = pool.length ? pool : allSpyfallScenes();
-        const scene = pickPool[Math.floor(Math.random() * pickPool.length)];
-        const players = spySelectedPlayers.slice();
-        const spyPlayer = players[Math.floor(Math.random() * players.length)];
-        const shuffledRoles = (scene.roles || ["Host", "Guest", "Witness"]).slice().sort(() => Math.random() - 0.5);
-        const sceneRoleMap = {};
-        let ri = 0;
-        for (const p of players) {
-          sceneRoleMap[p] = p === spyPlayer ? "SPY" : shuffledRoles[ri++ % shuffledRoles.length];
-        }
-        spyPassIdx = 0; spyPassRevealed = false; spyLiveRevealed = false; spyCrossed = {};
-        aData.spyfall = {
-          ...aData.spyfall,
-          roundId: (aData.spyfall.roundId || 0) + 1,
-          status: "playing",
-          mode: spyModeDraft,
-          durationSec: spyDurationDraft,
-          startedAt: Date.now(),
-          players, sceneId: scene.id, sceneTitle: scene.title, sceneRoleMap, spyPlayer,
-          votes: {}, spyGuess: ""
+        const doStartSpy = async (who) => {
+          aPlayer = who;
+          const pool = allSpyfallScenes().filter(sc => spyVibeFilter === "mixed" || sc.vibe === spyVibeFilter);
+          const pickPool = pool.length ? pool : allSpyfallScenes();
+          const scene = pickPool[Math.floor(Math.random() * pickPool.length)];
+          const players = spySelectedPlayers.slice();
+          const spyPlayer = players[Math.floor(Math.random() * players.length)];
+          const shuffledRoles = (scene.roles || ["Host", "Guest", "Witness"]).slice().sort(() => Math.random() - 0.5);
+          const sceneRoleMap = {};
+          let ri = 0;
+          for (const p of players) {
+            sceneRoleMap[p] = p === spyPlayer ? "SPY" : shuffledRoles[ri++ % shuffledRoles.length];
+          }
+          spyPassIdx = 0; spyPassRevealed = false; spyLiveRevealed = false; spyCrossed = {};
+          aData.spyfall = {
+            ...aData.spyfall,
+            roundId: (aData.spyfall.roundId || 0) + 1,
+            status: "playing",
+            mode: spyModeDraft,
+            durationSec: spyDurationDraft,
+            startedAt: Date.now(),
+            players, sceneId: scene.id, sceneTitle: scene.title, sceneRoleMap, spyPlayer,
+            votes: {}, spyGuess: ""
+          };
+          saveState(); playSfx("ding"); renderArcade();
+          await sendOp({ type: "arcadeSpyfallAction", action: "start", mode: spyModeDraft, durationSec: spyDurationDraft, players, sceneId: scene.id, sceneTitle: scene.title, sceneRoleMap, spyPlayer });
         };
-        saveState(); playSfx("ding"); renderArcade();
-        await sendOp({ type: "arcadeSpyfallAction", action: "start", mode: spyModeDraft, durationSec: spyDurationDraft, players, sceneId: scene.id, sceneTitle: scene.title, sceneRoleMap, spyPlayer });
+        if (window.familyPlayer) window.familyPlayer.require((who) => { doStartSpy(who); }, { game: es ? "Espía Festivo" : "Holiday Spyfall" });
+        else await doStartSpy(aPlayer);
+        return;
+      }
+      if (e.target.closest("#sfPickPlayerBtn")) {
+        if (window.familyPlayer) window.familyPlayer.openPicker({ game: es ? "Espía Festivo" : "Holiday Spyfall" });
         return;
       }
       if (e.target.closest("#sfPassPeekBtn")) { spyPassRevealed = true; playSfx("pop"); renderArcade(); return; }
@@ -32920,14 +33411,24 @@
       const sfVote = e.target.closest("[data-sfvote]");
       if (sfVote) {
         const suspect = sfVote.dataset.sfvote;
-        const voter = aData.spyfall.mode === "pass" ? (document.getElementById("sfPassVoterSel")?.value || spyPassVoter) : aPlayer;
-        aData.spyfall.votes = { ...(aData.spyfall.votes || {}), [voter]: suspect };
+        const doSpyVote = async (voter) => {
+          aData.spyfall.votes = { ...(aData.spyfall.votes || {}), [voter]: suspect };
+          if (aData.spyfall.mode === "pass") {
+            const nextV = aData.spyfall.players.find(p => !aData.spyfall.votes[p]);
+            if (nextV) spyPassVoter = nextV;
+          }
+          saveState(); playSfx("pop"); renderArcade();
+          await sendOp({ type: "arcadeSpyfallAction", action: "vote", voter, suspect });
+        };
         if (aData.spyfall.mode === "pass") {
-          const nextV = aData.spyfall.players.find(p => !aData.spyfall.votes[p]);
-          if (nextV) spyPassVoter = nextV;
+          const voter = document.getElementById("sfPassVoterSel")?.value || spyPassVoter || aData.spyfall.players?.[0] || aPlayer;
+          if (voter) await doSpyVote(voter);
+          else if (window.familyPlayer) window.familyPlayer.require((who) => { doSpyVote(who); }, { game: es ? "Espía Festivo" : "Holiday Spyfall" });
+        } else if (window.familyPlayer) {
+          window.familyPlayer.require((who) => { aPlayer = who; doSpyVote(who); }, { game: es ? "Espía Festivo" : "Holiday Spyfall" });
+        } else {
+          await doSpyVote(aPlayer);
         }
-        saveState(); playSfx("pop"); renderArcade();
-        await sendOp({ type: "arcadeSpyfallAction", action: "vote", voter, suspect });
         return;
       }
       if (e.target.closest("#sfSpyGuessBtn")) {
@@ -32953,10 +33454,15 @@
         const roles = (document.getElementById("sfCustomRoles")?.value || "").split(",").map(x => x.trim()).filter(Boolean);
         const vibe = document.getElementById("sfCustomVibe")?.value || "mixed";
         if (!title) { toast(es ? "Escribe el nombre de la escena" : "Enter a scene title first!"); return; }
-        const sc = { id: `csf_${Date.now()}`, title, roles: roles.length ? roles : ["Host", "Guest", "Witness"], vibe, by: aPlayer };
-        aData.spyfall.customScenes = [sc, ...(aData.spyfall.customScenes || [])].slice(0, 30);
-        saveState(); playSfx("ding"); toast(es ? "¡Escena guardada!" : "Custom scene saved!"); renderArcade();
-        await sendOp({ type: "arcadeSpyfallAction", action: "addScene", title, roles: sc.roles, vibe, by: aPlayer });
+        const doAddScene = async (who) => {
+          aPlayer = who;
+          const sc = { id: `csf_${Date.now()}`, title, roles: roles.length ? roles : ["Host", "Guest", "Witness"], vibe, by: who };
+          aData.spyfall.customScenes = [sc, ...(aData.spyfall.customScenes || [])].slice(0, 30);
+          saveState(); playSfx("ding"); toast(es ? "¡Escena guardada!" : "Custom scene saved!"); renderArcade();
+          await sendOp({ type: "arcadeSpyfallAction", action: "addScene", title, roles: sc.roles, vibe, by: who });
+        };
+        if (window.familyPlayer) window.familyPlayer.require((who) => { doAddScene(who); }, { game: es ? "Espía Festivo" : "Holiday Spyfall" });
+        else await doAddScene(aPlayer);
         return;
       }
 
@@ -32971,7 +33477,11 @@
         return;
       }
       if (e.target.closest("#tbChaosToggle")) { tabooChaosOn = !tabooChaosOn; playSfx("pop"); renderArcade(); return; }
-      if (e.target.closest("#tbStartBtn")) { startTabooTurn(); return; }
+      if (e.target.closest("#tbStartBtn")) {
+        if (window.familyPlayer) window.familyPlayer.require((who) => { aPlayer = who; startTabooTurn(); }, { game: es ? "Tabú Familiar" : "Family Taboo" });
+        else startTabooTurn();
+        return;
+      }
       if (e.target.closest("#tbGoodBtn") && tabooTurn.active) {
         tabooTurn.pts += (tabooTurn.twist?.mult || 1); tabooTurn.got++;
         playSfx("ding"); nextTabooCard(); renderArcade(); return;
@@ -32990,10 +33500,15 @@
         const forbidden = (document.getElementById("tbCustomForb")?.value || "").split(",").map(x => x.trim()).filter(Boolean).slice(0, 5);
         const vibe = document.getElementById("tbCustomVibe")?.value || "mixed";
         if (!word || forbidden.length < 2) { toast(es ? "Escribe la palabra y al menos 2 prohibidas" : "Enter a word and at least 2 forbidden words!"); return; }
-        const card = { id: `ctb_${Date.now()}`, word, forbidden, cat: "Family Lore", vibe, by: aPlayer };
-        aData.taboo.customCards = [card, ...(aData.taboo.customCards || [])].slice(0, 40);
-        saveState(); playSfx("ding"); toast(es ? "¡Carta Tabú guardada!" : "Custom Taboo card saved!"); renderArcade();
-        await sendOp({ type: "arcadeTabooAction", action: "addCard", word, forbidden, cat: "Family Lore", vibe, by: aPlayer });
+        const doAddCard = async (who) => {
+          aPlayer = who;
+          const card = { id: `ctb_${Date.now()}`, word, forbidden, cat: "Family Lore", vibe, by: who };
+          aData.taboo.customCards = [card, ...(aData.taboo.customCards || [])].slice(0, 40);
+          saveState(); playSfx("ding"); toast(es ? "¡Carta Tabú guardada!" : "Custom Taboo card saved!"); renderArcade();
+          await sendOp({ type: "arcadeTabooAction", action: "addCard", word, forbidden, cat: "Family Lore", vibe, by: who });
+        };
+        if (window.familyPlayer) window.familyPlayer.require((who) => { doAddCard(who); }, { game: es ? "Tabú Familiar" : "Family Taboo" });
+        else await doAddCard(aPlayer);
         return;
       }
       // Family Feud handlers
@@ -33004,30 +33519,39 @@
         const pid = document.getElementById("fdPromptSel")?.value || "";
         const item = allFeudPrompts().find(p => p.id === pid) || FEUD_PROMPTS[0];
         if (!item) return;
-        feudPassPlayer = aPlayer;
-        if (instant && Array.isArray(item.pre) && item.pre.length) {
-          const clusters = item.pre.map(([label, pts]) => ({ label, count: Math.max(1, Math.round(pts / 5)), pts, revealed: false }));
-          aData.feud = { ...aData.feud, roundId: (aData.feud.roundId || 0) + 1, status: "board", promptId: item.id, promptText: item.text, vibe: item.vibe || "mixed", submissions: {}, clusters, strikes: 0, pot: 0 };
-          saveState(); playSfx("tada"); renderArcade();
-          await sendOp({ type: "arcadeFeudAction", action: "startPrebaked", promptId: item.id, promptText: item.text, vibe: item.vibe || "mixed", clusters });
-        } else {
-          aData.feud = { ...aData.feud, roundId: (aData.feud.roundId || 0) + 1, status: "survey", promptId: item.id, promptText: item.text, vibe: item.vibe || "mixed", submissions: {}, clusters: [], strikes: 0, pot: 0 };
-          saveState(); playSfx("ding"); renderArcade();
-          await sendOp({ type: "arcadeFeudAction", action: "startSurvey", promptId: item.id, promptText: item.text, vibe: item.vibe || "mixed" });
-        }
+        const doStartFeud = async (who) => {
+          aPlayer = who;
+          feudPassPlayer = who;
+          if (instant && Array.isArray(item.pre) && item.pre.length) {
+            const clusters = item.pre.map(([label, pts]) => ({ label, count: Math.max(1, Math.round(pts / 5)), pts, revealed: false }));
+            aData.feud = { ...aData.feud, roundId: (aData.feud.roundId || 0) + 1, status: "board", promptId: item.id, promptText: item.text, vibe: item.vibe || "mixed", submissions: {}, clusters, strikes: 0, pot: 0 };
+            saveState(); playSfx("tada"); renderArcade();
+            await sendOp({ type: "arcadeFeudAction", action: "startPrebaked", promptId: item.id, promptText: item.text, vibe: item.vibe || "mixed", clusters });
+          } else {
+            aData.feud = { ...aData.feud, roundId: (aData.feud.roundId || 0) + 1, status: "survey", promptId: item.id, promptText: item.text, vibe: item.vibe || "mixed", submissions: {}, clusters: [], strikes: 0, pot: 0 };
+            saveState(); playSfx("ding"); renderArcade();
+            await sendOp({ type: "arcadeFeudAction", action: "startSurvey", promptId: item.id, promptText: item.text, vibe: item.vibe || "mixed" });
+          }
+        };
+        if (window.familyPlayer) window.familyPlayer.require((who) => { doStartFeud(who); }, { game: es ? "100 Familiares Dijeron" : "Family Feud" });
+        else await doStartFeud(aPlayer);
         return;
       }
       if (e.target.closest("#fdSubmitAnsBtn")) {
-        const who = document.getElementById("fdSubPlayerSel")?.value || aPlayer;
         const a1 = (document.getElementById("fdAns1")?.value || "").trim();
         const a2 = (document.getElementById("fdAns2")?.value || "").trim();
         const answers = [a1, a2].filter(Boolean);
         if (!answers.length) { toast(es ? "Escribe al menos una respuesta" : "Enter at least one answer!"); return; }
-        aData.feud.submissions = { ...(aData.feud.submissions || {}), [who]: answers };
-        const nextP = DEFAULT_PEOPLE.find(p => !aData.feud.submissions[p]);
-        if (nextP) feudPassPlayer = nextP;
-        saveState(); playSfx("ding"); toast(es ? `¡Respuesta de ${who} guardada!` : `${who}'s answer locked in!`); renderArcade();
-        await sendOp({ type: "arcadeFeudAction", action: "submit", player: who, answers });
+        const doSubFeud = async (who) => {
+          aData.feud.submissions = { ...(aData.feud.submissions || {}), [who]: answers };
+          const nextP = DEFAULT_PEOPLE.find(p => !aData.feud.submissions[p]);
+          if (nextP) feudPassPlayer = nextP;
+          saveState(); playSfx("ding"); toast(es ? `¡Respuesta de ${who} guardada!` : `${who}'s answer locked in!`); renderArcade();
+          await sendOp({ type: "arcadeFeudAction", action: "submit", player: who, answers });
+        };
+        const chosen = document.getElementById("fdSubPlayerSel")?.value || aPlayer;
+        if (chosen) await doSubFeud(chosen);
+        else if (window.familyPlayer) window.familyPlayer.require((who) => { aPlayer = who; feudPassPlayer = who; doSubFeud(who); }, { game: es ? "100 Familiares Dijeron" : "Family Feud" });
         return;
       }
       if (e.target.closest("#fdBuildBoardBtn")) {
@@ -33095,10 +33619,15 @@
       if (e.target.closest("#fdAddPromptBtn")) {
         const text = (document.getElementById("fdCustomPrompt")?.value || "").trim();
         if (!text) { toast(es ? "Escribe una pregunta" : "Write a survey question first!"); return; }
-        const p = { id: `cfd_${Date.now()}`, text, vibe: "mixed", by: aPlayer };
-        aData.feud.customPrompts = [p, ...(aData.feud.customPrompts || [])].slice(0, 30);
-        saveState(); playSfx("ding"); toast(es ? "¡Pregunta guardada!" : "Custom Feud prompt saved!"); renderArcade();
-        await sendOp({ type: "arcadeFeudAction", action: "addPrompt", text, vibe: "mixed", by: aPlayer });
+        const doAddFd = async (who) => {
+          aPlayer = who;
+          const p = { id: `cfd_${Date.now()}`, text, vibe: "mixed", by: who };
+          aData.feud.customPrompts = [p, ...(aData.feud.customPrompts || [])].slice(0, 30);
+          saveState(); playSfx("ding"); toast(es ? "¡Pregunta guardada!" : "Custom Feud prompt saved!"); renderArcade();
+          await sendOp({ type: "arcadeFeudAction", action: "addPrompt", text, vibe: "mixed", by: who });
+        };
+        if (window.familyPlayer) window.familyPlayer.require((who) => { doAddFd(who); }, { game: es ? "100 Familiares Dijeron" : "Family Feud" });
+        else await doAddFd(aPlayer);
         return;
       }
 
@@ -33108,25 +33637,32 @@
       const ctVibe = e.target.closest("[data-ctvibe]");
       if (ctVibe) { courtVibeFilter = ctVibe.dataset.ctvibe; renderArcade(); return; }
       if (e.target.closest("#ctStartBtn")) {
-        const pool = allCourtCases().filter(c => courtVibeFilter === "mixed" || c.vibe === courtVibeFilter);
-        const src = pool.length ? pool : allCourtCases();
-        const picked = src[Math.floor(Math.random() * src.length)];
-        const shuffled = DEFAULT_PEOPLE.slice().sort(() => Math.random() - 0.5);
-        const judge = aPlayer;
-        const others = shuffled.filter(p => p !== judge);
-        const defendantA = others[0] || DEFAULT_PEOPLE[0];
-        const defendantB = others[1] || DEFAULT_PEOPLE[1];
-        aData.court = {
-          ...aData.court,
-          roundId: (aData.court.roundId || 0) + 1,
-          status: courtStyleDraft === "verbal" ? "voting" : "open",
-          style: courtStyleDraft,
-          judge, promptId: picked.id, promptText: picked.text, vibe: picked.vibe || "mixed",
-          defendantA, defendantB, pitches: {}, votes: {}
+        const doStartCourt = async (who) => {
+          aPlayer = who;
+          courtPassPlayer = who;
+          courtPassVoter = who;
+          const pool = allCourtCases().filter(c => courtVibeFilter === "mixed" || c.vibe === courtVibeFilter);
+          const src = pool.length ? pool : allCourtCases();
+          const picked = src[Math.floor(Math.random() * src.length)];
+          const shuffled = DEFAULT_PEOPLE.slice().sort(() => Math.random() - 0.5);
+          const judge = who;
+          const others = shuffled.filter(p => p !== judge);
+          const defendantA = others[0] || DEFAULT_PEOPLE[0];
+          const defendantB = others[1] || DEFAULT_PEOPLE[1];
+          aData.court = {
+            ...aData.court,
+            roundId: (aData.court.roundId || 0) + 1,
+            status: courtStyleDraft === "verbal" ? "voting" : "open",
+            style: courtStyleDraft,
+            judge, promptId: picked.id, promptText: picked.text, vibe: picked.vibe || "mixed",
+            defendantA, defendantB, pitches: {}, votes: {}
+          };
+          courtTimer.left = 30;
+          saveState(); playSfx("drumroll"); renderArcade();
+          await sendOp({ type: "arcadeCourtAction", action: "startRound", style: courtStyleDraft, judge, promptId: picked.id, promptText: picked.text, vibe: picked.vibe || "mixed", defendantA, defendantB });
         };
-        courtTimer.left = 30;
-        saveState(); playSfx("drumroll"); renderArcade();
-        await sendOp({ type: "arcadeCourtAction", action: "startRound", style: courtStyleDraft, judge, promptId: picked.id, promptText: picked.text, vibe: picked.vibe || "mixed", defendantA, defendantB });
+        if (window.familyPlayer) window.familyPlayer.require((who) => { doStartCourt(who); }, { game: es ? "Corte de Nahla" : "Court of Nahla" });
+        else await doStartCourt(aPlayer);
         return;
       }
       if (e.target.closest("#ctTimerBtn")) { startCourtVerbalTimer(); return; }
@@ -33141,14 +33677,18 @@
         return;
       }
       if (e.target.closest("#ctSubmitPitchBtn")) {
-        const who = document.getElementById("ctPassPlayerSel")?.value || courtPassPlayer || aPlayer;
         const text = (document.getElementById("ctPitchInp")?.value || "").trim();
         if (!text) { toast(es ? "Escribe tu frase primero" : "Write your defense first!"); return; }
-        aData.court.pitches = { ...(aData.court.pitches || {}), [who]: text };
-        const nextP = DEFAULT_PEOPLE.find(p => !aData.court.pitches[p]);
-        if (nextP) courtPassPlayer = nextP;
-        saveState(); playSfx("ding"); toast(es ? `¡Defensa de ${who} guardada!` : `${who}'s secret pitch locked in!`); renderArcade();
-        await sendOp({ type: "arcadeCourtAction", action: "submitPitch", player: who, text });
+        const doPitch = async (who) => {
+          aData.court.pitches = { ...(aData.court.pitches || {}), [who]: text };
+          const nextP = DEFAULT_PEOPLE.find(p => !aData.court.pitches[p]);
+          if (nextP) courtPassPlayer = nextP;
+          saveState(); playSfx("ding"); toast(es ? `¡Defensa de ${who} guardada!` : `${who}'s secret pitch locked in!`); renderArcade();
+          await sendOp({ type: "arcadeCourtAction", action: "submitPitch", player: who, text });
+        };
+        const chosen = document.getElementById("ctPassPlayerSel")?.value || courtPassPlayer || aPlayer;
+        if (chosen) await doPitch(chosen);
+        else if (window.familyPlayer) window.familyPlayer.require((who) => { aPlayer = who; courtPassPlayer = who; doPitch(who); }, { game: es ? "Corte de Nahla" : "Court of Nahla" });
         return;
       }
       if (e.target.closest("#ctGoVoteBtn")) {
@@ -33160,11 +33700,15 @@
       const ctVote = e.target.closest("[data-ctvote]");
       if (ctVote) {
         const target = ctVote.dataset.ctvote;
+        const doCtVote = async (voter) => {
+          if (target === voter) return;
+          aData.court.votes = { ...(aData.court.votes || {}), [voter]: target };
+          saveState(); playSfx("pop"); renderArcade();
+          await sendOp({ type: "arcadeCourtAction", action: "vote", voter, target });
+        };
         const voter = document.getElementById("ctPassVoterSel")?.value || courtPassVoter || aPlayer;
-        if (target === voter) return;
-        aData.court.votes = { ...(aData.court.votes || {}), [voter]: target };
-        saveState(); playSfx("pop"); renderArcade();
-        await sendOp({ type: "arcadeCourtAction", action: "vote", voter, target });
+        if (voter) await doCtVote(voter);
+        else if (window.familyPlayer) window.familyPlayer.require((who) => { aPlayer = who; courtPassVoter = who; doCtVote(who); }, { game: es ? "Corte de Nahla" : "Court of Nahla" });
         return;
       }
       if (e.target.closest("#ctRevealBtn")) {
@@ -33184,10 +33728,15 @@
       if (e.target.closest("#ctAddCaseBtn")) {
         const text = (document.getElementById("ctCustomCase")?.value || "").trim();
         if (!text) { toast(es ? "Escribe un caso" : "Write a courtroom case first!"); return; }
-        const p = { id: `cct_${Date.now()}`, text, vibe: "mixed", by: aPlayer };
-        aData.court.customPrompts = [p, ...(aData.court.customPrompts || [])].slice(0, 30);
-        saveState(); playSfx("ding"); toast(es ? "¡Caso añadido!" : "Custom case saved!"); renderArcade();
-        await sendOp({ type: "arcadeCourtAction", action: "addPrompt", text, vibe: "mixed", by: aPlayer });
+        const doAddCt = async (who) => {
+          aPlayer = who;
+          const p = { id: `cct_${Date.now()}`, text, vibe: "mixed", by: who };
+          aData.court.customPrompts = [p, ...(aData.court.customPrompts || [])].slice(0, 30);
+          saveState(); playSfx("ding"); toast(es ? "¡Caso añadido!" : "Custom case saved!"); renderArcade();
+          await sendOp({ type: "arcadeCourtAction", action: "addPrompt", text, vibe: "mixed", by: who });
+        };
+        if (window.familyPlayer) window.familyPlayer.require((who) => { doAddCt(who); }, { game: es ? "Corte de Nahla" : "Court of Nahla" });
+        else await doAddCt(aPlayer);
         return;
       }
       // Holiday Telephone handlers
@@ -33202,18 +33751,27 @@
         else telSelectedPlayers.push(p);
         renderArcade(); return;
       }
+      if (e.target.closest("#telPickPlayerBtn")) {
+        if (window.familyPlayer) window.familyPlayer.openPicker({ game: es ? "Teléfono Roto Festivo" : "Holiday Telephone" });
+        return;
+      }
       if (e.target.closest("#telStartBtn")) {
         if (telSelectedPlayers.length < 3) return;
-        telStrokes = []; telStroke = null; telRevealChainIdx = 0;
-        if (telModeDraft === "pass") {
-          telPass = { active: true, players: telSelectedPlayers.slice(), stepIdx: 0, curtain: false, chain: { owner: telSelectedPlayers[0], steps: [] }, reveal: false };
-          playSfx("ding"); renderArcade(); return;
-        }
-        const players = telSelectedPlayers.slice();
-        const totalSteps = Math.max(3, Math.min(players.length, telStepsDraft));
-        aData.telephone = { ...aData.telephone, roundId: (aData.telephone.roundId || 0) + 1, mode: "live", status: "playing", players, stepIndex: 0, totalSteps, chains: players.map(p => ({ owner: p, steps: [] })) };
-        saveState(); playSfx("ding"); renderArcade();
-        await sendOp({ type: "arcadeTelephoneAction", action: "startLive", players, totalSteps });
+        const doStartTel = async (who) => {
+          aPlayer = who;
+          telStrokes = []; telStroke = null; telRevealChainIdx = 0;
+          if (telModeDraft === "pass") {
+            telPass = { active: true, players: telSelectedPlayers.slice(), stepIdx: 0, curtain: false, chain: { owner: telSelectedPlayers[0], steps: [] }, reveal: false };
+            playSfx("ding"); renderArcade(); return;
+          }
+          const players = telSelectedPlayers.slice();
+          const totalSteps = Math.max(3, Math.min(players.length, telStepsDraft));
+          aData.telephone = { ...aData.telephone, roundId: (aData.telephone.roundId || 0) + 1, mode: "live", status: "playing", players, stepIndex: 0, totalSteps, chains: players.map(p => ({ owner: p, steps: [] })) };
+          saveState(); playSfx("ding"); renderArcade();
+          await sendOp({ type: "arcadeTelephoneAction", action: "startLive", players, totalSteps });
+        };
+        if (window.familyPlayer) window.familyPlayer.require((who) => { doStartTel(who); }, { game: es ? "Teléfono Roto Festivo" : "Holiday Telephone" });
+        else await doStartTel(aPlayer);
         return;
       }
       if (e.target.closest("#telInspireBtn")) {
@@ -33326,10 +33884,15 @@
       if (e.target.closest("#telAddStarterBtn")) {
         const text = (document.getElementById("telCustomStarter")?.value || "").trim();
         if (!text) { toast(es ? "Escribe una frase primero" : "Write a starter prompt first!"); return; }
-        const p = { id: `ctl_${Date.now()}`, text, vibe: "mixed", by: aPlayer };
-        aData.telephone.customStarters = [p, ...(aData.telephone.customStarters || [])].slice(0, 30);
-        saveState(); playSfx("ding"); toast(es ? "¡Frase inicial guardada!" : "Custom starter saved!"); renderArcade();
-        await sendOp({ type: "arcadeTelephoneAction", action: "addStarter", text, vibe: "mixed", by: aPlayer });
+        const doAddTel = async (who) => {
+          aPlayer = who;
+          const p = { id: `ctl_${Date.now()}`, text, vibe: "mixed", by: who };
+          aData.telephone.customStarters = [p, ...(aData.telephone.customStarters || [])].slice(0, 30);
+          saveState(); playSfx("ding"); toast(es ? "¡Frase inicial guardada!" : "Custom starter saved!"); renderArcade();
+          await sendOp({ type: "arcadeTelephoneAction", action: "addStarter", text, vibe: "mixed", by: who });
+        };
+        if (window.familyPlayer) window.familyPlayer.require((who) => { doAddTel(who); }, { game: es ? "Teléfono Roto Festivo" : "Holiday Telephone" });
+        else await doAddTel(aPlayer);
         return;
       }
       const extLnch = e.target.closest("[data-ext-launch]");
@@ -33458,50 +34021,63 @@
       // Submit drawn panel (Couch or Relay)
       if (e.target.id === "arcSubmitPanelBtn") {
         if (!drawStrokes.length) { toast(s.drawSomethingFirst); return; }
-        const img = exportCleanPanelJpeg();
-        drawStrokes = [];
-        playSfx("pop");
-        if (monMode === "couch") {
-          if (couchStep === "head") {
-            couchPanels.headImg = img;
-            couchStep = "curtain_torso";
-          } else if (couchStep === "torso") {
-            couchPanels.torsoImg = img;
-            couchStep = "curtain_legs";
-          } else if (couchStep === "legs") {
-            couchPanels.legsImg = img;
-            couchPanels.title = randomMonsterName(es);
-            couchStep = "unfolded";
-            playSfx("tada");
-          }
-          renderArcade();
-        } else {
-          const step = currentDrawStep();
-          if (step === "head") {
-            aData.monsterDraft = { id: `dr_${Date.now()}`, headImg: img, headBy: aPlayer, torsoImg: "", torsoBy: "", startedAt: new Date().toISOString().slice(0, 16) };
-            saveState(); renderArcade();
-            await sendOp({ type: "arcadeMonsterDraft", step: "head", img, by: aPlayer });
-          } else if (step === "torso") {
-            if (aData.monsterDraft) { aData.monsterDraft.torsoImg = img; aData.monsterDraft.torsoBy = aPlayer; }
-            saveState(); renderArcade();
-            await sendOp({ type: "arcadeMonsterDraft", step: "torso", img, by: aPlayer });
-          } else if (step === "legs") {
-            const title = (document.getElementById("arcRelayTitleInp")?.value || relayTitleDraft || "").trim() || randomMonsterName(es);
-            const monId = `mon_${Date.now()}_${Math.floor(Math.random() * 999)}`;
-            relayTitleDraft = "";
-            playSfx("tada");
-            const d = aData.monsterDraft;
-            if (d) {
-              aData.monsters.unshift({
-                id: monId, title, headImg: d.headImg, torsoImg: d.torsoImg, legsImg: img,
-                headBy: d.headBy, torsoBy: d.torsoBy, legsBy: aPlayer, createdAt: new Date().toISOString().slice(0, 16),
-                reactions: { laugh: 0, gasp: 0, crown: 0 }
-              });
-              aData.monsterDraft = null;
+        const doSubmitPanel = async (who) => {
+          if (who) aPlayer = who;
+          const img = exportCleanPanelJpeg();
+          drawStrokes = [];
+          playSfx("pop");
+          if (monMode === "couch") {
+            if (couchStep === "head") {
+              if (!couchPanels.headBy && aPlayer) couchPanels.headBy = aPlayer;
+              couchPanels.headImg = img;
+              couchStep = "curtain_torso";
+            } else if (couchStep === "torso") {
+              if (!couchPanels.torsoBy && aPlayer) couchPanels.torsoBy = aPlayer;
+              couchPanels.torsoImg = img;
+              couchStep = "curtain_legs";
+            } else if (couchStep === "legs") {
+              if (!couchPanels.legsBy && aPlayer) couchPanels.legsBy = aPlayer;
+              couchPanels.legsImg = img;
+              couchPanels.title = randomMonsterName(es);
+              couchStep = "unfolded";
+              playSfx("tada");
             }
-            saveState(); renderArcade(); toast(s.savedMonsterToast);
-            await sendOp({ type: "arcadeMonsterDraft", step: "legs", id: monId, img, by: aPlayer, title });
+            renderArcade();
+          } else {
+            const step = currentDrawStep();
+            if (step === "head") {
+              aData.monsterDraft = { id: `dr_${Date.now()}`, headImg: img, headBy: aPlayer, torsoImg: "", torsoBy: "", startedAt: new Date().toISOString().slice(0, 16) };
+              saveState(); renderArcade();
+              await sendOp({ type: "arcadeMonsterDraft", step: "head", img, by: aPlayer });
+            } else if (step === "torso") {
+              if (aData.monsterDraft) { aData.monsterDraft.torsoImg = img; aData.monsterDraft.torsoBy = aPlayer; }
+              saveState(); renderArcade();
+              await sendOp({ type: "arcadeMonsterDraft", step: "torso", img, by: aPlayer });
+            } else if (step === "legs") {
+              const title = (document.getElementById("arcRelayTitleInp")?.value || relayTitleDraft || "").trim() || randomMonsterName(es);
+              const monId = `mon_${Date.now()}_${Math.floor(Math.random() * 999)}`;
+              relayTitleDraft = "";
+              playSfx("tada");
+              const d = aData.monsterDraft;
+              if (d) {
+                aData.monsters.unshift({
+                  id: monId, title, headImg: d.headImg, torsoImg: d.torsoImg, legsImg: img,
+                  headBy: d.headBy, torsoBy: d.torsoBy, legsBy: aPlayer, createdAt: new Date().toISOString().slice(0, 16),
+                  reactions: { laugh: 0, gasp: 0, crown: 0 }
+                });
+                aData.monsterDraft = null;
+              }
+              saveState(); renderArcade(); toast(s.savedMonsterToast);
+              await sendOp({ type: "arcadeMonsterDraft", step: "legs", id: monId, img, by: aPlayer, title });
+            }
           }
+        };
+        const curCouchArtist = couchStep === "head" ? couchPanels.headBy : couchStep === "torso" ? couchPanels.torsoBy : couchPanels.legsBy;
+        const needsPlayer = (monMode === "relay" && !aPlayer) || (monMode === "couch" && !curCouchArtist);
+        if (needsPlayer && window.familyPlayer) {
+          window.familyPlayer.require((who) => { doSubmitPanel(who); }, { game: s.monsterTitle });
+        } else {
+          await doSubmitPanel(aPlayer);
         }
         return;
       }
@@ -33623,13 +34199,18 @@
       const bp = e.target.closest("[data-abluff-pick]");
       if (bp) {
         const id = bp.dataset.abluffPick, pick = Number(bp.dataset.apick);
-        const b = aData.bluffs.find(x => x.id === id);
-        if (b && !b.revealed && b.author !== aPlayer) {
-          b.guesses = b.guesses || {};
-          b.guesses[aPlayer] = pick;
-          saveState(); renderArcade(); playSfx("pop");
-          await sendOp({ type: "arcadeGuessBluff", id, player: aPlayer, pick });
-        }
+        const doBluffPick = async (who) => {
+          aPlayer = who;
+          const b = aData.bluffs.find(x => x.id === id);
+          if (b && !b.revealed && b.author !== aPlayer) {
+            b.guesses = b.guesses || {};
+            b.guesses[aPlayer] = pick;
+            saveState(); renderArcade(); playSfx("pop");
+            await sendOp({ type: "arcadeGuessBluff", id, player: aPlayer, pick });
+          }
+        };
+        if (window.familyPlayer) window.familyPlayer.require((who) => { doBluffPick(who); }, { game: s.bluffTitle });
+        else await doBluffPick(aPlayer);
         return;
       }
       const pk = e.target.closest("[data-apeek]");
@@ -33661,9 +34242,14 @@
       const nom = e.target.closest("[data-asup-nom]");
       if (nom) {
         const pid = nom.dataset.apid, nominee = nom.dataset.asupNom;
-        aData.superlatives.votes[pid] = { ...(aData.superlatives.votes[pid] || {}), [aPlayer]: nominee };
-        saveState(); renderArcade(); playSfx("pop");
-        await sendOp({ type: "arcadeVoteSuperlative", promptId: pid, voter: aPlayer, nominee });
+        const doVoteSup = async (who) => {
+          aPlayer = who;
+          aData.superlatives.votes[pid] = { ...(aData.superlatives.votes[pid] || {}), [aPlayer]: nominee };
+          saveState(); renderArcade(); playSfx("pop");
+          await sendOp({ type: "arcadeVoteSuperlative", promptId: pid, voter: aPlayer, nominee });
+        };
+        if (window.familyPlayer) window.familyPlayer.require((who) => { doVoteSup(who); }, { game: s.likelyTitle });
+        else await doVoteSup(aPlayer);
         return;
       }
       if (e.target.id === "arcToggleRevealPromptBtn") {
@@ -33678,14 +34264,19 @@
 
       // Live Buzzer & Soundboard
       if (e.target.id === "arcBigBuzzer") {
-        const bz = aData.buzzer;
-        if (!bz.buzzes.some(x => x.player === aPlayer)) {
-          const estMs = bz.buzzes.length ? (bz.buzzes[bz.buzzes.length - 1].ms + 1) : 0;
-          bz.buzzes.push({ player: aPlayer, ms: estMs });
-          playSfx("buzz");
-          saveState(); renderArcade();
-          await sendOp({ type: "arcadeBuzz", player: aPlayer, roundId: bz.roundId });
-        }
+        const doBuzz = async (who) => {
+          aPlayer = who;
+          const bz = aData.buzzer;
+          if (!bz.buzzes.some(x => x.player === aPlayer)) {
+            const estMs = bz.buzzes.length ? (bz.buzzes[bz.buzzes.length - 1].ms + 1) : 0;
+            bz.buzzes.push({ player: aPlayer, ms: estMs });
+            playSfx("buzz");
+            saveState(); renderArcade();
+            await sendOp({ type: "arcadeBuzz", player: aPlayer, roundId: bz.roundId });
+          }
+        };
+        if (window.familyPlayer) window.familyPlayer.require((who) => { doBuzz(who); }, { game: s.buzzerTitle });
+        else await doBuzz(aPlayer);
         return;
       }
       if (e.target.id === "arcResetBuzzerBtn") {
@@ -33803,15 +34394,20 @@
         e.preventDefault();
         const stmts = [0, 1, 2].map(i => (document.getElementById(`arcBluffStmt${i}`)?.value || "").trim());
         if (stmts.some(x => !x)) { toast(s.fillAll3); return; }
-        const bluff = {
-          id: `blf_${Date.now()}_${Math.floor(Math.random() * 999)}`,
-          author: aPlayer, statements: stmts, lieIndex: bluffLiePick, guesses: {}, revealed: false,
-          createdAt: new Date().toISOString().slice(0, 16)
+        const doBluffSub = async (who) => {
+          aPlayer = who;
+          const bluff = {
+            id: `blf_${Date.now()}_${Math.floor(Math.random() * 999)}`,
+            author: aPlayer, statements: stmts, lieIndex: bluffLiePick, guesses: {}, revealed: false,
+            createdAt: new Date().toISOString().slice(0, 16)
+          };
+          aData.bluffs.unshift(bluff);
+          bluffLiePick = 0;
+          saveState(); renderArcade(); toast(s.bluffPosted); playSfx("ding");
+          await sendOp({ type: "arcadeAddBluff", bluff });
         };
-        aData.bluffs.unshift(bluff);
-        bluffLiePick = 0;
-        saveState(); renderArcade(); toast(s.bluffPosted); playSfx("ding");
-        await sendOp({ type: "arcadeAddBluff", bluff });
+        if (window.familyPlayer) window.familyPlayer.require((who) => { doBluffSub(who); }, { game: s.bluffTitle });
+        else await doBluffSub(aPlayer);
         return;
       }
       if (e.target.id === "arcCustomPromptForm") {
@@ -33819,23 +34415,34 @@
         const inp = document.getElementById("arcCustomPromptInp");
         const text = (inp?.value || "").trim();
         if (!text) return;
-        const p = { id: `cp_${Date.now()}_${Math.floor(Math.random() * 999)}`, text, by: aPlayer };
-        aData.superlatives.customPrompts.unshift(p);
-        activePromptId = p.id;
-        saveState(); renderArcade(); playSfx("pop");
-        await sendOp({ type: "arcadeAddPrompt", id: p.id, text, by: aPlayer });
+        const doPromptSub = async (who) => {
+          aPlayer = who;
+          const p = { id: `cp_${Date.now()}_${Math.floor(Math.random() * 999)}`, text, by: aPlayer };
+          aData.superlatives.customPrompts.unshift(p);
+          activePromptId = p.id;
+          saveState(); renderArcade(); playSfx("pop");
+          await sendOp({ type: "arcadeAddPrompt", id: p.id, text, by: aPlayer });
+        };
+        if (window.familyPlayer) window.familyPlayer.require((who) => { doPromptSub(who); }, { game: s.likelyTitle });
+        else await doPromptSub(aPlayer);
         return;
       }
       if (e.target.id === "arcQuoteForm") {
         e.preventDefault();
-        const speaker = document.getElementById("arcQuoteSpeaker")?.value || aPlayer;
+        const speakerSel = document.getElementById("arcQuoteSpeaker")?.value || "";
         const quote = (document.getElementById("arcQuoteTxt")?.value || "").trim();
         const context = (document.getElementById("arcQuoteCtx")?.value || "").trim();
         if (!quote) return;
-        const q = { id: `qt_${Date.now()}_${Math.floor(Math.random() * 999)}`, speaker, quote, context, addedBy: aPlayer, createdAt: new Date().toISOString().slice(0, 16), hearts: 0 };
-        aData.quotes.unshift(q);
-        saveState(); renderArcade(); playSfx("pop");
-        await sendOp({ type: "arcadeAddQuote", id: q.id, speaker, quote, context, addedBy: aPlayer });
+        const doQuoteSub = async (who) => {
+          aPlayer = who;
+          const speaker = speakerSel || aPlayer;
+          const q = { id: `qt_${Date.now()}_${Math.floor(Math.random() * 999)}`, speaker, quote, context, addedBy: aPlayer, createdAt: new Date().toISOString().slice(0, 16), hearts: 0 };
+          aData.quotes.unshift(q);
+          saveState(); renderArcade(); playSfx("pop");
+          await sendOp({ type: "arcadeAddQuote", id: q.id, speaker, quote, context, addedBy: aPlayer });
+        };
+        if (window.familyPlayer) window.familyPlayer.require((who) => { doQuoteSub(who); }, { game: s.vaultTitle });
+        else await doQuoteSub(aPlayer);
         return;
       }
       if (e.target.id === "arcCapsuleForm") {
@@ -33843,10 +34450,15 @@
         const text = (document.getElementById("arcCapTxt")?.value || "").trim();
         const sealed = !!document.getElementById("arcCapSeal")?.checked;
         if (!text) return;
-        const cap = { id: `cap_${Date.now()}_${Math.floor(Math.random() * 999)}`, author: aPlayer, text, sealed, createdAt: new Date().toISOString().slice(0, 16) };
-        aData.capsule.unshift(cap);
-        saveState(); renderArcade(); playSfx("ding");
-        await sendOp({ type: "arcadeAddCapsule", id: cap.id, author: aPlayer, text, sealed });
+        const doCapSub = async (who) => {
+          aPlayer = who;
+          const cap = { id: `cap_${Date.now()}_${Math.floor(Math.random() * 999)}`, author: aPlayer, text, sealed, createdAt: new Date().toISOString().slice(0, 16) };
+          aData.capsule.unshift(cap);
+          saveState(); renderArcade(); playSfx("ding");
+          await sendOp({ type: "arcadeAddCapsule", id: cap.id, author: aPlayer, text, sealed });
+        };
+        if (window.familyPlayer) window.familyPlayer.require((who) => { doCapSub(who); }, { game: s.vaultTitle });
+        else await doCapSub(aPlayer);
       }
     });
 
@@ -33856,7 +34468,7 @@
       if (e.code === "Escape" && document.getElementById("arcHelpModal")?.classList.contains("open")) {
         e.preventDefault(); closeArcadeHelpModal(); return;
       }
-      if (document.getElementById("vipModal")?.classList.contains("open") || document.getElementById("imageLightbox")?.classList.contains("open") || document.getElementById("arcHelpModal")?.classList.contains("open")) return;
+      if (document.getElementById("vipModal")?.classList.contains("open") || document.getElementById("playerPickerModal")?.classList.contains("open") || document.getElementById("imageLightbox")?.classList.contains("open") || document.getElementById("arcHelpModal")?.classList.contains("open")) return;
       const ae = document.activeElement;
       const tag = ae?.tagName;
       if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
