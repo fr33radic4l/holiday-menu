@@ -9661,6 +9661,339 @@
       .arc-tile, .arc-tile::before, .arc-tile-img, .arc-tile-play { transition: none !important; }
       .arc-tile:hover { transform: none; }
     }
+
+    /* ===== DINNER TABLE PARTY GAMES (PHONE-FIRST) ===== */
+    .tbl-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .tbl-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--pine-soft);
+      color: var(--pine);
+      border: 1px solid var(--border-strong);
+    }
+    .tbl-pill.roast { background: #fbeae4; color: #9c3416; border-color: #e6b7a6; }
+    .tbl-pill.chaos { background: #fdf3d8; color: #8c5c08; border-color: #e3c87b; }
+    .tbl-pill.wholesome { background: #e8f5ee; color: #1d5d43; border-color: #aed6c1; }
+    .tbl-chip-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 8px 0 12px;
+    }
+    .tbl-player-chip {
+      border: 1.5px solid var(--border-strong);
+      background: #fff;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      min-height: 40px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .tbl-player-chip.active {
+      background: var(--pine);
+      color: #f6fbfa;
+      border-color: #094040;
+    }
+    .tbl-secret-box {
+      background: linear-gradient(155deg, #0e3a3d 0%, #092528 100%);
+      color: #f6fbfa;
+      border: 2px solid #d5b265;
+      border-radius: 12px;
+      padding: 18px 16px;
+      text-align: center;
+      margin: 12px 0;
+      box-shadow: 0 8px 22px rgba(10, 34, 36, 0.22);
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .tbl-secret-box.is-spy {
+      background: linear-gradient(155deg, #5e1f14 0%, #31100a 100%);
+      border-color: #f2a179;
+    }
+    .tbl-secret-box h3 {
+      font-family: var(--serif);
+      font-size: 1.45rem;
+      margin: 6px 0 6px;
+      color: #fff5d6;
+    }
+    .tbl-timer-big {
+      font-size: 2rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.04em;
+      color: var(--pine);
+    }
+    .tbl-timer-big.urgent { color: #b8321a; }
+    .tbl-scene-ref {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .tbl-scene-item {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      min-height: 40px;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      text-align: left;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .tbl-scene-item.crossed { text-decoration: line-through; opacity: 0.45; }
+
+    /* Taboo flashcard */
+    .tbl-scoreboard {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .tbl-team-box {
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+    .tbl-team-box.active {
+      border-color: var(--pine);
+      background: var(--pine-soft);
+      box-shadow: 0 3px 12px rgba(15, 92, 92, 0.14);
+    }
+    .tbl-team-score {
+      font-size: 1.9rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+    .tbl-taboo-card {
+      background: #fffdf7;
+      border: 2.5px solid #0e3e40;
+      border-radius: 14px;
+      overflow: hidden;
+      margin: 10px 0 12px;
+      box-shadow: 0 8px 20px rgba(12, 36, 38, 0.14);
+    }
+    .tbl-taboo-head {
+      background: linear-gradient(135deg, #0f5c5c 0%, #0a3c3e 100%);
+      color: #fff9ec;
+      padding: 16px 14px;
+      text-align: center;
+    }
+    .tbl-taboo-word {
+      font-family: var(--serif);
+      font-size: clamp(1.45rem, 5.5vw, 2rem);
+      font-weight: 700;
+      margin: 4px 0 0;
+    }
+    .tbl-taboo-list {
+      list-style: none;
+      margin: 0;
+      padding: 10px 16px 14px;
+      display: grid;
+      gap: 6px;
+      text-align: center;
+    }
+    .tbl-taboo-list li {
+      font-size: 15px;
+      font-weight: 700;
+      color: #8f2814;
+      background: #fdf0ec;
+      border: 1px solid #ecc6bc;
+      border-radius: 7px;
+      padding: 7px 10px;
+      letter-spacing: 0.02em;
+    }
+    .tbl-chaos-banner {
+      background: linear-gradient(90deg, #b33d1b 0%, #c97a16 100%);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 7px 12px;
+      text-align: center;
+      border-radius: 8px;
+      margin-bottom: 8px;
+    }
+    .tbl-action-row {
+      display: grid;
+      grid-template-columns: 1fr 0.85fr 1fr;
+      gap: 8px;
+    }
+    .tbl-big-btn {
+      min-height: 58px;
+      padding: 8px 6px;
+      border-radius: 10px;
+      font-size: clamp(12px, 3.6vw, 14px);
+      line-height: 1.2;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      border: 2px solid transparent;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .tbl-big-btn.good { background: #177355; color: #fff; border-color: #0e4e39; }
+    .tbl-big-btn.skip { background: var(--surface-subtle); color: var(--ink); border-color: var(--border-strong); }
+    .tbl-big-btn.bad { background: #b8321a; color: #fff; border-color: #7c1f0e; }
+    .tbl-big-btn:active { transform: scale(0.96); }
+
+    /* Family Feud Board */
+    .tbl-feud-board {
+      background: linear-gradient(180deg, #0d3336 0%, #072022 100%);
+      border: 2.5px solid #d5b265;
+      border-radius: 12px;
+      padding: 12px;
+      margin: 10px 0;
+      display: grid;
+      gap: 8px;
+    }
+    .tbl-feud-slot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      min-height: 48px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1.5px solid rgba(213, 178, 101, 0.55);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff6dc;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      touch-action: manipulation;
+    }
+    .tbl-feud-slot.revealed {
+      background: linear-gradient(90deg, #166a68 0%, #0e4949 100%);
+      border-color: #82e3dc;
+    }
+    .tbl-feud-pts {
+      background: #d5b265;
+      color: #0d2b2d;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      padding: 3px 9px;
+      border-radius: 6px;
+      min-width: 38px;
+      text-align: center;
+    }
+    .tbl-strikes {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 8px 0;
+      font-size: 1.5rem;
+    }
+    .tbl-strike-x {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--border-strong);
+      color: var(--ink-muted);
+      background: var(--surface-subtle);
+      font-weight: 900;
+    }
+    .tbl-strike-x.lit {
+      background: #b8321a;
+      border-color: #7c1f0e;
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(184, 50, 26, 0.35);
+    }
+
+    /* Court of Nahla */
+    .tbl-court-bench {
+      background: linear-gradient(155deg, #271b14 0%, #150e0a 100%);
+      color: #fff8ea;
+      border: 2px solid #d5b265;
+      border-radius: 12px;
+      padding: 16px;
+      margin: 10px 0;
+      text-align: center;
+    }
+    .tbl-court-bench h3 {
+      font-family: var(--serif);
+      color: #ffe8a8;
+      font-size: 1.25rem;
+      margin: 8px 0 6px;
+      line-height: 1.3;
+    }
+    .tbl-pitch-card {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .tbl-pitch-card.winner {
+      border-color: #d59d2a;
+      background: #fffbf0;
+      box-shadow: 0 4px 14px rgba(196, 148, 40, 0.16);
+    }
+
+    /* Holiday Telephone */
+    .tbl-tel-chain {
+      display: grid;
+      gap: 10px;
+      margin: 10px 0;
+    }
+    .tbl-tel-step {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .tbl-tel-step img {
+      display: block;
+      width: 100%;
+      max-width: 380px;
+      margin: 6px auto 0;
+      border-radius: 8px;
+      border: 1.5px solid var(--border-strong);
+      background: #fffdf7;
+    }
+    .tbl-lore-box {
+      margin-top: 14px;
+      border-top: 1.5px dashed var(--border);
+      padding-top: 12px;
+    }
+    .tbl-lore-box summary {
+      cursor: pointer;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--pine);
+      list-style: none;
+    }
+    .tbl-lore-box summary::-webkit-details-marker { display: none; }
+
     .arc-back-btn {
       display: inline-flex;
       align-items: center;
@@ -9854,8 +10187,9 @@
     <nav class="nav-bar" aria-label="Primary navigation">
       <div class="tabs-scroll-wrap" id="arcadeTabsWrap">
         <div class="tabs" id="arcadeTabs" role="tablist" aria-label="Family Arcade views">
-          <button class="tab-btn active" id="arcTabHome" type="button" role="tab" aria-selected="true" aria-controls="arcadeApp" data-atab="home">Library <span class="tab-count" id="arcHomeCount">25</span></button>
+          <button class="tab-btn active" id="arcTabHome" type="button" role="tab" aria-selected="true" aria-controls="arcadeApp" data-atab="home">Library <span class="tab-count" id="arcHomeCount">30</span></button>
           <button class="tab-btn" id="arcTabNahla" type="button" role="tab" aria-selected="false" aria-controls="arcadeApp" data-atab="nahla">🐾 Nahla's Games <span class="tab-count" id="arcNahlaCount">4</span></button>
+          <button class="tab-btn" id="arcTabTable" type="button" role="tab" aria-selected="false" aria-controls="arcadeApp" data-atab="table">🍽️ Table Games <span class="tab-count" id="arcTableCount">5</span></button>
           <button class="tab-btn" id="arcTabMonster" type="button" role="tab" aria-selected="false" aria-controls="arcadeApp" data-atab="monster">Monster Lab <span class="tab-count" id="arcMonsterCount">0</span></button>
           <button class="tab-btn" id="arcTabBluff" type="button" role="tab" aria-selected="false" aria-controls="arcadeApp" data-atab="bluff">2 Truths 1 Lie <span class="tab-count" id="arcBluffCount">0</span></button>
           <button class="tab-btn" id="arcTabLikely" type="button" role="tab" aria-selected="false" aria-controls="arcadeApp" data-atab="likely">Most Likely <span class="tab-count" id="arcLikelyCount">0</span></button>
@@ -25493,13 +25827,16 @@
         title: "Family Arcade",
         tabHome: "Library",
         tabNahla: "🐾 Nahla's Games",
+        tabTable: "🍽️ Table Games",
         libBackBtn: "← Library",
-        libAll: "All Shelves", libNahla: "🐾 Nahla's Arcade", libParty: "🎉 Couch Party", libStudio: "🎨 Studio & Vault",
+        libAll: "All Shelves", libNahla: "🐾 Nahla's Arcade", libTable: "🍽️ Table Party", libParty: "🎉 Couch Party", libStudio: "🎨 Studio & Vault",
         libXmas: "🎄 Christmas", libNye: "🎆 Peru NYE", libSp: "🖼️ S&P Gallery", libRoster: "🧹 Roster",
         libWhatsLive: "What's Live",
-        libLiveEmpty: "25 family games & activities across every section · tap any cover to jump straight in!",
+        libLiveEmpty: "30 family games & activities across every section · tap any cover to jump straight in!",
         libShelfNahla: "🐾 Nahla's Arcade",
         libShelfNahlaDesc: "Play as Nahla with her 5 real toys · live top-5 Family Leaderboards",
+        libShelfTable: "🍽️ Dinner Table & Couch Party",
+        libShelfTableDesc: "Phone-first social games built from your menus, chores, paintings & Nahla · Own Phone or Pass One Around",
         libShelfParty: "🎉 Couch Party & Live Multiplayer",
         libShelfPartyDesc: "Open together on everyone's phones for real-time voting, bluffing & buzzer races",
         libShelfStudio: "🎨 Creative Studio & 2027 Keepsakes",
@@ -25524,6 +25861,11 @@
           buzzer:  { title: "Live Game-Show Buzzer",   tag: "Race to Buzz",   meta: "Millisecond Order · 6 Sound FX" },
           monster: { title: "Mystery Monster Lab",     tag: "Exquisite Corpse", meta: "Pass-the-Phone or Live Relay · PNG" },
           vault:   { title: "Quote Vault & 2027",      tag: "Time Capsule",   meta: "Quotes · Wax Seals · Yearbook PNG" },
+          tSpyfall:{ title: "Holiday Spyfall",         tag: "Deduction",      meta: "6–10m · Secret Roles · Own or Pass Phone" },
+          tTaboo:  { title: "Family Taboo",            tag: "Loud & Fast",    meta: "3–5m · 60+ Family Cards + Chaos Twists" },
+          tFeud:   { title: "Table Feud Poll",         tag: "Live Survey",    meta: "6–10m · Poll Phones & Flip the Board" },
+          tCourt:  { title: "Court of Nahla",          tag: "Pitch & Roast",  meta: "3–5m · Judge Nahla · Quiplash or Verbal" },
+          tPhone:  { title: "Holiday Telephone",       tag: "Draw & Caption", meta: "10–15m · Gartic Chain · Pass or Live" },
           xMatch:  { title: "Match-Up Puzzle",         tag: "Photo Match",    meta: "Christmas Menu · Pair Dishes & Pics" },
           xIng:    { title: "Ingredient Match",        tag: "Kitchen Clue",   meta: "Christmas Menu · Guess by Ingredients" },
           xMem:    { title: "Memory Pairs",            tag: "Card Flip",      meta: "Christmas Menu · Classic Memory Grid" },
@@ -25714,13 +26056,16 @@
         title: "Recreo Familiar",
         tabHome: "Biblioteca",
         tabNahla: "🐾 Juegos de Nahla",
+        tabTable: "🍽️ Juegos de Mesa",
         libBackBtn: "← Biblioteca",
-        libAll: "Todas", libNahla: "🐾 Arcade de Nahla", libParty: "🎉 Fiesta en Vivo", libStudio: "🎨 Estudio y 2027",
+        libAll: "Todas", libNahla: "🐾 Arcade de Nahla", libTable: "🍽️ Sobremesa", libParty: "🎉 Fiesta en Vivo", libStudio: "🎨 Estudio y 2027",
         libXmas: "🎄 Navidad", libNye: "🎆 Año Nuevo", libSp: "🖼️ Galería S&P", libRoster: "🧹 Limpieza",
         libWhatsLive: "En Vivo",
-        libLiveEmpty: "25 juegos y actividades familiares en todas las secciones · ¡toca cualquiera para entrar!",
+        libLiveEmpty: "30 juegos y actividades familiares en todas las secciones · ¡toca cualquiera para entrar!",
         libShelfNahla: "🐾 Arcade de Nahla",
         libShelfNahlaDesc: "Juega como Nahla con sus 5 juguetes reales · Tabla de Récords en vivo",
+        libShelfTable: "🍽️ Juegos de Sobremesa y Fiesta",
+        libShelfTableDesc: "Juegos para teléfono creados con tus menús, tareas, pinturas y Nahla · Cada teléfono o pasando uno",
         libShelfParty: "🎉 Fiesta en Vivo (Multijugador)",
         libShelfPartyDesc: "Ábranlo juntos en cada teléfono para votar, descubrir mentiras y competir en el timbre",
         libShelfStudio: "🎨 Estudio Creativo y Cápsula 2027",
@@ -25745,6 +26090,11 @@
           buzzer:  { title: "Timbre en Vivo",          tag: "Competencia",    meta: "Orden al Milisegundo · 6 Efectos" },
           monster: { title: "Lab de Monstruos",        tag: "Cadáver Exquisito", meta: "Pasar Teléfono o Relevo · PNG" },
           vault:   { title: "Frases y Cápsula 2027",   tag: "Recuerdos",      meta: "Frases · Lacres · Anuario PNG" },
+          tSpyfall:{ title: "Espía Navideño",          tag: "Deducción",      meta: "6–10m · Roles Secretos · 1 o Todos" },
+          tTaboo:  { title: "Tabú Familiar",           tag: "Rápido y Ruidoso", meta: "3–5m · 60+ Cartas + Giros Locos" },
+          tFeud:   { title: "100 Familiares Dijeron",  tag: "Encuesta Viva",  meta: "6–10m · Encuesta y Tablero Clásico" },
+          tCourt:  { title: "Corte de Nahla",          tag: "Juicio y Roast", meta: "3–5m · Jueza Nahla · Quiplash o Voz" },
+          tPhone:  { title: "Teléfono Roto",           tag: "Dibuja y Describe", meta: "10–15m · Cadena Cómica · Pasar o Vivo" },
           xMatch:  { title: "Emparejar Platos",        tag: "Fotos",          meta: "Menú Navideño · Une Platos y Fotos" },
           xIng:    { title: "Ingredientes Clave",      tag: "Pistas",         meta: "Menú Navideño · Adivina el Plato" },
           xMem:    { title: "Memoria Navideña",        tag: "Cartas",         meta: "Menú Navideño · Parejas Clásicas" },
@@ -26044,7 +26394,12 @@
         superlatives: { customPrompts: [], votes: {}, revealed: {} },
         buzzer: { roundId: 1, armedAt: Date.now(), buzzes: [] },
         quotes: [],
-        capsule: []
+        capsule: [],
+        spyfall: { roundId: 0, status: "lobby", mode: "live", durationSec: 240, startedAt: 0, players: [], sceneId: "", sceneTitle: "", sceneHint: "", sceneRoleMap: {}, spyPlayer: "", votes: {}, spyGuess: "", customScenes: [] },
+        taboo: { teamA: { name: "Team Nahla", score: 0 }, teamB: { name: "Team Chef", score: 0 }, activeTeam: "A", turnSec: 60, customCards: [] },
+        feud: { roundId: 0, status: "lobby", promptId: "", promptText: "", vibe: "mixed", submissions: {}, clusters: [], strikes: 0, activeTeam: "A", teamA: 0, teamB: 0, pot: 0, customPrompts: [] },
+        court: { roundId: 0, status: "lobby", style: "quiplash", judge: "", promptId: "", promptText: "", vibe: "mixed", defendantA: "", defendantB: "", pitches: {}, votes: {}, scores: {}, customPrompts: [] },
+        telephone: { roundId: 0, mode: "live", status: "lobby", players: [], stepIndex: 0, totalSteps: 0, chains: [], archive: [], customStarters: [] }
       };
     }
     function cleanClientImg(v) {
@@ -26077,7 +26432,12 @@
           ? { roundId: Number(raw.buzzer.roundId) || 1, armedAt: Number(raw.buzzer.armedAt) || Date.now(), buzzes: Array.isArray(raw.buzzer.buzzes) ? raw.buzzer.buzzes : [] }
           : b.buzzer,
         quotes: Array.isArray(raw.quotes) ? raw.quotes : [],
-        capsule: Array.isArray(raw.capsule) ? raw.capsule : []
+        capsule: Array.isArray(raw.capsule) ? raw.capsule : [],
+        spyfall: raw.spyfall && typeof raw.spyfall === "object" ? { ...b.spyfall, ...raw.spyfall } : b.spyfall,
+        taboo: raw.taboo && typeof raw.taboo === "object" ? { ...b.taboo, ...raw.taboo, teamA: { ...b.taboo.teamA, ...(raw.taboo.teamA || {}) }, teamB: { ...b.taboo.teamB, ...(raw.taboo.teamB || {}) } } : b.taboo,
+        feud: raw.feud && typeof raw.feud === "object" ? { ...b.feud, ...raw.feud } : b.feud,
+        court: raw.court && typeof raw.court === "object" ? { ...b.court, ...raw.court } : b.court,
+        telephone: raw.telephone && typeof raw.telephone === "object" ? { ...b.telephone, ...raw.telephone } : b.telephone
       };
     }
 
@@ -26110,7 +26470,8 @@
     let activeArcade = false;
     let aTab = "home";
     let arcShelfFilter = "all"; // "all" | "nahla" | "party" | "studio"
-    let nahlaSub = "dash"; // "dash" | "heist" | "scores"
+    let nahlaSub = "dash"; // "dash" | "heist" | "frenzy" | "bark" | "scores"
+    let tableSub = "spyfall"; // "spyfall" | "taboo" | "feud" | "court" | "telephone"
     let nahlaRaf = null;
     let nahlaPlaying = false;
     let nahlaLastResult = null;
@@ -26179,7 +26540,9 @@
     }
     function isUserBusyDrawing() {
       return (activeArcade && aTab === "monster" && (activeStroke !== null || drawStrokes.length > 0))
-        || (activeArcade && aTab === "nahla" && (nahlaPlaying || nahlaPaused));
+        || (activeArcade && aTab === "nahla" && (nahlaPlaying || nahlaPaused))
+        || (activeArcade && aTab === "table" && tableSub === "taboo" && tabooTurn.active)
+        || (activeArcade && aTab === "table" && tableSub === "telephone" && (telStroke !== null || telStrokes.length > 0 || telPass.active));
     }
     function captureFormDrafts() {
       const app = document.getElementById("arcadeApp");
@@ -26225,6 +26588,12 @@
       const prevRound = aData.buzzer?.roundId || 0;
       const prevRelayStep = monMode === "relay" ? currentDrawStep() : null;
       const prevDraftId = aData.monsterDraft?.id || null;
+      const prevSpyRound = aData.spyfall?.roundId || 0;
+      const prevFeudRound = aData.feud?.roundId || 0;
+      const prevCourtRound = aData.court?.roundId || 0;
+      const prevTelRound = aData.telephone?.roundId || 0;
+      const prevTelStep = aData.telephone?.stepIndex || 0;
+      const prevTelStatus = aData.telephone?.status || "lobby";
 
       if (patch.kind === "full") {
         aData = normArcade(patch.data);
@@ -26239,10 +26608,33 @@
       }
       saveState();
 
+      // Reset per-round local privacy & input cursors when a new round starts remotely!
+      if ((aData.spyfall?.roundId || 0) !== prevSpyRound) {
+        if (spyAutoHideTimer) { clearTimeout(spyAutoHideTimer); spyAutoHideTimer = null; }
+        spyLiveRevealed = false; spyPassIdx = 0; spyPassRevealed = false; spyCrossed = {}; spyPassVoter = aPlayer;
+      }
+      if ((aData.feud?.roundId || 0) !== prevFeudRound) {
+        feudPassPlayer = aPlayer;
+      }
+      if ((aData.court?.roundId || 0) !== prevCourtRound) {
+        courtPassPlayer = aPlayer;
+      }
+      const telChanged = (aData.telephone?.roundId || 0) !== prevTelRound
+        || (aData.telephone?.stepIndex || 0) !== prevTelStep
+        || (aData.telephone?.status || "lobby") !== prevTelStatus;
+
       if (activeArcade) {
         if (aTab === "buzzer") {
           if ((aData.buzzer.buzzes?.length || 0) > prevBuzzCount && prevBuzzCount === 0) playSfx("buzz");
           else if ((aData.buzzer.roundId || 0) > prevRound) playSfx("ding");
+        }
+        // Check if Telephone live step/round changed underneath in-progress strokes or caption
+        if (aTab === "table" && tableSub === "telephone" && !telPass.active && telChanged) {
+          const hadStrokes = telStrokes.length > 0;
+          telStrokes = []; telStroke = null;
+          if (hadStrokes) toast(getLang() === "es" ? "¡La cadena avanzó al siguiente paso!" : "Telephone chain advanced to the next step!");
+          renderArcade(false);
+          return;
         }
         // Check if Live Relay step changed underneath in-progress strokes
         const nextRelayStep = monMode === "relay" ? currentDrawStep() : null;
@@ -26438,6 +26830,7 @@
       const tabMap = [
         ["arcTabHome", s.tabHome, "arcHomeCount"],
         ["arcTabNahla", s.tabNahla, "arcNahlaCount"],
+        ["arcTabTable", s.tabTable, "arcTableCount"],
         ["arcTabMonster", s.tabMonster, "arcMonsterCount"],
         ["arcTabBluff", s.tabBluff, "arcBluffCount"],
         ["arcTabLikely", s.tabLikely, "arcLikelyCount"],
@@ -26447,7 +26840,7 @@
       tabMap.forEach(([id, label, cid]) => {
         const b = document.getElementById(id);
         if (!b) return;
-        const defCnt = cid === "arcHomeCount" ? "25" : cid === "arcNahlaCount" ? "4" : "0";
+        const defCnt = cid === "arcHomeCount" ? "30" : cid === "arcNahlaCount" ? "4" : cid === "arcTableCount" ? "5" : "0";
         const cnt = document.getElementById(cid)?.textContent || defCnt;
         b.innerHTML = `${esc(label)} <span class="tab-count" id="${cid}">${esc(cnt)}</span>`;
         const on = b.dataset.atab === aTab;
@@ -26460,7 +26853,7 @@
       if (tabsEl) tabsEl.setAttribute("aria-label", s.ariaTabs);
       if (appEl) {
         appEl.setAttribute("aria-label", s.ariaPanel);
-        const tabIdMap = { home: "arcTabHome", nahla: "arcTabNahla", monster: "arcTabMonster", bluff: "arcTabBluff", likely: "arcTabLikely", buzzer: "arcTabBuzzer", vault: "arcTabVault" };
+        const tabIdMap = { home: "arcTabHome", nahla: "arcTabNahla", table: "arcTabTable", monster: "arcTabMonster", bluff: "arcTabBluff", likely: "arcTabLikely", buzzer: "arcTabBuzzer", vault: "arcTabVault" };
         appEl.setAttribute("aria-labelledby", tabIdMap[aTab] || "arcTabHome");
       }
       if (pill) { pill.setAttribute("title", s.syncTitle); pill.setAttribute("data-sync", aSyncMode); }
@@ -26759,6 +27152,18 @@
       if (buzzLead) {
         liveChips.push(`<button type="button" class="arc-live-jump" data-arc-launch="buzzer">🚨 ${esc(es ? `Timbre #${aData.buzzer.roundId}: ${buzzLead.player}` : `Buzzer #${aData.buzzer.roundId}: ${buzzLead.player}`)}</button>`);
       }
+      if (aData.spyfall && aData.spyfall.status !== "lobby") {
+        liveChips.push(`<button type="button" class="arc-live-jump" data-arc-launch="table:spyfall">🕵️ ${esc(es ? "Espía en curso" : "Spyfall Live")} →</button>`);
+      }
+      if (aData.feud && (aData.feud.status === "survey" || aData.feud.status === "board")) {
+        liveChips.push(`<button type="button" class="arc-live-jump" data-arc-launch="table:feud">📋 ${esc(es ? "Encuesta Feud viva" : "Table Feud Live")} →</button>`);
+      }
+      if (aData.court && (aData.court.status === "open" || aData.court.status === "voting")) {
+        liveChips.push(`<button type="button" class="arc-live-jump" data-arc-launch="table:court">⚖️ ${esc(es ? "Corte de Nahla abierta" : "Court of Nahla in Session")} →</button>`);
+      }
+      if (aData.telephone && aData.telephone.status === "playing") {
+        liveChips.push(`<button type="button" class="arc-live-jump" data-arc-launch="table:telephone">📞 ${esc(es ? "Teléfono Roto activo" : "Telephone Chain Live")} →</button>`);
+      }
 
       const xThumb = (id) => (typeof window.getThumbImg === "function" ? window.getThumbImg(id) : `assets/${id}.jpg?v=5`);
       const nThumb = (fn) => (typeof window.getNyeImg === "function" ? window.getNyeImg(fn) : `assets/nye/${fn}`);
@@ -26795,6 +27200,45 @@
               ...s.libTiles.bark,
               stat: topBark ? `🏆 ${Number(topBark.score).toLocaleString()} · ${topBark.player}` : (es ? "NUEVO" : "NEW"),
               statCls: topBark ? "gold" : "hot"
+            }
+          ]
+        },
+        {
+          id: "table",
+          cls: "",
+          title: s.libShelfTable,
+          desc: s.libShelfTableDesc,
+          actionHtml: "",
+          tiles: [
+            {
+              launch: "table:spyfall", imgSrc: ARC_COVER("cover-spyfall.jpg"), cta: s.libPlayCta,
+              ...s.libTiles.tSpyfall,
+              stat: aData.spyfall?.status && aData.spyfall.status !== "lobby" ? (es ? "EN VIVO" : "LIVE") : (es ? "NUEVO" : "NEW"),
+              statCls: "hot"
+            },
+            {
+              launch: "table:taboo", imgSrc: ARC_COVER("cover-taboo.jpg"), cta: s.libPlayCta,
+              ...s.libTiles.tTaboo,
+              stat: (aData.taboo?.teamA?.score || aData.taboo?.teamB?.score) ? `${aData.taboo.teamA.score}–${aData.taboo.teamB.score}` : "60+ CARDS",
+              statCls: "gold"
+            },
+            {
+              launch: "table:feud", imgSrc: ARC_COVER("cover-feud.jpg"), cta: s.libPlayCta,
+              ...s.libTiles.tFeud,
+              stat: aData.feud?.status === "survey" ? (es ? "VOTANDO" : "POLLING") : (aData.feud?.teamA || aData.feud?.teamB) ? `${aData.feud.teamA}–${aData.feud.teamB}` : (es ? "NUEVO" : "NEW"),
+              statCls: aData.feud?.status === "survey" ? "hot" : "gold"
+            },
+            {
+              launch: "table:court", imgSrc: ARC_COVER("cover-court.jpg"), cta: s.libPlayCta,
+              ...s.libTiles.tCourt,
+              stat: aData.court?.status === "open" || aData.court?.status === "voting" ? (es ? "EN SESIÓN" : "IN SESSION") : (es ? "NUEVO" : "NEW"),
+              statCls: "hot"
+            },
+            {
+              launch: "table:telephone", imgSrc: ARC_COVER("cover-telephone.jpg"), cta: s.libPlayCta,
+              ...s.libTiles.tPhone,
+              stat: aData.telephone?.status === "playing" ? (es ? "EN VIVO" : "LIVE") : `${(aData.telephone?.archive || []).length} ${es ? "CADENAS" : "CHAINS"}`,
+              statCls: aData.telephone?.status === "playing" ? "hot" : ""
             }
           ]
         },
@@ -26902,8 +27346,9 @@
 
       const visibleShelves = arcShelfFilter === "all" ? shelves : shelves.filter(sh => sh.id === arcShelfFilter);
       const filters = [
-        ["all", `${s.libAll} (25)`],
+        ["all", `${s.libAll} (30)`],
         ["nahla", `${s.libNahla} (4)`],
+        ["table", `${s.libTable} (5)`],
         ["party", `${s.libParty} (3)`],
         ["studio", `${s.libStudio} (2)`],
         ["xmas", `${s.libXmas} (6)`],
@@ -30288,16 +30733,1252 @@
       `;
     }
 
+    // ===== DINNER TABLE PARTY GAMES (SPYFALL, TABOO, FEUD, COURT OF NAHLA, TELEPHONE) =====
+    const SPYFALL_SCENES = [
+      { id: "sf_welling", vibe: "chaos", title: "Christmas Beef Wellington Kitchen", roles: ["Head Chef", "Pastry Wrapper", "Oven Thermometer Guard", "Panicked Sous-Chef", "Gravy Stirrer", "Taste Tester", "Nahla Waiting for Scraps"] },
+      { id: "sf_dumplings", vibe: "wholesome", title: "Dumplings Day Folding Station", roles: ["Pleat Perfectionist", "Over-Stuffer", "Lamb & Chive Mixer", "Baby Bok Choy Chopper", "Dipping Sauce Sommelier", "Steamer Watch", "Wrapper Thief"] },
+      { id: "sf_sp", vibe: "roast", title: "Sip & Paint Art Studio", roles: ["Pretentious Art Critic", "Bob Ross Wannabe", "Wine Refiller", "Secret Copier", "Glitter Overuser", "Auctioneer", "Signature Forger"] },
+      { id: "sf_ensuite", vibe: "roast", title: "Ensuite Bathroom Scrub Shift", roles: ["Red-Cloth Enforcer", "Squeegee Pro", "Mirror Polisher", "Marble Soap Mixer", "Supervisor Doing Nothing", "Bucket Carrier", "Music DJ"] },
+      { id: "sf_bed_peru", vibe: "wholesome", title: "Midnight Under the Bed in Peru", roles: ["Peeled Potato Finder", "Unpeeled Potato Victim", "12-Grape Speed Eater", "Yellow Underwear Believer", "Suitcase Sprinter", "Pisco Pourer", "Countdown Shouter"] },
+      { id: "sf_brie", vibe: "wholesome", title: "Afternoon Baked Brie & Charcuterie Grazing", roles: ["Cheese Hoarder", "Sausage Roll Guard", "Cocktail Bartender", "Board Stylist", "Crackers Replenisher", "Early Snacker", "Nahla Sniffing the Table"] },
+      { id: "sf_basement", vibe: "chaos", title: "Basement Shark Vacuum & Mop Mission", roles: ["Shark Vacuum Pilot", "Dry-Pass Inspector", "Mop Pad Swapper", "Furniture Lifter", "Baseboard Duster", "Stairway Lookout", "Break-Taker"] },
+      { id: "sf_oven", vibe: "chaos", title: "Pass the Oven 19:30 Crunch Time", roles: ["Rack #1 Commander", "Roast Potato Turner", "Yorkshire Watch", "Timers Coordinator", "Gravy Emergency Medic", "Table Setter", "Guest Asking 'Is It Ready?'"] },
+      { id: "sf_nahla_heist", vibe: "wholesome", title: "Nahla's Midnight Living Room Toy Heist", roles: ["Chuckit! Glow Ball", "Yellow Earth Rated Toy", "Battle-Scarred Mitre Ball", "Pink Floral Bunny", "Orange BOO!! Plush", "Sleepy Human", "Sneaky Schnauzer"] },
+      { id: "sf_punch", vibe: "wholesome", title: "Holiday Cocktail & Punch Bar", roles: ["Cranberry Sumac Mixer", "Chai Hot Toddy Brewer", "Champagne Popper", "Ice Runner", "Heavy Pourer", "Mocktail Critic", "Toast Master"] },
+      { id: "sf_grocery", vibe: "chaos", title: "Christmas Eve Grocery Store Dash", roles: ["Cart Driver", "List Checker", "Last-Minute Brie Hunter", "Fresh Herbs Sniffer", "Bakery Line Waiter", "Impulse Snack Buyer", "Checkout Bagger"] },
+      { id: "sf_muneco", vibe: "roast", title: "New Year's Muñeco Effigy Workshop", roles: ["Bad-Vibes Writer", "Old-Clothes Donor", "Stuffing Engineer", "Match Holder", "Lentil Pocket Stuffer", "Photographer", "Safety Officer"] },
+      { id: "sf_leftovers", vibe: "roast", title: "Boxing Day Fridge Leftovers Raid", roles: ["Cold Ham Slicer", "Mac & Cheese Scooper", "Tupperware Archaeologist", "Apple Pie Breakfast Defender", "Gravy Drinker", "Dishwasher Avoider", "Fridge Door Starer"] },
+      { id: "sf_auction", vibe: "roast", title: "S&P Gallery High-Stakes Auction", roles: ["Bidding War Instigator", "Fake Billionaire", "Paddle Waver", "Gallery Curator", "Blushing Artist", "Security Guard", "Art Forger"] },
+      { id: "sf_airport", vibe: "chaos", title: "Holiday Travel Airport Gate", roles: ["3-Hours-Early Planner", "Gate Sprinter", "Duty-Free Shopper", "Overweight Bag Repacker", "Boarding Pass Fumbling", "Snack Smuggler", "Window Seat Guard"] },
+      { id: "sf_couch", vibe: "wholesome", title: "Post-Dinner Food Coma Couch", roles: ["Blanket Hog", "Remote Controller", "Pretending Not to Sleep", "Dessert Second-Winder", "Nahla Belly Rubber", "Board Game Instigator", "Tea Kettle Boiler"] }
+    ];
+
+    const TABOO_CARDS = [
+      // Christmas Menu
+      { word: "Beef Wellington", forbidden: ["beef", "pastry", "mushroom", "roast"], cat: "Christmas", vibe: "wholesome" },
+      { word: "Sausage Rolls", forbidden: ["pork", "pastry", "afternoon", "baked"], cat: "Christmas", vibe: "wholesome" },
+      { word: "Baked Brie", forbidden: ["cheese", "warm", "jam", "crackers"], cat: "Christmas", vibe: "wholesome" },
+      { word: "Pigs in Blankets", forbidden: ["bacon", "sausage", "wrapped", "pork"], cat: "Christmas", vibe: "wholesome" },
+      { word: "Roast Potatoes", forbidden: ["crispy", "oven", "spud", "duck"], cat: "Christmas", vibe: "wholesome" },
+      { word: "Arroz Árabe", forbidden: ["rice", "raisins", "coca-cola", "noodles"], cat: "Christmas", vibe: "wholesome" },
+      { word: "Cranberry Punch", forbidden: ["sumac", "drink", "red", "cocktail"], cat: "Christmas", vibe: "wholesome" },
+      { word: "Chai Hot Toddy", forbidden: ["whiskey", "tea", "warm", "spice"], cat: "Christmas", vibe: "wholesome" },
+      { word: "Macarons", forbidden: ["black", "white", "cookie", "french"], cat: "Christmas", vibe: "wholesome" },
+      { word: "Classic Apple Pie", forbidden: ["crust", "dessert", "cinnamon", "baked"], cat: "Christmas", vibe: "wholesome" },
+      { word: "Rack of Pork", forbidden: ["crackling", "roast", "ribs", "meat"], cat: "Christmas", vibe: "wholesome" },
+      { word: "Brussels Sprouts", forbidden: ["green", "vegetable", "roast", "bacon"], cat: "Christmas", vibe: "wholesome" },
+      { word: "Charcuterie Board", forbidden: ["cheese", "meat", "olives", "grapes"], cat: "Christmas", vibe: "wholesome" },
+      { word: "Pass the Oven", forbidden: ["game", "time", "order", "cooking"], cat: "Christmas", vibe: "chaos" },
+      { word: "Mise en Place", forbidden: ["prep", "french", "schedule", "kitchen"], cat: "Christmas", vibe: "wholesome" },
+      // Dumplings Day
+      { word: "Chinese Chives", forbidden: ["lamb", "green", "garlic", "onion"], cat: "Dumplings", vibe: "wholesome" },
+      { word: "Baby Bok Choy", forbidden: ["cabbage", "green", "pork", "vegetable"], cat: "Dumplings", vibe: "wholesome" },
+      { word: "Pork & Prawn Filling", forbidden: ["shrimp", "meat", "dumpling", "mix"], cat: "Dumplings", vibe: "wholesome" },
+      { word: "Chestnut Mushrooms", forbidden: ["tofu", "vegetarian", "spinach", "fungi"], cat: "Dumplings", vibe: "wholesome" },
+      { word: "Coriander", forbidden: ["cilantro", "herb", "lamb", "soap"], cat: "Dumplings", vibe: "roast" },
+      { word: "Dumpling Wrapper", forbidden: ["dough", "fold", "circle", "store"], cat: "Dumplings", vibe: "wholesome" },
+      { word: "Chili Oil", forbidden: ["spicy", "sauce", "dip", "red"], cat: "Dumplings", vibe: "wholesome" },
+      { word: "Pan-Fried Potstickers", forbidden: ["crispy", "skillet", "steam", "bottom"], cat: "Dumplings", vibe: "wholesome" },
+      // Nahla & Her 5 Toys
+      { word: "Nahla", forbidden: ["dog", "schnauzer", "miniature", "beard"], cat: "Nahla", vibe: "wholesome" },
+      { word: "Chuckit! Glow Ball", forbidden: ["green", "dark", "glow", "fetch"], cat: "Nahla", vibe: "wholesome" },
+      { word: "Earth Rated Toy", forbidden: ["yellow", "bounce", "erratic", "rubber"], cat: "Nahla", vibe: "chaos" },
+      { word: "Mitre Soccer Ball", forbidden: ["chewed", "football", "yellow", "kick"], cat: "Nahla", vibe: "roast" },
+      { word: "Pink Floral Bunny", forbidden: ["ears", "plush", "rabbit", "stuffed"], cat: "Nahla", vibe: "wholesome" },
+      { word: "BOO!! Ghost Plush", forbidden: ["orange", "halloween", "spooky", "squeak"], cat: "Nahla", vibe: "chaos" },
+      { word: "Zoomies", forbidden: ["fast", "run", "crazy", "couch"], cat: "Nahla", vibe: "chaos" },
+      { word: "Radar Ears", forbidden: ["listen", "big", "jump", "hear"], cat: "Nahla", vibe: "wholesome" },
+      // Cleaner Roster
+      { word: "Red Microfiber Cloth", forbidden: ["toilet", "bathroom", "color", "rag"], cat: "Roster", vibe: "roast" },
+      { word: "Shark Vacuum", forbidden: ["floor", "suck", "dust", "broom"], cat: "Roster", vibe: "wholesome" },
+      { word: "Shower Squeegee", forbidden: ["glass", "water", "door", "wipe"], cat: "Roster", vibe: "wholesome" },
+      { word: "Task Overlap", forbidden: ["busy", "helper", "conflict", "same"], cat: "Roster", vibe: "roast" },
+      { word: "Spin & Assign", forbidden: ["wheel", "random", "chore", "luck"], cat: "Roster", vibe: "chaos" },
+      { word: "Marble Countertop", forbidden: ["stone", "soap", "acid", "vinegar"], cat: "Roster", vibe: "wholesome" },
+      { word: "Dust Behind Perfumes", forbidden: ["lift", "shelf", "spray", "bottles"], cat: "Roster", vibe: "roast" },
+      { word: "Basement Floor", forbidden: ["downstairs", "mop", "level", "room"], cat: "Roster", vibe: "wholesome" },
+      // Peru New Year
+      { word: "Las Tres Papas", forbidden: ["potato", "bed", "peeled", "fortune"], cat: "Peru NYE", vibe: "wholesome" },
+      { word: "12 Grapes at Midnight", forbidden: ["uvas", "wish", "twelve", "eat"], cat: "Peru NYE", vibe: "chaos" },
+      { word: "Yellow Underwear", forbidden: ["luck", "color", "wear", "new"], cat: "Peru NYE", vibe: "roast" },
+      { word: "Suitcase Walk", forbidden: ["travel", "block", "luggage", "run"], cat: "Peru NYE", vibe: "chaos" },
+      { word: "Lentils in Pockets", forbidden: ["money", "beans", "wealth", "lentejas"], cat: "Peru NYE", vibe: "wholesome" },
+      { word: "Under the Table", forbidden: ["love", "midnight", "crawl", "partner"], cat: "Peru NYE", vibe: "roast" },
+      { word: "El Ekeko", forbidden: ["statue", "doll", "abundance", "miniature"], cat: "Peru NYE", vibe: "wholesome" },
+      { word: "Baño de Florecimiento", forbidden: ["flowers", "bath", "herbs", "cleanse"], cat: "Peru NYE", vibe: "wholesome" },
+      { word: "Panetón", forbidden: ["bread", "christmas", "sweet", "fruit"], cat: "Peru NYE", vibe: "wholesome" },
+      { word: "Pisco Sour", forbidden: ["peru", "cocktail", "lime", "egg"], cat: "Peru NYE", vibe: "wholesome" },
+      // S&P Gallery & Family Party
+      { word: "Sip & Paint", forbidden: ["wine", "canvas", "brush", "art"], cat: "S&P Gallery", vibe: "wholesome" },
+      { word: "Fake Art Critic", forbidden: ["blurb", "review", "pretentious", "museum"], cat: "S&P Gallery", vibe: "roast" },
+      { word: "Absurd Auction Bid", forbidden: ["price", "money", "million", "painting"], cat: "S&P Gallery", vibe: "roast" },
+      { word: "Moon & Sky Hard Mode", forbidden: ["crop", "paint", "signature", "guess"], cat: "S&P Gallery", vibe: "chaos" },
+      { word: "VIP Password", forbidden: ["lock", "clear", "reset", "secret"], cat: "Family Hub", vibe: "roast" },
+      { word: "Exquisite Corpse", forbidden: ["monster", "fold", "draw", "head"], cat: "Arcade", vibe: "chaos" },
+      { word: "2027 Time Capsule", forbidden: ["wax", "seal", "prediction", "future"], cat: "Arcade", vibe: "wholesome" },
+      { word: "Overheard Quote", forbidden: ["said", "funny", "vault", "yearbook"], cat: "Arcade", vibe: "roast" },
+      { word: "Live Game Buzzer", forbidden: ["fast", "button", "press", "millisecond"], cat: "Arcade", vibe: "chaos" },
+      { word: "Food Coma", forbidden: ["sleep", "full", "couch", "nap"], cat: "Holiday", vibe: "roast" },
+      { word: "Backseat Chef", forbidden: ["kitchen", "advice", "cook", "annoying"], cat: "Holiday", vibe: "roast" },
+      { word: "Double Dipping", forbidden: ["sauce", "chip", "bowl", "gross"], cat: "Holiday", vibe: "roast" },
+      { word: "Midnight Snack Raid", forbidden: ["fridge", "late", "eat", "sneak"], cat: "Holiday", vibe: "chaos" }
+    ];
+
+    const TABOO_TWISTS = [
+      { id: "normal", en: "Standard Rules", es: "Reglas Normales", mult: 1 },
+      { id: "double", en: "🔥 2× DOUBLE POINTS CARD!", es: "🔥 ¡CARTA DOBLE PUNTOS ×2!", mult: 2 },
+      { id: "oneword", en: "⚡ CHAOS: 1-Word Clues Only (max 3 words)!", es: "⚡ CAOS: ¡Solo pistas de 1 palabra!", mult: 2 },
+      { id: "whisper", en: "🤫 CHAOS: Whisper Mode Only!", es: "🤫 CAOS: ¡Solo susurrando!", mult: 2 },
+      { id: "act", en: "🎭 CHAOS: Act It Out (No Talking)!", es: "🎭 CAOS: ¡Mímica sin hablar!", mult: 2 }
+    ];
+
+    // Local runtime state for Table Games (never wiped by unrelated remote patches!)
+    let spySelectedPlayers = DEFAULT_PEOPLE.slice();
+    let spyPassIdx = 0;
+    let spyPassRevealed = false;
+    let spyLiveRevealed = false;
+    let spyAutoHideTimer = null;
+    let spyPassVoter = aPlayer;
+    let spyCrossed = {};
+    let spyDurationDraft = 240;
+    let spyModeDraft = "live";
+    let spyVibeFilter = "mixed";
+    let spyTimerIv = null;
+
+    let tabooVibeFilter = "mixed";
+    let tabooChaosOn = true;
+    let tabooDeck = [];
+    let tabooTurn = { active: false, team: "A", timeLeft: 60, pts: 0, got: 0, bad: 0, skipped: 0, card: null, twist: TABOO_TWISTS[0], iv: null, summary: null };
+
+    let feudVibeFilter = "mixed";
+    let feudPassPlayer = aPlayer;
+
+    let courtStyleDraft = "quiplash";
+    let courtVibeFilter = "mixed";
+    let courtPassPlayer = aPlayer;
+    let courtPassVoter = aPlayer;
+    let courtTimer = { left: 30, iv: null, running: false };
+
+    let telModeDraft = "pass";
+    let telSelectedPlayers = DEFAULT_PEOPLE.slice(0, 5);
+    let telStepsDraft = 5;
+    let telPass = { active: false, players: [], stepIdx: 0, curtain: false, chain: null, reveal: false };
+    let telStrokes = [];
+    let telStroke = null;
+    let telColor = PALETTE[0].hex;
+    let telSize = 6;
+    let telEraser = false;
+    let telRevealChainIdx = 0;
+    let telViewingArchiveIdx = null;
+
+    function stopTableTimers() {
+      if (spyTimerIv) { clearInterval(spyTimerIv); spyTimerIv = null; }
+      if (spyAutoHideTimer) { clearTimeout(spyAutoHideTimer); spyAutoHideTimer = null; }
+      if (tabooTurn.iv) { clearInterval(tabooTurn.iv); tabooTurn.iv = null; }
+      tabooTurn.active = false;
+      if (courtTimer.iv) { clearInterval(courtTimer.iv); courtTimer.iv = null; courtTimer.running = false; }
+    }
+
+    function vibeBadgeHtml(vibe, es) {
+      if (vibe === "roast") return `<span class="tbl-pill roast">🔥 ${es ? "Roast" : "Roast"}</span>`;
+      if (vibe === "chaos") return `<span class="tbl-pill chaos">⚡ ${es ? "Caos" : "Chaos"}</span>`;
+      if (vibe === "wholesome") return `<span class="tbl-pill wholesome">✨ ${es ? "Sano" : "Wholesome"}</span>`;
+      return `<span class="tbl-pill">🎲 ${es ? "Mixto" : "Mixed"}</span>`;
+    }
+
+    function allSpyfallScenes() {
+      return [...(aData.spyfall?.customScenes || []), ...SPYFALL_SCENES];
+    }
+    function allTabooCards() {
+      return [...(aData.taboo?.customCards || []), ...TABOO_CARDS];
+    }
+
+    function nextTabooCard() {
+      const pool = allTabooCards().filter(c => tabooVibeFilter === "mixed" || c.vibe === tabooVibeFilter);
+      const src = pool.length ? pool : allTabooCards();
+      if (!tabooDeck.length) {
+        tabooDeck = src.slice().sort(() => Math.random() - 0.5);
+      }
+      const card = tabooDeck.pop();
+      let twist = TABOO_TWISTS[0];
+      if (tabooChaosOn && Math.random() < 0.3) {
+        twist = TABOO_TWISTS[1 + Math.floor(Math.random() * (TABOO_TWISTS.length - 1))];
+      }
+      tabooTurn.card = card;
+      tabooTurn.twist = twist;
+    }
+
+    function finishTabooTurn() {
+      if (tabooTurn.iv) { clearInterval(tabooTurn.iv); tabooTurn.iv = null; }
+      tabooTurn.active = false;
+      const team = tabooTurn.team === "B" ? "B" : "A";
+      const teamName = team === "A" ? aData.taboo.teamA.name : aData.taboo.teamB.name;
+      const delta = tabooTurn.pts;
+      tabooTurn.summary = { teamName, delta, got: tabooTurn.got, bad: tabooTurn.bad, skipped: tabooTurn.skipped };
+      playSfx(delta > 0 ? "tada" : "trombone");
+      if (team === "A") aData.taboo.teamA.score = (aData.taboo.teamA.score || 0) + delta;
+      else aData.taboo.teamB.score = (aData.taboo.teamB.score || 0) + delta;
+      aData.taboo.activeTeam = team === "A" ? "B" : "A";
+      saveState();
+      renderArcade();
+      sendOp({ type: "arcadeTabooAction", action: "score", team, delta });
+    }
+
+    function startTabooTurn() {
+      stopTableTimers();
+      tabooDeck = [];
+      const sec = aData.taboo?.turnSec || 60;
+      const team = aData.taboo?.activeTeam === "B" ? "B" : "A";
+      tabooTurn = { active: true, team, timeLeft: sec, pts: 0, got: 0, bad: 0, skipped: 0, card: null, twist: TABOO_TWISTS[0], iv: null, summary: null };
+      nextTabooCard();
+      playSfx("ding");
+      renderArcade();
+      tabooTurn.iv = setInterval(() => {
+        if (!tabooTurn.active || !activeArcade || aTab !== "table" || tableSub !== "taboo") {
+          clearInterval(tabooTurn.iv); tabooTurn.iv = null; tabooTurn.active = false; return;
+        }
+        tabooTurn.timeLeft--;
+        const el = document.getElementById("tbTimerVal");
+        if (el) {
+          el.textContent = `${tabooTurn.timeLeft}s`;
+          el.classList.toggle("urgent", tabooTurn.timeLeft <= 10);
+        }
+        if (tabooTurn.timeLeft <= 5 && tabooTurn.timeLeft > 0) playSfx("pop");
+        if (tabooTurn.timeLeft <= 0) finishTabooTurn();
+      }, 1000);
+    }
+
+    function startSpyfallCountdown() {
+      if (spyTimerIv) { clearInterval(spyTimerIv); spyTimerIv = null; }
+      const sf = aData.spyfall;
+      if (!sf || sf.status !== "playing") return;
+      if (sf.mode === "pass" && spyPassIdx < sf.players.length) return;
+      const tick = () => {
+        const el = document.getElementById("sfTimerVal");
+        if (!el || !activeArcade || aTab !== "table" || tableSub !== "spyfall" || aData.spyfall.status !== "playing") {
+          clearInterval(spyTimerIv); spyTimerIv = null; return;
+        }
+        const elapsed = Math.floor((Date.now() - (aData.spyfall.startedAt || Date.now())) / 1000);
+        const left = Math.max(0, (aData.spyfall.durationSec || 240) - elapsed);
+        const mm = Math.floor(left / 60), ss = String(left % 60).padStart(2, "0");
+        el.textContent = `${mm}:${ss}`;
+        el.classList.toggle("urgent", left <= 30);
+        if (left === 0) {
+          clearInterval(spyTimerIv); spyTimerIv = null;
+          playSfx("buzz");
+        }
+      };
+      tick();
+      spyTimerIv = setInterval(tick, 500);
+    }
+
+    function renderSpyfallGame(es) {
+      const sf = aData.spyfall;
+      const scenes = allSpyfallScenes();
+      const fmtSec = (sec) => `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`;
+
+      if (sf.status === "lobby") {
+        return `
+          <div class="tbl-meta-row">
+            <span class="tbl-pill">⏱ 6–10 min</span>
+            <span class="tbl-pill">🕵️ ${es ? "Deducción Social" : "Social Deduction"}</span>
+            <span class="tbl-pill chaos">📱 ${es ? "Cada Teléfono o 1 Teléfono" : "Own Phone or Pass-One"}</span>
+          </div>
+          <p class="arc-sub">${esc(es
+            ? "Todos reciben el mismo lugar secreto de estas vacaciones excepto 1 Espía (¡Nahla disfrazada!). Hagan preguntas en la mesa para descubrir al Espía antes de que adivine el lugar."
+            : "Everyone gets the same secret holiday scene except 1 Secret Spy (Nahla in disguise!). Ask clever table questions to expose the Spy before they guess the secret scene!")}</p>
+
+          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+            <div class="arc-mode-seg" role="group">
+              <button type="button" class="arc-mode-btn ${spyModeDraft === "live" ? "active" : ""}" data-sfmode="live">📱 ${esc(es ? "Cada Teléfono" : "Everyone's Phone")}</button>
+              <button type="button" class="arc-mode-btn ${spyModeDraft === "pass" ? "active" : ""}" data-sfmode="pass">🤝 ${esc(es ? "Pasar 1 Teléfono" : "Pass 1 Phone")}</button>
+            </div>
+            <div class="arc-mode-seg" role="group">
+              <button type="button" class="arc-mode-btn ${spyDurationDraft === 150 ? "active" : ""}" data-sfdur="150">⚡ 2:30</button>
+              <button type="button" class="arc-mode-btn ${spyDurationDraft === 240 ? "active" : ""}" data-sfdur="240">⏱ 4:00</button>
+              <button type="button" class="arc-mode-btn ${spyDurationDraft === 360 ? "active" : ""}" data-sfdur="360">🕯 6:00</button>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-bottom:10px;">
+            <strong style="font-size:12.5px;">${esc(es ? "Estilo de Escenas:" : "Scene Vibe:")}</strong>
+            <div class="arc-mode-seg">
+              ${[["mixed", es ? "🎲 Todo Mezclado" : "🎲 Mix It Up"], ["wholesome", es ? "✨ Sano" : "✨ Wholesome"], ["roast", "🔥 Roast"], ["chaos", es ? "⚡ Caos" : "⚡ Chaos"]].map(([id, lbl]) => `
+                <button type="button" class="arc-mode-btn ${spyVibeFilter === id ? "active" : ""}" data-sfvibe="${id}">${esc(lbl)}</button>
+              `).join("")}
+            </div>
+          </div>
+
+          <strong style="font-size:12.5px;">${esc(es ? `¿Quién juega? (${spySelectedPlayers.length} elegidos — mínimo 3):` : `Who's at the table? (${spySelectedPlayers.length} selected — min 3):`)}</strong>
+          <div class="tbl-chip-grid">
+            ${DEFAULT_PEOPLE.map(p => {
+              const on = spySelectedPlayers.includes(p);
+              return `<button type="button" class="tbl-player-chip ${on ? "active" : ""}" data-sfplayer="${esc(p)}" aria-pressed="${on}">${on ? "✓ " : ""}${esc(p)}</button>`;
+            }).join("")}
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button type="button" class="btn-primary" id="sfStartBtn" ${spySelectedPlayers.length < 3 ? "disabled" : ""}>🕵️ ${esc(es ? "Repartir Roles Secretos" : "Deal Secret Roles")}</button>
+            <button type="button" class="btn-outline" data-tbl-clear="spyfall" data-vip-gate="1">${esc(es ? "Reiniciar" : "Reset")}</button>
+          </div>
+
+          <details class="tbl-lore-box">
+            <summary>➕ ${esc(es ? `Añadir escena familiar secreta (${(sf.customScenes || []).length} personalizadas)` : `Add custom family inside-joke scene (${(sf.customScenes || []).length} custom)`)}</summary>
+            <div style="display:grid; gap:8px; margin-top:8px;">
+              <input type="text" id="sfCustomTitle" class="arc-input" maxlength="90" placeholder="${esc(es ? "Ej: Desastre de la Salsa en la Cocina" : "e.g., The Great Gravy Spill of 2026")}" />
+              <input type="text" id="sfCustomRoles" class="arc-input" maxlength="180" placeholder="${esc(es ? "Roles separados por coma (ej: Chef, Testigo, Nahla)" : "Comma-separated roles (e.g., Chef, Witness, Cleanup Crew, Nahla)")}" />
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <select id="sfCustomVibe" class="arc-select">
+                  <option value="mixed">🎲 Mixed</option>
+                  <option value="wholesome">✨ Wholesome</option>
+                  <option value="roast">🔥 Roast</option>
+                  <option value="chaos">⚡ Chaos</option>
+                </select>
+                <button type="button" class="btn-outline" id="sfAddSceneBtn">${esc(es ? "Guardar Escena" : "Save Scene")}</button>
+              </div>
+            </div>
+          </details>
+        `;
+      }
+
+      // Active Playing / Voting / Revealed state
+      const isPass = sf.mode === "pass";
+      const passFinished = isPass && spyPassIdx >= sf.players.length;
+      const viewPlayer = isPass ? sf.players[Math.min(spyPassIdx, sf.players.length - 1)] : aPlayer;
+      const inGame = sf.players.includes(viewPlayer);
+      const isSpy = viewPlayer === sf.spyPlayer;
+      const role = sf.sceneRoleMap?.[viewPlayer] || "Guest";
+      const votesCount = Object.keys(sf.votes || {}).length;
+      const elapsed = Math.floor((Date.now() - (sf.startedAt || Date.now())) / 1000);
+      const left = Math.max(0, (sf.durationSec || 240) - elapsed);
+
+      let cardHtml = "";
+      if (sf.status === "revealed") {
+        const tally = {};
+        for (const suspect of Object.values(sf.votes || {})) tally[suspect] = (tally[suspect] || 0) + 1;
+        const ranked = Object.entries(tally).sort((a, b) => b[1] - a[1]);
+        const topSuspect = ranked[0]?.[0] || "";
+        const caught = topSuspect === sf.spyPlayer;
+        const spyGuessedRight = sf.spyGuess && sf.spyGuess.toLowerCase() === sf.sceneTitle.toLowerCase();
+        cardHtml = `
+          <div class="tbl-secret-box is-spy">
+            <img src="${NAHLA_IMG("nahla-jump.png")}" alt="Nahla" style="height:64px; width:auto; filter:drop-shadow(0 4px 8px rgba(0,0,0,0.45));" />
+            <div style="font-size:12px; letter-spacing:0.1em; text-transform:uppercase; color:#ffc2a6;">${esc(es ? "EL ESPÍA SECRETO ERA" : "THE SECRET SPY WAS")}</div>
+            <h3>🕵️ ${esc(sf.spyPlayer)}</h3>
+            <p style="margin:4px 0 6px; color:#ffe9b3; font-weight:700;">${esc(es ? "Escena Secreta:" : "Secret Scene:")} ${esc(sf.sceneTitle)}</p>
+            ${sf.spyGuess ? `<p style="margin:0 0 6px; color:${spyGuessedRight ? "#8bffa8" : "#ffb3a7"}; font-weight:700;">${esc(sf.spyPlayer)} ${esc(es ? "adivinó:" : "guessed:")} "${esc(sf.spyGuess)}" — ${spyGuessedRight ? (es ? "¡ROBÓ LA VICTORIA! 🏆" : "STOLE THE WIN! 🏆") : (es ? "¡FALLÓ!" : "WRONG!")}</p>` : ""}
+            ${ranked.length ? `<p style="margin:0; font-size:13px; color:#e6f4f2;">${esc(es ? "Votos de la mesa:" : "Table votes:")} ${ranked.map(([n, c]) => `${esc(n)} (${c})`).join(" · ")} — ${caught && !spyGuessedRight ? (es ? "¡LA FAMILIA ATRAPÓ AL ESPÍA! 🎉" : "FAMILY CAUGHT THE SPY! 🎉") : (es ? "¡EL ESPÍA ESCAPÓ! 😈" : "THE SPY ESCAPED! 😈")}</p>` : ""}
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:10px;">
+            <button type="button" class="btn-primary" id="sfBackLobbyBtn">🔄 ${esc(es ? "Nueva Ronda" : "New Round")}</button>
+          </div>
+        `;
+      } else if (isPass && !passFinished) {
+        // Keep card neutral teal during peek so nobody across the table spots a red glow on the Spy!
+        cardHtml = `
+          <div class="tbl-secret-box">
+            <div style="font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:#bfe2dd;">${esc(es ? `Jugador ${spyPassIdx + 1} de ${sf.players.length}` : `Player ${spyPassIdx + 1} of ${sf.players.length}`)}</div>
+            <h3>${esc(es ? `Pasa el teléfono a ${viewPlayer}` : `Hand phone to ${viewPlayer}`)}</h3>
+            ${!spyPassRevealed ? `
+              <p style="color:#d6ebe8; font-size:13px; margin-bottom:12px;">${esc(es ? "Asegúrate de que nadie esté espiando tu pantalla." : "Make sure nobody at the table is peeking!")}</p>
+              <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:center;">
+                <button type="button" class="nahla-play-btn" id="sfPassPeekBtn">👁 ${esc(es ? `Soy ${viewPlayer} — Ver Mi Carta` : `I'm ${viewPlayer} — Peek My Card`)}</button>
+                ${spyPassIdx > 0 ? `<button type="button" class="nahla-sec-btn" id="sfPassBackBtn">← ${esc(es ? "Volver al anterior" : "Previous player")}</button>` : ""}
+              </div>
+            ` : isSpy ? `
+              <div style="font-size:11.5px; letter-spacing:0.08em; text-transform:uppercase; color:#ffe9b3;">${esc(es ? "ROL SECRETO" : "SECRET ROLE")}</div>
+              <h3 style="color:#ffb38a;">🕵️ ${esc(es ? "¡ERES EL ESPÍA!" : "YOU ARE THE SPY!")}</h3>
+              <p style="color:#e6f4f2; font-size:13px; margin-bottom:12px;">${esc(es ? "Escucha las preguntas, disimula y adivina la escena secreta antes de que te atrapen." : "Blend in, answer vaguely, and deduce the secret holiday scene from everyone's clues!")}</p>
+              <button type="button" class="nahla-sec-btn" id="sfPassNextBtn">🙈 ${esc(es ? "Ocultar y Pasar →" : "Hide & Pass →")}</button>
+            ` : `
+              <div style="font-size:11.5px; letter-spacing:0.08em; text-transform:uppercase; color:#9ce8df;">${esc(es ? "ESCENA SECRETA" : "SECRET SCENE")}</div>
+              <h3>${esc(sf.sceneTitle)}</h3>
+              <p style="color:#ffe9b3; font-weight:700; margin-bottom:12px;">${esc(es ? "Tu Rol:" : "Your Role:")} ${esc(role)}</p>
+              <button type="button" class="nahla-sec-btn" id="sfPassNextBtn">🙈 ${esc(es ? "Ocultar y Pasar →" : "Hide & Pass →")}</button>
+            `}
+          </div>
+        `;
+      } else {
+        const activeVoter = isPass ? spyPassVoter : aPlayer;
+        const canSpyGuess = isPass || isSpy;
+        cardHtml = `
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px;">
+            <div>
+              <div style="font-size:11px; text-transform:uppercase; letter-spacing:0.08em; color:var(--ink-muted);">${esc(es ? "Tiempo Restante" : "Time Remaining")}</div>
+              <div class="tbl-timer-big ${left <= 30 ? "urgent" : ""}" id="sfTimerVal">${fmtSec(left)}</div>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:6px;">
+              ${sf.status === "playing" ? `<button type="button" class="btn-primary" id="sfGoVoteBtn">🗳️ ${esc(es ? "Votar al Espía" : "Call a Vote")}</button>` : ""}
+              <button type="button" class="btn-outline" id="sfRevealBtn">👁 ${esc(es ? "Revelar Todo" : "Reveal Spy")}</button>
+            </div>
+          </div>
+
+          ${!isPass ? `
+            <div class="tbl-secret-box">
+              ${!inGame ? `<p style="margin:0; color:#d6ebe8;">${esc(es ? `${aPlayer} es espectador en esta ronda.` : `${aPlayer} is spectating this round.`)}</p>` : !spyLiveRevealed ? `
+                <div style="font-size:12px; color:#bfe2dd; margin-bottom:8px;">${esc(es ? `Carta secreta de ${aPlayer} (se oculta en 6s)` : `${aPlayer}'s Secret Card (auto-hides in 6s)`)}</div>
+                <button type="button" class="nahla-play-btn" id="sfLivePeekBtn">👁 ${esc(es ? "Tocar para Espiar Mi Rol" : "Tap to Peek My Secret Role")}</button>
+              ` : isSpy ? `
+                <div style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:#ffe9b3;">${esc(es ? "ROL SECRETO" : "SECRET ROLE")}</div>
+                <h3 style="color:#ffb38a;">🕵️ ${esc(es ? "¡ERES EL ESPÍA!" : "YOU ARE THE SPY!")}</h3>
+                <p style="color:#e6f4f2; font-size:13px; margin-bottom:10px;">${esc(es ? "Escucha las pistas y adivina la escena en la votación para robar la victoria." : "Blend in—or guess the secret scene during voting to steal the win!")}</p>
+                <button type="button" class="nahla-sec-btn" id="sfLivePeekBtn">🙈 ${esc(es ? "Ocultar Carta" : "Hide Card")}</button>
+              ` : `
+                <div style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:#9ce8df;">${esc(es ? "ESCENA SECRETA" : "SECRET SCENE")}</div>
+                <h3>${esc(sf.sceneTitle)}</h3>
+                <p style="color:#ffe9b3; font-weight:700; margin-bottom:10px;">${esc(es ? "Tu Rol:" : "Your Role:")} ${esc(role)}</p>
+                <button type="button" class="nahla-sec-btn" id="sfLivePeekBtn">🙈 ${esc(es ? "Ocultar Carta" : "Hide Card")}</button>
+              `}
+            </div>
+          ` : `<p class="arc-sub" style="margin-bottom:8px;">${esc(es ? "¡Todos ya vieron su carta! Empiecen a hacer preguntas en la mesa." : "Everyone has seen their card! Start asking 1-sentence questions around the table.")}</p>`}
+
+          ${sf.status === "voting" ? `
+            <div style="background:var(--surface-subtle); border:1.5px solid var(--border-strong); border-radius:10px; padding:12px; margin:10px 0;">
+              <strong style="display:block; margin-bottom:6px;">🗳️ ${esc(es ? `¿Quién es el Espía? (${votesCount}/${sf.players.length} votos)` : `Vote for the Spy! (${votesCount}/${sf.players.length} votes in)`)}</strong>
+              ${isPass ? `
+                <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px; flex-wrap:wrap;">
+                  <label for="sfPassVoterSel" style="font-size:12.5px; font-weight:700;">${esc(es ? "Votando como:" : "Voting as:")}</label>
+                  <select id="sfPassVoterSel" class="arc-select">
+                    ${sf.players.map(p => `<option value="${esc(p)}" ${p === activeVoter ? "selected" : ""}>${esc(p)}${sf.votes?.[p] ? " ✓" : ""}</option>`).join("")}
+                  </select>
+                </div>
+              ` : ""}
+              <div class="tbl-chip-grid">
+                ${sf.players.map(p => {
+                  const picked = sf.votes?.[activeVoter] === p;
+                  return `<button type="button" class="tbl-player-chip ${picked ? "active" : ""}" data-sfvote="${esc(p)}">${picked ? "👉 " : ""}${esc(p)}</button>`;
+                }).join("")}
+              </div>
+              ${canSpyGuess ? `
+                <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;">
+                  <select id="sfSpyGuessSel" class="arc-select" style="flex:1; min-width:170px;">
+                    <option value="">${esc(es ? "Espía: elegir escena para robar…" : "Spy: guess scene to steal win…")}</option>
+                    ${scenes.map(sc => `<option value="${esc(sc.title)}">${esc(sc.title)}</option>`).join("")}
+                  </select>
+                  <button type="button" class="btn-outline" id="sfSpyGuessBtn">🎯 ${esc(es ? "Adivinar Escena" : "Spy Guess!")}</button>
+                </div>
+              ` : ""}
+            </div>
+          ` : ""}
+
+          <details style="margin-top:10px;">
+            <summary style="cursor:pointer; font-size:12.5px; font-weight:700; color:var(--pine);">🗺️ ${esc(es ? `Lista de Escenas Posibles (${scenes.length} — toca para abrir/tachar)` : `Possible Holiday Scenes (${scenes.length} — tap to open & cross off)`)}</summary>
+            <div class="tbl-scene-ref">
+              ${scenes.map(sc => `
+                <button type="button" class="tbl-scene-item ${spyCrossed[sc.id] ? "crossed" : ""}" data-sfcross="${esc(sc.id)}">${esc(sc.title)}</button>
+              `).join("")}
+            </div>
+          </details>
+        `;
+      }
+      return cardHtml;
+    }
+
+    function renderTabooGame(es) {
+      const tb = aData.taboo;
+      const cardsCount = allTabooCards().length;
+      const teamName = tb.activeTeam === "A" ? tb.teamA.name : tb.teamB.name;
+
+      return `
+        <div class="tbl-meta-row">
+          <span class="tbl-pill">⚡ 3–5 min</span>
+          <span class="tbl-pill chaos">🗣️ ${cardsCount} ${es ? "Cartas Familiares" : "Family Cards"}</span>
+          <span class="tbl-pill roast">📱 ${es ? "Pasar 1 Teléfono" : "Pass 1 Phone"}</span>
+        </div>
+
+        <div class="tbl-scoreboard">
+          <div class="tbl-team-box ${tb.activeTeam === "A" ? "active" : ""}">
+            <div style="font-size:12px; font-weight:700; color:var(--pine);">${tb.activeTeam === "A" ? "▶ " : ""}${esc(tb.teamA.name)}</div>
+            <div class="tbl-team-score">${tb.teamA.score || 0}</div>
+          </div>
+          <div class="tbl-team-box ${tb.activeTeam === "B" ? "active" : ""}">
+            <div style="font-size:12px; font-weight:700; color:var(--pine);">${tb.activeTeam === "B" ? "▶ " : ""}${esc(tb.teamB.name)}</div>
+            <div class="tbl-team-score">${tb.teamB.score || 0}</div>
+          </div>
+        </div>
+
+        ${tabooTurn.active && tabooTurn.card ? `
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
+            <span class="tbl-pill">${esc(teamName)} · ${esc(es ? "Puntos turno" : "Turn")}: <strong>${tabooTurn.pts >= 0 ? "+" : ""}${tabooTurn.pts}</strong></span>
+            <div class="tbl-timer-big ${tabooTurn.timeLeft <= 10 ? "urgent" : ""}" id="tbTimerVal">${tabooTurn.timeLeft}s</div>
+          </div>
+          ${tabooTurn.twist && tabooTurn.twist.id !== "normal" ? `<div class="tbl-chaos-banner">${esc(es ? tabooTurn.twist.es : tabooTurn.twist.en)}</div>` : ""}
+          <div class="tbl-taboo-card">
+            <div class="tbl-taboo-head">
+              <div style="font-size:11px; letter-spacing:0.1em; text-transform:uppercase; opacity:0.85;">${esc(tabooTurn.card.cat)}</div>
+              <div class="tbl-taboo-word">${esc(tabooTurn.card.word)}</div>
+            </div>
+            <ul class="tbl-taboo-list">
+              ${tabooTurn.card.forbidden.map(f => `<li>🚫 ${esc(f.toUpperCase())}</li>`).join("")}
+            </ul>
+          </div>
+          <div class="tbl-action-row">
+            <button type="button" class="tbl-big-btn bad" id="tbBadBtn">🚨 ${esc(es ? "TABÚ -1" : "TABOO -1")}</button>
+            <button type="button" class="tbl-big-btn skip" id="tbSkipBtn">⏭ ${esc(es ? "PASAR" : "SKIP")}</button>
+            <button type="button" class="tbl-big-btn good" id="tbGoodBtn">✓ ${esc(es ? "ACIERTO" : "GOT IT")} +${tabooTurn.twist?.mult || 1}</button>
+          </div>
+          <div style="text-align:center; margin-top:10px;">
+            <button type="button" class="btn-outline" id="tbEndEarlyBtn">${esc(es ? "Terminar Turno" : "End Turn Early")}</button>
+          </div>
+        ` : `
+          ${tabooTurn.summary ? `
+            <div style="background:var(--pine-soft); border:1.5px solid var(--border-strong); border-radius:10px; padding:10px 12px; margin-bottom:10px; text-align:center;">
+              <strong>🔔 ${esc(tabooTurn.summary.teamName)}: ${tabooTurn.summary.delta >= 0 ? "+" : ""}${tabooTurn.summary.delta} pts</strong>
+              <div style="font-size:12px; color:var(--ink-secondary);">✓ ${tabooTurn.summary.got} · 🚨 ${tabooTurn.summary.bad} · ⏭ ${tabooTurn.summary.skipped}</div>
+            </div>
+          ` : ""}
+          <p class="arc-sub">${esc(es
+            ? `Turno de ${teamName}: describe la palabra sin decir ninguna de las 4 palabras prohibidas. ¡Alguien del otro equipo vigila tu pantalla!`
+            : `${teamName}'s turn! Describe the bold word without saying any of the 4 forbidden words—one opponent peeks over your shoulder with the buzzer!`)}</p>
+
+          <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:10px;">
+            <div class="arc-mode-seg">
+              ${[["mixed", es ? "🎲 Todo Mezclado" : "🎲 Mix It Up"], ["wholesome", es ? "✨ Sano" : "✨ Wholesome"], ["roast", "🔥 Roast"], ["chaos", es ? "⚡ Caos" : "⚡ Chaos"]].map(([id, lbl]) => `
+                <button type="button" class="arc-mode-btn ${tabooVibeFilter === id ? "active" : ""}" data-tbvibe="${id}">${esc(lbl)}</button>
+              `).join("")}
+            </div>
+            <div class="arc-mode-seg">
+              ${[45, 60, 90].map(sec => `<button type="button" class="arc-mode-btn ${(tb.turnSec || 60) === sec ? "active" : ""}" data-tbsec="${sec}">${sec}s</button>`).join("")}
+            </div>
+            <button type="button" class="tbl-player-chip ${tabooChaosOn ? "active" : ""}" id="tbChaosToggle">⚡ ${esc(es ? "Giros Caos" : "Chaos Twists")}: ${tabooChaosOn ? "ON" : "OFF"}</button>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+            <button type="button" class="nahla-play-btn" id="tbStartBtn">▶ ${esc(es ? `Empezar Turno de ${teamName}` : `Start ${teamName}'s Turn`)}</button>
+            <button type="button" class="btn-outline" data-tbl-clear="taboo" data-vip-gate="1">${esc(es ? "Reiniciar Marcador" : "Reset Scores")}</button>
+          </div>
+
+          <details class="tbl-lore-box">
+            <summary>➕ ${esc(es ? `Añadir carta Tabú familiar (${(tb.customCards || []).length} personalizadas)` : `Add custom family inside-joke card (${(tb.customCards || []).length} custom)`)}</summary>
+            <div style="display:grid; gap:8px; margin-top:8px;">
+              <input type="text" id="tbCustomWord" class="arc-input" maxlength="60" placeholder="${esc(es ? "Palabra secreta (ej: Siesta de Simon)" : "Secret word (e.g., Simon's Post-Dinner Nap)")}" />
+              <input type="text" id="tbCustomForb" class="arc-input" maxlength="140" placeholder="${esc(es ? "4 palabras prohibidas separadas por coma" : "4 forbidden words, comma-separated (e.g., couch, sleep, snore, tired)")}" />
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <select id="tbCustomVibe" class="arc-select">
+                  <option value="mixed">🎲 Mixed</option>
+                  <option value="wholesome">✨ Wholesome</option>
+                  <option value="roast">🔥 Roast</option>
+                  <option value="chaos">⚡ Chaos</option>
+                </select>
+                <button type="button" class="btn-outline" id="tbAddCardBtn">${esc(es ? "Guardar Carta" : "Save Card")}</button>
+              </div>
+            </div>
+          </details>
+        `}
+      `;
+    }
+
+    const FEUD_PROMPTS = [
+      { id: "fd_xmas_dish", vibe: "wholesome", text: "Best dish on the Christmas Menu?", pre: [["Beef Wellington", 34], ["Roast Potatoes", 24], ["Baked Brie", 16], ["Sausage Rolls", 12], ["Classic Apple Pie", 8], ["Arroz Árabe", 6]] },
+      { id: "fd_worst_chore", vibe: "roast", text: "Worst chore on the Cleaner Roster?", pre: [["Scrubbing Toilets (Red Cloth)", 36], ["Basement Vacuum & Mop", 22], ["Shower Glass Squeegee", 16], ["Dusting Behind Perfumes", 12], ["Stairs & Baseboards", 8], ["Kitchen Grease Wipe", 6]] },
+      { id: "fd_nahla_toy", vibe: "wholesome", text: "Which toy will Nahla destroy or lose next?", pre: [["Battle-Scarred Mitre Ball", 34], ["Orange BOO!! Plush", 24], ["Pink Floral Bunny", 18], ["Chuckit! Glow Ball", 14], ["Yellow Earth Rated Toy", 10]] },
+      { id: "fd_nye_trad", vibe: "chaos", text: "Best Peruvian NYE tradition to actually do at midnight?", pre: [["Eat 12 Grapes Fast", 32], ["Yellow Underwear", 24], ["Run With a Suitcase", 18], ["Las Tres Papas Under Bed", 12], ["Lentils in Pockets", 8], ["Crawl Under the Table", 6]] },
+      { id: "fd_dumpling_fill", vibe: "wholesome", text: "First thing you dip or reach for on Dumplings Day?", pre: [["Pork & Prawn Dumplings", 34], ["Chili Oil", 24], ["Lamb & Chive Dumplings", 18], ["Crispy Potstickers", 14], ["Veggie Mushroom & Tofu", 10]] },
+      { id: "fd_kitchen_excuse", vibe: "roast", text: "Most common excuse heard in the kitchen?", pre: [["I'm just supervising", 30], ["It's supposed to look like that", 24], ["I already cleaned that", 18], ["The oven runs hot", 14], ["Let's check the recipe again", 8], ["Nahla distracted me", 6]] },
+      { id: "fd_sp_bid", vibe: "roast", text: "Something a pretentious S&P Gallery art critic would say?", pre: [["Bold brushwork", 30], ["Hauntingly ambiguous sky", 24], ["Museum-grade reflection", 18], ["Priceless emotional depth", 14], ["Clearly inspired by wine", 8], ["Needs more glitter", 6]] },
+      { id: "fd_after_dinner", vibe: "wholesome", text: "First thing people do right after Christmas dinner?", pre: [["Collapse on the couch", 34], ["Sneak dessert / Apple Pie", 22], ["Play Nahla's Arcade", 16], ["Make tea or Hot Toddy", 12], ["Avoid the dishes", 10], ["Pet Nahla", 6]] },
+      { id: "fd_trip_chaos", vibe: "chaos", text: "Fastest way to start chaos at a family dinner?", pre: [["Start a board game", 30], ["Play the Live Buzzer", 24], ["Debate oven timing", 18], ["Bring up the Cleaner Roster", 14], ["Mention coriander in lamb", 8], ["Drop a sausage roll near Nahla", 6]] },
+      { id: "fd_midnight_snack", vibe: "wholesome", text: "Best midnight fridge-raid leftover?", pre: [["Cold Roast Potatoes", 28], ["Mac & Cheese", 24], ["Leftover Dumplings", 20], ["Sausage Rolls", 14], ["Apple Pie", 8], ["Charcuterie Cheese", 6]] },
+      { id: "fd_nahla_crime", vibe: "chaos", text: "What is Nahla definitely plotting right now?", pre: [["Stealing table scraps", 34], ["3 AM Zoomies", 24], ["Chewing the Mitre ball", 18], ["Barking at the delivery guy", 14], ["Claiming the whole bed", 10]] },
+      { id: "fd_2027_wish", vibe: "wholesome", text: "Most popular 2027 Time Capsule prediction?", pre: [["More family trips", 32], ["Someone wins a game streak", 22], ["Nahla learns zero manners", 18], ["Another Dumplings Day", 14], ["Better Sip & Paint skills", 8], ["Winning the lottery", 6]] }
+    ];
+
+    const COURT_CASES = [
+      { id: "ct_wellington", vibe: "chaos", text: "The Christmas Beef Wellington has vanished and there's a yellow Earth Rated toy by the oven. Give your alibi!" },
+      { id: "ct_red_cloth", vibe: "roast", text: "Someone was caught using the RED toilet microfiber cloth on the kitchen marble counter. Defend yourself before Judge Nahla!" },
+      { id: "ct_sp_million", vibe: "roast", text: "Convince Judge Nahla why YOUR Sip & Paint canvas belongs in the Louvre instead of the basement." },
+      { id: "ct_basement_trade", vibe: "roast", text: "Argue why you deserve to trade your Basement Mop shift for Afternoon Baked Brie Quality Control." },
+      { id: "ct_dumpling_ugly", vibe: "wholesome", text: "Your dumpling looks like a squashed alien instead of a neat pleat. Pitch it as a Michelin-star innovation!" },
+      { id: "ct_coriander", vibe: "chaos", text: "The Great Coriander Trial: Is coriander in lamb dumplings a culinary masterpiece or soapy sabotage?" },
+      { id: "ct_mitre_ball", vibe: "wholesome", text: "Nahla's battle-scarred Mitre soccer ball has finally popped. Deliver the dramatic courtroom eulogy!" },
+      { id: "ct_potato_bed", vibe: "chaos", text: "You grabbed the UNPEELED potato under the bed at midnight in Peru. Spin it into the best fortune of 2027!" },
+      { id: "ct_oven_blame", vibe: "roast", text: "Dinner is 45 minutes late because of an oven rack traffic jam. Who at this table is legally responsible and why?" },
+      { id: "ct_nahla_favorite", vibe: "roast", text: "Present undeniable courtroom evidence that YOU—and nobody else—are Nahla's #1 favorite human." },
+      { id: "ct_yellow_undies", vibe: "chaos", text: "New Year's Law: Should everyone who skipped yellow underwear owe the table a round of Pisco Sours?" },
+      { id: "ct_sausage_roll", vibe: "roast", text: "Only ONE warm sausage roll remains on the afternoon tray. Give a 1-sentence reason why it belongs on your plate." },
+      { id: "ct_perfume_dust", vibe: "roast", text: "The inspector found dust BEHIND the perfume bottles. Blame a co-conspirator in 10 words or less!" },
+      { id: "ct_buzzer_rigged", vibe: "chaos", text: "You lost 3 rounds of the Live Buzzer in a row. Explain the wild conspiracy theory behind why the Wi-Fi is rigged." },
+      { id: "ct_boo_plush", vibe: "wholesome", text: "The orange BOO!! ghost plush is suing Nahla for emotional distress and excessive squeaking. Represent Nahla!" },
+      { id: "ct_leftover_pie", vibe: "roast", text: "You ate the last slice of Classic Apple Pie for breakfast at 8 AM. Plead 'Not Guilty' with a straight face." },
+      { id: "ct_macaron_crime", vibe: "wholesome", text: "Someone licked the filling out of a black-and-white macaron and put the shell back. Who did it and what is their sentence?" },
+      { id: "ct_vip_password", vibe: "chaos", text: "Someone tried to guess the VIP password to wipe the Pass the Oven leaderboard. Expose their motive!" }
+    ];
+
+    function allFeudPrompts() {
+      return [...(aData.feud?.customPrompts || []), ...FEUD_PROMPTS];
+    }
+    function allCourtCases() {
+      return [...(aData.court?.customPrompts || []), ...COURT_CASES];
+    }
+
+    function renderFeudGame(es) {
+      const fd = aData.feud;
+      const prompts = allFeudPrompts().filter(p => feudVibeFilter === "mixed" || p.vibe === feudVibeFilter);
+      const pool = prompts.length ? prompts : allFeudPrompts();
+      const subCount = Object.keys(fd.submissions || {}).length;
+      const mySub = fd.submissions?.[aPlayer];
+
+      return `
+        <div class="tbl-meta-row">
+          <span class="tbl-pill">⏱ 6–10 min</span>
+          <span class="tbl-pill wholesome">📋 ${es ? "Encuesta Real o Instantánea" : "Live Table Poll or Instant Board"}</span>
+          <span class="tbl-pill chaos">📱 ${es ? "Cada Teléfono o 1 Teléfono" : "Own Phone or Pass-One"}</span>
+        </div>
+
+        <div class="tbl-scoreboard">
+          <div class="tbl-team-box ${fd.activeTeam === "A" ? "active" : ""}">
+            <div style="font-size:12px; font-weight:700; color:var(--pine);">${fd.activeTeam === "A" ? "▶ " : ""}${esc(es ? "Equipo A" : "Team A")}</div>
+            <div class="tbl-team-score">${fd.teamA || 0}</div>
+          </div>
+          <div class="tbl-team-box ${fd.activeTeam === "B" ? "active" : ""}">
+            <div style="font-size:12px; font-weight:700; color:var(--pine);">${fd.activeTeam === "B" ? "▶ " : ""}${esc(es ? "Equipo B" : "Team B")}</div>
+            <div class="tbl-team-score">${fd.teamB || 0}</div>
+          </div>
+        </div>
+
+        ${fd.status === "survey" ? `
+          <div class="tbl-court-bench">
+            <div style="font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:#9ce8df;">📋 ${esc(es ? "ENCUESTA EN VIVO" : "LIVE TABLE POLL")} · ${subCount} ${esc(es ? "respuestas" : "submitted")}</div>
+            <h3>${esc(fd.promptText)}</h3>
+            <p style="margin:0; font-size:12.5px; color:#d6ebe8;">${esc(es ? "Cada persona escribe 1–2 respuestas cortas desde su teléfono (o pasen 1 teléfono cambiando el nombre)." : "Everyone submits 1–2 short answers on their phone (or pass one phone around changing the name!).")}</p>
+          </div>
+          <div style="background:var(--surface-subtle); border:1.5px solid var(--border); border-radius:10px; padding:12px; margin:10px 0;">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:8px;">
+              <label for="fdSubPlayerSel" style="font-size:12.5px; font-weight:700;">${esc(es ? "Respondiendo como:" : "Submitting as:")}</label>
+              <select id="fdSubPlayerSel" class="arc-select">
+                ${DEFAULT_PEOPLE.map(p => `<option value="${esc(p)}" ${p === feudPassPlayer ? "selected" : ""}>${esc(p)}${fd.submissions?.[p] ? " ✓" : ""}</option>`).join("")}
+              </select>
+            </div>
+            <div style="display:grid; gap:7px;">
+              <input type="text" id="fdAns1" class="arc-input" maxlength="60" placeholder="${esc(es ? "Tu respuesta #1 (1–3 palabras)…" : "Your #1 answer (1–3 words)…")}" value="${esc(fd.submissions?.[feudPassPlayer]?.[0] || "")}" />
+              <input type="text" id="fdAns2" class="arc-input" maxlength="60" placeholder="${esc(es ? "Respuesta #2 opcional…" : "Optional #2 answer…")}" value="${esc(fd.submissions?.[feudPassPlayer]?.[1] || "")}" />
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;">
+              <button type="button" class="btn-primary" id="fdSubmitAnsBtn">📨 ${esc(mySub && feudPassPlayer === aPlayer ? (es ? "Actualizar Respuesta" : "Update Answer") : (es ? "Enviar Respuesta" : "Submit Answer"))}</button>
+              <button type="button" class="nahla-play-btn" id="fdBuildBoardBtn" ${subCount < 1 ? "disabled" : ""}>🎬 ${esc(es ? `Abrir Tablero (${subCount})` : `Reveal Feud Board (${subCount})`)}</button>
+            </div>
+          </div>
+          ${subCount > 0 ? `<div style="font-size:12px; color:var(--ink-muted);">✓ ${esc(es ? "Ya respondieron:" : "Locked in:")} ${Object.keys(fd.submissions).map(esc).join(", ")}</div>` : ""}
+        ` : (fd.status === "board" || fd.status === "done") ? `
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px;">
+            <strong style="font-family:var(--serif); font-size:1.1rem; color:var(--ink);">${esc(fd.promptText)}</strong>
+            <span class="tbl-pill chaos">💰 ${esc(es ? "Bote:" : "Pot:")} ${fd.pot || 0} pts</span>
+          </div>
+          <div class="tbl-feud-board">
+            ${(fd.clusters || []).map((cl, i) => `
+              <button type="button" class="tbl-feud-slot ${cl.revealed ? "revealed" : ""}" data-fdslot="${i}">
+                <span>${cl.revealed ? `${i + 1}. ${esc(cl.label)}` : `#${i + 1} — ${esc(es ? "Toca para Voltear" : "Tap to Flip")}`}</span>
+                <span class="tbl-feud-pts">${cl.revealed ? cl.pts : "?"}</span>
+              </button>
+            `).join("")}
+          </div>
+          <div class="tbl-strikes" aria-label="Strikes">
+            ${[0, 1, 2].map(i => `<span class="tbl-strike-x ${(fd.strikes || 0) > i ? "lit" : ""}">✕</span>`).join("")}
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:8px;">
+            ${fd.status === "board" ? `
+              <button type="button" class="btn-outline" style="color:#b8321a; border-color:#d99a8c;" id="fdStrikeBtn">🚨 ${esc(es ? "Strike (✕)" : "Strike (✕)")}</button>
+              <button type="button" class="btn-outline" id="fdSwitchTeamBtn">🔁 ${esc(es ? "Turno / Robo" : "Switch / Steal")}</button>
+              <button type="button" class="btn-primary" data-fdaward="A">🏆 ${esc(es ? "Dar Bote a Eq. A" : "Award Pot → Team A")}</button>
+              <button type="button" class="btn-primary" data-fdaward="B">🏆 ${esc(es ? "Dar Bote a Eq. B" : "Award Pot → Team B")}</button>
+            ` : `
+              <button type="button" class="nahla-play-btn" id="fdNextRoundBtn">▶ ${esc(es ? "Siguiente Ronda" : "Next Round")}</button>
+            `}
+          </div>
+        ` : `
+          <p class="arc-sub">${esc(es
+            ? "Haz una encuesta relámpago de 20 segundos en los teléfonos de la mesa (¡o juega al instante con tableros familiares ya listos!) y adivinen las respuestas más votadas."
+            : "Run a quick 20-second live poll on everyone's phones—or jump straight into a pre-seeded family Feud board—and flip the top answers!")}</p>
+          <div style="margin-bottom:10px;">
+            <div class="arc-mode-seg">
+              ${[["mixed", es ? "🎲 Todo Mezclado" : "🎲 Mix It Up"], ["wholesome", es ? "✨ Sano" : "✨ Wholesome"], ["roast", "🔥 Roast"], ["chaos", es ? "⚡ Caos" : "⚡ Chaos"]].map(([id, lbl]) => `
+                <button type="button" class="arc-mode-btn ${feudVibeFilter === id ? "active" : ""}" data-fdvibe="${id}">${esc(lbl)}</button>
+              `).join("")}
+            </div>
+          </div>
+          <div style="display:grid; gap:8px; margin-bottom:10px;">
+            <label for="fdPromptSel" style="font-size:12.5px; font-weight:700;">${esc(es ? "Elige una pregunta familiar:" : "Pick a family survey question:")}</label>
+            <select id="fdPromptSel" class="arc-select" style="width:100%;">
+              ${pool.map(p => `<option value="${esc(p.id)}">${esc(p.text)}</option>`).join("")}
+            </select>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button type="button" class="nahla-play-btn" id="fdStartPollBtn">📱 ${esc(es ? "Encuestar a la Mesa (En Vivo)" : "Poll Our Table Live!")}</button>
+            <button type="button" class="btn-primary" id="fdStartInstantBtn">⚡ ${esc(es ? "Tablero Instantáneo" : "Instant Play Board")}</button>
+            <button type="button" class="btn-outline" data-tbl-clear="feud" data-vip-gate="1">${esc(es ? "Reiniciar" : "Reset")}</button>
+          </div>
+        `}
+
+        <details class="tbl-lore-box">
+          <summary>➕ ${esc(es ? `Añadir pregunta Feud familiar (${(fd.customPrompts || []).length} personalizadas)` : `Add custom family Feud question (${(fd.customPrompts || []).length} custom)`)}</summary>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;">
+            <input type="text" id="fdCustomPrompt" class="arc-input" style="flex:1; min-width:200px;" maxlength="160" placeholder="${esc(es ? "Ej: ¿Qué diría Nahla si pudiera hablar?" : "e.g., What is the funniest thing that happened this trip?")}" />
+            <button type="button" class="btn-outline" id="fdAddPromptBtn">${esc(es ? "Guardar" : "Save")}</button>
+          </div>
+        </details>
+      `;
+    }
+
+    function startCourtVerbalTimer() {
+      if (courtTimer.iv) { clearInterval(courtTimer.iv); courtTimer.iv = null; }
+      courtTimer.left = 30;
+      courtTimer.running = true;
+      playSfx("ding");
+      const upd = () => {
+        const el = document.getElementById("ctTimerVal");
+        if (el) { el.textContent = `${courtTimer.left}s`; el.classList.toggle("urgent", courtTimer.left <= 7); }
+      };
+      upd();
+      courtTimer.iv = setInterval(() => {
+        if (!activeArcade || aTab !== "table" || tableSub !== "court" || aData.court?.status === "revealed") {
+          clearInterval(courtTimer.iv); courtTimer.iv = null; courtTimer.running = false; return;
+        }
+        courtTimer.left--;
+        upd();
+        if (courtTimer.left <= 3 && courtTimer.left > 0) playSfx("pop");
+        if (courtTimer.left <= 0) {
+          clearInterval(courtTimer.iv); courtTimer.iv = null; courtTimer.running = false;
+          playSfx("buzz");
+        }
+      }, 1000);
+    }
+
+    function renderCourtGame(es) {
+      const ct = aData.court;
+      const pitchEntries = Object.entries(ct.pitches || {});
+      const voteEntries = Object.entries(ct.votes || {});
+      const scoreboard = Object.entries(ct.scores || {}).sort((a, b) => b[1] - a[1]);
+
+      const lobbyControls = `
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <div class="arc-mode-seg" role="group">
+            <button type="button" class="arc-mode-btn ${courtStyleDraft === "quiplash" ? "active" : ""}" data-ctstyle="quiplash">💬 ${esc(es ? "Respuestas Secretas (Quiplash)" : "Secret Phone Punchlines")}</button>
+            <button type="button" class="arc-mode-btn ${courtStyleDraft === "verbal" ? "active" : ""}" data-ctstyle="verbal">🎙️ ${esc(es ? "Debate 30s en la Mesa" : "30s Live Table Pitch")}</button>
+          </div>
+          <div class="arc-mode-seg" role="group">
+            ${[["mixed", es ? "🎲 Todo Mezclado" : "🎲 Mix It Up"], ["wholesome", es ? "✨ Sano" : "✨ Wholesome"], ["roast", "🔥 Roast"], ["chaos", es ? "⚡ Caos" : "⚡ Chaos"]].map(([id, lbl]) => `
+              <button type="button" class="arc-mode-btn ${courtVibeFilter === id ? "active" : ""}" data-ctvibe="${id}">${esc(lbl)}</button>
+            `).join("")}
+          </div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button type="button" class="nahla-play-btn" id="ctStartBtn">⚖️ ${esc(es ? "Abrir Juicio de Nahla" : "Call Court to Order!")}</button>
+          ${scoreboard.length ? `<button type="button" class="btn-outline" data-tbl-clear="court" data-vip-gate="1">${esc(es ? "Reiniciar Puntos" : "Reset Scores")}</button>` : ""}
+        </div>
+      `;
+
+      let stageHtml = "";
+      if (ct.status === "lobby") {
+        stageHtml = `
+          <p class="arc-sub">${esc(es
+            ? "La Honorable Jueza Nahla presenta casos absurdos basados en su cena, pinturas y tareas. Compitan escribiendo respuestas anónimas en su teléfono o defendiendo su caso 30 segundos en voz alta."
+            : "The Honorable Judge Nahla presides over absurd holiday trials! Compete with anonymous Quiplash punchlines on your phones OR 30-second live table arguments—then vote for the winner!")}</p>
+          ${lobbyControls}
+        `;
+      } else {
+        const voteTally = {};
+        for (const t of Object.values(ct.votes || {})) voteTally[t] = (voteTally[t] || 0) + 1;
+        const maxVotes = Math.max(0, ...Object.values(voteTally));
+
+        stageHtml = `
+          <div class="tbl-court-bench">
+            <img src="${NAHLA_IMG("nahla-run.png")}" alt="Judge Nahla" style="height:56px; width:auto; filter:drop-shadow(0 4px 8px rgba(0,0,0,0.45));" />
+            <div style="font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:#e5c377;">⚖️ ${esc(es ? `Caso #${ct.roundId} · Juez en turno: ${ct.judge}` : `Case #${ct.roundId} · Presiding Judge: ${ct.judge}`)}</div>
+            <h3>"${esc(ct.promptText)}"</h3>
+            ${ct.style === "verbal" ? `
+              <div style="margin-top:8px; display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:8px;">
+                <span class="tbl-pill chaos">🎙️ ${esc(ct.defendantA)} vs ${esc(ct.defendantB)}</span>
+                <span class="tbl-timer-big" id="ctTimerVal" style="color:#ffe8a8; font-size:1.5rem;">${courtTimer.left}s</span>
+                <button type="button" class="nahla-sec-btn" id="ctTimerBtn">⏱ ${esc(es ? "Iniciar 30s" : "Start 30s")}</button>
+                <button type="button" class="nahla-sec-btn" id="ctRerollBtn">🎲 ${esc(es ? "Cambiar Dupla" : "Re-roll Pair")}</button>
+              </div>
+            ` : ""}
+          </div>
+
+          ${ct.status === "open" && ct.style === "quiplash" ? `
+            <div style="background:var(--surface-subtle); border:1.5px solid var(--border); border-radius:10px; padding:12px; margin:10px 0;">
+              <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:8px;">
+                <label for="ctPassPlayerSel" style="font-size:12.5px; font-weight:700;">💬 ${esc(es ? "Defensa de:" : "Pitching as:")}</label>
+                <select id="ctPassPlayerSel" class="arc-select">
+                  ${DEFAULT_PEOPLE.map(p => `<option value="${esc(p)}" ${p === courtPassPlayer ? "selected" : ""}>${esc(p)}${ct.pitches?.[p] ? " ✓" : ""}</option>`).join("")}
+                </select>
+              </div>
+              <textarea id="ctPitchInp" class="arc-input" rows="2" maxlength="200" style="width:100%;" placeholder="${esc(es ? "Escribe tu excusa o roast épico (anónimo)…" : "Drop your best alibi, pitch, or roast (stays secret)…")}"></textarea>
+              <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; align-items:center;">
+                <button type="button" class="btn-primary" id="ctSubmitPitchBtn">📨 ${esc(ct.pitches?.[courtPassPlayer] ? (es ? "Actualizar" : "Update Defense") : (es ? "Guardar Secreto" : "Lock In Secret Pitch"))}</button>
+                <button type="button" class="nahla-play-btn" id="ctGoVoteBtn" ${pitchEntries.length < 2 ? "disabled" : ""}>🗳️ ${esc(es ? `Pasar a Votación (${pitchEntries.length})` : `Open Voting (${pitchEntries.length} in)`)}</button>
+              </div>
+              ${pitchEntries.length ? `<div style="font-size:12px; color:var(--ink-muted); margin-top:6px;">✓ ${esc(es ? "Enviaron:" : "Submitted:")} ${pitchEntries.map(([p]) => esc(p)).join(", ")}</div>` : ""}
+            </div>
+          ` : ""}
+
+          ${ct.status === "voting" ? `
+            <div style="margin:10px 0;">
+              <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;">
+                <strong>🗳️ ${esc(es ? `Vota por el mejor argumento (${voteEntries.length} votos):` : `Vote for the winning case! (${voteEntries.length} votes in)`)}</strong>
+                <div style="display:inline-flex; align-items:center; gap:6px;">
+                  <label for="ctPassVoterSel" style="font-size:12px; font-weight:700;">${esc(es ? "Votante:" : "Voter:")}</label>
+                  <select id="ctPassVoterSel" class="arc-select" style="padding:4px 8px; font-size:12px;">
+                    ${DEFAULT_PEOPLE.map(p => `<option value="${esc(p)}" ${p === courtPassVoter ? "selected" : ""}>${esc(p)}${ct.votes?.[p] ? " ✓" : ""}</option>`).join("")}
+                  </select>
+                </div>
+              </div>
+              ${ct.style === "verbal" ? `
+                <div class="tbl-scoreboard">
+                  ${[ct.defendantA, ct.defendantB].filter(Boolean).map(def => {
+                    const picked = ct.votes?.[courtPassVoter] === def;
+                    const cantSelf = courtPassVoter === def;
+                    return `<button type="button" class="tbl-team-box ${picked ? "active" : ""}" data-ctvote="${esc(def)}" ${cantSelf ? "disabled" : ""} style="cursor:pointer;">
+                      <div style="font-size:15px; font-weight:800;">${picked ? "🏆 " : ""}${esc(def)}</div>
+                      <div style="font-size:11.5px; color:var(--ink-muted);">${cantSelf ? (es ? "Eres tú" : "Yourself") : (es ? "Toca para votar" : "Tap to vote")}</div>
+                    </button>`;
+                  }).join("")}
+                </div>
+              ` : pitchEntries.map(([author, text], idx) => {
+                const picked = ct.votes?.[courtPassVoter] === author;
+                const isSelf = courtPassVoter === author;
+                return `
+                  <div class="tbl-pitch-card">
+                    <div style="font-size:14.5px; font-weight:600; color:var(--ink);">“${esc(text)}”</div>
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                      <span style="font-size:11.5px; color:var(--ink-muted);">${esc(es ? `Defensa #${idx + 1} (anónima)` : `Exhibit #${idx + 1} (anonymous)`)}</span>
+                      <button type="button" class="tbl-player-chip ${picked ? "active" : ""}" data-ctvote="${esc(author)}" ${isSelf ? "disabled" : ""}>${isSelf ? (es ? "Tu frase" : "Your pitch") : picked ? (es ? "✓ Tu voto" : "✓ Voted") : (es ? "Votar" : "Vote")}</button>
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+              <div style="text-align:center; margin-top:10px;">
+                <button type="button" class="nahla-play-btn" id="ctRevealBtn">🔨 ${esc(es ? "¡Veredicto de Nahla!" : "Bang the Gavel — Reveal Verdict!")}</button>
+              </div>
+            </div>
+          ` : ""}
+
+          ${ct.status === "revealed" ? `
+            <div style="margin:10px 0;">
+              ${(ct.style === "verbal" ? [[ct.defendantA, es ? "Defensa oral en mesa" : "Live 30s table argument"], [ct.defendantB, es ? "Defensa oral en mesa" : "Live 30s table argument"]] : pitchEntries).map(([author, text]) => {
+                const cnt = voteTally[author] || 0;
+                const win = maxVotes > 0 && cnt === maxVotes;
+                return `
+                  <div class="tbl-pitch-card ${win ? "winner" : ""}">
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                      <strong>${win ? "🏆 " : ""}${esc(author)}</strong>
+                      <span class="tbl-pill ${win ? "chaos" : ""}">${cnt} ${cnt === 1 ? (es ? "voto" : "vote") : (es ? "votos" : "votes")} (+${cnt * 10} pts)</span>
+                    </div>
+                    <div style="font-size:14px; color:var(--ink-secondary);">“${esc(text)}”</div>
+                  </div>
+                `;
+              }).join("")}
+              <div style="margin-top:12px;">${lobbyControls}</div>
+            </div>
+          ` : ""}
+        `;
+      }
+
+      return `
+        <div class="tbl-meta-row">
+          <span class="tbl-pill">⚡ 3–5 min</span>
+          <span class="tbl-pill roast">⚖️ ${es ? "Roast + Improvisación" : "Roast + Improv"}</span>
+          <span class="tbl-pill wholesome">🐾 ${es ? "Jueza Nahla" : "Judge Nahla"}</span>
+        </div>
+        ${stageHtml}
+        ${scoreboard.length ? `
+          <div style="margin-top:12px; padding-top:10px; border-top:1px solid var(--border);">
+            <strong style="font-size:12.5px;">🏆 ${esc(es ? "Marcador de la Corte:" : "Courtroom Standings:")}</strong>
+            <div class="tbl-chip-grid">
+              ${scoreboard.map(([p, pts], i) => `<span class="tbl-pill ${i === 0 ? "chaos" : ""}">${i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : ""} ${esc(p)}: ${pts}</span>`).join("")}
+            </div>
+          </div>
+        ` : ""}
+        <details class="tbl-lore-box">
+          <summary>➕ ${esc(es ? `Añadir caso familiar personalizado (${(ct.customPrompts || []).length} personalizados)` : `Add custom family courtroom case (${(ct.customPrompts || []).length} custom)`)}</summary>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;">
+            <input type="text" id="ctCustomCase" class="arc-input" style="flex:1; min-width:200px;" maxlength="220" placeholder="${esc(es ? "Ej: Alguien se comió el último dumpling de cordero…" : "e.g., Someone stole the best seat on the couch. Defend yourself!")}" />
+            <button type="button" class="btn-outline" id="ctAddCaseBtn">${esc(es ? "Guardar Caso" : "Save Case")}</button>
+          </div>
+        </details>
+      `;
+    }
+
+    const TEL_STARTERS = [
+      { id: "tl_1", vibe: "wholesome", text: "Nahla stealing a warm pork & prawn dumpling off the table" },
+      { id: "tl_2", vibe: "chaos", text: "The Beef Wellington catching fire while everyone argues about the oven" },
+      { id: "tl_3", vibe: "roast", text: "Someone nervously checking under the bed for a peeled potato at midnight" },
+      { id: "tl_4", vibe: "wholesome", text: "Nahla with giant radar ears chasing her glowing green Chuckit! ball" },
+      { id: "tl_5", vibe: "roast", text: "A pretentious art critic grading a Sip & Paint winter tree with a monocle" },
+      { id: "tl_6", vibe: "chaos", text: "Running around the block at midnight dragging a giant empty suitcase" },
+      { id: "tl_7", vibe: "roast", text: "Dusting carefully behind 47 tiny perfume bottles while everyone watches" },
+      { id: "tl_8", vibe: "wholesome", text: "A miniature schnauzer wearing a judge's wig holding a wooden gavel" },
+      { id: "tl_9", vibe: "chaos", text: "Trying to eat 12 grapes in 12 seconds without laughing" },
+      { id: "tl_10", vibe: "roast", text: "Accidentally grabbing the RED toilet cloth in the kitchen" },
+      { id: "tl_11", vibe: "wholesome", text: "Nahla wrestling her orange BOO!! ghost plush on the living room rug" },
+      { id: "tl_12", vibe: "chaos", text: "Spinning the Cleaner Roster wheel and landing on Basement Mop" },
+      { id: "tl_13", vibe: "wholesome", text: "Dipping a gigantic mutated dumpling into a volcano of chili oil" },
+      { id: "tl_14", vibe: "roast", text: "Hiding under the dining table at midnight hoping for 2027 romance" },
+      { id: "tl_15", vibe: "wholesome", text: "Nahla kicking her chewed-up yellow Mitre soccer ball into a tower of pillows" },
+      { id: "tl_16", vibe: "chaos", text: "Everyone smashing the Live Buzzer at the exact same millisecond" }
+    ];
+
+    function allTelStarters() {
+      return [...(aData.telephone?.customStarters || []), ...TEL_STARTERS];
+    }
+
+    function drawTelCanvas() {
+      const c = document.getElementById("telDrawCanvas");
+      if (!c) return;
+      const ctx = c.getContext("2d");
+      ctx.fillStyle = "#fffdf7";
+      ctx.fillRect(0, 0, c.width, c.height);
+      ctx.lineCap = "round"; ctx.lineJoin = "round";
+      for (const st of telStrokes) {
+        if (!st.pts.length) continue;
+        ctx.strokeStyle = st.eraser ? "#fffdf7" : st.color;
+        ctx.lineWidth = st.eraser ? st.size * 2.2 : st.size;
+        ctx.beginPath();
+        ctx.moveTo(st.pts[0].x, st.pts[0].y);
+        for (let i = 1; i < st.pts.length; i++) ctx.lineTo(st.pts[i].x, st.pts[i].y);
+        if (st.pts.length === 1) ctx.lineTo(st.pts[0].x + 0.1, st.pts[0].y);
+        ctx.stroke();
+      }
+    }
+
+    function exportTelCanvasDataUrl() {
+      const src = document.getElementById("telDrawCanvas");
+      if (!src) return "";
+      const tmp = document.createElement("canvas");
+      tmp.width = 360; tmp.height = 240;
+      const ctx = tmp.getContext("2d");
+      ctx.fillStyle = "#fffdf7";
+      ctx.fillRect(0, 0, 360, 240);
+      ctx.drawImage(src, 0, 0, 360, 240);
+      let url = tmp.toDataURL("image/jpeg", 0.72);
+      if (url.length > 25000) url = tmp.toDataURL("image/jpeg", 0.52);
+      return url;
+    }
+
+    function syncTelToolsUi() {
+      const app = document.getElementById("arcadeApp");
+      if (!app) return;
+      app.querySelectorAll("[data-telcolor]").forEach(b => b.classList.toggle("active", !telEraser && telColor === b.dataset.telcolor));
+      app.querySelectorAll("[data-telsize]").forEach(b => b.classList.toggle("active", !telEraser && telSize === Number(b.dataset.telsize)));
+      const er = document.getElementById("telEraserBtn");
+      if (er) er.classList.toggle("active", telEraser);
+    }
+
+    function initTelCanvas() {
+      const c = document.getElementById("telDrawCanvas");
+      if (!c) return;
+      drawTelCanvas();
+      const pt = (e) => {
+        const r = c.getBoundingClientRect();
+        return { x: ((e.clientX - r.left) / r.width) * c.width, y: ((e.clientY - r.top) / r.height) * c.height };
+      };
+      c.onpointerdown = (e) => {
+        e.preventDefault();
+        c.setPointerCapture?.(e.pointerId);
+        telStroke = { color: telColor, size: telSize, eraser: telEraser, pts: [pt(e)] };
+        telStrokes.push(telStroke);
+        drawTelCanvas();
+      };
+      c.onpointermove = (e) => {
+        if (!telStroke) return;
+        e.preventDefault();
+        telStroke.pts.push(pt(e));
+        drawTelCanvas();
+      };
+      const end = () => { telStroke = null; };
+      c.onpointerup = end;
+      c.onpointercancel = end;
+    }
+
+    function renderTelDrawingPad(es, promptTxt) {
+      return `
+        <div style="background:var(--pine-soft); border:1.5px solid var(--border-strong); border-radius:10px; padding:10px 12px; margin-bottom:10px; text-align:center;">
+          <div style="font-size:11px; text-transform:uppercase; letter-spacing:0.08em; color:var(--pine); font-weight:700;">🎨 ${esc(es ? "Dibuja esta frase:" : "Draw this prompt:")}</div>
+          <div style="font-family:var(--serif); font-size:1.15rem; font-weight:700; color:var(--ink); margin-top:3px;">“${esc(promptTxt)}”</div>
+        </div>
+        <div class="arc-canvas-stage">
+          <canvas id="telDrawCanvas" width="420" height="280" style="width:100%; max-width:420px; height:auto; border:1.5px solid var(--border-strong); border-radius:8px; touch-action:none; background:#fffdf7; display:block; margin:0 auto;"></canvas>
+          <div class="arc-draw-tools" style="margin-top:8px; justify-content:center;">
+            ${PALETTE.slice(0, 7).map(c => `<button type="button" class="arc-swatch ${!telEraser && telColor === c.hex ? "active" : ""}" style="background:${c.hex};" data-telcolor="${c.hex}" aria-label="${esc(c.name)}"></button>`).join("")}
+            <button type="button" class="arc-tool-btn ${!telEraser && telSize === 4 ? "active" : ""}" data-telsize="4">${esc(es ? "Fino" : "Fine")}</button>
+            <button type="button" class="arc-tool-btn ${!telEraser && telSize === 7 ? "active" : ""}" data-telsize="7">${esc(es ? "Med" : "Med")}</button>
+            <button type="button" class="arc-tool-btn ${!telEraser && telSize === 13 ? "active" : ""}" data-telsize="13">${esc(es ? "Grueso" : "Bold")}</button>
+            <button type="button" class="arc-tool-btn ${telEraser ? "active" : ""}" id="telEraserBtn">${esc(es ? "Borrador" : "Eraser")}</button>
+            <button type="button" class="arc-tool-btn" id="telUndoBtn">${esc(es ? "Deshacer" : "Undo")}</button>
+            <button type="button" class="arc-tool-btn" id="telClearBtn">${esc(es ? "Limpiar" : "Clear")}</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTelChainSlideshow(es, chains) {
+      if (!chains || !chains.length) return "";
+      const idx = Math.min(telRevealChainIdx, chains.length - 1);
+      const ch = chains[idx];
+      return `
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;">
+          <strong style="font-family:var(--serif); font-size:1.1rem;">🎬 ${esc(es ? `Cadena de ${ch.owner} (${idx + 1}/${chains.length})` : `${ch.owner}'s Chain (${idx + 1}/${chains.length})`)}</strong>
+          ${chains.length > 1 ? `
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="btn-outline" id="telPrevChainBtn">←</button>
+              <button type="button" class="btn-outline" id="telNextChainBtn">→</button>
+            </div>
+          ` : ""}
+        </div>
+        <div class="tbl-tel-chain">
+          ${(ch.steps || []).map((st, si) => `
+            <div class="tbl-tel-step">
+              <div style="font-size:11.5px; font-weight:700; color:var(--pine); margin-bottom:4px;">
+                ${si === 0 ? "📝" : st.type === "draw" ? "🎨" : "💬"} ${esc(st.by)} ${st.type === "draw" ? (es ? "dibujó:" : "drew:") : si === 0 ? (es ? "empezó con:" : "started with:") : (es ? "adivinó:" : "captioned:")}
+              </div>
+              ${st.type === "draw" ? `<img src="${st.img}" alt="Drawing by ${esc(st.by)}" />` : `<div style="font-family:var(--serif); font-size:1.08rem; font-weight:600; color:var(--ink);">“${esc(st.text)}”</div>`}
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function renderTelephoneGame(es) {
+      const tl = aData.telephone;
+      const meta = `
+        <div class="tbl-meta-row">
+          <span class="tbl-pill">🎨 10–15 min</span>
+          <span class="tbl-pill wholesome">📞 ${es ? "Escribe → Dibuja → Adivina" : "Write → Draw → Caption"}</span>
+          <span class="tbl-pill chaos">📱 ${es ? "Pasar 1 Teléfono o Todos En Vivo" : "Pass 1 Phone or Live Multi-Phone"}</span>
+        </div>
+      `;
+
+      // Pass-the-phone active flow (local single-phone game!)
+      if (telPass.active) {
+        if (telPass.reveal) {
+          return `${meta}
+            ${renderTelChainSlideshow(es, [telPass.chain])}
+            <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;">
+              <button type="button" class="nahla-play-btn" id="telPassDoneBtn">🔄 ${esc(es ? "Nueva Cadena" : "Play Another Chain")}</button>
+            </div>
+          `;
+        }
+        const curPlayer = telPass.players[telPass.stepIdx] || aPlayer;
+        const isDraw = telPass.stepIdx % 2 === 1;
+        const prevStep = telPass.chain.steps[telPass.chain.steps.length - 1];
+        if (telPass.curtain) {
+          return `${meta}
+            <div class="tbl-secret-box">
+              <div style="font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:#bfe2dd;">${esc(es ? `Paso ${telPass.stepIdx + 1} de ${telPass.players.length}` : `Step ${telPass.stepIdx + 1} of ${telPass.players.length}`)}</div>
+              <h3>🙈 ${esc(es ? `Pasa el teléfono a ${curPlayer}` : `Hand phone to ${curPlayer}`)}</h3>
+              <p style="color:#d6ebe8; font-size:13px; margin-bottom:12px;">${esc(isDraw ? (es ? "¡Te toca DIBUJAR la frase secreta!" : "You're up to DRAW the secret prompt!") : (es ? "¡Te toca DESCRIBIR el dibujo anterior!" : "You're up to CAPTION the mystery drawing!"))}</p>
+              <button type="button" class="nahla-play-btn" id="telPassReadyBtn">▶ ${esc(es ? `Soy ${curPlayer} — ¡Listo!` : `I'm ${curPlayer} — Ready!`)}</button>
+            </div>
+          `;
+        }
+        return `${meta}
+          <div style="font-size:12px; font-weight:700; color:var(--pine); margin-bottom:8px;">${esc(es ? `Turno de ${curPlayer} · Paso ${telPass.stepIdx + 1}/${telPass.players.length}` : `${curPlayer}'s Turn · Step ${telPass.stepIdx + 1}/${telPass.players.length}`)}</div>
+          ${isDraw ? `
+            ${renderTelDrawingPad(es, prevStep?.text || "")}
+            <div style="margin-top:10px; text-align:center;">
+              <button type="button" class="nahla-play-btn" id="telPassSubmitBtn">🙈 ${esc(es ? "Guardar Dibujo y Ocultar →" : "Lock In Drawing & Hide →")}</button>
+            </div>
+          ` : `
+            ${prevStep?.img ? `<div class="tbl-tel-step" style="margin-bottom:10px;"><img src="${prevStep.img}" alt="Mystery drawing" /></div>` : ""}
+            <label for="telTextInp" style="display:block; font-size:13px; font-weight:700; margin-bottom:6px;">${esc(telPass.stepIdx === 0 ? (es ? "Escribe una escena graciosa para dibujar:" : "Write a funny holiday scene to draw:") : (es ? "¿Qué diablos dibujaron aquí?" : "What on earth is this drawing?"))}</label>
+            <input type="text" id="telTextInp" class="arc-input" style="width:100%;" maxlength="140" placeholder="${esc(es ? "Escribe una frase loca…" : "Write a hilarious caption…")}" />
+            <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;">
+              ${telPass.stepIdx === 0 ? `<button type="button" class="btn-outline" id="telInspireBtn">🎲 ${esc(es ? "Dame una Idea" : "Inspire Me")}</button>` : ""}
+              <button type="button" class="nahla-play-btn" id="telPassSubmitBtn">🙈 ${esc(telPass.stepIdx + 1 >= telPass.players.length ? (es ? "¡Terminar y Revelar Cadena!" : "Finish & Reveal Comedy Chain!") : (es ? "Guardar y Pasar →" : "Lock In & Pass →"))}</button>
+            </div>
+          `}
+        `;
+      }
+
+      // Local archive viewer (never mutates live room state!)
+      if (telViewingArchiveIdx !== null && tl.archive?.[telViewingArchiveIdx]) {
+        const ar = tl.archive[telViewingArchiveIdx];
+        return `${meta}
+          ${renderTelChainSlideshow(es, ar.chains)}
+          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;">
+            <button type="button" class="btn-outline" id="telCloseArchBtn">← ${esc(es ? "Volver al Teléfono" : "Back to Lobby")}</button>
+          </div>
+        `;
+      }
+
+      // Live multi-phone active game
+      if (tl.status === "playing" && tl.players.length >= 3) {
+        const myIdx = tl.players.indexOf(aPlayer);
+        const isDraw = tl.stepIndex % 2 === 1;
+        const donePlayers = tl.players.filter((_, pi) => {
+          const ci = (pi + tl.stepIndex) % tl.players.length;
+          return (tl.chains[ci]?.steps?.length || 0) > tl.stepIndex;
+        });
+        let myWorkHtml = "";
+        if (myIdx < 0) {
+          myWorkHtml = `<p class="arc-sub">${esc(es ? `${aPlayer} es espectador en esta cadena en vivo.` : `${aPlayer} is watching this live chain.`)}</p>`;
+        } else {
+          const myChainIdx = (myIdx + tl.stepIndex) % tl.players.length;
+          const myChain = tl.chains[myChainIdx];
+          const alreadyDone = (myChain?.steps?.length || 0) > tl.stepIndex;
+          const prevStep = myChain?.steps?.[tl.stepIndex - 1];
+          if (alreadyDone) {
+            myWorkHtml = `
+              <div class="tbl-secret-box">
+                <h3>✅ ${esc(es ? "¡Paso Enviado!" : "Locked In!")}</h3>
+                <p style="color:#d6ebe8; font-size:13px; margin:0;">${esc(es ? `Esperando al resto (${donePlayers.length}/${tl.players.length})…` : `Waiting for the table (${donePlayers.length}/${tl.players.length} done)…`)}</p>
+              </div>
+            `;
+          } else if (isDraw) {
+            myWorkHtml = `
+              ${renderTelDrawingPad(es, prevStep?.text || "")}
+              <div style="margin-top:10px; text-align:center;">
+                <button type="button" class="nahla-play-btn" id="telLiveSubmitBtn" data-chainidx="${myChainIdx}">📨 ${esc(es ? "Enviar Mi Dibujo" : "Submit Drawing")}</button>
+              </div>
+            `;
+          } else {
+            myWorkHtml = `
+              ${prevStep?.img ? `<div class="tbl-tel-step" style="margin-bottom:10px;"><img src="${prevStep.img}" alt="Mystery drawing" /></div>` : ""}
+              <label for="telTextInp" style="display:block; font-size:13px; font-weight:700; margin-bottom:6px;">${esc(tl.stepIndex === 0 ? (es ? "Escribe una frase graciosa para empezar tu cadena:" : "Write a funny prompt to kick off your chain:") : (es ? "Describe qué ves en este dibujo:" : "Caption this mysterious artwork:"))}</label>
+              <input type="text" id="telTextInp" class="arc-input" style="width:100%;" maxlength="140" placeholder="${esc(es ? "Escribe tu frase…" : "Write your prompt or caption…")}" />
+              <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;">
+                ${tl.stepIndex === 0 ? `<button type="button" class="btn-outline" id="telInspireBtn">🎲 ${esc(es ? "Dame una Idea" : "Inspire Me")}</button>` : ""}
+                <button type="button" class="nahla-play-btn" id="telLiveSubmitBtn" data-chainidx="${myChainIdx}">📨 ${esc(es ? "Enviar" : "Lock In")}</button>
+              </div>
+            `;
+          }
+        }
+        return `${meta}
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;">
+            <span class="tbl-pill">${esc(es ? `Paso ${tl.stepIndex + 1} de ${tl.totalSteps}` : `Step ${tl.stepIndex + 1} of ${tl.totalSteps}`)} · ${isDraw ? "🎨 Draw" : "📝 Write"}</span>
+            <span class="tbl-pill wholesome">✓ ${donePlayers.length}/${tl.players.length}</span>
+          </div>
+          ${myWorkHtml}
+          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; justify-content:space-between; align-items:center;">
+            <span style="font-size:12px; color:var(--ink-muted);">${esc(es ? "Listos:" : "Done:")} ${donePlayers.length ? donePlayers.map(esc).join(", ") : "—"}</span>
+            <button type="button" class="btn-outline" id="telForceAdvBtn">${esc(es ? "Avanzar Paso →" : "Advance Step →")}</button>
+          </div>
+        `;
+      }
+
+      // Live reveal slideshow
+      if (tl.status === "reveal" && tl.chains && tl.chains.length) {
+        return `${meta}
+          ${renderTelChainSlideshow(es, tl.chains)}
+          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;">
+            <button type="button" class="nahla-play-btn" id="telNewGameBtn">🔄 ${esc(es ? "Jugar Otra Vez" : "Start New Game")}</button>
+          </div>
+        `;
+      }
+
+      // Lobby + Archive
+      const archives = tl.archive || [];
+      return `${meta}
+        <p class="arc-sub">${esc(es
+          ? "Tipo Gartic Phone: empieza con una frase familiar, el siguiente la dibuja, el siguiente intenta adivinar qué dibujaron… ¡hasta revelar la cadena cómica al final!"
+          : "Gartic Phone style! Write a funny family prompt, the next person draws it, the next person captions the drawing—then reveal the hilarious comedy chain!")}</p>
+
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <div class="arc-mode-seg">
+            <button type="button" class="arc-mode-btn ${telModeDraft === "pass" ? "active" : ""}" data-telmode="pass">🤝 ${esc(es ? "Pasar 1 Teléfono" : "Pass 1 Phone")}</button>
+            <button type="button" class="arc-mode-btn ${telModeDraft === "live" ? "active" : ""}" data-telmode="live">📱 ${esc(es ? "Cada Teléfono (En Vivo)" : "Everyone's Phone (Live)")}</button>
+          </div>
+          ${telModeDraft === "live" ? `
+            <div class="arc-mode-seg">
+              ${[[3, "⚡ 3 Steps"], [5, "⏱ 5 Steps"], [9, "🎨 Full Table"]].map(([n, lbl]) => `
+                <button type="button" class="arc-mode-btn ${telStepsDraft === n ? "active" : ""}" data-telsteps="${n}">${lbl}</button>
+              `).join("")}
+            </div>
+          ` : ""}
+        </div>
+
+        <strong style="font-size:12.5px;">${esc(es ? `Jugadores en orden (${telSelectedPlayers.length} — mínimo 3):` : `Players in order (${telSelectedPlayers.length} — min 3):`)}</strong>
+        <div class="tbl-chip-grid">
+          ${DEFAULT_PEOPLE.map(p => {
+            const on = telSelectedPlayers.includes(p);
+            return `<button type="button" class="tbl-player-chip ${on ? "active" : ""}" data-telplayer="${esc(p)}" aria-pressed="${on}">${on ? "✓ " : ""}${esc(p)}</button>`;
+          }).join("")}
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button type="button" class="nahla-play-btn" id="telStartBtn" ${telSelectedPlayers.length < 3 ? "disabled" : ""}>📞 ${esc(telModeDraft === "pass" ? (es ? "Empezar Pasando Teléfono" : "Start Pass-the-Phone Chain") : (es ? "Lanzar en Todos los Teléfonos" : "Launch Live Multi-Phone!"))}</button>
+          ${archives.length ? `<button type="button" class="btn-outline" data-tbl-clear="telephone" data-vip-gate="1">${esc(es ? "Borrar Archivo" : "Clear Archive")}</button>` : ""}
+        </div>
+
+        ${archives.length ? `
+          <div style="margin-top:14px; padding-top:12px; border-top:1px solid var(--border);">
+            <strong style="font-size:13px; display:block; margin-bottom:8px;">🎞️ ${esc(es ? `Galería de Cadenas Guardadas (${archives.length})` : `Saved Comedy Chains (${archives.length})`)}</strong>
+            <div style="display:flex; flex-wrap:wrap; gap:6px;">
+              ${archives.map((ar, ai) => `
+                <button type="button" class="btn-outline" data-telopenarch="${ai}">🎬 ${esc(ar.chains[0]?.steps?.[0]?.text?.slice(0, 32) || `Chain #${ai + 1}`)}…</button>
+              `).join("")}
+            </div>
+          </div>
+        ` : ""}
+
+        <details class="tbl-lore-box">
+          <summary>➕ ${esc(es ? `Añadir frase inicial personalizada (${(tl.customStarters || []).length} personalizadas)` : `Add custom family starter prompt (${(tl.customStarters || []).length} custom)`)}</summary>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;">
+            <input type="text" id="telCustomStarter" class="arc-input" style="flex:1; min-width:200px;" maxlength="140" placeholder="${esc(es ? "Ej: Nahla intentando cocinar dumplings…" : "e.g., Nahla trying to fold a lamb dumpling with her paws")}" />
+            <button type="button" class="btn-outline" id="telAddStarterBtn">${esc(es ? "Guardar" : "Save")}</button>
+          </div>
+        </details>
+      `;
+    }
+
+    function renderTableTab(es, s) {
+      const subs = [
+        ["spyfall", es ? "🕵️ Espía" : "🕵️ Spyfall"],
+        ["taboo", es ? "🗣️ Tabú" : "🗣️ Taboo"],
+        ["feud", es ? "📋 Feud" : "📋 Table Feud"],
+        ["court", es ? "⚖️ Corte Nahla" : "⚖️ Court of Nahla"],
+        ["telephone", es ? "📞 Teléfono" : "📞 Telephone"]
+      ];
+      const titles = {
+        spyfall: es ? "Espía Navideño: ¿Quién Olvidó el Horno?" : "Holiday Spyfall: Who Forgot the Oven?",
+        taboo: es ? "Tabú: Edición Familiar" : "Family Taboo",
+        feud: es ? "100 Familiares Dijeron (Encuesta en Vivo)" : "Family Feud: Table Poll",
+        court: es ? "La Corte de Nahla (Juicio y Roast)" : "Court of Nahla: Pitch & Roast",
+        telephone: es ? "Teléfono Roto (Dibuja y Describe)" : "Holiday Telephone: Draw & Caption"
+      };
+      let inner = "";
+      if (tableSub === "spyfall") inner = renderSpyfallGame(es);
+      else if (tableSub === "taboo") inner = renderTabooGame(es);
+      else if (tableSub === "feud") inner = typeof renderFeudGame === "function" ? renderFeudGame(es) : "";
+      else if (tableSub === "court") inner = typeof renderCourtGame === "function" ? renderCourtGame(es) : "";
+      else inner = typeof renderTelephoneGame === "function" ? renderTelephoneGame(es) : "";
+
+      return `
+        <div class="arc-card">
+          <div class="arc-card-head">
+            <h2 class="arc-section-title">${esc(titles[tableSub] || "")}</h2>
+            <div class="arc-mode-seg" role="group" aria-label="${esc(es ? "Elegir juego de mesa" : "Choose dinner table game")}">
+              ${subs.map(([id, lbl]) => `
+                <button type="button" class="arc-mode-btn ${tableSub === id ? "active" : ""}" data-tblsub="${id}" aria-pressed="${tableSub === id}">${esc(lbl)}</button>
+              `).join("")}
+            </div>
+          </div>
+          ${inner}
+        </div>
+      `;
+    }
+
     function renderArcade(preserveDrafts = false) {
       const app = document.getElementById("arcadeApp");
       if (!app) return;
       stopNahlaLoop();
+      if (aTab !== "table" || tableSub !== "taboo") {
+        if (tabooTurn.iv) { clearInterval(tabooTurn.iv); tabooTurn.iv = null; tabooTurn.active = false; }
+      }
+      if (aTab !== "table" || tableSub !== "spyfall") {
+        if (spyTimerIv) { clearInterval(spyTimerIv); spyTimerIv = null; }
+        if (spyAutoHideTimer) { clearTimeout(spyAutoHideTimer); spyAutoHideTimer = null; }
+      }
+      if (aTab !== "table" || tableSub !== "court") {
+        if (courtTimer.iv) { clearInterval(courtTimer.iv); courtTimer.iv = null; courtTimer.running = false; }
+      }
       const draftSnap = preserveDrafts ? captureFormDrafts() : null;
       const es = getLang() === "es", s = STR[es ? "es" : "en"];
       updateChrome();
       let body = "";
       if (aTab === "home") body = renderLibraryTab(es, s);
       else if (aTab === "nahla") body = renderNahlaTab(es, s);
+      else if (aTab === "table") body = renderTableTab(es, s);
       else if (aTab === "monster") body = renderMonsterLab(es, s);
       else if (aTab === "bluff") body = renderBluffTab(es, s);
       else if (aTab === "likely") body = renderLikelyTab(es, s);
@@ -30308,6 +31989,8 @@
       if (draftSnap) restoreFormDrafts(draftSnap);
       if (aTab === "monster") initDrawCanvas();
       else if (aTab === "nahla" && nahlaSub !== "scores") initNahlaCanvas();
+      else if (aTab === "table" && tableSub === "spyfall" && aData.spyfall?.status === "playing") startSpyfallCountdown();
+      else if (aTab === "table" && tableSub === "telephone" && typeof initTelCanvas === "function") initTelCanvas();
       updateTabsOverflow();
       if (window.vipAuth && typeof window.vipAuth.updateUi === "function") window.vipAuth.updateUi();
       pendingRemoteRender = false;
@@ -30325,6 +32008,7 @@
       } else {
         if (nahlaFocused) toggleNahlaFocus(false);
         stopNahlaLoop();
+        stopTableTimers();
         clearTimers();
         closeWs();
         updateChrome();
@@ -30352,6 +32036,7 @@
       const b = e.target.closest("[data-atab]");
       if (!b) return;
       if (nahlaFocused && b.dataset.atab !== "nahla") toggleNahlaFocus(false);
+      if (b.dataset.atab !== "table") stopTableTimers();
       aTab = b.dataset.atab;
       renderArcade();
     });
@@ -30367,6 +32052,7 @@
       else return;
       e.preventDefault();
       tabs[next].focus();
+      if (tabs[next].dataset.atab !== "table") stopTableTimers();
       aTab = tabs[next].dataset.atab;
       renderArcade();
     });
@@ -30440,20 +32126,532 @@
       // Steam Library navigation & shelf filters
       if (e.target.closest("#arcBackHomeBtn")) {
         if (nahlaFocused) toggleNahlaFocus(false);
-        stopNahlaLoop(); aTab = "home"; renderArcade(); return;
+        stopNahlaLoop(); stopTableTimers(); aTab = "home"; renderArcade(); return;
       }
       const shf = e.target.closest("[data-ashelf]");
       if (shf) { arcShelfFilter = shf.dataset.ashelf; renderArcade(); return; }
       const lnch = e.target.closest("[data-arc-launch]");
       if (lnch) {
         stopNahlaLoop();
+        stopTableTimers();
         const [targetTab, sub] = lnch.dataset.arcLaunch.split(":");
         aTab = targetTab;
         if (targetTab === "nahla" && sub) nahlaSub = sub;
+        else if (targetTab === "table" && sub) tableSub = sub;
         else if (targetTab === "monster" && sub === "relay") monMode = "relay";
         playSfx("pop");
         renderArcade();
         document.getElementById("arcadeTabsWrap")?.scrollIntoView?.({ behavior: "smooth", block: "nearest" });
+        return;
+      }
+
+      // ===== DINNER TABLE GAMES CLICK HANDLERS =====
+      const tblSubBtn = e.target.closest("[data-tblsub]");
+      if (tblSubBtn) { stopTableTimers(); telViewingArchiveIdx = null; tableSub = tblSubBtn.dataset.tblsub; playSfx("pop"); renderArcade(); return; }
+      const tblClearBtn = e.target.closest("[data-tbl-clear]");
+      if (tblClearBtn) {
+        const sec = tblClearBtn.dataset.tblClear;
+        window.vipAuth.require(async () => {
+          if (!confirm(es ? `¿Reiniciar datos de ${sec} para todos?` : `Reset ${sec} scores/round for everyone?`)) return;
+          stopTableTimers();
+          const def = defaultArcade();
+          if (sec === "taboo") aData.taboo = { ...def.taboo, customCards: aData.taboo.customCards };
+          else if (sec === "feud") aData.feud = { ...def.feud, customPrompts: aData.feud.customPrompts };
+          else if (sec === "court") aData.court = { ...def.court, customPrompts: aData.court.customPrompts };
+          else if (sec === "telephone") { aData.telephone = { ...def.telephone, customStarters: aData.telephone.customStarters }; telViewingArchiveIdx = null; telPass.active = false; }
+          else if (sec === "spyfall") aData.spyfall = { ...def.spyfall, customScenes: aData.spyfall.customScenes };
+          saveState(); renderArcade();
+          await sendOp({ type: "arcadeClearSection", section: sec });
+        }, { reason: es ? `reiniciar ${sec}` : `reset ${sec}` });
+        return;
+      }
+
+      // Spyfall handlers
+      const sfMode = e.target.closest("[data-sfmode]");
+      if (sfMode) { spyModeDraft = sfMode.dataset.sfmode; renderArcade(); return; }
+      const sfDur = e.target.closest("[data-sfdur]");
+      if (sfDur) { spyDurationDraft = Number(sfDur.dataset.sfdur) || 240; renderArcade(); return; }
+      const sfVibe = e.target.closest("[data-sfvibe]");
+      if (sfVibe) { spyVibeFilter = sfVibe.dataset.sfvibe; renderArcade(); return; }
+      const sfPl = e.target.closest("[data-sfplayer]");
+      if (sfPl) {
+        const p = sfPl.dataset.sfplayer;
+        if (spySelectedPlayers.includes(p)) spySelectedPlayers = spySelectedPlayers.filter(x => x !== p);
+        else spySelectedPlayers.push(p);
+        renderArcade(); return;
+      }
+      if (e.target.closest("#sfStartBtn")) {
+        if (spySelectedPlayers.length < 3) return;
+        const pool = allSpyfallScenes().filter(sc => spyVibeFilter === "mixed" || sc.vibe === spyVibeFilter);
+        const pickPool = pool.length ? pool : allSpyfallScenes();
+        const scene = pickPool[Math.floor(Math.random() * pickPool.length)];
+        const players = spySelectedPlayers.slice();
+        const spyPlayer = players[Math.floor(Math.random() * players.length)];
+        const shuffledRoles = (scene.roles || ["Host", "Guest", "Witness"]).slice().sort(() => Math.random() - 0.5);
+        const sceneRoleMap = {};
+        let ri = 0;
+        for (const p of players) {
+          sceneRoleMap[p] = p === spyPlayer ? "SPY" : shuffledRoles[ri++ % shuffledRoles.length];
+        }
+        spyPassIdx = 0; spyPassRevealed = false; spyLiveRevealed = false; spyCrossed = {};
+        aData.spyfall = {
+          ...aData.spyfall,
+          roundId: (aData.spyfall.roundId || 0) + 1,
+          status: "playing",
+          mode: spyModeDraft,
+          durationSec: spyDurationDraft,
+          startedAt: Date.now(),
+          players, sceneId: scene.id, sceneTitle: scene.title, sceneRoleMap, spyPlayer,
+          votes: {}, spyGuess: ""
+        };
+        saveState(); playSfx("ding"); renderArcade();
+        await sendOp({ type: "arcadeSpyfallAction", action: "start", mode: spyModeDraft, durationSec: spyDurationDraft, players, sceneId: scene.id, sceneTitle: scene.title, sceneRoleMap, spyPlayer });
+        return;
+      }
+      if (e.target.closest("#sfPassPeekBtn")) { spyPassRevealed = true; playSfx("pop"); renderArcade(); return; }
+      if (e.target.closest("#sfPassBackBtn")) { spyPassIdx = Math.max(0, spyPassIdx - 1); spyPassRevealed = false; playSfx("pop"); renderArcade(); return; }
+      if (e.target.closest("#sfPassNextBtn")) {
+        spyPassRevealed = false; spyPassIdx++;
+        if (spyPassIdx >= aData.spyfall.players.length) {
+          aData.spyfall.startedAt = Date.now();
+          spyPassVoter = aData.spyfall.players[0] || aPlayer;
+          saveState();
+          sendOp({ type: "arcadeSpyfallAction", action: "beginTimer" });
+        }
+        playSfx("pop"); renderArcade(); return;
+      }
+      if (e.target.closest("#sfLivePeekBtn")) {
+        spyLiveRevealed = !spyLiveRevealed;
+        if (spyAutoHideTimer) { clearTimeout(spyAutoHideTimer); spyAutoHideTimer = null; }
+        if (spyLiveRevealed) {
+          spyAutoHideTimer = setTimeout(() => {
+            spyLiveRevealed = false; spyAutoHideTimer = null;
+            if (activeArcade && aTab === "table" && tableSub === "spyfall") renderArcade();
+          }, 6000);
+        }
+        playSfx("pop"); renderArcade(); return;
+      }
+      const sfCross = e.target.closest("[data-sfcross]");
+      if (sfCross) { spyCrossed[sfCross.dataset.sfcross] = !spyCrossed[sfCross.dataset.sfcross]; sfCross.classList.toggle("crossed", !!spyCrossed[sfCross.dataset.sfcross]); return; }
+      if (e.target.closest("#sfGoVoteBtn")) {
+        spyPassVoter = aData.spyfall.players?.[0] || aPlayer;
+        aData.spyfall.status = "voting"; saveState(); playSfx("buzz"); renderArcade();
+        await sendOp({ type: "arcadeSpyfallAction", action: "phase", status: "voting" });
+        return;
+      }
+      const sfVote = e.target.closest("[data-sfvote]");
+      if (sfVote) {
+        const suspect = sfVote.dataset.sfvote;
+        const voter = aData.spyfall.mode === "pass" ? (document.getElementById("sfPassVoterSel")?.value || spyPassVoter) : aPlayer;
+        aData.spyfall.votes = { ...(aData.spyfall.votes || {}), [voter]: suspect };
+        if (aData.spyfall.mode === "pass") {
+          const nextV = aData.spyfall.players.find(p => !aData.spyfall.votes[p]);
+          if (nextV) spyPassVoter = nextV;
+        }
+        saveState(); playSfx("pop"); renderArcade();
+        await sendOp({ type: "arcadeSpyfallAction", action: "vote", voter, suspect });
+        return;
+      }
+      if (e.target.closest("#sfSpyGuessBtn")) {
+        const guess = document.getElementById("sfSpyGuessSel")?.value || "";
+        if (!guess) { toast(es ? "Elige una escena primero" : "Pick a scene first!"); return; }
+        aData.spyfall.spyGuess = guess; aData.spyfall.status = "revealed";
+        saveState(); playSfx("drumroll"); renderArcade();
+        await sendOp({ type: "arcadeSpyfallAction", action: "spyGuess", guess });
+        return;
+      }
+      if (e.target.closest("#sfRevealBtn")) {
+        aData.spyfall.status = "revealed"; saveState(); playSfx("tada"); renderArcade();
+        await sendOp({ type: "arcadeSpyfallAction", action: "phase", status: "revealed" });
+        return;
+      }
+      if (e.target.closest("#sfBackLobbyBtn")) {
+        aData.spyfall.status = "lobby"; saveState(); renderArcade();
+        await sendOp({ type: "arcadeSpyfallAction", action: "phase", status: "lobby" });
+        return;
+      }
+      if (e.target.closest("#sfAddSceneBtn")) {
+        const title = (document.getElementById("sfCustomTitle")?.value || "").trim();
+        const roles = (document.getElementById("sfCustomRoles")?.value || "").split(",").map(x => x.trim()).filter(Boolean);
+        const vibe = document.getElementById("sfCustomVibe")?.value || "mixed";
+        if (!title) { toast(es ? "Escribe el nombre de la escena" : "Enter a scene title first!"); return; }
+        const sc = { id: `csf_${Date.now()}`, title, roles: roles.length ? roles : ["Host", "Guest", "Witness"], vibe, by: aPlayer };
+        aData.spyfall.customScenes = [sc, ...(aData.spyfall.customScenes || [])].slice(0, 30);
+        saveState(); playSfx("ding"); toast(es ? "¡Escena guardada!" : "Custom scene saved!"); renderArcade();
+        await sendOp({ type: "arcadeSpyfallAction", action: "addScene", title, roles: sc.roles, vibe, by: aPlayer });
+        return;
+      }
+
+      // Taboo handlers
+      const tbVibe = e.target.closest("[data-tbvibe]");
+      if (tbVibe) { tabooVibeFilter = tbVibe.dataset.tbvibe; tabooDeck = []; renderArcade(); return; }
+      const tbSec = e.target.closest("[data-tbsec]");
+      if (tbSec) {
+        const turnSec = Number(tbSec.dataset.tbsec) || 60;
+        aData.taboo.turnSec = turnSec; saveState(); renderArcade();
+        await sendOp({ type: "arcadeTabooAction", action: "config", turnSec });
+        return;
+      }
+      if (e.target.closest("#tbChaosToggle")) { tabooChaosOn = !tabooChaosOn; playSfx("pop"); renderArcade(); return; }
+      if (e.target.closest("#tbStartBtn")) { startTabooTurn(); return; }
+      if (e.target.closest("#tbGoodBtn") && tabooTurn.active) {
+        tabooTurn.pts += (tabooTurn.twist?.mult || 1); tabooTurn.got++;
+        playSfx("ding"); nextTabooCard(); renderArcade(); return;
+      }
+      if (e.target.closest("#tbBadBtn") && tabooTurn.active) {
+        tabooTurn.pts -= 1; tabooTurn.bad++;
+        playSfx("wrong"); nextTabooCard(); renderArcade(); return;
+      }
+      if (e.target.closest("#tbSkipBtn") && tabooTurn.active) {
+        tabooTurn.skipped++;
+        playSfx("pop"); nextTabooCard(); renderArcade(); return;
+      }
+      if (e.target.closest("#tbEndEarlyBtn") && tabooTurn.active) { finishTabooTurn(); return; }
+      if (e.target.closest("#tbAddCardBtn")) {
+        const word = (document.getElementById("tbCustomWord")?.value || "").trim();
+        const forbidden = (document.getElementById("tbCustomForb")?.value || "").split(",").map(x => x.trim()).filter(Boolean).slice(0, 5);
+        const vibe = document.getElementById("tbCustomVibe")?.value || "mixed";
+        if (!word || forbidden.length < 2) { toast(es ? "Escribe la palabra y al menos 2 prohibidas" : "Enter a word and at least 2 forbidden words!"); return; }
+        const card = { id: `ctb_${Date.now()}`, word, forbidden, cat: "Family Lore", vibe, by: aPlayer };
+        aData.taboo.customCards = [card, ...(aData.taboo.customCards || [])].slice(0, 40);
+        saveState(); playSfx("ding"); toast(es ? "¡Carta Tabú guardada!" : "Custom Taboo card saved!"); renderArcade();
+        await sendOp({ type: "arcadeTabooAction", action: "addCard", word, forbidden, cat: "Family Lore", vibe, by: aPlayer });
+        return;
+      }
+      // Family Feud handlers
+      const fdVibe = e.target.closest("[data-fdvibe]");
+      if (fdVibe) { feudVibeFilter = fdVibe.dataset.fdvibe; renderArcade(); return; }
+      if (e.target.closest("#fdStartPollBtn") || e.target.closest("#fdStartInstantBtn")) {
+        const instant = !!e.target.closest("#fdStartInstantBtn");
+        const pid = document.getElementById("fdPromptSel")?.value || "";
+        const item = allFeudPrompts().find(p => p.id === pid) || FEUD_PROMPTS[0];
+        if (!item) return;
+        feudPassPlayer = aPlayer;
+        if (instant && Array.isArray(item.pre) && item.pre.length) {
+          const clusters = item.pre.map(([label, pts]) => ({ label, count: Math.max(1, Math.round(pts / 5)), pts, revealed: false }));
+          aData.feud = { ...aData.feud, roundId: (aData.feud.roundId || 0) + 1, status: "board", promptId: item.id, promptText: item.text, vibe: item.vibe || "mixed", submissions: {}, clusters, strikes: 0, pot: 0 };
+          saveState(); playSfx("tada"); renderArcade();
+          await sendOp({ type: "arcadeFeudAction", action: "startPrebaked", promptId: item.id, promptText: item.text, vibe: item.vibe || "mixed", clusters });
+        } else {
+          aData.feud = { ...aData.feud, roundId: (aData.feud.roundId || 0) + 1, status: "survey", promptId: item.id, promptText: item.text, vibe: item.vibe || "mixed", submissions: {}, clusters: [], strikes: 0, pot: 0 };
+          saveState(); playSfx("ding"); renderArcade();
+          await sendOp({ type: "arcadeFeudAction", action: "startSurvey", promptId: item.id, promptText: item.text, vibe: item.vibe || "mixed" });
+        }
+        return;
+      }
+      if (e.target.closest("#fdSubmitAnsBtn")) {
+        const who = document.getElementById("fdSubPlayerSel")?.value || aPlayer;
+        const a1 = (document.getElementById("fdAns1")?.value || "").trim();
+        const a2 = (document.getElementById("fdAns2")?.value || "").trim();
+        const answers = [a1, a2].filter(Boolean);
+        if (!answers.length) { toast(es ? "Escribe al menos una respuesta" : "Enter at least one answer!"); return; }
+        aData.feud.submissions = { ...(aData.feud.submissions || {}), [who]: answers };
+        const nextP = DEFAULT_PEOPLE.find(p => !aData.feud.submissions[p]);
+        if (nextP) feudPassPlayer = nextP;
+        saveState(); playSfx("ding"); toast(es ? `¡Respuesta de ${who} guardada!` : `${who}'s answer locked in!`); renderArcade();
+        await sendOp({ type: "arcadeFeudAction", action: "submit", player: who, answers });
+        return;
+      }
+      if (e.target.closest("#fdBuildBoardBtn")) {
+        const map = new Map();
+        for (const arr of Object.values(aData.feud.submissions || {})) {
+          for (const rawAns of arr) {
+            const norm = rawAns.toLowerCase().replace(/[^a-z0-9áéíóúñ\s]/gi, "").replace(/\s+/g, " ").trim();
+            if (!norm) continue;
+            const prev = map.get(norm);
+            if (prev) prev.count++;
+            else map.set(norm, { label: rawAns, count: 1 });
+          }
+        }
+        const sorted = [...map.values()].sort((a, b) => b.count - a.count).slice(0, 6);
+        if (!sorted.length) { toast(es ? "Sin respuestas todavía" : "No answers yet!"); return; }
+        const total = sorted.reduce((acc, x) => acc + x.count, 0) || 1;
+        aData.feud.clusters = sorted.map(x => ({ label: x.label, count: x.count, pts: Math.max(5, Math.round((x.count / total) * 100)), revealed: false }));
+        aData.feud.status = "board"; aData.feud.strikes = 0; aData.feud.pot = 0;
+        saveState(); playSfx("tada"); renderArcade();
+        await sendOp({ type: "arcadeFeudAction", action: "buildBoard" });
+        return;
+      }
+      const fdSlot = e.target.closest("[data-fdslot]");
+      if (fdSlot) {
+        const idx = Number(fdSlot.dataset.fdslot);
+        const cl = aData.feud.clusters?.[idx];
+        if (cl && !cl.revealed) {
+          cl.revealed = true;
+          aData.feud.pot = (aData.feud.pot || 0) + (cl.pts || 0);
+          saveState(); playSfx("ding"); renderArcade();
+          await sendOp({ type: "arcadeFeudAction", action: "revealSlot", index: idx });
+        }
+        return;
+      }
+      if (e.target.closest("#fdStrikeBtn")) {
+        aData.feud.strikes = Math.min(3, (aData.feud.strikes || 0) + 1);
+        saveState(); playSfx("wrong"); renderArcade();
+        await sendOp({ type: "arcadeFeudAction", action: "strike" });
+        return;
+      }
+      if (e.target.closest("#fdSwitchTeamBtn")) {
+        aData.feud.strikes = 0; aData.feud.activeTeam = aData.feud.activeTeam === "A" ? "B" : "A";
+        saveState(); playSfx("pop"); renderArcade();
+        await sendOp({ type: "arcadeFeudAction", action: "clearStrikes" });
+        return;
+      }
+      const fdAward = e.target.closest("[data-fdaward]");
+      if (fdAward) {
+        const team = fdAward.dataset.fdaward === "B" ? "B" : "A";
+        const pot = aData.feud.pot || 0;
+        if (team === "A") aData.feud.teamA = (aData.feud.teamA || 0) + pot;
+        else aData.feud.teamB = (aData.feud.teamB || 0) + pot;
+        aData.feud.clusters = (aData.feud.clusters || []).map(c => ({ ...c, revealed: true }));
+        aData.feud.status = "done"; aData.feud.activeTeam = team === "A" ? "B" : "A";
+        saveState(); playSfx("tada"); renderArcade();
+        await sendOp({ type: "arcadeFeudAction", action: "awardRound", team });
+        return;
+      }
+      if (e.target.closest("#fdNextRoundBtn")) {
+        aData.feud.status = "lobby"; aData.feud.strikes = 0; aData.feud.pot = 0;
+        saveState(); renderArcade();
+        await sendOp({ type: "arcadeFeudAction", action: "nextRound" });
+        return;
+      }
+      if (e.target.closest("#fdAddPromptBtn")) {
+        const text = (document.getElementById("fdCustomPrompt")?.value || "").trim();
+        if (!text) { toast(es ? "Escribe una pregunta" : "Write a survey question first!"); return; }
+        const p = { id: `cfd_${Date.now()}`, text, vibe: "mixed", by: aPlayer };
+        aData.feud.customPrompts = [p, ...(aData.feud.customPrompts || [])].slice(0, 30);
+        saveState(); playSfx("ding"); toast(es ? "¡Pregunta guardada!" : "Custom Feud prompt saved!"); renderArcade();
+        await sendOp({ type: "arcadeFeudAction", action: "addPrompt", text, vibe: "mixed", by: aPlayer });
+        return;
+      }
+
+      // Court of Nahla handlers
+      const ctStyle = e.target.closest("[data-ctstyle]");
+      if (ctStyle) { courtStyleDraft = ctStyle.dataset.ctstyle; renderArcade(); return; }
+      const ctVibe = e.target.closest("[data-ctvibe]");
+      if (ctVibe) { courtVibeFilter = ctVibe.dataset.ctvibe; renderArcade(); return; }
+      if (e.target.closest("#ctStartBtn")) {
+        const pool = allCourtCases().filter(c => courtVibeFilter === "mixed" || c.vibe === courtVibeFilter);
+        const src = pool.length ? pool : allCourtCases();
+        const picked = src[Math.floor(Math.random() * src.length)];
+        const shuffled = DEFAULT_PEOPLE.slice().sort(() => Math.random() - 0.5);
+        const judge = aPlayer;
+        const others = shuffled.filter(p => p !== judge);
+        const defendantA = others[0] || DEFAULT_PEOPLE[0];
+        const defendantB = others[1] || DEFAULT_PEOPLE[1];
+        aData.court = {
+          ...aData.court,
+          roundId: (aData.court.roundId || 0) + 1,
+          status: courtStyleDraft === "verbal" ? "voting" : "open",
+          style: courtStyleDraft,
+          judge, promptId: picked.id, promptText: picked.text, vibe: picked.vibe || "mixed",
+          defendantA, defendantB, pitches: {}, votes: {}
+        };
+        courtTimer.left = 30;
+        saveState(); playSfx("drumroll"); renderArcade();
+        await sendOp({ type: "arcadeCourtAction", action: "startRound", style: courtStyleDraft, judge, promptId: picked.id, promptText: picked.text, vibe: picked.vibe || "mixed", defendantA, defendantB });
+        return;
+      }
+      if (e.target.closest("#ctTimerBtn")) { startCourtVerbalTimer(); return; }
+      if (e.target.closest("#ctRerollBtn")) {
+        const others = DEFAULT_PEOPLE.filter(p => p !== aData.court.judge).sort(() => Math.random() - 0.5);
+        aData.court.defendantA = others[0] || DEFAULT_PEOPLE[0];
+        aData.court.defendantB = others[1] || DEFAULT_PEOPLE[1];
+        aData.court.votes = {};
+        courtTimer.left = 30;
+        saveState(); playSfx("pop"); renderArcade();
+        await sendOp({ type: "arcadeCourtAction", action: "startRound", style: "verbal", judge: aData.court.judge, promptId: aData.court.promptId, promptText: aData.court.promptText, vibe: aData.court.vibe, defendantA: aData.court.defendantA, defendantB: aData.court.defendantB });
+        return;
+      }
+      if (e.target.closest("#ctSubmitPitchBtn")) {
+        const who = document.getElementById("ctPassPlayerSel")?.value || courtPassPlayer || aPlayer;
+        const text = (document.getElementById("ctPitchInp")?.value || "").trim();
+        if (!text) { toast(es ? "Escribe tu frase primero" : "Write your defense first!"); return; }
+        aData.court.pitches = { ...(aData.court.pitches || {}), [who]: text };
+        const nextP = DEFAULT_PEOPLE.find(p => !aData.court.pitches[p]);
+        if (nextP) courtPassPlayer = nextP;
+        saveState(); playSfx("ding"); toast(es ? `¡Defensa de ${who} guardada!` : `${who}'s secret pitch locked in!`); renderArcade();
+        await sendOp({ type: "arcadeCourtAction", action: "submitPitch", player: who, text });
+        return;
+      }
+      if (e.target.closest("#ctGoVoteBtn")) {
+        courtPassVoter = aPlayer;
+        aData.court.status = "voting"; saveState(); playSfx("pop"); renderArcade();
+        await sendOp({ type: "arcadeCourtAction", action: "setPhase", status: "voting" });
+        return;
+      }
+      const ctVote = e.target.closest("[data-ctvote]");
+      if (ctVote) {
+        const target = ctVote.dataset.ctvote;
+        const voter = document.getElementById("ctPassVoterSel")?.value || courtPassVoter || aPlayer;
+        if (target === voter) return;
+        aData.court.votes = { ...(aData.court.votes || {}), [voter]: target };
+        saveState(); playSfx("pop"); renderArcade();
+        await sendOp({ type: "arcadeCourtAction", action: "vote", voter, target });
+        return;
+      }
+      if (e.target.closest("#ctRevealBtn")) {
+        if (courtTimer.iv) { clearInterval(courtTimer.iv); courtTimer.iv = null; }
+        if (aData.court.status !== "revealed") {
+          const scores = { ...(aData.court.scores || {}) };
+          for (const target of Object.values(aData.court.votes || {})) {
+            scores[target] = (scores[target] || 0) + 10;
+          }
+          aData.court.scores = scores;
+        }
+        aData.court.status = "revealed";
+        saveState(); playSfx("tada"); renderArcade();
+        await sendOp({ type: "arcadeCourtAction", action: "setPhase", status: "revealed" });
+        return;
+      }
+      if (e.target.closest("#ctAddCaseBtn")) {
+        const text = (document.getElementById("ctCustomCase")?.value || "").trim();
+        if (!text) { toast(es ? "Escribe un caso" : "Write a courtroom case first!"); return; }
+        const p = { id: `cct_${Date.now()}`, text, vibe: "mixed", by: aPlayer };
+        aData.court.customPrompts = [p, ...(aData.court.customPrompts || [])].slice(0, 30);
+        saveState(); playSfx("ding"); toast(es ? "¡Caso añadido!" : "Custom case saved!"); renderArcade();
+        await sendOp({ type: "arcadeCourtAction", action: "addPrompt", text, vibe: "mixed", by: aPlayer });
+        return;
+      }
+      // Holiday Telephone handlers
+      const tlMode = e.target.closest("[data-telmode]");
+      if (tlMode) { telModeDraft = tlMode.dataset.telmode; renderArcade(); return; }
+      const tlSteps = e.target.closest("[data-telsteps]");
+      if (tlSteps) { telStepsDraft = Number(tlSteps.dataset.telsteps) || 5; renderArcade(); return; }
+      const tlPl = e.target.closest("[data-telplayer]");
+      if (tlPl) {
+        const p = tlPl.dataset.telplayer;
+        if (telSelectedPlayers.includes(p)) telSelectedPlayers = telSelectedPlayers.filter(x => x !== p);
+        else telSelectedPlayers.push(p);
+        renderArcade(); return;
+      }
+      if (e.target.closest("#telStartBtn")) {
+        if (telSelectedPlayers.length < 3) return;
+        telStrokes = []; telStroke = null; telRevealChainIdx = 0;
+        if (telModeDraft === "pass") {
+          telPass = { active: true, players: telSelectedPlayers.slice(), stepIdx: 0, curtain: false, chain: { owner: telSelectedPlayers[0], steps: [] }, reveal: false };
+          playSfx("ding"); renderArcade(); return;
+        }
+        const players = telSelectedPlayers.slice();
+        const totalSteps = Math.max(3, Math.min(players.length, telStepsDraft));
+        aData.telephone = { ...aData.telephone, roundId: (aData.telephone.roundId || 0) + 1, mode: "live", status: "playing", players, stepIndex: 0, totalSteps, chains: players.map(p => ({ owner: p, steps: [] })) };
+        saveState(); playSfx("ding"); renderArcade();
+        await sendOp({ type: "arcadeTelephoneAction", action: "startLive", players, totalSteps });
+        return;
+      }
+      if (e.target.closest("#telInspireBtn")) {
+        const pool = allTelStarters();
+        const pick = pool[Math.floor(Math.random() * pool.length)];
+        const inp = document.getElementById("telTextInp");
+        if (inp && pick) { inp.value = pick.text; playSfx("pop"); }
+        return;
+      }
+      const tc = e.target.closest("[data-telcolor]");
+      if (tc) { telColor = tc.dataset.telcolor; telEraser = false; syncTelToolsUi(); return; }
+      const ts = e.target.closest("[data-telsize]");
+      if (ts) { telSize = Number(ts.dataset.telsize) || 7; telEraser = false; syncTelToolsUi(); return; }
+      if (e.target.closest("#telEraserBtn")) { telEraser = !telEraser; syncTelToolsUi(); return; }
+      if (e.target.closest("#telUndoBtn")) {
+        telStrokes.pop(); drawTelCanvas();
+        if (!telStrokes.length && pendingRemoteRender && !telPass.active) renderArcade(true);
+        return;
+      }
+      if (e.target.closest("#telClearBtn")) {
+        telStrokes = []; drawTelCanvas();
+        if (pendingRemoteRender && !telPass.active) renderArcade(true);
+        return;
+      }
+      if (e.target.closest("#telPassReadyBtn")) { telPass.curtain = false; telStrokes = []; playSfx("pop"); renderArcade(); return; }
+      if (e.target.closest("#telPassSubmitBtn")) {
+        const curPlayer = telPass.players[telPass.stepIdx] || aPlayer;
+        const isDraw = telPass.stepIdx % 2 === 1;
+        if (isDraw) {
+          if (!telStrokes.length) { toast(es ? "¡Dibuja algo primero!" : "Draw a few strokes first!"); return; }
+          const img = exportTelCanvasDataUrl();
+          telPass.chain.steps.push({ type: "draw", by: curPlayer, text: "", img });
+          telStrokes = [];
+        } else {
+          const text = (document.getElementById("telTextInp")?.value || "").trim();
+          if (!text) { toast(es ? "Escribe una frase primero" : "Write a prompt or caption first!"); return; }
+          telPass.chain.steps.push({ type: "text", by: curPlayer, text, img: "" });
+        }
+        telPass.stepIdx++;
+        if (telPass.stepIdx >= telPass.players.length) {
+          telPass.reveal = true;
+          telRevealChainIdx = 0;
+          const ar = { id: `tl_${Date.now()}`, createdAt: new Date().toISOString().slice(0, 16), chains: [telPass.chain] };
+          aData.telephone.archive = [ar, ...(aData.telephone.archive || [])].slice(0, 6);
+          saveState(); playSfx("tada"); renderArcade();
+          await sendOp({ type: "arcadeTelephoneAction", action: "saveArchive", chains: [telPass.chain] });
+        } else {
+          telPass.curtain = true;
+          playSfx("pop"); renderArcade();
+        }
+        return;
+      }
+      if (e.target.closest("#telPassDoneBtn")) { telPass.active = false; telPass.reveal = false; renderArcade(); return; }
+      const tlLiveSub = e.target.closest("#telLiveSubmitBtn");
+      if (tlLiveSub) {
+        const chainIndex = Number(tlLiveSub.dataset.chainidx);
+        const expectedStepIndex = aData.telephone.stepIndex;
+        const isDraw = expectedStepIndex % 2 === 1;
+        if (isDraw) {
+          if (!telStrokes.length) { toast(es ? "¡Dibuja algo primero!" : "Draw a few strokes first!"); return; }
+          const img = exportTelCanvasDataUrl();
+          telStrokes = [];
+          const ch = aData.telephone.chains[chainIndex];
+          if (ch) { ch.steps = ch.steps.slice(0, expectedStepIndex); ch.steps.push({ type: "draw", by: aPlayer, text: "", img }); }
+          saveState(); playSfx("ding"); renderArcade();
+          await sendOp({ type: "arcadeTelephoneAction", action: "submitStep", chainIndex, expectedStepIndex, by: aPlayer, img });
+        } else {
+          const text = (document.getElementById("telTextInp")?.value || "").trim();
+          if (!text) { toast(es ? "Escribe una frase primero" : "Write a prompt or caption first!"); return; }
+          const ch = aData.telephone.chains[chainIndex];
+          if (ch) { ch.steps = ch.steps.slice(0, expectedStepIndex); ch.steps.push({ type: "text", by: aPlayer, text, img: "" }); }
+          saveState(); playSfx("ding"); renderArcade();
+          await sendOp({ type: "arcadeTelephoneAction", action: "submitStep", chainIndex, expectedStepIndex, by: aPlayer, text });
+        }
+        return;
+      }
+      if (e.target.closest("#telForceAdvBtn")) {
+        playSfx("pop");
+        await sendOp({ type: "arcadeTelephoneAction", action: "forceAdvance" });
+        return;
+      }
+      if (e.target.closest("#telPrevChainBtn")) {
+        const len = telViewingArchiveIdx !== null ? (aData.telephone.archive?.[telViewingArchiveIdx]?.chains?.length || 1) : telPass.active ? 1 : (aData.telephone.chains?.length || 1);
+        telRevealChainIdx = (telRevealChainIdx - 1 + len) % len; renderArcade(); return;
+      }
+      if (e.target.closest("#telNextChainBtn")) {
+        const len = telViewingArchiveIdx !== null ? (aData.telephone.archive?.[telViewingArchiveIdx]?.chains?.length || 1) : telPass.active ? 1 : (aData.telephone.chains?.length || 1);
+        telRevealChainIdx = (telRevealChainIdx + 1) % len; renderArcade(); return;
+      }
+      if (e.target.closest("#telCloseArchBtn")) {
+        telViewingArchiveIdx = null; renderArcade(); return;
+      }
+      if (e.target.closest("#telNewGameBtn")) {
+        telViewingArchiveIdx = null;
+        aData.telephone.status = "lobby"; aData.telephone.chains = []; aData.telephone.stepIndex = 0;
+        saveState(); renderArcade();
+        await sendOp({ type: "arcadeTelephoneAction", action: "resetLobby" });
+        return;
+      }
+      const tlArch = e.target.closest("[data-telopenarch]");
+      if (tlArch) {
+        const idx = Number(tlArch.dataset.telopenarch);
+        if (aData.telephone.archive?.[idx]) {
+          telRevealChainIdx = 0;
+          telViewingArchiveIdx = idx;
+          playSfx("pop"); renderArcade();
+        }
+        return;
+      }
+      if (e.target.closest("#telAddStarterBtn")) {
+        const text = (document.getElementById("telCustomStarter")?.value || "").trim();
+        if (!text) { toast(es ? "Escribe una frase primero" : "Write a starter prompt first!"); return; }
+        const p = { id: `ctl_${Date.now()}`, text, vibe: "mixed", by: aPlayer };
+        aData.telephone.customStarters = [p, ...(aData.telephone.customStarters || [])].slice(0, 30);
+        saveState(); playSfx("ding"); toast(es ? "¡Frase inicial guardada!" : "Custom starter saved!"); renderArcade();
+        await sendOp({ type: "arcadeTelephoneAction", action: "addStarter", text, vibe: "mixed", by: aPlayer });
         return;
       }
       const extLnch = e.target.closest("[data-ext-launch]");
@@ -30887,8 +33085,24 @@
     appEl?.addEventListener("change", (e) => {
       if (e.target.id === "arcPlayerSel") {
         aPlayer = e.target.value;
+        feudPassPlayer = aPlayer;
+        courtPassPlayer = aPlayer;
+        courtPassVoter = aPlayer;
+        spyPassVoter = aPlayer;
         savePlayer();
         if (monMode === "couch" && couchStep === "head") couchPanels.headBy = aPlayer;
+        renderArcade();
+      } else if (e.target.id === "fdSubPlayerSel") {
+        feudPassPlayer = e.target.value;
+        renderArcade();
+      } else if (e.target.id === "ctPassPlayerSel") {
+        courtPassPlayer = e.target.value;
+        renderArcade();
+      } else if (e.target.id === "ctPassVoterSel") {
+        courtPassVoter = e.target.value;
+        renderArcade();
+      } else if (e.target.id === "sfPassVoterSel") {
+        spyPassVoter = e.target.value;
         renderArcade();
       } else if (e.target.id === "arcCouchCurArtist") {
         if (couchStep === "head") couchPanels.headBy = e.target.value;
@@ -31014,7 +33228,7 @@
     window.addEventListener("online", () => { if (activeArcade) { aRecDelay = 1000; tryConnectSync(); } });
     window.addEventListener("offline", () => { if (activeArcade && aSyncAvail === true) setSyncPill("offline"); });
     document.addEventListener("visibilitychange", () => {
-      if (document.visibilityState === "hidden") pauseNahlaGame();
+      if (document.visibilityState === "hidden") { pauseNahlaGame(); stopTableTimers(); }
       else if (document.visibilityState === "visible" && activeArcade && (!aWs || aWs.readyState !== WebSocket.OPEN)) { aRecDelay = 1000; tryConnectSync(); }
     });
     ["langEnBtn", "langEsBtn"].forEach(id => { document.getElementById(id)?.addEventListener("click", () => { setTimeout(() => { updateChrome(); if (activeArcade) renderArcade(); }, 0); }); });
