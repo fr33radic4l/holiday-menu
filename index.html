@@ -4411,7 +4411,7 @@
       border-bottom: 1.5px solid #1f4b6e;
       padding: 20px 0 18px;
       margin-bottom: 22px;
-      min-height: 295px;
+      min-height: 270px;
       display: flex;
       flex-direction: column;
       align-items: flex-start;
@@ -4427,13 +4427,10 @@
     .rst-masthead::after {
       content: "";
       position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 118px;
+      inset: 0;
       z-index: 1;
       pointer-events: none;
-      background: linear-gradient(to top, rgba(233, 241, 247, 0.92) 0%, rgba(233, 241, 247, 0.62) 55%, rgba(233, 241, 247, 0) 100%);
+      background: linear-gradient(to right, rgba(233, 241, 247, 0.94) 0%, rgba(233, 241, 247, 0.85) 36%, rgba(233, 241, 247, 0) 54%);
     }
     .rst-masthead .dmp-sync-wrap,
     .rst-masthead .sync-pill {
@@ -4441,31 +4438,29 @@
       z-index: 2;
     }
     .rst-masthead .masthead-sketch-btn {
-      left: 0;
-      right: 0;
+      position: absolute;
+      left: auto;
       top: 0;
+      right: 0;
       bottom: 0;
-      width: 100%;
+      width: auto;
       height: 100%;
+      z-index: 1;
     }
     .rst-masthead .masthead-sketch-btn .masthead-sketch {
-      width: 100%;
+      width: auto;
       height: 100%;
-      object-fit: cover;
-      object-position: center top;
+      max-width: none;
+      object-fit: contain;
+      object-position: right center;
       mix-blend-mode: normal;
-      opacity: 1;
+      opacity: 0.98;
       filter: none;
-      -webkit-mask-image: none;
-      mask-image: none;
-    }
-    @media (max-width: 680px) {
-      .rst-masthead { min-height: 215px; }
-      .rst-masthead .masthead-sketch-btn { height: 100%; width: 100%; left: 0; right: 0; }
-      .rst-masthead .masthead-sketch-btn .masthead-sketch { object-fit: cover; object-position: 38% top; opacity: 0.92; }
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.5) 7%, #000 16%, #000 96%, transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.5) 7%, #000 16%, #000 96%, transparent 100%);
     }
     .rst-masthead .masthead-title-block {
-      max-width: 60%;
+      max-width: 46%;
     }
     .rst-masthead .masthead-kicker {
       color: #1f4b6e;
@@ -4484,9 +4479,8 @@
       text-shadow: 0 1px 0 var(--bg), 0 0 10px var(--bg);
     }
     @media (max-width: 680px) {
-      .dmp-masthead, .rst-masthead { min-height: 215px; }
-      .dmp-masthead .masthead-title-block,
-      .rst-masthead .masthead-title-block { max-width: 78%; }
+      .dmp-masthead { min-height: 215px; }
+      .dmp-masthead .masthead-title-block { max-width: 78%; }
     }
     /* === Cleaner Roster Interactive Dashboard Tab === */
     @media (min-width: 1040px) {
@@ -6902,7 +6896,7 @@
       border-bottom: 1.5px solid var(--pine);
       padding: 20px 0 18px;
       margin-bottom: 22px;
-      min-height: 295px;
+      min-height: 270px;
       display: flex;
       flex-direction: column;
       align-items: flex-start;
@@ -6916,12 +6910,15 @@
       z-index: 2;
     }
     .nye-masthead .masthead-title-block {
-      max-width: 56%;
+      max-width: 46%;
     }
     .nye-masthead .masthead-sketch-btn {
       position: absolute;
-      inset: 0;
-      width: 100%;
+      left: auto;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: auto;
       height: 100%;
       padding: 0;
       border: none;
@@ -6931,19 +6928,22 @@
       overflow: hidden;
     }
     .nye-masthead .masthead-sketch {
-      width: 100%;
+      width: auto;
       height: 100%;
-      object-fit: cover;
+      max-width: none;
+      object-fit: contain;
       object-position: right center;
       mix-blend-mode: normal;
-      opacity: 0.96;
+      opacity: 0.98;
       display: block;
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.5) 7%, #000 16%, #000 96%, transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.5) 7%, #000 16%, #000 96%, transparent 100%);
     }
     .nye-masthead::after {
       content: "";
       position: absolute;
       inset: 0;
-      background: radial-gradient(ellipse 60% 72% at 14% 88%, rgba(247,241,225,0.92) 0%, rgba(247,241,225,0.68) 46%, rgba(247,241,225,0) 78%);
+      background: linear-gradient(to right, rgba(247,241,225,0.94) 0%, rgba(247,241,225,0.85) 36%, rgba(247,241,225,0) 54%);
       pointer-events: none;
       z-index: 1;
     }
@@ -7857,7 +7857,7 @@
       border-bottom: 1.5px solid var(--pine);
       padding: 20px 0 18px;
       margin-bottom: 22px;
-      min-height: 295px;
+      min-height: 270px;
       display: flex;
       flex-direction: column;
       align-items: flex-start;
@@ -7867,11 +7867,14 @@
     }
     .sp-masthead .masthead-title-block,
     .sp-masthead .dmp-summary-row { position: relative; z-index: 2; }
-    .sp-masthead .masthead-title-block { max-width: 56%; }
+    .sp-masthead .masthead-title-block { max-width: 46%; }
     .sp-masthead .masthead-sketch-btn {
       position: absolute;
-      inset: 0;
-      width: 100%;
+      left: auto;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: auto;
       height: 100%;
       padding: 0;
       border: none;
@@ -7881,17 +7884,20 @@
       overflow: hidden;
     }
     .sp-masthead .masthead-sketch {
-      width: 100%;
+      width: auto;
       height: 100%;
-      object-fit: cover;
+      max-width: none;
+      object-fit: contain;
       object-position: right center;
       display: block;
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.5) 7%, #000 16%, #000 96%, transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.5) 7%, #000 16%, #000 96%, transparent 100%);
     }
     .sp-masthead::after {
       content: "";
       position: absolute;
       inset: 0;
-      background: radial-gradient(ellipse 56% 74% at 14% 88%, rgba(242,238,245,0.92) 0%, rgba(242,238,245,0.62) 48%, rgba(242,238,245,0) 78%);
+      background: linear-gradient(to right, rgba(242,238,245,0.94) 0%, rgba(242,238,245,0.85) 36%, rgba(242,238,245,0) 54%);
       pointer-events: none;
       z-index: 1;
     }
@@ -8448,7 +8454,7 @@
       border-bottom: 1.5px solid var(--pine);
       padding: 20px 0 18px;
       margin-bottom: 22px;
-      min-height: 295px;
+      min-height: 270px;
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
@@ -8468,7 +8474,7 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: radial-gradient(ellipse 55% 74% at 15% 84%, rgba(234,243,241,0.92) 0%, rgba(234,243,241,0.6) 50%, rgba(234,243,241,0) 78%);
+      background: linear-gradient(to right, rgba(234,243,241,0.94) 0%, rgba(234,243,241,0.85) 36%, rgba(234,243,241,0) 54%);
       pointer-events: none;
       z-index: 0;
     }
@@ -8485,7 +8491,12 @@
     }
     .arc-masthead .masthead-sketch-btn {
       position: absolute;
-      inset: 0;
+      left: auto;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: auto;
+      height: 100%;
       border: 0;
       padding: 0;
       background: transparent;
@@ -8493,11 +8504,16 @@
       z-index: 0;
     }
     .arc-masthead .masthead-sketch {
-      width: 100%;
+      width: auto;
       height: 100%;
-      object-fit: cover;
+      max-width: none;
+      object-fit: contain;
       object-position: right center;
+      mix-blend-mode: multiply;
+      opacity: 0.94;
       display: block;
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.5) 7%, #000 16%, #000 96%, transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.5) 7%, #000 16%, #000 96%, transparent 100%);
     }
     .arc-masthead .masthead-title-block,
     .arc-masthead .dmp-summary-row {
@@ -8521,10 +8537,6 @@
       flex-shrink: 0;
     }
     /* Unified crisp mobile mastheads across ALL 6 sections (banner stacked cleanly above title) */
-    .rst-masthead::after {
-      background: radial-gradient(ellipse 58% 72% at 14% 86%, rgba(233, 241, 247, 0.94) 0%, rgba(233, 241, 247, 0.72) 48%, rgba(233, 241, 247, 0) 78%),
-        linear-gradient(to top, rgba(233, 241, 247, 0.88) 0%, rgba(233, 241, 247, 0.48) 52%, rgba(233, 241, 247, 0) 100%);
-    }
     .dmp-masthead::after {
       content: "";
       position: absolute;
@@ -8562,9 +8574,10 @@
         left: auto !important;
         top: auto !important;
         width: 100% !important;
-        height: 152px !important;
+        height: auto !important;
+        aspect-ratio: 2 / 1;
         margin-bottom: 8px;
-        border-radius: 5px;
+        border-radius: 6px;
         overflow: hidden;
         display: block;
       }
@@ -8584,9 +8597,9 @@
       }
       .masthead .masthead-sketch { object-position: 62% 32% !important; mix-blend-mode: normal !important; }
       .dmp-masthead .masthead-sketch { object-position: 64% 36% !important; mix-blend-mode: normal !important; }
-      .rst-masthead .masthead-sketch-btn .masthead-sketch { object-position: center 18% !important; }
-      .nye-masthead .masthead-sketch { object-position: 78% center !important; }
-      .sp-masthead .masthead-sketch { object-position: 62% center !important; }
+      .rst-masthead .masthead-sketch-btn .masthead-sketch,
+      .nye-masthead .masthead-sketch,
+      .sp-masthead .masthead-sketch { object-position: center center !important; mix-blend-mode: normal !important; }
       .masthead .masthead-title-block,
       .dmp-masthead .masthead-title-block,
       .rst-masthead .masthead-title-block,
@@ -8627,28 +8640,42 @@
     }
     @media (max-width: 720px) {
       .arc-masthead {
-        min-height: 0;
-        padding: 0 0 16px;
-        justify-content: flex-start;
+        min-height: 0 !important;
+        padding: 0 0 16px !important;
+        justify-content: flex-start !important;
       }
-      .arc-masthead::after { display: none; }
+      .arc-masthead::after { display: none !important; }
       .arc-masthead .masthead-sketch-btn {
-        position: relative;
-        inset: auto;
-        width: 100%;
-        height: 148px;
+        position: relative !important;
+        inset: auto !important;
+        left: auto !important;
+        right: auto !important;
+        top: auto !important;
+        bottom: auto !important;
+        width: 100% !important;
+        height: auto !important;
+        aspect-ratio: 2 / 1;
         margin-bottom: 10px;
-        border-radius: 4px;
+        border-radius: 6px;
         overflow: hidden;
       }
-      .arc-masthead .masthead-sketch { object-position: 82% center; }
+      .arc-masthead .masthead-sketch {
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover !important;
+        object-position: center center !important;
+        mix-blend-mode: normal !important;
+        opacity: 1 !important;
+        -webkit-mask-image: none !important;
+        mask-image: none !important;
+      }
       .arc-masthead .masthead-title-block {
-        max-width: 100%;
-        padding: 0;
+        max-width: 100% !important;
+        padding: 0 !important;
       }
       .arc-masthead .dmp-meta {
-        background: transparent;
-        padding: 0;
+        background: transparent !important;
+        padding: 0 !important;
       }
     }
 
@@ -10780,7 +10807,7 @@
 
     <header class="rst-masthead" id="rosterMasthead">
       <button class="masthead-sketch-btn" id="rstSketchBtn" type="button" aria-label="View full cleaning family sketch" title="View full cleaning family sketch">
-        <img class="masthead-sketch" src="assets/roster-sketch.jpg?v=4" alt="" loading="lazy" decoding="async" />
+        <img class="masthead-sketch" src="assets/roster-sketch.jpg?v=5" alt="" loading="lazy" decoding="async" />
       </button>
       <div class="masthead-title-block">
         <div class="masthead-kicker" id="rstKicker">House Standards &amp; Chore Ledger</div>
@@ -10803,7 +10830,7 @@
 
     <header class="nye-masthead" id="nyeMasthead">
       <button class="masthead-sketch-btn" id="nyeSketchBtn" type="button" aria-label="View full Peruvian New Year collage" title="View full Peruvian New Year collage">
-        <img class="masthead-sketch" src="assets/nye-sketch.jpg?v=1" alt="" loading="lazy" decoding="async" />
+        <img class="masthead-sketch" src="assets/nye-sketch.jpg?v=2" alt="" loading="lazy" decoding="async" />
       </button>
       <div class="masthead-title-block">
         <div class="masthead-kicker" id="nyeKicker">Cábalas, Folklore &amp; Family Games</div>
@@ -10827,7 +10854,7 @@
 
     <header class="sp-masthead" id="spMasthead">
       <button class="masthead-sketch-btn" id="spSketchBtn" type="button" aria-label="View full S&amp;P Gallery salon wall" title="View full S&amp;P Gallery salon wall">
-        <img class="masthead-sketch" src="assets/sp-sketch.jpg?v=1" alt="" loading="lazy" decoding="async" />
+        <img class="masthead-sketch" src="assets/sp-sketch.jpg?v=2" alt="" loading="lazy" decoding="async" />
       </button>
       <div class="masthead-title-block">
         <div class="masthead-kicker" id="spKicker">Winter Solstice Sip &amp; Paint Retrospective</div>
@@ -10851,7 +10878,7 @@
 
     <header class="arc-masthead" id="arcadeMasthead">
       <button class="masthead-sketch-btn" id="arcSketchBtn" type="button" aria-label="View full Family Arcade illustration" title="View full Family Arcade illustration">
-        <img class="masthead-sketch" src="assets/arcade-sketch.jpg?v=1" alt="" loading="lazy" decoding="async" />
+        <img class="masthead-sketch" src="assets/arcade-sketch.jpg?v=2" alt="" loading="lazy" decoding="async" />
       </button>
       <div class="masthead-title-block">
         <div class="masthead-kicker" id="arcKicker">Nahla's Arcade, Party Games &amp; 2027 Vault</div>
@@ -22051,7 +22078,7 @@
     document.getElementById("rstSketchBtn")?.addEventListener("click", () => {
       const es = getLang() === "es";
       openZoom(
-        "assets/roster-sketch-full.jpg?v=4",
+        "assets/roster-sketch-full.jpg?v=5",
         es ? "Familia limpiando toda la casa junta" : "Family cleaning every room of the house together",
         es ? "Turnos de Limpieza — Toda la familia en acción" : "Cleaner Roster — Whole Family in Action"
       );
@@ -25486,7 +25513,7 @@
     document.getElementById("nyeSketchBtn")?.addEventListener("click", () => {
       const es = getLang() === "es";
       openZoom(
-        "assets/nye-sketch-full.jpg?v=1",
+        "assets/nye-sketch-full.jpg?v=2",
         es ? "Tradiciones de Año Nuevo en Perú" : "Peruvian New Year traditions collage",
         es ? "Año Nuevo Peruano — Cusco, 12 Uvas, Ekeko y Pisco Sour" : "Peruvian New Year — Cusco, 12 Grapes, Ekeko & Pisco Sour"
       );
@@ -27242,7 +27269,7 @@
     ["evtChristmasBtn", "evtDumplingsBtn", "evtRosterBtn", "evtNyeBtn", "evtArcadeBtn"].forEach(id => document.getElementById(id)?.addEventListener("click", () => activateSp(false)));
     document.getElementById("spSketchBtn")?.addEventListener("click", () => {
       const es = getLang() === "es";
-      openZoom("assets/sp-sketch-full.jpg?v=1", es ? "Muro de la Galería S&P" : "S&P Gallery salon wall", es ? "Galería S&P — Retrospectiva Sip & Paint" : "S&P Gallery — Sip & Paint Salon Wall");
+      openZoom("assets/sp-sketch-full.jpg?v=2", es ? "Muro de la Galería S&P" : "S&P Gallery salon wall", es ? "Galería S&P — Retrospectiva Sip & Paint" : "S&P Gallery — Sip & Paint Salon Wall");
     });
 
     const spTabs = document.getElementById("spTabs");
@@ -34982,7 +35009,7 @@
       if (typeof window.openCustomLightbox === "function") {
         const es = getLang() === "es";
         window.openCustomLightbox(
-          "assets/arcade-sketch-full.jpg?v=1",
+          "assets/arcade-sketch-full.jpg?v=2",
           es ? "Ilustración de Recreo Familiar" : "Family Arcade illustration",
           es ? "Recreo Familiar — Monstruos, Timbre y Cápsula 2027" : "Family Arcade — Monster Lab, Live Buzzer & 2027 Vault"
         );
